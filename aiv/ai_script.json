@@ -1,0 +1,2467 @@
+{
+ "pages": [
+  {
+   "kind": "cover",
+   "title": "Study Smarter with AI",
+   "ch": 0,
+   "beats": [
+    {
+     "say": "Most students use AI like a search engine. They ask a question, copy the answer, and forget it by tomorrow. Smart students use AI in a completely different way.",
+     "els": []
+    },
+    {
+     "say": "In this video: seven AI study hacks, the exact prompts to copy, the best free tools, and three golden rules so AI never gets you into trouble. Every fact here is checked for November 2026.",
+     "els": []
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Copy-Paste vs Smart Use",
+   "ch": 0,
+   "beats": [
+    {
+     "say": "Here's the difference. The average student asks AI a random question, copies the answer, and moves on. The answer may even be wrong, and nothing goes into memory.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Average student",
+       "size": 42,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "rect",
+       "x": 200,
+       "y": 300,
+       "w": 560,
+       "h": 70,
+       "label": "Random question",
+       "color": "red",
+       "size": 30,
+       "fill": null,
+       "lc": "red"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        480,
+        376
+       ],
+       "p2": [
+        480,
+        424
+       ],
+       "color": "red",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "red"
+      },
+      {
+       "t": "rect",
+       "x": 200,
+       "y": 430,
+       "w": 560,
+       "h": 70,
+       "label": "Copy the answer",
+       "color": "red",
+       "size": 30,
+       "fill": null,
+       "lc": "red"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        480,
+        506
+       ],
+       "p2": [
+        480,
+        554
+       ],
+       "color": "red",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "red"
+      },
+      {
+       "t": "rect",
+       "x": 200,
+       "y": 560,
+       "w": 560,
+       "h": 70,
+       "label": "Forget it by tomorrow",
+       "color": "red",
+       "size": 30,
+       "fill": null,
+       "lc": "red"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 708,
+       "s": "answer may be wrong, nothing checked",
+       "size": 32,
+       "font": "body",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "The smart student first gives AI their own material: the syllabus, lecture notes, and previous year questions. Then AI asks them questions, checks their answers, and finds their weak topics. That's the whole idea of this video: give AI more context, and make it test you.",
+     "els": [
+      {
+       "t": "text",
+       "x": 1000,
+       "y": 222,
+       "s": "Smart student",
+       "size": 42,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 1020,
+       "y": 300,
+       "w": 660,
+       "h": 70,
+       "label": "Gives syllabus, notes, PYQs",
+       "color": "green",
+       "size": 30,
+       "fill": null,
+       "lc": "green"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1350,
+        376
+       ],
+       "p2": [
+        1350,
+        424
+       ],
+       "color": "green",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "green"
+      },
+      {
+       "t": "rect",
+       "x": 1020,
+       "y": 430,
+       "w": 660,
+       "h": 70,
+       "label": "AI asks & checks answers",
+       "color": "green",
+       "size": 30,
+       "fill": null,
+       "lc": "green"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1350,
+        506
+       ],
+       "p2": [
+        1350,
+        554
+       ],
+       "color": "green",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "green"
+      },
+      {
+       "t": "rect",
+       "x": 1020,
+       "y": 560,
+       "w": 660,
+       "h": 70,
+       "label": "Finds weak topics -> you remember",
+       "color": "green",
+       "size": 30,
+       "fill": null,
+       "lc": "green"
+      },
+      {
+       "t": "text",
+       "x": 1020,
+       "y": 708,
+       "s": "[h:more context + make AI test you]",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "Here's the plan: seven hacks, three golden rules, and a free tool kit. All the prompts are also in a free P D F, and the link is in the description.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 816,
+       "s": "7 hacks  +  3 golden rules  +  free tool kit (offers checked 29 Nov 2026)",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 870,
+       "s": "All prompts in the free PDF -> link in description",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "stamp",
+       "x": 1600,
+       "y": 840,
+       "text": "FREE PDF",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "Your Own AI Tutor",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "Hack one. Build your own AI tutor that knows your syllabus.",
+     "els": []
+    }
+   ],
+   "num": 1,
+   "subs": [
+    "Gemini Notebook (old name: NotebookLM)",
+    "Answers from YOUR notes",
+    "The tutor prompt"
+   ],
+   "stars": 5
+  },
+  {
+   "kind": "page",
+   "title": "Your AI Tutor: Gemini Notebook",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "The best free tool for this is Google's Gemini Notebook. You may know it by its old name, Notebook L M. Google renamed it in July 2026. Create one notebook for each subject, and add your sources: the syllabus, P D F notes, slides, a textbook chapter, a YouTube lecture link, or even an audio recording.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "[h:Gemini Notebook] = old [k:NotebookLM]  (renamed 16 July 2026)",
+       "size": 36,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "notebook.google.com  ·  one notebook per subject",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "stamp",
+       "x": 1640,
+       "y": 150,
+       "text": "NEW NAME",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      },
+      {
+       "t": "rect",
+       "x": 200,
+       "y": 360,
+       "w": 260,
+       "h": 66,
+       "label": "Syllabus PDF",
+       "color": "blue",
+       "size": 28,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 490,
+       "y": 360,
+       "w": 260,
+       "h": 66,
+       "label": "Notes / slides",
+       "color": "blue",
+       "size": 28,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 780,
+       "y": 360,
+       "w": 260,
+       "h": 66,
+       "label": "Textbook chapter",
+       "color": "blue",
+       "size": 28,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 1070,
+       "y": 360,
+       "w": 260,
+       "h": 66,
+       "label": "YouTube lecture",
+       "color": "blue",
+       "size": 28,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 1360,
+       "y": 360,
+       "w": 260,
+       "h": 66,
+       "label": "Audio recording",
+       "color": "blue",
+       "size": 28,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        330,
+        430
+       ],
+       "p2": [
+        900,
+        500
+       ],
+       "color": "grey",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "grey"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        620,
+        430
+       ],
+       "p2": [
+        900,
+        500
+       ],
+       "color": "grey",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "grey"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        910,
+        430
+       ],
+       "p2": [
+        900,
+        500
+       ],
+       "color": "grey",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "grey"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1200,
+        430
+       ],
+       "p2": [
+        900,
+        500
+       ],
+       "color": "grey",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "grey"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1490,
+        430
+       ],
+       "p2": [
+        900,
+        500
+       ],
+       "color": "grey",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "grey"
+      },
+      {
+       "t": "rect",
+       "x": 700,
+       "y": 500,
+       "w": 400,
+       "h": 74,
+       "label": "Your OS notebook",
+       "color": "green",
+       "size": 32,
+       "fill": "green",
+       "lc": "green"
+      }
+     ]
+    },
+    {
+     "say": "The free plan gives you one hundred notebooks, with up to fifty sources in each. And here's the big advantage: the answers come from your own sources, with citations. You can click a citation and see the exact line in your notes. So you can check an answer, instead of trusting it blindly.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "Free plan: 100 notebooks, up to [h:50 sources] in each",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "Answers come from YOUR sources, with [g:citations] -> click to see the exact line",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "stamp",
+       "x": 1680,
+       "y": 570,
+       "text": "FREE",
+       "color": "red",
+       "rot": -8,
+       "size": 34
+      }
+     ]
+    },
+    {
+     "say": "Now paste this tutor prompt. The AI asks you one question at a time, from easy to hard, waits for your answer, and then tells you what you missed and where to revise. The same prompt also works in Gemini, ChatGPT or Claude, especially in their study or learning modes.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 740,
+       "s": "PROMPT  (copy it from the free PDF)",
+       "size": 26,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 752,
+       "w": 1540,
+       "h": 202,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 792,
+       "s": "You are my tutor for Operating Systems. Use ONLY my sources.",
+       "size": 27,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 836,
+       "s": "Ask me one question at a time, from easy to hard. Wait for my answer.",
+       "size": 27,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 880,
+       "s": "Then tell me what I got right, what I missed, and which source to revise.",
+       "size": 27,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 924,
+       "s": "After 10 questions, list my 3 weakest topics.",
+       "size": 27,
+       "font": "mono",
+       "color": "black"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "Lectures into Notes",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "Hack two. Turn every lecture into clean notes.",
+     "els": []
+    }
+   ],
+   "num": 2,
+   "subs": [
+    "Record with permission",
+    "Whisper: free & offline",
+    "What the teacher stressed"
+   ],
+   "stars": 5
+  },
+  {
+   "kind": "page",
+   "title": "Lecture to Notes in 4 Steps",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "Step one: ask your teacher if you can record the audio of the lecture. Many teachers say yes, but always ask first. Step two: record on your phone, and name the file with the lecture number, the date and the topic.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 250,
+       "w": 330,
+       "h": 74,
+       "label": "1. Ask permission",
+       "color": "blue",
+       "size": 30,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 584,
+       "y": 250,
+       "w": 330,
+       "h": 74,
+       "label": "2. Record audio",
+       "color": "blue",
+       "size": 30,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        516,
+        287
+       ],
+       "p2": [
+        578,
+        287
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 988,
+       "y": 250,
+       "w": 330,
+       "h": 74,
+       "label": "3. Audio -> text",
+       "color": "blue",
+       "size": 30,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        920,
+        287
+       ],
+       "p2": [
+        982,
+        287
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 1392,
+       "y": 250,
+       "w": 330,
+       "h": 74,
+       "label": "4. Add board photo",
+       "color": "blue",
+       "size": 30,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1324,
+        287
+       ],
+       "p2": [
+        1386,
+        287
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "file name:  L03_2026-11-20_Deadlocks.mp3",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "Step three: turn the audio into text. The easy way: upload the audio file straight into your Gemini Notebook, and it converts the speech to text by itself. The offline way: Whisper, a free and open source tool from Open A I that runs on your own laptop. Install it with one command, and transcribe with a second command. If your laptop is slow, choose a smaller model.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "Easy: upload the MP3 into Gemini Notebook (it transcribes it)",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "[h:Offline & free]: Whisper by OpenAI (open source, MIT licence)",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 608,
+       "s": "pip install -U openai-whisper        # also needs ffmpeg",
+       "size": 28,
+       "font": "mono",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 662,
+       "s": "whisper L03.mp3 --model small --language en",
+       "size": 28,
+       "font": "mono",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "slow laptop -> small model;  good GPU -> turbo (more accurate)",
+       "size": 30,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "Step four: take a photo of the board and add it to the same notebook. Then use this prompt. It lists everything the teacher repeated or called important, lecture by lecture. That's exactly what usually comes in your internal exams.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 796,
+       "s": "PROMPT  (copy it from the free PDF)",
+       "size": 26,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 808,
+       "w": 1540,
+       "h": 114,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 848,
+       "s": "From lectures 1 to 5, list every point the teacher repeated or called",
+       "size": 27,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 892,
+       "s": "\"important\", with the lecture number. Then make a 1-page revision sheet.",
+       "size": 27,
+       "font": "mono",
+       "color": "black"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "One Folder per Subject",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "Hack three. One folder for every subject.",
+     "els": []
+    }
+   ],
+   "num": 3,
+   "subs": [
+    "The semester folder system",
+    "Find your syllabus gaps"
+   ],
+   "stars": 4
+  },
+  {
+   "kind": "page",
+   "title": "The Semester Folder System",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "AI is only as good as the context you give it. So keep one folder for every subject, with five parts: the syllabus, lectures, notes, previous year questions, and your own answer sheets.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "AI is only as good as the [h:context] you give it",
+       "size": 36,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 290,
+       "s": "OS_Semester3/",
+       "size": 30,
+       "font": "mono",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 336,
+       "s": "|-- 01_Syllabus/",
+       "size": 30,
+       "font": "mono",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 382,
+       "s": "|-- 02_Lectures/     (audio + board photos)",
+       "size": 30,
+       "font": "mono",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 428,
+       "s": "|-- 03_Notes/",
+       "size": 30,
+       "font": "mono",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 474,
+       "s": "|-- 04_PYQs/",
+       "size": 30,
+       "font": "mono",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 520,
+       "s": "`-- 05_My_Answers/",
+       "size": 30,
+       "font": "mono",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Name every file clearly, like L zero three, the date, deadlocks. Clear names help you, and the AI, find things fast. Then upload the folder into one notebook for that subject.",
+     "els": [
+      {
+       "t": "text",
+       "x": 1100,
+       "y": 330,
+       "s": "clear names:",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 1100,
+       "y": 384,
+       "s": "L03_2026-11-20_Deadlocks.mp3",
+       "size": 26,
+       "font": "mono",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 1100,
+       "y": 438,
+       "s": "PYQ_2024_OS.pdf",
+       "size": 26,
+       "font": "mono",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 1100,
+       "y": 498,
+       "s": "one folder -> one notebook",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "Now ask the most useful question of the semester: compare my syllabus with my lectures. Which syllabus topics were never covered in class, and which were covered the most? In two minutes, you know your gaps before the exam, not after it.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 696,
+       "s": "PROMPT  (copy it from the free PDF)",
+       "size": 26,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 708,
+       "w": 1540,
+       "h": 158,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 748,
+       "s": "Compare my syllabus with my lecture notes and transcripts.",
+       "size": 27,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 792,
+       "s": "1) Which syllabus topics were never covered in class?",
+       "size": 27,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 836,
+       "s": "2) Which topics were covered the most?   Answer as a table.",
+       "size": 27,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "stamp",
+       "x": 1640,
+       "y": 634,
+       "text": "GAP FINDER",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "Crack the PYQ Pattern",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "Hack four. Crack the pattern of previous year questions.",
+     "els": []
+    }
+   ],
+   "num": 4,
+   "subs": [
+    "Topic frequency table",
+    "7-day plan",
+    "Verify every answer"
+   ],
+   "stars": 5
+  },
+  {
+   "kind": "page",
+   "title": "PYQ Pattern Finder",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "Add the last five years of question papers to your notebook, and use this prompt. The AI makes a table of every topic, how many years it was asked, and the total marks, sorted from highest to lowest.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 220,
+       "s": "PROMPT  (copy it from the free PDF)",
+       "size": 26,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 232,
+       "w": 1540,
+       "h": 158,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 272,
+       "s": "These are question papers from the last 5 years.",
+       "size": 27,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 316,
+       "s": "Make a table: topic | years asked | total marks. Sort by total marks.",
+       "size": 27,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 360,
+       "s": "Then make a 7-day study plan that starts with the highest-mark topics.",
+       "size": 27,
+       "font": "mono",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "Here's a sample of what you get, for operating systems. Now you know where to spend your time first. Ask for a seven day plan that starts with the highest mark topics.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 448,
+       "s": "sample output (OS):",
+       "size": 28,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "table",
+       "x": 180,
+       "y": 468,
+       "cw": [
+        560,
+        230,
+        230
+       ],
+       "rh": 48,
+       "rows": [
+        [
+         "Topic",
+         "Years asked",
+         "Total marks"
+        ],
+        [
+         "Deadlocks (Banker's)",
+         "5 / 5",
+         "60"
+        ],
+        [
+         "CPU scheduling",
+         "5 / 5",
+         "55"
+        ],
+        [
+         "Paging & replacement",
+         "4 / 5",
+         "45"
+        ],
+        [
+         "Semaphores",
+         "4 / 5",
+         "40"
+        ],
+        [
+         "Disk scheduling",
+         "3 / 5",
+         "25"
+        ]
+       ],
+       "color": "black",
+       "size": 28,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {
+        "1,2": "yellow",
+        "2,2": "yellow"
+       }
+      },
+      {
+       "t": "text",
+       "x": 1240,
+       "y": 576,
+       "s": "-> study these first",
+       "size": 32,
+       "font": "body",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "To get solutions, ask the AI to solve step by step, show the formula at each step, and say clearly when it's not sure. Then check every numerical answer with a calculator or your textbook. AI can make silly arithmetic mistakes, and you should catch them before the examiner does.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 808,
+       "s": "PROMPT  (copy it from the free PDF)",
+       "size": 26,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 820,
+       "w": 1540,
+       "h": 114,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 860,
+       "s": "Solve Q3 step by step. Write the formula you use at each step.",
+       "size": 27,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 904,
+       "s": "If you are not sure about anything, say \"NOT SURE\" clearly.",
+       "size": 27,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "stamp",
+       "x": 1640,
+       "y": 756,
+       "text": "VERIFY!",
+       "color": "red",
+       "rot": -8,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "AI as Your Examiner",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "Hack five. Make AI your strict examiner.",
+     "els": []
+    }
+   ],
+   "num": 5,
+   "subs": [
+    "Write, snap, upload",
+    "Strict marking",
+    "Mistake-only revision"
+   ],
+   "stars": 5
+  },
+  {
+   "kind": "page",
+   "title": "AI as Your Examiner",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "Solve a question paper on real paper, with a timer, just like the actual exam. Then take clear photos of your answers, and upload them.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 240,
+       "w": 258,
+       "h": 74,
+       "label": "Write (timer on)",
+       "color": "blue",
+       "size": 28,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 501,
+       "y": 240,
+       "w": 258,
+       "h": 74,
+       "label": "Snap photos",
+       "color": "blue",
+       "size": 28,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        444,
+        277
+       ],
+       "p2": [
+        495,
+        277
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 822,
+       "y": 240,
+       "w": 258,
+       "h": 74,
+       "label": "Upload",
+       "color": "blue",
+       "size": 28,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        765,
+        277
+       ],
+       "p2": [
+        816,
+        277
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 1143,
+       "y": 240,
+       "w": 258,
+       "h": 74,
+       "label": "Get graded",
+       "color": "blue",
+       "size": 28,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1086,
+        277
+       ],
+       "p2": [
+        1137,
+        277
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 1464,
+       "y": 240,
+       "w": 258,
+       "h": 74,
+       "label": "Fix mistakes",
+       "color": "blue",
+       "size": 28,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1407,
+        277
+       ],
+       "p2": [
+        1458,
+        277
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      }
+     ]
+    },
+    {
+     "say": "Use this examiner prompt, and add the marking scheme if you have one. The AI marks every answer out of ten, shows where you lost marks, and finds the mistakes you make again and again.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 426,
+       "s": "PROMPT  (copy it from the free PDF)",
+       "size": 26,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 438,
+       "w": 1540,
+       "h": 158,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 478,
+       "s": "You are a strict university examiner. Marking scheme: [paste it here].",
+       "size": 27,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 522,
+       "s": "Grade each of my answers out of 10. Show exactly where I lost marks.",
+       "size": 27,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 566,
+       "s": "Then list the mistakes I repeat, and make a revision sheet for them only.",
+       "size": 27,
+       "font": "mono",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "Then ask for a short revision sheet that covers only your mistakes. One warning: AI grading is not perfect. Use it to find your weak spots, not as your final marks.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "Revise [h:only your mistakes] -> fastest way to gain marks",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "AI grading is not perfect: use it to find weak spots, not as final marks",
+       "size": 32,
+       "font": "body",
+       "color": "red"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "Active Recall",
+   "ch": 6,
+   "beats": [
+    {
+     "say": "Hack six. Active recall. And this one is backed by real research.",
+     "els": []
+    }
+   ],
+   "num": 6,
+   "subs": [
+    "The 40% vs 61% experiment",
+    "Flashcards & quizzes",
+    "Spaced revision"
+   ],
+   "stars": 5
+  },
+  {
+   "kind": "page",
+   "title": "The Science: Test Yourself",
+   "ch": 6,
+   "beats": [
+    {
+     "say": "In 2006, psychologists Roediger and Karpicke ran a famous experiment. One group of students read a passage four times. Another group read it once, and then tested themselves three times.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Roediger & Karpicke (2006), [k:Psychological Science]",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "Group A: read the passage 4 times",
+       "size": 32,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "Group B: read once + tested themselves 3 times",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "Five minutes later, re reading looked better. But one week later, the re reading group remembered only forty percent, and the self testing group remembered sixty one percent. And here's the twist: the re reading group felt more confident, even though they remembered less.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "5 minutes later: A 83%, B 71%  (re-reading looks better at first)",
+       "size": 30,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         300,
+         920
+        ],
+        [
+         1000,
+         920
+        ]
+       ],
+       "color": "black",
+       "w": 4
+      },
+      {
+       "t": "rect",
+       "x": 380,
+       "y": 720,
+       "w": 200,
+       "h": 200,
+       "label": null,
+       "color": "red",
+       "size": 32,
+       "fill": "pink",
+       "lc": "red"
+      },
+      {
+       "t": "rect",
+       "x": 700,
+       "y": 615,
+       "w": 200,
+       "h": 305,
+       "label": null,
+       "color": "green",
+       "size": 32,
+       "fill": "green",
+       "lc": "green"
+      },
+      {
+       "t": "text",
+       "x": 440,
+       "y": 706,
+       "s": "40%",
+       "size": 40,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 760,
+       "y": 601,
+       "s": "61%",
+       "size": 40,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 400,
+       "y": 962,
+       "s": "A: re-read",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 705,
+       "y": 962,
+       "s": "B: self-test",
+       "size": 30,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 1080,
+       "y": 760,
+       "s": "recall after 1 week",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1080,
+       "y": 820,
+       "s": "Group A felt [p:more confident]",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1080,
+       "y": 876,
+       "s": "... but remembered less!",
+       "size": 32,
+       "font": "body",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "So reading your notes again feels good, but testing yourself actually works. And AI can make the tests for you.",
+     "els": [
+      {
+       "t": "text",
+       "x": 1080,
+       "y": 640,
+       "s": "[h:Testing yourself > reading again]",
+       "size": 36,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Flashcards & Spaced Revision",
+   "ch": 6,
+   "beats": [
+    {
+     "say": "In Gemini Notebook, the studio panel can create flashcards and quizzes from your own sources. Or use this prompt in any AI to get clear flashcards.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Gemini Notebook -> Studio -> [h:Flashcards] / [h:Quiz] (from your sources)",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 318,
+       "s": "PROMPT  (copy it from the free PDF)",
+       "size": 26,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 330,
+       "w": 1540,
+       "h": 158,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 370,
+       "s": "Make 20 flashcards from Lecture 4. One idea per card.",
+       "size": 27,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 414,
+       "s": "Mix definitions, \"why\" questions and one numerical.",
+       "size": 27,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 458,
+       "s": "Front: question. Back: answer in under 25 words.",
+       "size": 27,
+       "font": "mono",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "Then revise with gaps, for example after one day, three days and seven days. Each time, answer from memory first, and only then flip the card. Free apps like Anki can schedule this for you.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "Revise with gaps:",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 576,
+       "w": 250,
+       "h": 70,
+       "label": "Day 1",
+       "color": "green",
+       "size": 32,
+       "fill": null,
+       "lc": "green"
+      },
+      {
+       "t": "rect",
+       "x": 510,
+       "y": 576,
+       "w": 250,
+       "h": 70,
+       "label": "Day 3",
+       "color": "green",
+       "size": 32,
+       "fill": null,
+       "lc": "green"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        436,
+        611
+       ],
+       "p2": [
+        504,
+        611
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 840,
+       "y": 576,
+       "w": 250,
+       "h": 70,
+       "label": "Day 7",
+       "color": "green",
+       "size": 32,
+       "fill": null,
+       "lc": "green"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        766,
+        611
+       ],
+       "p2": [
+        834,
+        611
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 1170,
+       "y": 576,
+       "w": 250,
+       "h": 70,
+       "label": "Before exam",
+       "color": "green",
+       "size": 32,
+       "fill": null,
+       "lc": "green"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1096,
+        611
+       ],
+       "p2": [
+        1164,
+        611
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "Answer from memory first, [k:then] flip the card",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "Anki (free on Android & computer) can schedule the gaps for you",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "Build & Show Your Work",
+   "ch": 7,
+   "beats": [
+    {
+     "say": "Hack seven. Build things, and show your work.",
+     "els": []
+    }
+   ],
+   "num": 7,
+   "subs": [
+    "Tools for your college",
+    "One-page portfolio"
+   ],
+   "stars": 4
+  },
+  {
+   "kind": "page",
+   "title": "Build Tools & a Portfolio",
+   "ch": 7,
+   "beats": [
+    {
+     "say": "You don't need to be an expert coder anymore. Use AI to build small useful tools for your college: a registration page for a club event, a billing sheet for the canteen, or an attendance tracker. You learn real skills, you help people, and some will even pay you.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Build small tools for your college with AI:",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 300,
+       "w": 440,
+       "h": 70,
+       "label": "Club event sign-up",
+       "color": "blue",
+       "size": 30,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 690,
+       "y": 300,
+       "w": 440,
+       "h": 70,
+       "label": "Canteen billing sheet",
+       "color": "blue",
+       "size": 30,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        626,
+        335
+       ],
+       "p2": [
+        684,
+        335
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 1200,
+       "y": 300,
+       "w": 440,
+       "h": 70,
+       "label": "Attendance tracker",
+       "color": "blue",
+       "size": 30,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1136,
+        335
+       ],
+       "p2": [
+        1194,
+        335
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "learn real skills  ·  help people  ·  some will pay you",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "On this channel, I built a full app called Notes to Quiz just by chatting with AI. Watch episode one of the AI project series to see how it's done.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "Example: [h:Notes2Quiz] app, built just by chatting with AI",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "-> watch AI Project Series EP 01 on @TECHVIBE24",
+       "size": 32,
+       "font": "body",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "Then make a one page portfolio website with your name, your projects and a contact button. Host it free on GitHub Pages or Vercel. When someone asks what you can do, just send them one link.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 702,
+       "s": "PROMPT  (copy it from the free PDF)",
+       "size": 26,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 714,
+       "w": 1540,
+       "h": 158,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 754,
+       "s": "Build a one-page portfolio website for me in a single HTML file:",
+       "size": 27,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 798,
+       "s": "name, course, 3 projects with links, skills and a contact button.",
+       "size": 27,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 842,
+       "s": "Clean design, mobile friendly, no frameworks.",
+       "size": 27,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 924,
+       "s": "Host free: GitHub Pages or Vercel",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "3 Golden Rules",
+   "ch": 8,
+   "beats": [
+    {
+     "say": "Bonus. Three golden rules, so AI never gets you into trouble.",
+     "els": []
+    }
+   ],
+   "num": 8,
+   "subs": [
+    "Check facts",
+    "Learn, do not cheat",
+    "Permission & privacy"
+   ],
+   "stars": 5
+  },
+  {
+   "kind": "page",
+   "title": "3 Golden Rules",
+   "ch": 8,
+   "beats": [
+    {
+     "say": "Rule one: AI can be confidently wrong. Check important facts with your textbook or the cited source, and verify every numerical.",
+     "els": [
+      {
+       "t": "stamp",
+       "x": 1640,
+       "y": 140,
+       "text": "MUST FOLLOW",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "1. AI can be confidently wrong",
+       "size": 42,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 220,
+       "y": 276,
+       "s": "check facts with your textbook / cited source;  verify every numerical",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Rule two: use AI to learn, not to cheat. Follow your college's rules on AI, and never submit AI written work as your own.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "2. Learn, don't cheat",
+       "size": 42,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 220,
+       "y": 438,
+       "s": "follow your college's AI rules;  never submit AI-written work as your own",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Rule three: permission and privacy. Ask before you record anyone, and never upload other people's personal details or confidential papers.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "3. Permission & privacy",
+       "size": 42,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 220,
+       "y": 600,
+       "s": "ask before recording;  no one else's personal data or confidential papers",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "[h:AI = your tutor, not your answer sheet]",
+       "size": 40,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "Free Tool Kit & Offers",
+   "ch": 9,
+   "beats": [
+    {
+     "say": "Bonus. Your free AI tool kit, and the student offers that are live right now.",
+     "els": []
+    }
+   ],
+   "num": 9,
+   "subs": [
+    "Free tools",
+    "Student offers (checked Nov 2026)"
+   ],
+   "stars": 4
+  },
+  {
+   "kind": "page",
+   "title": "Free Tool Kit",
+   "ch": 9,
+   "beats": [
+    {
+     "say": "Here's your free tool kit. Gemini Notebook for your AI tutor, flashcards and quizzes. Whisper for offline transcription. The free plans of Gemini, ChatGPT or Claude for questions. Anki for spaced revision. And GitHub Pages or Vercel to host your website.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 240,
+       "cw": [
+        520,
+        940
+       ],
+       "rh": 54,
+       "rows": [
+        [
+         "Need",
+         "Free tool"
+        ],
+        [
+         "AI tutor, flashcards, quiz",
+         "Gemini Notebook (old name NotebookLM)"
+        ],
+        [
+         "Lecture audio -> text",
+         "Whisper (offline) or upload to Gemini Notebook"
+        ],
+        [
+         "Ask & learn",
+         "Free plans of Gemini, ChatGPT or Claude"
+        ],
+        [
+         "Spaced revision",
+         "Anki"
+        ],
+        [
+         "Portfolio website",
+         "GitHub Pages or Vercel"
+        ]
+       ],
+       "color": "black",
+       "size": 29,
+       "hdr": true,
+       "order": "row",
+       "colors": {
+        "1,1": "blue",
+        "2,1": "blue",
+        "3,1": "blue",
+        "4,1": "blue",
+        "5,1": "blue"
+       },
+       "fills": {}
+      },
+      {
+       "t": "stamp",
+       "x": 1600,
+       "y": 140,
+       "text": "ALL FREE",
+       "color": "green",
+       "rot": -6,
+       "size": 34
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "Start with just one: [h:Gemini Notebook + the tutor prompt]",
+       "size": 36,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Student AI Offers (checked 29 Nov 2026)",
+   "ch": 9,
+   "beats": [
+    {
+     "say": "Now the offers, checked on the twenty ninth of November, 2026. Google AI Plus is free for one year for college students in India who are eighteen or older. You must claim it by the thirty first of December, 2026. It needs a payment method, and after the free year it costs three hundred ninety nine rupees a month, unless you cancel.",
+     "els": [
+      {
+       "t": "stamp",
+       "x": 1600,
+       "y": 140,
+       "text": "CHECKED 29 NOV",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "[g:LIVE]: Google AI Plus FREE for 12 months",
+       "size": 38,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "college students in India, 18+  ·  claim by [h:31 Dec 2026]",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "needs a payment method;  Rs 399/month after the free year unless you cancel",
+       "size": 32,
+       "font": "body",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "And be careful with old news. The free Google AI Pro year for Indian students ended in 2025. And Jio's eighteen month Google AI Pro offer closed to new users on the twenty ninth of October, 2026. People who claimed it in time keep it for the full eighteen months, as long as they stay on an eligible plan.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "[r:ENDED]: free Google AI Pro year for Indian students (2025 offer)",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "[r:CLOSED]: Jio 18-month Google AI Pro, new claims ended 29 Oct 2026",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "already claimed? you keep it for 18 months on an eligible plan",
+       "size": 30,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "Offers change fast: always check the official page before you sign up",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "outro",
+   "title": "Study smart!",
+   "ch": 9,
+   "beats": [
+    {
+     "say": "That's it. An AI tutor from your own notes, lectures into notes, one folder per subject, the question paper pattern, an AI examiner, active recall, and your own portfolio. Comment which hack you'll try first. And for full subject one shot videos with handwritten notes, check the playlists on this channel, and subscribe to TechVibe24.",
+     "els": []
+    }
+   ]
+  }
+ ],
+ "chapters": [
+  [
+   1,
+   "Your Own AI Tutor",
+   [
+    "Gemini Notebook (old name: NotebookLM)",
+    "Answers from YOUR notes",
+    "The tutor prompt"
+   ],
+   5
+  ],
+  [
+   2,
+   "Lectures into Notes",
+   [
+    "Record with permission",
+    "Whisper: free & offline",
+    "What the teacher stressed"
+   ],
+   5
+  ],
+  [
+   3,
+   "One Folder per Subject",
+   [
+    "The semester folder system",
+    "Find your syllabus gaps"
+   ],
+   4
+  ],
+  [
+   4,
+   "Crack the PYQ Pattern",
+   [
+    "Topic frequency table",
+    "7-day plan",
+    "Verify every answer"
+   ],
+   5
+  ],
+  [
+   5,
+   "AI as Your Examiner",
+   [
+    "Write, snap, upload",
+    "Strict marking",
+    "Mistake-only revision"
+   ],
+   5
+  ],
+  [
+   6,
+   "Active Recall",
+   [
+    "The 40% vs 61% experiment",
+    "Flashcards & quizzes",
+    "Spaced revision"
+   ],
+   5
+  ],
+  [
+   7,
+   "Build & Show Your Work",
+   [
+    "Tools for your college",
+    "One-page portfolio"
+   ],
+   4
+  ],
+  [
+   8,
+   "3 Golden Rules",
+   [
+    "Check facts",
+    "Learn, do not cheat",
+    "Permission & privacy"
+   ],
+   5
+  ],
+  [
+   9,
+   "Free Tool Kit & Offers",
+   [
+    "Free tools",
+    "Student offers (checked Nov 2026)"
+   ],
+   4
+  ]
+ ]
+}

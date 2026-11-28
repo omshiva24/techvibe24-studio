@@ -33,3 +33,5 @@ build_mens/
 www/mens/scn/
 adv/build/
 adv/__pycache__/
+aiv/build/
+aiv/__pycache__/
