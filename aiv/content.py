@@ -34,6 +34,11 @@ def Flow(x, y, labels, w=300, h=70, gap=60, color='blue', size=30, fill=None):
         if i: out.append(Arr(bx - gap + 6, y + h / 2, bx - 6, y + h / 2, 'black'))
     return out
 
+def Bubble(x, y, w, lines, color='blue', fill='sky', size=30, gap=44):
+    """chat bubble with handwritten lines"""
+    h = 26 + gap * len(lines)
+    return [Box(x, y, w, h, None, color, fill=fill), *[T(0, l, x=x + 24, y=y + gap * (i + 1) - 2, size=size, color=color) for i, l in enumerate(lines)]]
+
 CHAPTERS = [
  (1, 'Your Own AI Tutor', ['Gemini Notebook (old name: NotebookLM)', 'Answers from YOUR notes', 'The tutor prompt'], 5),
  (2, 'Lectures into Notes', ['Record with permission', 'Whisper: free & offline', 'What the teacher stressed'], 5),
@@ -98,6 +103,19 @@ The same prompt also works in Gemini, ChatGPT or Claude, especially in their stu
                          'Ask me one question at a time, from easy to hard. Wait for my answer.',
                          'Then tell me what I got right, what I missed, and which source to revise.',
                          'After 10 questions, list my 3 weakest topics.']))
+
+p = page('Demo: A Tutor Session', 1)
+beat(p, '''Here's what a real session looks like. The AI starts with an easy question, and you answer in your own words, without looking at your notes.''',
+     T(0, 'sample session (Operating Systems notebook)', size=28, color='grey'),
+     Bubble(180, 270, 1000, ['AI:  Q1 (easy). What is a deadlock?']),
+     Bubble(720, 370, 1000, ['You:  When two processes wait for each other forever.'], color='green', fill='green'))
+beat(p, '''Then it tells you what was right, what you missed, and points to the exact source to revise. Here, the answer missed the four conditions for deadlock.''',
+     Bubble(180, 470, 1240, ['AI:  Correct idea! But you missed the 4 conditions: mutual exclusion,',
+                             'hold and wait, no preemption, circular wait.',
+                             'Revise: Lecture 3 notes, page 2  [1]']))
+beat(p, '''Then the next question gets a little harder. Easy to hard, with feedback after every answer. That's exactly how a good tutor teaches.''',
+     Bubble(180, 650, 1000, ['AI:  Q2 (medium). Can a safe state lead to a deadlock?']),
+     T(12, '[h:easy -> hard]  ·  feedback after every answer  ·  exact source to revise', size=34, color='black'))
 
 # ===================================================================================== HACK 2
 p = chapter(2)
@@ -180,6 +198,20 @@ beat(p, '''Then ask for a short revision sheet that covers only your mistakes. O
 Use it to find your weak spots, not as your final marks.''',
      T(8, 'Revise [h:only your mistakes] -> fastest way to gain marks', size=34, color='black'),
      T(9, 'AI grading is not perfect: use it to find weak spots, not as final marks', size=32, color='red'))
+
+p = page('Demo: Examiner Feedback', 5)
+beat(p, '''Here's a sample of the feedback you get. Banker's algorithm, six out of ten. The need matrix was fully correct.''',
+     T(0, 'sample feedback', size=28, color='grey'),
+     Box(180, 250, 1540, 340, None, 'black'),
+     M(210, 300, "Q2. Explain Banker's algorithm (10 marks)", 28, 'black'), T(0, 'Score: 6 / 10', x=1400, y=300, size=36, font='bold', color='red'),
+     M(210, 360, 'Need matrix .......... 3/3', 28, 'black'), T(0, 'correct', x=760, y=360, size=30, color='green'))
+beat(p, '''But the safe sequence had an error, and the final conclusion, that the system is in a safe state, was missing. That's four marks lost.''',
+     M(210, 420, 'Safe sequence ........ 2/4', 28, 'black'), T(0, 'P3 cannot run before P1 (its Need > Work)', x=760, y=420, size=30, color='red'),
+     M(210, 480, 'Final conclusion ..... 0/2', 28, 'black'), T(0, "'the system is in a safe state' is missing", x=760, y=480, size=30, color='red'),
+     M(210, 540, 'Algorithm steps ...... 1/1', 28, 'black'))
+beat(p, '''And look at the last line. The same mistake appears in three different answers. Fix that one habit, and you gain marks across the whole paper.''',
+     T(9, 'Repeated mistake: [p:no final conclusion] in Q2, Q5 and Q7', size=36, color='black'),
+     T(10, 'fix one habit -> gain marks across the whole paper', size=34, color='green'), Stamp(1620, L(9) - 20, 'PATTERN', rot=-6))
 
 # ===================================================================================== HACK 6
 p = chapter(6)

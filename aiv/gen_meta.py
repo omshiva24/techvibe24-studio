@@ -8,7 +8,7 @@ for pg in tl['pages']:
     if pg['kind'] == 'chapter': chap.append(f"{ts(int(pg['t0']))} " + (f"Hack {pg['num']}: " if pg['num'] <= 7 else "Bonus: ") + pg['title']); LAST[0] = pg['t0']
     NUM = {'Copy-Paste vs Smart Use': 'Copy-paste vs smart use of AI', 'Your AI Tutor: Gemini Notebook': 'Gemini Notebook (old NotebookLM) + tutor prompt',
            'Lecture to Notes in 4 Steps': 'Lecture audio to notes (Whisper)', 'The Semester Folder System': 'Semester folder system + gap finder',
-           'PYQ Pattern Finder': 'PYQ topic table + 7-day plan', 'AI as Your Examiner': 'Examiner prompt', 'The Science: Test Yourself': 'The 40% vs 61% experiment',
+           'PYQ Pattern Finder': 'PYQ topic table + 7-day plan', 'AI as Your Examiner': 'Examiner prompt', 'Demo: A Tutor Session': 'Demo: a tutor session', 'Demo: Examiner Feedback': 'Demo: examiner feedback', 'The Science: Test Yourself': 'The 40% vs 61% experiment',
            'Flashcards & Spaced Revision': 'Flashcards & spaced revision', 'Build Tools & a Portfolio': 'Tools for college + portfolio website',
            '3 Golden Rules': 'The 3 rules', 'Free Tool Kit': 'Free tool kit', 'Student AI Offers (checked 29 Nov 2026)': 'Student offers (checked 29 Nov 2026)'}
     if pg['kind'] == 'page' and pg['title'] in NUM and pg['t0'] - LAST[0] >= 12:      # YouTube rejects < and > in descriptions, so no '->' here

@@ -576,6 +576,148 @@
    ]
   },
   {
+   "kind": "page",
+   "title": "Demo: A Tutor Session",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "Here's what a real session looks like. The AI starts with an easy question, and you answer in your own words, without looking at your notes.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "sample session (Operating Systems notebook)",
+       "size": 28,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 270,
+       "w": 1000,
+       "h": 70,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 204,
+       "y": 312,
+       "s": "AI:  Q1 (easy). What is a deadlock?",
+       "size": 30,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 720,
+       "y": 370,
+       "w": 1000,
+       "h": 70,
+       "label": null,
+       "color": "green",
+       "size": 32,
+       "fill": "green",
+       "lc": "green"
+      },
+      {
+       "t": "text",
+       "x": 744,
+       "y": 412,
+       "s": "You:  When two processes wait for each other forever.",
+       "size": 30,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "Then it tells you what was right, what you missed, and points to the exact source to revise. Here, the answer missed the four conditions for deadlock.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 470,
+       "w": 1240,
+       "h": 158,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 204,
+       "y": 512,
+       "s": "AI:  Correct idea! But you missed the 4 conditions: mutual exclusion,",
+       "size": 30,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 204,
+       "y": 556,
+       "s": "hold and wait, no preemption, circular wait.",
+       "size": 30,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 204,
+       "y": 600,
+       "s": "Revise: Lecture 3 notes, page 2  [1]",
+       "size": 30,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Then the next question gets a little harder. Easy to hard, with feedback after every answer. That's exactly how a good tutor teaches.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 650,
+       "w": 1000,
+       "h": 70,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 204,
+       "y": 692,
+       "s": "AI:  Q2 (medium). Can a safe state lead to a deadlock?",
+       "size": 30,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 870,
+       "s": "[h:easy -> hard]  ·  feedback after every answer  ·  exact source to revise",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "kind": "chapter",
    "title": "Lectures into Notes",
    "ch": 2,
@@ -1458,6 +1600,157 @@
        "size": 32,
        "font": "body",
        "color": "red"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Demo: Examiner Feedback",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "Here's a sample of the feedback you get. Banker's algorithm, six out of ten. The need matrix was fully correct.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "sample feedback",
+       "size": 28,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 250,
+       "w": 1540,
+       "h": 340,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": null,
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 300,
+       "s": "Q2. Explain Banker's algorithm (10 marks)",
+       "size": 28,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1400,
+       "y": 300,
+       "s": "Score: 6 / 10",
+       "size": 36,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 360,
+       "s": "Need matrix .......... 3/3",
+       "size": 28,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 760,
+       "y": 360,
+       "s": "correct",
+       "size": 30,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "But the safe sequence had an error, and the final conclusion, that the system is in a safe state, was missing. That's four marks lost.",
+     "els": [
+      {
+       "t": "text",
+       "x": 210,
+       "y": 420,
+       "s": "Safe sequence ........ 2/4",
+       "size": 28,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 760,
+       "y": 420,
+       "s": "P3 cannot run before P1 (its Need > Work)",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 480,
+       "s": "Final conclusion ..... 0/2",
+       "size": 28,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 760,
+       "y": 480,
+       "s": "'the system is in a safe state' is missing",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 540,
+       "s": "Algorithm steps ...... 1/1",
+       "size": 28,
+       "font": "mono",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "And look at the last line. The same mistake appears in three different answers. Fix that one habit, and you gain marks across the whole paper.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "Repeated mistake: [p:no final conclusion] in Q2, Q5 and Q7",
+       "size": 36,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "fix one habit -> gain marks across the whole paper",
+       "size": 34,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1620,
+       "y": 688,
+       "text": "PATTERN",
+       "color": "red",
+       "rot": -6,
+       "size": 34
       }
      ]
     }
