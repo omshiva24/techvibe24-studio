@@ -12,7 +12,7 @@ def find(title):
     import json
     tl = json.load(open(f'{HERE}/build/tl.json'))
     for pg in tl['pages']:
-        if pg['title'] == title: return Image.open(f'{PD}/page_{pg["i"]:03d}.png').convert('RGB')
+        if pg['title'] == title and pg['kind'] == 'page': return Image.open(f'{PD}/page_{pg["i"]:03d}.png').convert('RGB')
 th = Image.open(pages[1]).convert('RGB').crop((0, 300, 1920, 1380 - 300)).resize((1280, 720))   # plain ruled paper
 th = Image.open(pages[1]).convert('RGB')
 paper = th.crop((0, 0, 1920, 1080)).resize((1280, 720)); d0 = ImageDraw.Draw(paper); d0.rectangle([0, 0, 1280, 720], fill=(251, 248, 239))
