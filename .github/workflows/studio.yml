@@ -469,6 +469,50 @@ jobs:
           tar czf ai_voice.tgz aitts
           gh release create "aitts-${{ github.run_number }}" ai_voice.tgz --title "Study Smarter with AI voiceover ${{ github.run_number }}" --notes "Beat voiceovers" -R "${{ github.repository }}"
 
+  nmtts:
+    if: contains(github.event.head_commit.message, '[nmtts]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: { shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install edge-tts
+      - name: reuse earlier voiceover
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          prev=$(gh release list -R "${{ github.repository }}" --limit 50 --json tagName --jq '[.[] | select(.tagName|startswith("nmtts"))][0].tagName' || true)
+          if [ -n "$prev" ]; then gh release download "$prev" -p nm_voice.tgz -R "${{ github.repository }}" && tar xzf nm_voice.tgz && rm nm_voice.tgz; fi
+      - run: python nmv/tts.py nmv/nm_script.json nmtts en-US-AndrewMultilingualNeural
+        env: { SHARD: '${{ matrix.shard }}/12', TTS_MINUTES: '40' }
+      - uses: actions/upload-artifact@v4
+        with: { name: 'nmvo-${{ matrix.shard }}', path: nmtts, retention-days: 3 }
+
+  nmtts-publish:
+    needs: nmtts
+    if: always() && contains(github.event.head_commit.message, '[nmtts]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'nmvo-*', path: parts }
+      - name: merge and publish
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          V=en-US-AndrewMultilingualNeural; mkdir -p nmtts/$V
+          for d in parts/nmvo-*; do cp -n "$d/$V"/*.mp3 nmtts/$V/ 2>/dev/null || true; done
+          python3 - <<'PY'
+          import glob, json, os
+          V = 'en-US-AndrewMultilingualNeural'; m = {}
+          for f in sorted(glob.glob(f'parts/nmvo-*/{V}/texts_*.json')): m.update(json.load(open(f)))
+          m = {k: v for k, v in m.items() if os.path.exists(f'nmtts/{V}/{k}.mp3')}
+          json.dump(m, open(f'nmtts/{V}/texts.json', 'w'), indent=0, ensure_ascii=False); print('beats with voice:', len(m))
+          PY
+          tar czf nm_voice.tgz nmtts
+          gh release create "nmtts-${{ github.run_number }}" nm_voice.tgz --title "Numerical Methods voiceover ${{ github.run_number }}" --notes "Beat voiceovers" -R "${{ github.repository }}"
+
   quote:
     if: contains(github.event.head_commit.message, '[quote]')
     runs-on: ubuntu-latest

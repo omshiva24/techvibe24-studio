@@ -35,3 +35,6 @@ adv/build/
 adv/__pycache__/
 aiv/build/
 aiv/__pycache__/
+nmv/build/
+nmv/__pycache__/
+nmv/parts/__pycache__/
