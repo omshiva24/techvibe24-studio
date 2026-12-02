@@ -8,6 +8,12 @@ pages = sorted(glob.glob(f'{PD}/page_*.png'))
 imgs = [Image.open(p).convert('RGB') for p in pages]
 imgs[0].save(f'{OUT}/Analysis_of_Algorithms_Handwritten_Notes_TechVibe24.pdf', save_all=True, append_images=imgs[1:], resolution=150, quality=85)
 # ---- thumbnail
+import json
+def find(title):
+    tl = json.load(open(f'{HERE}/build/tl.json'))
+    for pg in tl['pages']:
+        if pg['title'] == title: return Image.open(f'{PD}/page_{pg["i"]:03d}.png').convert('RGB')
+    raise SystemExit(f'page not found: {title}')
 def fitF(txt, name, size, maxw):
     while F(name, size).getlength(txt) > maxw: size -= 2
     return F(name, size)
@@ -15,30 +21,30 @@ paper = Image.new('RGB', (1280, 720), (251, 248, 239)); d0 = ImageDraw.Draw(pape
 for k in range(12): d0.line([(0, 100 + 52 * k), (1280, 100 + 52 * k)], fill=(176, 200, 232), width=2)
 d0.line([(96, 0), (96, 720)], fill=(232, 150, 150), width=2)
 base = paper.convert('RGBA')
-def phone(src, h, rot):
-    im = Image.open(f'{HERE}/shots/{src}').convert('RGB'); w = round(h * im.width / im.height); im = im.resize((w, h), Image.LANCZOS)
-    pad = 9; fr = Image.new('RGBA', (w + 2 * pad, h + 2 * pad), (0, 0, 0, 0)); ImageDraw.Draw(fr).rounded_rectangle([0, 0, fr.width - 1, fr.height - 1], radius=34, fill=(26, 29, 38, 255))
-    mask = Image.new('L', im.size, 0); ImageDraw.Draw(mask).rounded_rectangle([0, 0, w - 1, h - 1], radius=26, fill=255); fr.paste(im, (pad, pad), mask)
-    return fr.rotate(rot, expand=True, resample=Image.BICUBIC)
+def card(img, box, w, rot):
+    c = img.crop(box); c = c.resize((w, int(w * c.height / c.width)), Image.LANCZOS)
+    bd = Image.new('RGB', (c.width + 16, c.height + 16), (255, 255, 255)); bd.paste(c, (8, 8))
+    return bd.convert('RGBA').rotate(rot, expand=True, resample=Image.BICUBIC)
 def place(im, x, y):
-    sh = Image.new('RGBA', base.size, (0, 0, 0, 0)); sh.paste((0, 0, 0, 120), (x + 14, y + 18), im.split()[3])
+    sh = Image.new('RGBA', base.size, (0, 0, 0, 0)); sh.paste((0, 0, 0, 110), (x + 14, y + 18), im.split()[3])
     base.alpha_composite(sh.filter(ImageFilter.GaussianBlur(14))); base.alpha_composite(im, (x, y))
-place(phone('v_expenses.png', 560, 7), 735, 120)
-place(phone('v_settle.png', 600, -6), 925, 60)
+c2 = card(find('TSP: State Space Tree'), (520, 180, 1700, 960), 540, -5)
+c1 = card(find("Kruskal's Algorithm"), (160, 180, 1760, 1000), 600, 5)
+place(c2, 730, 18); place(c1, 690, 300)
 d = ImageDraw.Draw(base)
-d.text((60, 172), 'VIBE', font=F('Anton.ttf', 150), fill=(16, 24, 58), anchor='ls')
-d.text((60, 318), 'CODING', font=fitF('CODING', 'Anton.ttf', 150, 640), fill=(163, 23, 43), anchor='ls')
-d.text((62, 392), 'BUILD REAL APPS WITH AI', font=fitF('BUILD REAL APPS WITH AI', 'Anton.ttf', 62, 640), fill=(16, 24, 58), anchor='ls')
-d.rounded_rectangle([60, 418, 420, 503], radius=14, fill=(214, 34, 46))
-d.text((240, 461), 'ONE SHOT', font=F('Anton.ttf', 64), fill=(255, 255, 255), anchor='mm')
-d.rectangle([60, 530, 700, 574], fill=(255, 232, 64))
-d.text((68, 564), 'Real app built live + prompts + security', font=fitF('Real app built live + prompts + security', 'Kalam-Bold.ttf', 34, 620), fill=(30, 30, 36), anchor='ls')
-d.text((62, 616), 'Claude Code · Cursor · Codex · Antigravity · Lovable', font=fitF('Claude Code · Cursor · Codex · Antigravity · Lovable', 'Kalam-Bold.ttf', 30, 660), fill=(22, 50, 168), anchor='ls')
-d.rounded_rectangle([60, 640, 330, 700], radius=30, fill=(10, 14, 24))
-d.ellipse([68, 648, 112, 692], fill=(46, 230, 255)); d.polygon([(84, 658), (84, 682), (102, 670)], fill=(255, 255, 255))
+d.text((60, 150), 'ANALYSIS OF', font=fitF('ANALYSIS OF', 'Anton.ttf', 128, 620), fill=(16, 24, 58), anchor='ls')
+d.text((60, 270), 'ALGORITHMS', font=fitF('ALGORITHMS', 'Anton.ttf', 132, 620), fill=(22, 60, 190), anchor='ls')
+d.text((62, 336), 'ALL 5 UNITS  ·  DAA', font=fitF('ALL 5 UNITS  ·  DAA', 'Anton.ttf', 60, 620), fill=(16, 24, 58), anchor='ls')
+d.rounded_rectangle([60, 370, 410, 455], radius=14, fill=(214, 34, 46))
+d.text((235, 413), 'ONE SHOT', font=F('Anton.ttf', 66), fill=(255, 255, 255), anchor='mm')
+d.rectangle([60, 488, 640, 530], fill=(255, 232, 64))
+d.text((66, 522), 'Handwritten Notes + Every Numerical', font=fitF('Handwritten Notes + Every Numerical', 'Kalam-Bold.ttf', 34, 566), fill=(30, 30, 36), anchor='ls')
+d.text((62, 590), 'B.Tech · M.Tech · MCA · All Universities', font=fitF('B.Tech · M.Tech · MCA · All Universities', 'Kalam-Bold.ttf', 34, 640), fill=(204, 36, 40), anchor='ls')
+d.rounded_rectangle([60, 625, 330, 685], radius=30, fill=(10, 14, 24))
+d.ellipse([68, 633, 112, 677], fill=(46, 230, 255)); d.polygon([(84, 643), (84, 667), (102, 655)], fill=(255, 255, 255))
 f = F('SpaceGrotesk.ttf', 28)
 try: f.set_variation_by_axes([700])
 except Exception: pass
-d.text((124, 671), '@TECHVIBE24', font=f, fill=(255, 255, 255), anchor='lm')
+d.text((124, 656), '@TECHVIBE24', font=f, fill=(255, 255, 255), anchor='lm')
 base.convert('RGB').save(f'{OUT}/Analysis_of_Algorithms_Thumbnail.jpg', quality=92)
 print('pdf pages', len(imgs), 'thumbnail ok')
