@@ -198,6 +198,15 @@
        "color": "black"
       },
       {
+       "t": "text",
+       "x": 180,
+       "y": 870,
+       "s": "hostelsplit-phi.vercel.app",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      },
+      {
        "t": "stamp",
        "x": 830,
        "y": 914,
@@ -9147,7 +9156,7 @@
        "t": "text",
        "x": 180,
        "y": 870,
-       "s": "HostelSplit is live -> [h:link in the description]",
+       "s": "HostelSplit is live: [h:hostelsplit-phi.vercel.app]",
        "size": 38,
        "font": "body",
        "color": "black"
@@ -9160,6 +9169,146 @@
        "color": "green",
        "rot": -8,
        "size": 44
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Real Story: Our First Deploy Was Blocked",
+   "ch": 14,
+   "beats": [
+    {
+     "say": "Here's a real story from this deploy. The very first time HostelSplit went to Vercel, the deploy was blocked. The type check found an error: TypeScript six did not know what importing a C S S file means. On my laptop, all the tests had passed, but the full type check on Vercel caught it.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 236,
+       "cw": [
+        720,
+        480
+       ],
+       "rh": 60,
+       "rows": [
+        [
+         "Commit",
+         "Vercel result"
+        ],
+        [
+         "1f4eb3f feat: About screen, licence...",
+         "ERROR: type check failed"
+        ],
+        [
+         "8af7b78 fix: declare .css imports",
+         "READY: live"
+        ]
+       ],
+       "color": "blue",
+       "size": 29,
+       "hdr": true,
+       "order": "row",
+       "colors": {
+        "1,1": "red",
+        "2,1": "green"
+       },
+       "fills": {
+        "1,1": "pink",
+        "2,1": "green"
+       }
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 480,
+       "s": "THE ERROR (real)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 492,
+       "w": 1200,
+       "h": 114,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "pink",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 532,
+       "s": "error TS2882: Cannot find module or type declarations for",
+       "size": 27,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 576,
+       "s": "side-effect import of './styles.css'.",
+       "size": 27,
+       "font": "mono",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "The fix was one tiny file that tells TypeScript that C S S imports are fine. I pushed again: the type check, all thirty-three tests, and the build passed, and the app went live at this address. Broken code never reached a single user. That's exactly why you put checks in front of every deploy.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 696,
+       "s": "THE FIX (one line)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 708,
+       "w": 1200,
+       "h": 70,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "green",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 748,
+       "s": "src/global.d.ts:     declare module '*.css';",
+       "size": 27,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 870,
+       "s": "Live: [h:hostelsplit-phi.vercel.app]",
+       "size": 44,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "stamp",
+       "x": 1560,
+       "y": 850,
+       "text": "GATE WORKED",
+       "color": "green",
+       "rot": -6,
+       "size": 36
       }
      ]
     }

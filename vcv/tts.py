@@ -26,6 +26,13 @@ async def main():
     for v in VOICES:
         os.makedirs(f'{OUT}/{v}', exist_ok=True); sem = asyncio.Semaphore(2); t = time.time()
         tj = f'{OUT}/{v}/texts.json'; old = json.load(open(tj)) if os.path.exists(tj) else {}
+        # reuse audio by its text, so inserting a page (which renumbers later beats) does not re-voice them
+        byt = {}
+        for k, t in old.items():
+            if os.path.exists(f'{OUT}/{v}/{k}.mp3'): byt.setdefault(t, f'{OUT}/{v}/{k}.mp3')
+        moved = {f'b{pi:03d}_{bi:02d}': (open(byt[s], 'rb').read(), s) for pi, bi, s in beats if old.get(f'b{pi:03d}_{bi:02d}') != s and s in byt}
+        for k, (data, s) in moved.items(): open(f'{OUT}/{v}/{k}.mp3', 'wb').write(data); old[k] = s
+        print(v, 'reused by text:', len(moved), flush=True)
         for pi, bi, s in beats:
             k = f'b{pi:03d}_{bi:02d}'; path = f'{OUT}/{v}/{k}.mp3'
             if os.path.exists(path) and old.get(k) != s: os.remove(path)
