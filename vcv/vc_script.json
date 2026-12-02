@@ -2973,6 +2973,188 @@
    ]
   },
   {
+   "kind": "page",
+   "title": "Your First 10 Minutes With an Agent",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "Here's what to do in your first ten minutes with any agent. Open your project folder, and start the agent inside it, so it only works on that project. Then don't ask it to build anything yet. First ask: explain this project to me. Even for a nearly empty folder, it tells you what it sees.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 250,
+       "w": 460,
+       "h": 80,
+       "label": "1. Open the project folder",
+       "color": "blue",
+       "size": 30,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 720,
+       "y": 250,
+       "w": 460,
+       "h": 80,
+       "label": "2. Start the agent there",
+       "color": "blue",
+       "size": 30,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        646,
+        290
+       ],
+       "p2": [
+        714,
+        290
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 1260,
+       "y": 250,
+       "w": 460,
+       "h": 80,
+       "label": "3. \"Explain this project\"",
+       "color": "blue",
+       "size": 30,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1186,
+        290
+       ],
+       "p2": [
+        1254,
+        290
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      }
+     ]
+    },
+    {
+     "say": "In Claude Code, the slash init command reads your project and writes a starter CLAUDE dot M D for you. Other tools have similar commands or settings. Read what it wrote, and fix anything that's wrong.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 492,
+       "w": 1300,
+       "h": 70,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 532,
+       "s": "/init      # Claude Code: writes a starter CLAUDE.md for this project",
+       "size": 27,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "Then [h:read it and fix anything wrong.] It is your rules file.",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "When the agent asks permission to edit a file or run a command, read the request before you approve. Start with one tiny change, like: add a footer with my name. Check it in the browser, then make your first commit. Now you've done the whole loop once.",
+     "els": [
+      {
+       "t": "text",
+       "x": 200,
+       "y": 762,
+       "s": "•",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 762,
+       "s": "read every permission request before you approve",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 816,
+       "s": "•",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 816,
+       "s": "first task: tiny (\"add a footer with my name\")",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 870,
+       "s": "•",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 870,
+       "s": "check it in the browser -> [h:first commit]",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "kind": "chapter",
    "title": "Plan Before You Prompt",
    "ch": 5,
@@ -5916,6 +6098,169 @@
    ]
   },
   {
+   "kind": "page",
+   "title": "How to Read Our Real Tests",
+   "ch": 9,
+   "beats": [
+    {
+     "say": "Many beginners have never read a test, so let's read one from HostelSplit. A test has a name that says what should be true, and assertions that check it. assert equal, parse rupees of one twenty point five, should give twelve thousand and fifty paise. If the code ever returns something else, the test fails and shows the exact line.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 200,
+       "s": "src/lib/money.test.ts  (real, shortened)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 212,
+       "w": 1250,
+       "h": 246,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 252,
+       "s": "test('reads whole rupees and paise', () => {",
+       "size": 27,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 296,
+       "s": "  assert.equal(parseRupees('120'), 12000);",
+       "size": 27,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 340,
+       "s": "  assert.equal(parseRupees('120.5'), 12050);",
+       "size": 27,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 384,
+       "s": "  assert.equal(parseRupees(' 1,240 '), 124000);",
+       "size": 27,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 428,
+       "s": "});",
+       "size": 27,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1480,
+       "y": 242,
+       "s": "name = the rule",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 1480,
+       "y": 350,
+       "s": "assert = the check",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "Good tests also check bad input. This one feeds in empty text, letters, a negative number, too many decimals, and a number in scientific notation, and checks that every single one is rejected.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 588,
+       "s": "BAD INPUT TEST",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 600,
+       "w": 1250,
+       "h": 158,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 640,
+       "s": "for (const bad of ['', 'abc', '-5', '0', '1.234', '1e5', '12..5']) {",
+       "size": 27,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 684,
+       "s": "  assert.equal(parseRupees(bad), null);   // must be rejected",
+       "size": 27,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 728,
+       "s": "}",
+       "size": 27,
+       "font": "mono",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "You don't have to write tests by hand. Ask the agent to write them from your done criteria, then read them like this, and ask yourself: does this name describe a real rule? Is a tricky case missing? Reading tests is the fastest way to check that the A I understood you.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 870,
+       "s": "[h:Read the tests the AI writes:] a real rule? a tricky case missing?",
+       "size": 36,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "kind": "chapter",
    "title": "Real Build 2: Screens & UPI",
    "ch": 10,
@@ -6461,6 +6806,166 @@
        "color": "red",
        "rot": -6,
        "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Polish: Make It Feel Like a Real App",
+   "ch": 10,
+   "beats": [
+    {
+     "say": "The difference between a demo and a real app is in the small details. An empty screen should tell people what to do next, like: no expenses yet, add the first one above. And an error message should say how to fix the problem: write the amount in rupees, like four fifty, or four fifty point five zero.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Empty screen",
+       "size": 38,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 220,
+       "y": 276,
+       "s": "\"No expenses yet. Add the first one above.\"",
+       "size": 34,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "Helpful error",
+       "size": 38,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 220,
+       "y": 438,
+       "s": "\"Write the amount in rupees, like 450 or 450.50.\"",
+       "size": 34,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 220,
+       "y": 492,
+       "s": "not: \"Invalid input\"",
+       "size": 32,
+       "font": "body",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "Every action should show feedback, like a small message: added bus tickets. Dangerous actions, like deleting a group, should ask first. And the app should still work on a weak network, which is why HostelSplit saves everything on the phone.",
+     "els": [
+      {
+       "t": "text",
+       "x": 200,
+       "y": 600,
+       "s": "•",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 600,
+       "s": "feedback after every action: \"Added Bus tickets, ₹1,240\"",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 654,
+       "s": "•",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 654,
+       "s": "ask before deleting",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 708,
+       "s": "•",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 708,
+       "s": "works on a weak network",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "A great prompt for this: act as a first-time user on a cheap phone, go through every screen, and list everything confusing or unfinished. Then fix the list, one item at a time.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 804,
+       "s": "POLISH PROMPT",
+       "size": 26,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 816,
+       "w": 1540,
+       "h": 114,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 856,
+       "s": "Act as a first-time user on a cheap phone. Go through every screen and",
+       "size": 27,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 900,
+       "s": "list everything confusing, unfinished or unclear. Do not fix anything yet.",
+       "size": 27,
+       "font": "mono",
+       "color": "black"
       }
      ]
     }
@@ -8964,6 +9469,227 @@
        "size": 32,
        "font": "body",
        "color": "grey"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "What Happens When You Push",
+   "ch": 14,
+   "beats": [
+    {
+     "say": "So what actually happens when you push? Vercel copies your code from GitHub, installs the packages, and runs your build command: for HostelSplit, that's the type check, the tests, and the build. Then it takes the finished files from the output folder, called dist for us, and puts them on servers around the world, with H T T P S switched on automatically.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 250,
+       "w": 330,
+       "h": 76,
+       "label": "git push",
+       "color": "blue",
+       "size": 30,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 580,
+       "y": 250,
+       "w": 330,
+       "h": 76,
+       "label": "copy code",
+       "color": "blue",
+       "size": 30,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        516,
+        288
+       ],
+       "p2": [
+        574,
+        288
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 980,
+       "y": 250,
+       "w": 330,
+       "h": 76,
+       "label": "npm install",
+       "color": "blue",
+       "size": 30,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        916,
+        288
+       ],
+       "p2": [
+        974,
+        288
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 1380,
+       "y": 250,
+       "w": 330,
+       "h": 76,
+       "label": "build command",
+       "color": "blue",
+       "size": 30,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1316,
+        288
+       ],
+       "p2": [
+        1374,
+        288
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1545,
+        332
+       ],
+       "p2": [
+        1545,
+        414
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 1250,
+       "y": 420,
+       "w": 580,
+       "h": 76,
+       "label": "dist/ files to servers worldwide",
+       "color": "green",
+       "size": 30,
+       "fill": null,
+       "lc": "green"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1244,
+        458
+       ],
+       "p2": [
+        1166,
+        458
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 780,
+       "y": 420,
+       "w": 380,
+       "h": 76,
+       "label": "HTTPS link",
+       "color": "green",
+       "size": 30,
+       "fill": null,
+       "lc": "green"
+      }
+     ]
+    },
+    {
+     "say": "If your app needs secret keys, add them as environment variables in the project settings, separately for production and for previews. They are given to the build and the server, and they never appear in your code on GitHub.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "Secret keys -> Project Settings -> [h:Environment Variables]",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "separate values for production and previews; never in your code",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "And if something goes wrong, the build log shows every step, with the exact error. That's exactly where we found a real error in HostelSplit, as you'll see in a moment.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 870,
+       "s": "Something failed? Read the [h:build log]: every step + the exact error",
+       "size": 34,
+       "font": "body",
+       "color": "black"
       }
      ]
     }
@@ -11489,6 +12215,100 @@
        "color": "red",
        "rot": -6,
        "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Interview Questions on AI Coding",
+   "ch": 19,
+   "beats": [
+    {
+     "say": "Interviewers now ask about A I coding. Here are three common questions with strong answers. Question one: how do you make sure A I-written code is correct? A strong answer: I write the done criteria and tests first, I review every diff, and I never merge code that I can't explain.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Q1. How do you make sure AI code is correct?",
+       "size": 36,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 220,
+       "y": 276,
+       "s": "tests from done criteria first · review every diff · never merge what I cannot explain",
+       "size": 30,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "Question two: tell me about a bug the A I caused. Answer with a real story, like our blank screen: the error, how you reproduced it, the cause, the fix, and the note or test you added. Question three: how do you keep secrets safe? Keys only on the server, in environment variables, never in the frontend, and if a key leaks, you revoke it immediately.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "Q2. Tell me about a bug the AI caused.",
+       "size": 36,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 220,
+       "y": 438,
+       "s": "a real story: error -> reproduce -> cause -> fix -> test or note",
+       "size": 30,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "Q3. How do you keep secrets safe?",
+       "size": 36,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 220,
+       "y": 600,
+       "s": "server-side env variables only · never in the frontend · revoke leaked keys",
+       "size": 30,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "Notice the pattern: every strong answer shows that you stayed in control. That's exactly what companies want from developers who use A I.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "Every strong answer shows: [h:you stayed in control.]",
+       "size": 40,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 870,
+       "text": "HIRED",
+       "color": "green",
+       "rot": -6,
+       "size": 44
       }
      ]
     }

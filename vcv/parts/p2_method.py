@@ -57,6 +57,20 @@ Always install from the official website, because fake look-alike packages exist
      T(0, 'sign in with GitHub', x=1320, y=L(8) + 30, size=30),
      T(14, '[h:Install only from the official website.] Fake look-alike packages exist.', size=32, color='black'))
 
+p = page('Your First 10 Minutes With an Agent', 4)
+beat(p, '''Here's what to do in your first ten minutes with any agent. Open your project folder, and start the agent inside it, so it only works on that project.
+Then don't ask it to build anything yet. First ask: explain this project to me. Even for a nearly empty folder, it tells you what it sees.''',
+     *Flow(180, 250, ['1. Open the project folder', '2. Start the agent there', '3. "Explain this project"'], w=460, h=80, gap=80, size=30, color='blue'))
+beat(p, '''In Claude Code, the slash init command reads your project and writes a starter CLAUDE dot M D for you. Other tools have similar commands or settings.
+Read what it wrote, and fix anything that's wrong.''',
+     Code(L(5), ['/init      # Claude Code: writes a starter CLAUDE.md for this project'], w=1300),
+     T(8, 'Then [h:read it and fix anything wrong.] It is your rules file.', size=34, color='black'))
+beat(p, '''When the agent asks permission to edit a file or run a command, read the request before you approve. Start with one tiny change, like: add a footer with my name.
+Check it in the browser, then make your first commit. Now you've done the whole loop once.''',
+     *Bul(10, 'read every permission request before you approve'),
+     *Bul(11, 'first task: tiny ("add a footer with my name")'),
+     *Bul(12, 'check it in the browser -> [h:first commit]'))
+
 # ===================================================================================== CH 5: PLAN FIRST
 p = chapter(5)
 

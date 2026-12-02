@@ -181,6 +181,22 @@ which costs twenty dollars a month. Netlify and Cloudflare Pages are good altern
      T(10, 'client or business site -> Pro plan ($20/month)', size=34),
      T(11, 'alternatives: Netlify, Cloudflare Pages', size=32, color='grey'))
 
+p = page('What Happens When You Push', 14)
+beat(p, '''So what actually happens when you push? Vercel copies your code from GitHub, installs the packages, and runs your build command:
+for HostelSplit, that's the type check, the tests, and the build. Then it takes the finished files from the output folder, called dist for us,
+and puts them on servers around the world, with H T T P S switched on automatically.''',
+     *Flow(180, 250, ['git push', 'copy code', 'npm install', 'build command'], w=330, h=76, gap=70, size=30, color='blue'),
+     Arr(1545, 332, 1545, 414, 'black'),
+     Box(1250, 420, 580, 76, 'dist/ files to servers worldwide', 'green', size=30),
+     Arr(1244, 458, 1166, 458, 'black'),
+     Box(780, 420, 380, 76, 'HTTPS link', 'green', size=30))
+beat(p, '''If your app needs secret keys, add them as environment variables in the project settings, separately for production and for previews.
+They are given to the build and the server, and they never appear in your code on GitHub.''',
+     T(9, 'Secret keys -> Project Settings -> [h:Environment Variables]', size=34, color='black'),
+     T(10, 'separate values for production and previews; never in your code', size=32))
+beat(p, '''And if something goes wrong, the build log shows every step, with the exact error. That's exactly where we found a real error in HostelSplit, as you'll see in a moment.''',
+     T(12, 'Something failed? Read the [h:build log]: every step + the exact error', size=34, color='black'))
+
 p = page('Tests Guard Every Deploy', 14)
 beat(p, '''Here's a pro trick we used in HostelSplit. In vercel dot json, the build command first runs the type check, then all the tests, and only then builds the app.
 If even one test fails, the deploy stops, and the old working version stays live.''',

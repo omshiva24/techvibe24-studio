@@ -74,6 +74,22 @@ Because the A I will change your code again and again. Tests are the alarm that 
      T(0, 'Tests = the alarm when old things break.', x=800, y=L(12), size=34, color='black'),
      T(0, '[h:No tests = vibing blind.]', x=800, y=L(13), size=36, color='red'))
 
+p = page('How to Read Our Real Tests', 9)
+beat(p, '''Many beginners have never read a test, so let's read one from HostelSplit. A test has a name that says what should be true, and assertions that check it.
+assert equal, parse rupees of one twenty point five, should give twelve thousand and fifty paise. If the code ever returns something else, the test fails and shows the exact line.''',
+     Code(L(0) - 10, ["test('reads whole rupees and paise', () => {", "  assert.equal(parseRupees('120'), 12000);",
+                      "  assert.equal(parseRupees('120.5'), 12050);", "  assert.equal(parseRupees(' 1,240 '), 124000);", '});'],
+          label='src/lib/money.test.ts  (real, shortened)', w=1250),
+     T(0, 'name = the rule', x=1480, y=L(0) + 20, size=32, color='green'),
+     T(0, 'assert = the check', x=1480, y=L(2) + 20, size=32, color='green'))
+beat(p, '''Good tests also check bad input. This one feeds in empty text, letters, a negative number, too many decimals, and a number in scientific notation,
+and checks that every single one is rejected.''',
+     Code(L(7), ["for (const bad of ['', 'abc', '-5', '0', '1.234', '1e5', '12..5']) {", '  assert.equal(parseRupees(bad), null);   // must be rejected', '}'],
+          label='BAD INPUT TEST', w=1250))
+beat(p, '''You don't have to write tests by hand. Ask the agent to write them from your done criteria, then read them like this, and ask yourself:
+does this name describe a real rule? Is a tricky case missing? Reading tests is the fastest way to check that the A I understood you.''',
+     T(12, '[h:Read the tests the AI writes:] a real rule? a tricky case missing?', size=36, color='black'))
+
 # ===================================================================================== CH 10: REAL BUILD 2
 p = chapter(10)
 
@@ -128,6 +144,21 @@ So the app never trusts incoming data: it checks every single field, keeps only 
      *Bul(8, 'check every field (type, range, length)', size=30), *Bul(9, 'keep only known fields', size=30),
      *Bul(10, 'reject broken data', size=30), *Bul(11, 'a test sends tampered links on purpose', size=30),
      Stamp(780, L(13), 'VALIDATE', rot=-6))
+
+p = page('Polish: Make It Feel Like a Real App', 10)
+beat(p, '''The difference between a demo and a real app is in the small details. An empty screen should tell people what to do next, like: no expenses yet, add the first one above.
+And an error message should say how to fix the problem: write the amount in rupees, like four fifty, or four fifty point five zero.''',
+     S(0, 'Empty screen', color='blue', size=38), T(1, '"No expenses yet. Add the first one above."', x=220, size=34, color='green'),
+     S(3, 'Helpful error', color='blue', size=38), T(4, '"Write the amount in rupees, like 450 or 450.50."', x=220, size=34, color='green'),
+     T(5, 'not: "Invalid input"', x=220, size=32, color='red'))
+beat(p, '''Every action should show feedback, like a small message: added bus tickets. Dangerous actions, like deleting a group, should ask first.
+And the app should still work on a weak network, which is why HostelSplit saves everything on the phone.''',
+     *Bul(7, 'feedback after every action: "Added Bus tickets, ₹1,240"'),
+     *Bul(8, 'ask before deleting'), *Bul(9, 'works on a weak network'))
+beat(p, '''A great prompt for this: act as a first-time user on a cheap phone, go through every screen, and list everything confusing or unfinished.
+Then fix the list, one item at a time.''',
+     Prompt(L(11), ['Act as a first-time user on a cheap phone. Go through every screen and',
+                    'list everything confusing, unfinished or unclear. Do not fix anything yet.'], label='POLISH PROMPT'))
 
 # ===================================================================================== CH 11: DEBUGGING
 p = chapter(11)

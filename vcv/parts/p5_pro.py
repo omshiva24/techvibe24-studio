@@ -174,6 +174,22 @@ So be the person who can build fast, and also prove it works. That combination i
      T(9, 'Be the person who can [h:build fast AND prove it works.]', size=40, color='black'),
      Stamp(1500, L(11), 'RARE SKILL', rot=-6))
 
+p = page('Interview Questions on AI Coding', 19)
+beat(p, '''Interviewers now ask about A I coding. Here are three common questions with strong answers. Question one: how do you make sure A I-written code is correct?
+A strong answer: I write the done criteria and tests first, I review every diff, and I never merge code that I can't explain.''',
+     S(0, 'Q1. How do you make sure AI code is correct?', color='blue', size=36),
+     T(1, 'tests from done criteria first · review every diff · never merge what I cannot explain', x=220, size=30, color='green'))
+beat(p, '''Question two: tell me about a bug the A I caused. Answer with a real story, like our blank screen: the error, how you reproduced it, the cause, the fix,
+and the note or test you added. Question three: how do you keep secrets safe? Keys only on the server, in environment variables, never in the frontend,
+and if a key leaks, you revoke it immediately.''',
+     S(3, 'Q2. Tell me about a bug the AI caused.', color='blue', size=36),
+     T(4, 'a real story: error -> reproduce -> cause -> fix -> test or note', x=220, size=30, color='green'),
+     S(6, 'Q3. How do you keep secrets safe?', color='blue', size=36),
+     T(7, 'server-side env variables only · never in the frontend · revoke leaked keys', x=220, size=30, color='green'))
+beat(p, '''Notice the pattern: every strong answer shows that you stayed in control. That's exactly what companies want from developers who use A I.''',
+     T(10, 'Every strong answer shows: [h:you stayed in control.]', size=40, color='black'),
+     Stamp(1500, L(12), 'HIRED', color='green', rot=-6, size=44))
+
 # ===================================================================================== CH 20: REVISION
 p = chapter(20)
 
