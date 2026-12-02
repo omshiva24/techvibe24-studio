@@ -528,7 +528,7 @@ jobs:
       - name: reuse earlier voiceover
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
-          prev=$(gh release list -R "${{ github.repository }}" --limit 50 --json tagName --jq '[.[] | select(.tagName|startswith("vctts"))][0].tagName' || true)
+          prev=$(gh api "repos/${{ github.repository }}/releases?per_page=50" --jq '[.[] | select(.tag_name|startswith("vctts")) | select((.assets[0].size // 0) > 100000)][0].tag_name // empty' || true)
           if [ -n "$prev" ]; then gh release download "$prev" -p vc_voice.tgz -R "${{ github.repository }}" && tar xzf vc_voice.tgz && rm vc_voice.tgz; fi
       - run: python vcv/tts.py vcv/vc_script.json vctts en-US-AndrewMultilingualNeural
         env: { SHARD: '${{ matrix.shard }}/12', TTS_MINUTES: '40' }
@@ -554,6 +554,7 @@ jobs:
           m = {k: v for k, v in m.items() if os.path.exists(f'vctts/{V}/{k}.mp3')}
           json.dump(m, open(f'vctts/{V}/texts.json', 'w'), indent=0, ensure_ascii=False); print('beats with voice:', len(m))
           PY
+          n=$(ls vctts/en-US-AndrewMultilingualNeural/*.mp3 2>/dev/null | wc -l); echo "mp3 files: $n"; if [ "$n" -lt 10 ]; then echo 'too few files, not publishing'; exit 1; fi
           tar czf vc_voice.tgz vctts
           gh release create "vctts-${{ github.run_number }}" vc_voice.tgz --title "Vibe Coding voiceover ${{ github.run_number }}" --notes "Beat voiceovers" -R "${{ github.repository }}"
 
