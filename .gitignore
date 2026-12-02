@@ -2,6 +2,8 @@ node_modules/
 out/
 build/
 parts/
+!nmv/parts/
+!vcv/parts/
 dist/
 qa/
 www/scn/
