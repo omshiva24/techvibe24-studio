@@ -6,6 +6,7 @@ parts/
 !vcv/parts/
 !aav/parts/
 !cgv/parts/
+!hcv/parts/
 dist/
 qa/
 www/scn/
