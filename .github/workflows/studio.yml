@@ -775,6 +775,51 @@ jobs:
           name: bctest-report
           path: bcv/code/test_report.txt
 
+  bctts:
+    if: contains(github.event.head_commit.message, '[bctts]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: { shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install edge-tts
+      - name: reuse earlier voiceover
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          prev=$(gh api "repos/${{ github.repository }}/releases?per_page=50" --jq '[.[] | select(.tag_name|startswith("bctts")) | select((.assets[0].size // 0) > 100000)][0].tag_name // empty' || true)
+          if [ -n "$prev" ]; then gh release download "$prev" -p bc_voice.tgz -R "${{ github.repository }}" && tar xzf bc_voice.tgz && rm bc_voice.tgz; fi
+      - run: python bcv/tts.py bcv/bc_script.json bctts en-US-AndrewMultilingualNeural
+        env: { SHARD: '${{ matrix.shard }}/12', TTS_MINUTES: '40' }
+      - uses: actions/upload-artifact@v4
+        with: { name: 'bcvo-${{ matrix.shard }}', path: bctts, retention-days: 3 }
+
+  bctts-publish:
+    needs: bctts
+    if: always() && contains(github.event.head_commit.message, '[bctts]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'bcvo-*', path: parts }
+      - name: merge and publish
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          V=en-US-AndrewMultilingualNeural; mkdir -p bctts/$V
+          for d in parts/bcvo-*; do cp -n "$d/$V"/*.mp3 bctts/$V/ 2>/dev/null || true; done
+          python3 - <<'PY'
+          import glob, json, os
+          V = 'en-US-AndrewMultilingualNeural'; m = {}
+          for f in sorted(glob.glob(f'parts/bcvo-*/{V}/texts_*.json')): m.update(json.load(open(f)))
+          m = {k: v for k, v in m.items() if os.path.exists(f'bctts/{V}/{k}.mp3')}
+          json.dump(m, open(f'bctts/{V}/texts.json', 'w'), indent=0, ensure_ascii=False); print('beats with voice:', len(m))
+          PY
+          n=$(ls bctts/en-US-AndrewMultilingualNeural/*.mp3 2>/dev/null | wc -l); echo "mp3 files: $n"; if [ "$n" -lt 10 ]; then echo 'too few files, not publishing'; exit 1; fi
+          tar czf bc_voice.tgz bctts
+          gh release create "bctts-${{ github.run_number }}" bc_voice.tgz --title "Blockchain voiceover ${{ github.run_number }}" --notes "Beat voiceovers" -R "${{ github.repository }}"
+
   quote:
     if: contains(github.event.head_commit.message, '[quote]')
     runs-on: ubuntu-latest

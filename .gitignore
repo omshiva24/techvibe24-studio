@@ -8,6 +8,7 @@ parts/
 !cgv/parts/
 !hcv/parts/
 !bfv/parts/
+!bcv/parts/
 dist/
 qa/
 www/scn/

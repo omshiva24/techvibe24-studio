@@ -146,7 +146,7 @@ def hd_space(words=12): return 2048 ** words
 # ------------------------------------------------------------------ consensus numbers
 def bft(n): f = (n - 1) // 3; return f, 2 * f + 1
 def raft(n): return n // 2 + 1, (n - 1) // 2
-def pbft_messages(n): return n - 1, n * (n - 1), n * (n - 1)     # pre-prepare, prepare, commit (roughly)
+def pbft_messages(n): return n - 1, (n - 1) * (n - 1), n * (n - 1)   # pre-prepare (primary->backups), prepare (backups->all others), commit (all->all others)
 POS = dict(mine=32, total=1000)
 ETH_SLOT, ETH_EPOCH = 12, 32
 
@@ -196,3 +196,9 @@ if __name__ == '__main__':
     print('outof', outof(2, {'Org1', 'Org3'}, ['Org1', 'Org2', 'Org3']), outof(2, {'Org2'}, ['Org1', 'Org2', 'Org3']))
     print('merkle proof size 1e6', merkle_proof_size(10 ** 6), 'spv bytes/yr', spv_headers_per_year())
     print('birthday 2^128 = %.3g' % 2 ** 128)
+
+# ------------------------------------------------------------------ measured with Foundry 1.10.1 + solc 0.8.39 (forge test --gas-report, GitHub Actions run 48224456019)
+GASREP = dict(deploy=dict(SimpleStorage=135780, Bank=228644, Voting=538740, TechVibeToken=660626, StudentCertificate=1298411),
+              calls=dict(set=44948, get=2267, deposit=44934, withdraw=35206, vote_first=71989, vote_again_same=54889, transfer=51603,
+                         approve=46378, issue=103487), tests=14)
+def deploy_fee(gas, base=20, tip=2): return gas * (base + tip), gas * (base + tip) / 1e9
