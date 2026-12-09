@@ -738,6 +738,43 @@ jobs:
           tar czf bf_voice.tgz bftts
           gh release create "bftts-${{ github.run_number }}" bf_voice.tgz --title "Bioinformatics voiceover ${{ github.run_number }}" --notes "Beat voiceovers" -R "${{ github.repository }}"
 
+  bctest:
+    if: contains(github.event.head_commit.message, '[bctest]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: bcv/code
+    steps:
+      - uses: actions/checkout@v4
+      - uses: foundry-rs/foundry-toolchain@v1
+      - name: libraries
+        run: |
+          git clone -q --depth 1 --branch v5.7.0 https://github.com/OpenZeppelin/openzeppelin-contracts lib/openzeppelin-contracts
+          git clone -q --depth 1 https://github.com/foundry-rs/forge-std lib/forge-std
+      - name: forge test
+        run: |
+          forge --version | tee test_report.txt
+          forge build 2>&1 | tee -a test_report.txt
+          forge test -vv --gas-report 2>&1 | tee -a test_report.txt
+      - name: python blockchain
+        run: python3 python/blockchain.py | tee -a test_report.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: dapp flow on a local chain
+        run: |
+          npm init -y > /dev/null
+          npm install --silent ethers@6.17.0
+          echo '{"type":"module"}' > dapp/package.json
+          (anvil --silent &) ; sleep 3
+          node scripts/dapp_flow.mjs 2>&1 | tee -a test_report.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bctest-report
+          path: bcv/code/test_report.txt
+
   quote:
     if: contains(github.event.head_commit.message, '[quote]')
     runs-on: ubuntu-latest

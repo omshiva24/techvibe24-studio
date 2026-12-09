@@ -1,0 +1,5 @@
+0 94484 000057fbadcb0248 0000000000000000 ['genesis']
+1 24789 0000ba6409c90f91 000057fbadcb0248 ['Alice->Bob:5', 'Bob->Carol:2']
+2 4189 00006df80925662e 0000ba6409c90f91 ['Carol->Dan:1']
+valid: True
+after tampering, valid: False
