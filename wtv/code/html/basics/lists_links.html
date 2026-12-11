@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Web Club: lists, links and images</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; line-height: 1.5; }
+    .row { display: flex; gap: 40px; }
+    figure { margin: 0; text-align: center; }
+  </style>
+</head>
+<body>
+  <h1>Web Club</h1>
+  <div class="row">
+    <div>
+      <h3>Ordered list: steps</h3>
+      <ol>
+        <li>Learn HTML</li>
+        <li>Learn CSS</li>
+        <li>Learn JavaScript
+          <ul>
+            <li>DOM</li>
+            <li>Events</li>
+          </ul>
+        </li>
+      </ol>
+      <h3>Description list</h3>
+      <dl>
+        <dt>HTML</dt><dd>structure of a page</dd>
+        <dt>CSS</dt><dd>style of a page</dd>
+      </dl>
+    </div>
+    <div>
+      <h3>Links</h3>
+      <p><a href="table.html">Relative link: timetable</a></p>
+      <p><a href="https://developer.mozilla.org/"
+            target="_blank" rel="noopener">Absolute link: MDN</a></p>
+      <p><a href="mailto:webclub@example.com">Email link</a>
+         · <a href="#join">Jump to #join</a></p>
+      <h3>Image with alt text</h3>
+      <figure>
+        <img src="logo.svg" alt="Web Club logo"
+             width="100" height="100">
+        <figcaption>Our logo</figcaption>
+      </figure>
+      <h3 id="join">Join us</h3>
+      <p>Every Friday, 4 pm, Lab 2.</p>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,13 @@
+PASS POST create -> 201
+PASS POST invalid -> 400
+PASS GET list (3 docs)
+PASS GET ?branch=CSE&sort=cgpa
+PASS GET one by id
+PASS GET bad id -> 400
+PASS PUT update
+PASS updated value
+PASS DELETE -> 204
+PASS GET deleted -> 404
+PASS unknown route -> 404
+PASS static front-end served
+RESULT: 12 passed, 0 failed

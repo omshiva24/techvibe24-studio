@@ -847,6 +847,12 @@ jobs:
           $T/bin/startup.sh
           for i in $(seq 1 60); do curl -s -o /dev/null http://localhost:8080/portal/ && break; sleep 2; done
           bash test_web.sh http://localhost:8080/portal | tee web_test.txt
+          mkdir -p $GITHUB_WORKSPACE/wt_shots
+          S() { google-chrome --headless=new --no-sandbox --disable-gpu --hide-scrollbars --virtual-time-budget=3000 --window-size=$2 --screenshot=$GITHUB_WORKSPACE/wt_shots/$1.png "$3" 2>/dev/null || true; }
+          S jsp_students 900,560 http://localhost:8080/portal/students
+          S jsp_form 900,640 http://localhost:8080/portal/
+          S jspdemo 900,520 "http://localhost:8080/portal/jspdemo.jsp?city=Puducherry"
+          S servlet_hello 900,260 "http://localhost:8080/portal/hello?name=Riya"
           $T/bin/shutdown.sh; sleep 6
           echo "--- servlet and filter log lines ---"
           grep -h "HelloServlet\|FILTER" $T/logs/localhost.*.log | sed 's/^.*\] //' | head -24
@@ -867,7 +873,16 @@ jobs:
           sleep 3
           bash test_api.sh http://localhost:3000 | tee api_test.txt
           echo "--- request log ---"; cat server.log
+          S() { google-chrome --headless=new --no-sandbox --disable-gpu --hide-scrollbars --virtual-time-budget=3000 --window-size=$2 --screenshot=$GITHUB_WORKSPACE/wt_shots/$1.png "$3" 2>/dev/null || true; }
+          S api_client 900,640 http://localhost:3000/
+          S api_json 900,420 http://localhost:3000/api/students
+          ls -la $GITHUB_WORKSPACE/wt_shots
           grep -q "RESULT: .* 0 failed" api_test.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wt-shots
+          path: wt_shots
   quote:
     if: contains(github.event.head_commit.message, '[quote]')
     runs-on: ubuntu-latest

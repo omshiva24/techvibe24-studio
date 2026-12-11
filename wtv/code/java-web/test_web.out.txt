@@ -1,0 +1,19 @@
+PASS servlet reads ?name
+PASS same object, 2nd request
+PASS output is escaped
+PASS POST register -> 302
+PASS POST register -> 302
+PASS POST register -> 302
+PASS bad CGPA -> forward + msg
+PASS duplicate roll
+PASS JSP lists 3 students
+PASS ORDER BY cgpa DESC
+PASS session attribute in JSP
+PASS HttpSession counter
+PASS cookie written
+PASS JSP expression
+PASS JSP declaration method
+PASS jsp:useBean / getProperty
+PASS EL reads a parameter
+PASS custom 404 page
+RESULT: 18 passed, 0 failed

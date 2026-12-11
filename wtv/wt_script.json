@@ -982,7 +982,7 @@
         ],
         [
          "LAMP",
-         "Linux · Apache · MySQL · PHP   (units 6, chapter 40)"
+         "Linux · Apache · MySQL · PHP   (unit 6, chapter 40)"
         ],
         [
          "MERN / MEAN",
@@ -1550,7 +1550,7 @@
       {
        "t": "text",
        "x": 180,
-       "y": 924,
+       "y": 654,
        "s": "Analogy: the internet is the [h:road network]; the web is one kind of [h:traffic] on it.",
        "size": 31,
        "font": "body",
@@ -1559,7 +1559,7 @@
       {
        "t": "stamp",
        "x": 1550,
-       "y": 816,
+       "y": 762,
        "text": "COMPARE",
        "color": "red",
        "rot": -6,
@@ -2628,8 +2628,8 @@
       },
       {
        "t": "stamp",
-       "x": 1580,
-       "y": 718,
+       "x": 1480,
+       "y": 110,
        "text": "F12 > NETWORK",
        "color": "red",
        "rot": -6,
@@ -2693,7 +2693,7 @@
          "change part of it",
          "yes",
          "no",
-         "no*"
+         "no"
         ],
         [
          "DELETE",
@@ -2929,36 +2929,36 @@
       {
        "t": "rect",
        "x": 180,
-       "y": 242,
-       "w": 200,
-       "h": 110,
-       "label": "goals,\naudience",
+       "y": 232,
+       "w": 330,
+       "h": 96,
+       "label": "1. goals,\naudience",
        "color": "blue",
-       "size": 22,
+       "size": 27,
        "fill": null,
        "lc": "blue"
       },
       {
        "t": "rect",
-       "x": 403,
-       "y": 242,
-       "w": 200,
-       "h": 110,
-       "label": "plan: content,\nsitemap",
+       "x": 583,
+       "y": 232,
+       "w": 330,
+       "h": 96,
+       "label": "2. plan: content,\nsitemap",
        "color": "blue",
-       "size": 22,
+       "size": 27,
        "fill": null,
        "lc": "blue"
       },
       {
        "t": "arrow",
        "p1": [
-        386,
-        297
+        516,
+        280
        ],
        "p2": [
-        397,
-        297
+        577,
+        280
        ],
        "color": "black",
        "label": null,
@@ -2972,25 +2972,25 @@
       },
       {
        "t": "rect",
-       "x": 626,
-       "y": 242,
-       "w": 200,
-       "h": 110,
-       "label": "design: wire-\nframes, UI/UX",
+       "x": 986,
+       "y": 232,
+       "w": 330,
+       "h": 96,
+       "label": "3. design: wire-\nframes, UI/UX",
        "color": "blue",
-       "size": 22,
+       "size": 27,
        "fill": null,
        "lc": "blue"
       },
       {
        "t": "arrow",
        "p1": [
-        609,
-        297
+        919,
+        280
        ],
        "p2": [
-        620,
-        297
+        980,
+        280
        ],
        "color": "black",
        "label": null,
@@ -3004,25 +3004,25 @@
       },
       {
        "t": "rect",
-       "x": 849,
-       "y": 242,
-       "w": 200,
-       "h": 110,
-       "label": "develop:\nfront + back",
+       "x": 1389,
+       "y": 232,
+       "w": 330,
+       "h": 96,
+       "label": "4. develop:\nfront + back",
        "color": "blue",
-       "size": 22,
+       "size": 27,
        "fill": null,
        "lc": "blue"
       },
       {
        "t": "arrow",
        "p1": [
-        832,
-        297
+        1322,
+        280
        ],
        "p2": [
-        843,
-        297
+        1383,
+        280
        ],
        "color": "black",
        "label": null,
@@ -3036,25 +3036,37 @@
       },
       {
        "t": "rect",
-       "x": 1072,
-       "y": 242,
-       "w": 200,
-       "h": 110,
-       "label": "test: browsers,\naccessibility",
-       "color": "blue",
-       "size": 22,
+       "x": 180,
+       "y": 360,
+       "w": 330,
+       "h": 96,
+       "label": "5. test: browsers,\naccessibility",
+       "color": "green",
+       "size": 27,
        "fill": null,
-       "lc": "blue"
+       "lc": "green"
+      },
+      {
+       "t": "rect",
+       "x": 583,
+       "y": 360,
+       "w": 330,
+       "h": 96,
+       "label": "6. deploy:\nhost, domain",
+       "color": "green",
+       "size": 27,
+       "fill": null,
+       "lc": "green"
       },
       {
        "t": "arrow",
        "p1": [
-        1055,
-        297
+        516,
+        408
        ],
        "p2": [
-        1066,
-        297
+        577,
+        408
        ],
        "color": "black",
        "label": null,
@@ -3068,57 +3080,25 @@
       },
       {
        "t": "rect",
-       "x": 1295,
-       "y": 242,
-       "w": 200,
-       "h": 110,
-       "label": "deploy:\nhost, domain",
-       "color": "blue",
-       "size": 22,
+       "x": 986,
+       "y": 360,
+       "w": 330,
+       "h": 96,
+       "label": "7. maintain:\nSEO, updates",
+       "color": "green",
+       "size": 27,
        "fill": null,
-       "lc": "blue"
+       "lc": "green"
       },
       {
        "t": "arrow",
        "p1": [
-        1278,
-        297
+        919,
+        408
        ],
        "p2": [
-        1289,
-        297
-       ],
-       "color": "black",
-       "label": null,
-       "lx": 0,
-       "ly": -14,
-       "curve": 0,
-       "head": true,
-       "size": 28,
-       "both": false,
-       "lc": "black"
-      },
-      {
-       "t": "rect",
-       "x": 1518,
-       "y": 242,
-       "w": 200,
-       "h": 110,
-       "label": "maintain:\nSEO, updates",
-       "color": "blue",
-       "size": 22,
-       "fill": null,
-       "lc": "blue"
-      },
-      {
-       "t": "arrow",
-       "p1": [
-        1501,
-        297
-       ],
-       "p2": [
-        1512,
-        297
+        980,
+        408
        ],
        "color": "black",
        "label": null,
@@ -3138,7 +3118,7 @@
       {
        "t": "text",
        "x": 180,
-       "y": 438,
+       "y": 492,
        "s": "[h:Mobile-first]: design for phones first, then enhance for bigger screens",
        "size": 30,
        "font": "body",
@@ -3147,7 +3127,7 @@
       {
        "t": "text",
        "x": 180,
-       "y": 492,
+       "y": 546,
        "s": "[h:Progressive enhancement]: basic page works everywhere, extras where supported (opposite: [h:graceful degradation])",
        "size": 28,
        "font": "body",
@@ -3156,7 +3136,7 @@
       {
        "t": "text",
        "x": 180,
-       "y": 588,
+       "y": 632,
        "s": "writing a web project",
        "size": 26,
        "font": "bold",
@@ -3165,7 +3145,7 @@
       {
        "t": "rect",
        "x": 180,
-       "y": 600,
+       "y": 644,
        "w": 1540,
        "h": 210,
        "label": null,
@@ -3177,7 +3157,7 @@
       {
        "t": "text",
        "x": 206,
-       "y": 642,
+       "y": 686,
        "s": "my-site/",
        "size": 27,
        "font": "mono",
@@ -3186,7 +3166,7 @@
       {
        "t": "text",
        "x": 206,
-       "y": 688,
+       "y": 732,
        "s": "  index.html      css/style.css      js/app.js      images/",
        "size": 27,
        "font": "mono",
@@ -3195,7 +3175,7 @@
       {
        "t": "text",
        "x": 206,
-       "y": 734,
+       "y": 778,
        "s": "  (server side) php/ or src/ + a database",
        "size": 27,
        "font": "mono",
@@ -3204,7 +3184,7 @@
       {
        "t": "text",
        "x": 206,
-       "y": 780,
+       "y": 824,
        "s": "git init -> commit -> test locally (XAMPP / Tomcat / Node) -> deploy",
        "size": 27,
        "font": "mono",
@@ -3324,6 +3304,3131 @@
        "size": 28,
        "font": "body",
        "color": "black"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "HTML Basics",
+   "ch": 7,
+   "beats": [
+    {
+     "say": "Unit two: H T M L. Chapter seven. H T M L basics.",
+     "els": []
+    }
+   ],
+   "num": 7,
+   "subs": [
+    "Document structure",
+    "Elements, attributes, entities",
+    "HTML vs XHTML vs HTML5"
+   ],
+   "stars": 4
+  },
+  {
+   "kind": "page",
+   "title": "What Is HTML? Tags, Elements & Attributes",
+   "ch": 7,
+   "beats": [
+    {
+     "say": "H T M L stands for HyperText Markup Language. It's not a programming language: it has no loops or logic. It's a markup language: you mark up content with tags, to tell the browser what each part is: a heading, a paragraph, a link. Look at this link. The start tag, a, opens it. Inside the start tag is an attribute: a name, href, equals a value in quotes. Then the content, the text the user sees. And the end tag, with a slash, closes it.",
+     "els": [
+      {
+       "t": "text",
+       "x": 300,
+       "y": 330,
+       "s": "<a href=\"about.html\">About us</a>",
+       "size": 46,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         300,
+         348
+        ],
+        [
+         876,
+         348
+        ]
+       ],
+       "color": "red",
+       "w": 4
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         882,
+         348
+        ],
+        [
+         1096,
+         348
+        ]
+       ],
+       "color": "green",
+       "w": 4
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1102,
+         348
+        ],
+        [
+         1211,
+         348
+        ]
+       ],
+       "color": "red",
+       "w": 4
+      },
+      {
+       "t": "text",
+       "x": 493,
+       "y": 398,
+       "s": "start tag",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 907,
+       "y": 398,
+       "s": "content",
+       "size": 30,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 1100,
+       "y": 398,
+       "s": "end tag",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 328,
+       "y": 260,
+       "s": "attribute name",
+       "size": 28,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 576,
+       "y": 260,
+       "s": "attribute value",
+       "size": 28,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        438,
+        268
+       ],
+       "p2": [
+        438,
+        294
+       ],
+       "color": "blue",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        686,
+        268
+       ],
+       "p2": [
+        686,
+        294
+       ],
+       "color": "blue",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1340,
+       "y": 310,
+       "s": "[h:element] = start tag + content + end tag",
+       "size": 30,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1340,
+       "y": 374,
+       "s": "[h:void] elements have no end tag:",
+       "size": 30,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1340,
+       "y": 422,
+       "s": "<br> <img> <input> <meta> <hr> <link>",
+       "size": 28,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "Global attributes (any tag): [h:id] (unique) · [h:class] (group) · [h:style] · [h:title] (tooltip) · [h:lang] · [h:hidden]",
+       "size": 29,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "Every H T M L page has the same skeleton. Here's the start of our portfolio project. The doctype tells the browser to use standards mode, H T M L 5. The html element wraps everything, with lang equals en for the language. The head holds information about the page that isn't shown: the character set, U T F 8; the viewport for phones; a description for search engines; the title on the browser tab; and a link to the C S S file. The body holds everything you see.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 578,
+       "s": "html/portfolio/index.html  (lines 1-10)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 590,
+       "w": 1150,
+       "h": 346,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 618,
+       "s": "<!DOCTYPE html>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 650,
+       "s": "<html lang=\"en\">",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 682,
+       "s": "<head>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 714,
+       "s": "  <meta charset=\"UTF-8\">",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 746,
+       "s": "  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 778,
+       "s": "  <meta name=\"description\" content=\"Portfolio of Riya Sharma, B.Tech CSE student\">",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 810,
+       "s": "  <title>Riya Sharma | Portfolio</title>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 842,
+       "s": "  <link rel=\"stylesheet\" href=\"style.css\">",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 874,
+       "s": "</head>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 906,
+       "s": "<body>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1350,
+       "y": 626,
+       "s": "<- standards mode (HTML5)",
+       "size": 24,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 1350,
+       "y": 690,
+       "s": "<- info about the page",
+       "size": 24,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1350,
+       "y": 722,
+       "s": "<- character encoding",
+       "size": 24,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "text",
+       "x": 1350,
+       "y": 754,
+       "s": "<- phones: device width",
+       "size": 24,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "text",
+       "x": 1350,
+       "y": 786,
+       "s": "<- search-result snippet",
+       "size": 24,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "text",
+       "x": 1350,
+       "y": 818,
+       "s": "<- browser tab text",
+       "size": 24,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "text",
+       "x": 1350,
+       "y": 850,
+       "s": "<- external CSS file",
+       "size": 24,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "text",
+       "x": 1350,
+       "y": 914,
+       "s": "<- everything you see",
+       "size": 24,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Text Tags, Block vs Inline & Entities",
+   "ch": 7,
+   "beats": [
+    {
+     "say": "The text tags. h1 to h6 are headings, h1 the most important: use one h1 per page. p is a paragraph, br a line break, and hr a thematic break, drawn as a line. Now an exam favourite: strong versus b. Both look bold, but strong means this is important, and screen readers can stress it. b is just bold, with no meaning. Same with em, emphasis, versus i, italic. Prefer the meaningful, or semantic, tags.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 236,
+       "cw": [
+        230,
+        520,
+        230,
+        560
+       ],
+       "rh": 50,
+       "rows": [
+        [
+         "Tag",
+         "Meaning",
+         "Tag",
+         "Meaning"
+        ],
+        [
+         "<h1>..<h6>",
+         "headings (one h1 per page)",
+         "<strong>",
+         "important (bold): semantic"
+        ],
+        [
+         "<p>",
+         "paragraph",
+         "<b>",
+         "bold only: no meaning"
+        ],
+        [
+         "<br>",
+         "line break",
+         "<em> / <i>",
+         "emphasis / italic only"
+        ],
+        [
+         "<hr>",
+         "thematic break (line)",
+         "<sub> <sup>",
+         "H₂O, x²"
+        ],
+        [
+         "<pre>",
+         "keeps spaces + line breaks",
+         "<mark>",
+         "highlighted text"
+        ],
+        [
+         "<blockquote>",
+         "long quotation",
+         "<code>",
+         "computer code"
+        ]
+       ],
+       "color": "blue",
+       "size": 26,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      }
+     ]
+    },
+    {
+     "say": "Elements are either block or inline. A block element starts on a new line and takes the full width: div, p, headings, lists, tables and forms. An inline element sits inside a line and takes only the width it needs: span, a, img, strong and em. Some characters are special in H T M L, so we write entities: ampersand l t semicolon for less-than, g t for greater-than, a m p for the ampersand itself, n b s p for a space that doesn't break, and copy for the copyright sign. And comments go between these arrows: the browser ignores them.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 650,
+       "cw": [
+        250,
+        620
+       ],
+       "rh": 50,
+       "rows": [
+        [
+         "",
+         "Examples"
+        ],
+        [
+         "Block",
+         "<div> <p> <h1> <ul> <table> <form>"
+        ],
+        [
+         "Inline",
+         "<span> <a> <img> <strong> <em>"
+        ]
+       ],
+       "color": "black",
+       "size": 26,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 836,
+       "s": "Block: new line, full width.  Inline: inside a line, only as wide as needed",
+       "size": 27,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "table",
+       "x": 1110,
+       "y": 650,
+       "cw": [
+        250,
+        360
+       ],
+       "rh": 50,
+       "rows": [
+        [
+         "Write",
+         "Shows"
+        ],
+        [
+         "&lt;  &gt;",
+         "<  >"
+        ],
+        [
+         "&amp;",
+         "&"
+        ],
+        [
+         "&nbsp;",
+         "(space that never breaks)"
+        ],
+        [
+         "&copy;",
+         "©"
+        ]
+       ],
+       "color": "blue",
+       "size": 26,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 924,
+       "s": "<!-- a comment: the browser ignores this -->",
+       "size": 28,
+       "font": "mono",
+       "color": "grey"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "HTML Versions, XHTML & Meta Tags",
+   "ch": 7,
+   "beats": [
+    {
+     "say": "H T M L has had many versions. H T M L 2.0 in 1995, 3.2 in 1997 and 4.01 in 1999. Then X H T M L 1.0 in 2000, which is H T M L rewritten with the strict rules of X M L. H T M L 5 became a W 3 C recommendation in 2014, and since 2019 there's just one H T M L: the living standard, maintained by the what W G, the browser makers' group, and updated continuously. When someone says H T M L 5 today, they mean modern H T M L.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 236,
+       "cw": [
+        300,
+        160,
+        1080
+       ],
+       "rh": 48,
+       "rows": [
+        [
+         "Version",
+         "Year",
+         "Notes"
+        ],
+        [
+         "HTML 2.0",
+         "1995",
+         "first standard (IETF RFC 1866)"
+        ],
+        [
+         "HTML 3.2 / 4.01",
+         "1997 / 1999",
+         "W3C; tables, CSS support, frames"
+        ],
+        [
+         "XHTML 1.0",
+         "2000",
+         "HTML written with strict XML rules"
+        ],
+        [
+         "HTML5",
+         "2014",
+         "semantic tags, audio, video, canvas, new inputs, APIs"
+        ],
+        [
+         "Living Standard",
+         "2019-",
+         "one HTML, by WHATWG, always updated"
+        ]
+       ],
+       "color": "blue",
+       "size": 26,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      }
+     ]
+    },
+    {
+     "say": "Here's the classic comparison: H T M L versus X H T M L. In X H T M L, tags must be lowercase, every tag must be closed, so b r becomes b r slash, attribute values must be in quotes, attributes can't be minimised, so checked becomes checked equals checked, and a single error stops the page, because it's parsed as X M L. H T M L is forgiving. Meta tags in the head describe the page: charset, viewport, description, author, and refresh, which reloads or redirects a page.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 594,
+       "cw": [
+        330,
+        580,
+        630
+       ],
+       "rh": 48,
+       "rows": [
+        [
+         "",
+         "HTML",
+         "XHTML"
+        ],
+        [
+         "Tag case",
+         "any case",
+         "lowercase only"
+        ],
+        [
+         "Closing tags",
+         "some optional; <br>",
+         "all closed; <br />"
+        ],
+        [
+         "Attributes",
+         "quotes optional; checked",
+         "quotes needed; checked=\"checked\""
+        ],
+        [
+         "Errors",
+         "forgiving",
+         "one error stops the page (XML parser)"
+        ]
+       ],
+       "color": "black",
+       "size": 26,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 920,
+       "s": "<meta charset=\"UTF-8\">  <meta name=\"author\" content=\"Riya\">  <meta http-equiv=\"refresh\" content=\"5\">",
+       "size": 22,
+       "font": "mono",
+       "color": "blue"
+      },
+      {
+       "t": "stamp",
+       "x": 1480,
+       "y": 110,
+       "text": "MOST ASKED",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "Lists, Links, Images & Tables",
+   "ch": 8,
+   "beats": [
+    {
+     "say": "Chapter eight. Lists, links, images and tables.",
+     "els": []
+    }
+   ],
+   "num": 8,
+   "subs": [
+    "Lists and links",
+    "Images and image maps",
+    "Tables: rowspan and colspan"
+   ],
+   "stars": 4
+  },
+  {
+   "kind": "page",
+   "title": "Lists: Ordered, Unordered & Description",
+   "ch": 8,
+   "beats": [
+    {
+     "say": "H T M L has three kinds of lists. An ordered list, o l, numbers its items: use it when order matters, like steps. An unordered list, u l, uses bullets. Each item is an l i, list item. Lists can be nested: here, a u l inside the third item. The third kind is the description list, d l, with terms, d t, and descriptions, d d: perfect for a glossary. On the right is this exact page in Chrome.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "lists_links.html (lines 16-31)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 900,
+       "h": 554,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 247,
+       "s": "      <h3>Ordered list: steps</h3>",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 280,
+       "s": "      <ol>",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 313,
+       "s": "        <li>Learn HTML</li>",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 346,
+       "s": "        <li>Learn CSS</li>",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 379,
+       "s": "        <li>Learn JavaScript",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 412,
+       "s": "          <ul>",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 445,
+       "s": "            <li>DOM</li>",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 478,
+       "s": "            <li>Events</li>",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 511,
+       "s": "          </ul>",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 544,
+       "s": "        </li>",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 577,
+       "s": "      </ol>",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 610,
+       "s": "      <h3>Description list</h3>",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 643,
+       "s": "      <dl>",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 676,
+       "s": "        <dt>HTML</dt><dd>structure of a page</dd>",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 709,
+       "s": "        <dt>CSS</dt><dd>style of a page</dd>",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 742,
+       "s": "      </dl>",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "img",
+       "x": 1160,
+       "y": 250,
+       "w": 560,
+       "h": 525,
+       "src": "shots/lists_links.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "Ordered lists have useful attributes. Type changes the numbering: one, capital A, small a, capital I, or small i for Roman numerals. Start begins at another number, and reversed counts down. For bullets, use C S S, list-style-type: disc, circle or square.",
+     "els": [
+      {
+       "t": "text",
+       "x": 1160,
+       "y": 864,
+       "s": "<ol type=\"A\">  A, B, C",
+       "size": 26,
+       "font": "mono",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1160,
+       "y": 904,
+       "s": "<ol type=\"i\">  i, ii, iii",
+       "size": 26,
+       "font": "mono",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1160,
+       "y": 944,
+       "s": "<ol start=\"5\" reversed>",
+       "size": 26,
+       "font": "mono",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1160,
+       "y": 984,
+       "s": "bullets: CSS list-style-type",
+       "size": 26,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Links & Images",
+   "ch": 8,
+   "beats": [
+    {
+     "say": "Links use the anchor tag, a, with href. A relative link points to a file on the same site, like table dot h t m l. An absolute link has the full U R L. Target equals underscore blank opens a new tab, and add rel equals noopener for security, so the new page can't control yours. Mailto opens the email app, and a hash with an i d jumps to that element on the same page.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "lists_links.html (lines 34-45)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1190,
+       "h": 422,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 247,
+       "s": "      <h3>Links</h3>",
+       "size": 23,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 280,
+       "s": "      <p><a href=\"table.html\">Relative link: timetable</a></p>",
+       "size": 23,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 313,
+       "s": "      <p><a href=\"https://developer.mozilla.org/\"",
+       "size": 23,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 346,
+       "s": "            target=\"_blank\" rel=\"noopener\">Absolute link: MDN</a></p>",
+       "size": 23,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 379,
+       "s": "      <p><a href=\"mailto:webclub@example.com\">Email link</a>",
+       "size": 23,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 412,
+       "s": "         · <a href=\"#join\">Jump to #join</a></p>",
+       "size": 23,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 445,
+       "s": "      <h3>Image with alt text</h3>",
+       "size": 23,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 478,
+       "s": "      <figure>",
+       "size": 23,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 511,
+       "s": "        <img src=\"logo.svg\" alt=\"Web Club logo\"",
+       "size": 23,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 544,
+       "s": "             width=\"100\" height=\"100\">",
+       "size": 23,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 577,
+       "s": "        <figcaption>Our logo</figcaption>",
+       "size": 23,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 610,
+       "s": "      </figure>",
+       "size": 23,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "table",
+       "x": 180,
+       "y": 662,
+       "cw": [
+        420,
+        560
+       ],
+       "rh": 46,
+       "rows": [
+        [
+         "Link",
+         "Example"
+        ],
+        [
+         "relative",
+         "href=\"table.html\""
+        ],
+        [
+         "absolute",
+         "href=\"https://...\""
+        ],
+        [
+         "new tab (safe)",
+         "target=\"_blank\" rel=\"noopener\""
+        ],
+        [
+         "email / phone",
+         "href=\"mailto:...\"  \"tel:...\""
+        ],
+        [
+         "same page",
+         "href=\"#join\" -> id=\"join\""
+        ]
+       ],
+       "color": "blue",
+       "size": 25,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      }
+     ]
+    },
+    {
+     "say": "Images use the void tag img. Src is the file, and alt is the text alternative: screen readers read it, and it shows if the image fails, so it's required for accessibility. Width and height reserve space, so the page doesn't jump while loading. Figure and figcaption add a caption. Formats: J P E G for photos, P N G for sharp graphics and transparency, G I F for simple animation, S V G for logos and icons that scale perfectly, and WebP and AVIF, modern formats with smaller files.",
+     "els": [
+      {
+       "t": "table",
+       "x": 1230,
+       "y": 662,
+       "cw": [
+        180,
+        310
+       ],
+       "rh": 46,
+       "rows": [
+        [
+         "Format",
+         "Best for"
+        ],
+        [
+         "JPEG",
+         "photos"
+        ],
+        [
+         "PNG",
+         "sharp, transparent"
+        ],
+        [
+         "GIF",
+         "simple animation"
+        ],
+        [
+         "SVG",
+         "logos, icons (vector)"
+        ],
+        [
+         "WebP, AVIF",
+         "smaller modern files"
+        ]
+       ],
+       "color": "black",
+       "size": 25,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 974,
+       "s": "[h:alt] is required: screen readers + broken images",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 110,
+       "text": "ACCESSIBILITY",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Tables: rowspan & colspan Numerical",
+   "ch": 8,
+   "beats": [
+    {
+     "say": "Tables show data in rows and columns. Table holds everything; caption gives it a title; t r is a table row; t h is a header cell, bold and centred; and t d is a data cell. For big tables, group rows with thead, tbody and tfoot. Two important attributes: colspan makes a cell stretch across several columns, and rowspan makes it stretch down several rows. Here's a real timetable.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "table.html (lines 14-20)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1540,
+       "h": 278,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 250,
+       "s": "  <table>",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 286,
+       "s": "    <caption>CSE Timetable</caption>",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 322,
+       "s": "    <tr><th>Day</th><th>9-10</th><th>10-11</th><th>11-12</th></tr>",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 358,
+       "s": "    <tr><td rowspan=\"2\">Mon</td><td>WT</td><td colspan=\"2\">WT Lab</td></tr>",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 394,
+       "s": "    <tr><td>DBMS</td><td>CN</td><td>OS</td></tr>",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 430,
+       "s": "    <tr><td>Tue</td><td colspan=\"3\">Seminar</td></tr>",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 466,
+       "s": "  </table>",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "[h:<tr>] row · [h:<th>] header cell · [h:<td>] data cell · [h:<caption>] title · [h:<thead> <tbody> <tfoot>] groups",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "Now the numerical: how many cells do you write? The grid is four rows by four columns: sixteen slots. Row one: four header cells. Row two: Mon with rowspan two, W T, and W T Lab with colspan two: three cells fill four slots. Row three: Mon from above already takes the first slot, so only three cells: D B M S, C N and O S. Row four: Tue and Seminar with colspan three: two cells. Total: four plus three plus three plus two, twelve cells for sixteen slots. The rule: in every row, the cells' colspans plus the slots taken by rowspans from above must equal the number of columns.",
+     "els": [
+      {
+       "t": "img",
+       "x": 180,
+       "y": 610,
+       "w": 540,
+       "h": 270,
+       "src": "shots/table.png",
+       "frame": "card"
+      },
+      {
+       "t": "table",
+       "x": 800,
+       "y": 594,
+       "cw": [
+        110,
+        130,
+        150,
+        150,
+        150,
+        200
+       ],
+       "rh": 48,
+       "rows": [
+        [
+         "",
+         "col 1",
+         "col 2",
+         "col 3",
+         "col 4",
+         "cells written"
+        ],
+        [
+         "row 1",
+         "Day",
+         "9-10",
+         "10-11",
+         "11-12",
+         "4"
+        ],
+        [
+         "row 2",
+         "Mon ↓",
+         "WT",
+         "WT Lab ->",
+         "->",
+         "3"
+        ],
+        [
+         "row 3",
+         "(Mon)",
+         "DBMS",
+         "CN",
+         "OS",
+         "3"
+        ],
+        [
+         "row 4",
+         "Tue",
+         "Seminar ->",
+         "->",
+         "->",
+         "2"
+        ]
+       ],
+       "color": "blue",
+       "size": 25,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {
+        "2,1": "yellow",
+        "3,1": "yellow",
+        "2,3": "green",
+        "2,4": "green",
+        "4,2": "green",
+        "4,3": "green",
+        "4,4": "green"
+       }
+      },
+      {
+       "t": "text",
+       "x": 800,
+       "y": 924,
+       "s": "4 + 3 + 3 + 2 = [h:12 cells] for 4 × 4 = 16 slots",
+       "size": 30,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 800,
+       "y": 978,
+       "s": "rule: colspans + rowspan slots from above = columns",
+       "size": 27,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1600,
+       "y": 212,
+       "text": "NUMERICAL",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Frames & iframes",
+   "ch": 8,
+   "beats": [
+    {
+     "say": "Frames are in many syllabi, so let's be clear. In H T M L 4, a frameset split the browser window into separate frames, each loading a different page: for example, a menu on the left and content on the right. Frameset, frame and noframes were removed in H T M L 5, because they broke bookmarks and the back button, confused search engines and screen readers, and were hard to print. Today we use C S S layouts instead.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 210,
+       "s": "old: frameset (removed)",
+       "size": 26,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 222,
+       "w": 1000,
+       "h": 254,
+       "label": null,
+       "color": "red",
+       "size": 32,
+       "fill": "pink",
+       "lc": "red"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 256,
+       "s": "<!-- HTML 4.01 only: obsolete in HTML5 -->",
+       "size": 25,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 294,
+       "s": "<frameset cols=\"25%, 75%\">",
+       "size": 25,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 332,
+       "s": "  <frame src=\"menu.html\" name=\"menu\">",
+       "size": 25,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 370,
+       "s": "  <frame src=\"home.html\" name=\"content\">",
+       "size": 25,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 408,
+       "s": "  <noframes>Your browser does not support frames.</noframes>",
+       "size": 25,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 446,
+       "s": "</frameset>",
+       "size": 25,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "rect",
+       "x": 1290,
+       "y": 222,
+       "w": 140,
+       "h": 250,
+       "label": "menu",
+       "color": "blue",
+       "size": 28,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 1430,
+       "y": 222,
+       "w": 290,
+       "h": 250,
+       "label": "content",
+       "color": "green",
+       "size": 28,
+       "fill": "green",
+       "lc": "green"
+      },
+      {
+       "t": "text",
+       "x": 1400,
+       "y": 508,
+       "s": "cols=\"25%, 75%\"",
+       "size": 26,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "Removed because: bookmarks + back button broke · bad for SEO + screen readers · printing problems",
+       "size": 27,
+       "font": "body",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "What's still used is the inline frame, iframe: one page embedded inside another, like a YouTube video or a Google map. Use the sandbox attribute to restrict what the embedded page can do. And on your own site, protect against clickjacking, where an attacker hides your page in an invisible frame, by sending the header Content-Security-Policy frame-ancestors, or the older X-Frame-Options.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 642,
+       "s": "today: iframe (still used)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 654,
+       "w": 1540,
+       "h": 106,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 690,
+       "s": "<iframe src=\"https://www.youtube.com/embed/VIDEO_ID\" width=\"560\" height=\"315\"",
+       "size": 25,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 730,
+       "s": "        title=\"Intro video\" sandbox=\"allow-scripts allow-same-origin\"></iframe>",
+       "size": 25,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 816,
+       "s": "Uses: YouTube videos, maps, payment widgets · [h:sandbox] restricts the embedded page",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 870,
+       "s": "Stop [r:clickjacking]: send  Content-Security-Policy: frame-ancestors 'self'  (or X-Frame-Options)",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "HTML Forms",
+   "ch": 9,
+   "beats": [
+    {
+     "say": "Chapter nine. H T M L forms.",
+     "els": []
+    }
+   ],
+   "num": 9,
+   "subs": [
+    "Form controls",
+    "HTML5 validation",
+    "GET vs POST, URL-encoding numerical"
+   ],
+   "stars": 5
+  },
+  {
+   "kind": "page",
+   "title": "The Form Element: GET vs POST",
+   "ch": 9,
+   "beats": [
+    {
+     "say": "Forms collect user input and send it to the server. The form element has two key attributes. Action is the U R L that receives the data. Method is G E T or post. Every input needs a name: the browser sends name equals value pairs. And enctype says how the data is encoded: the default, U R L-encoded; multipart form-data, which you must use for file uploads; or plain text, rarely used.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 210,
+       "s": "form element",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 222,
+       "w": 1540,
+       "h": 216,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 256,
+       "s": "<form action=\"/register\" method=\"post\" enctype=\"multipart/form-data\">",
+       "size": 25,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 294,
+       "s": "  <input name=\"email\" type=\"email\">     <!-- sent as email=... -->",
+       "size": 25,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 332,
+       "s": "  <input name=\"photo\" type=\"file\">      <!-- needs multipart -->",
+       "size": 25,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 370,
+       "s": "  <button type=\"submit\">Register</button>",
+       "size": 25,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 408,
+       "s": "</form>",
+       "size": 25,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "enctype: [h:application/x-www-form-urlencoded] (default) · [h:multipart/form-data] (files) · text/plain",
+       "size": 27,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "And the most asked question in this chapter: G E T versus post. G E T puts the data in the U R L, after the question mark, so it's visible, bookmarkable, cached, and saved in history, and the length is limited. Use it for searches and filters. post puts the data in the request body: not in the U R L, no practical size limit, and it can carry files. Use it for logins, registrations and payments. But remember: post is not encryption. Only H T T P S keeps the data secret.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 590,
+       "cw": [
+        330,
+        600,
+        610
+       ],
+       "rh": 48,
+       "rows": [
+        [
+         "",
+         "GET",
+         "POST"
+        ],
+        [
+         "Data goes in",
+         "the URL: ?q=html&page=2",
+         "the request body"
+        ],
+        [
+         "Visible / bookmark",
+         "yes / yes",
+         "no / no"
+        ],
+        [
+         "Size limit",
+         "yes (URL length)",
+         "no practical limit; files OK"
+        ],
+        [
+         "Cached, in history",
+         "yes",
+         "no"
+        ],
+        [
+         "Use for",
+         "search, filters (reading)",
+         "login, register, payment (changing)"
+        ]
+       ],
+       "color": "blue",
+       "size": 26,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 978,
+       "s": "[r:POST is not encryption]: only HTTPS keeps form data secret",
+       "size": 29,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "stamp",
+       "x": 1550,
+       "y": 934,
+       "text": "MOST ASKED",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Form Controls: A Real Registration Form",
+   "ch": 9,
+   "beats": [
+    {
+     "say": "Here's a real student registration form from our code folder. A fieldset groups the controls, with a legend as its title. Each label is connected to its input with for and i d: click the label, and the input gets focus, and screen readers announce it. Then inputs for name, email and mobile, a date picker, and a select drop-down with options.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "form.html (lines 17-35)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1010,
+       "h": 596,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 244,
+       "s": "    <fieldset>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 274,
+       "s": "      <legend>Student Registration</legend>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 304,
+       "s": "      <label for=\"name\">Name</label>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 334,
+       "s": "      <input id=\"name\" name=\"name\" type=\"text\" required minlength=\"3\">",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 364,
+       "s": "",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 394,
+       "s": "      <label for=\"email\">Email</label>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 424,
+       "s": "      <input id=\"email\" name=\"email\" type=\"email\" required>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 454,
+       "s": "",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 484,
+       "s": "      <label for=\"mobile\">Mobile (10 digits)</label>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 514,
+       "s": "      <input id=\"mobile\" name=\"mobile\" type=\"tel\"",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 544,
+       "s": "             pattern=\"[6-9][0-9]{9}\" required>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 574,
+       "s": "",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 604,
+       "s": "      <label for=\"dob\">Date of birth</label>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 634,
+       "s": "      <input id=\"dob\" name=\"dob\" type=\"date\">",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 664,
+       "s": "",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 694,
+       "s": "      <label for=\"branch\">Branch</label>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 724,
+       "s": "      <select id=\"branch\" name=\"branch\">",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 754,
+       "s": "        <option>CSE</option><option>IT</option><option>ECE</option>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 784,
+       "s": "      </select>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "img",
+       "x": 1250,
+       "y": 250,
+       "w": 470,
+       "h": 588,
+       "src": "shots/form_invalid.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "Notice the validation on the right. These are built into H T M L 5, with no JavaScript. Required means it can't be empty. Minlength three. Type email checks for an at sign and a domain. And pattern takes a regular expression: here, a ten-digit Indian mobile number starting with six to nine. I typed bad values and pressed register: the browser blocked the form and showed red borders, from the C S S invalid selector, and a message.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 890,
+       "s": "[h:required] · [h:minlength]=\"3\" · type=\"[h:email]\" · [h:pattern]=\"[6-9][0-9]{9}\"",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 944,
+       "s": "browser blocks the submit + CSS [h:input:invalid] shows red borders",
+       "size": 28,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1480,
+       "y": 110,
+       "text": "TESTED",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "HTML5 Input Types & Validation Attributes",
+   "ch": 9,
+   "beats": [
+    {
+     "say": "The rest of the form: radio buttons, where inputs with the same name form a group, so only one can be chosen; a number input with min, max and step; and a checkbox that's required. The submit button sends the form; type reset would clear it. H T M L 5 added many input types, and on phones each one opens the right keyboard: email shows the at key, tel shows a number pad.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "form.html (lines 37-45)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1540,
+       "h": 332,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 248,
+       "s": "      <label>Gender</label>",
+       "size": 23,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 282,
+       "s": "      <input type=\"radio\" name=\"gender\" value=\"F\" id=\"f\"> Female",
+       "size": 23,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 316,
+       "s": "      <input type=\"radio\" name=\"gender\" value=\"M\" id=\"m\"> Male",
+       "size": 23,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 350,
+       "s": "",
+       "size": 23,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 384,
+       "s": "      <label for=\"cgpa\">CGPA</label>",
+       "size": 23,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 418,
+       "s": "      <input id=\"cgpa\" name=\"cgpa\" type=\"number\" min=\"0\" max=\"10\" step=\"0.01\">",
+       "size": 23,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 452,
+       "s": "",
+       "size": 23,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 486,
+       "s": "      <label><input type=\"checkbox\" name=\"agree\" required> I agree to the rules</label>",
+       "size": 23,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 520,
+       "s": "      <button type=\"submit\">Register</button>",
+       "size": 23,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "table",
+       "x": 180,
+       "y": 580,
+       "cw": [
+        385,
+        385,
+        385,
+        385
+       ],
+       "rh": 46,
+       "rows": [
+        [
+         "text, password",
+         "email, url, tel",
+         "number, range",
+         "date, time, datetime-local"
+        ],
+        [
+         "month, week",
+         "color, file",
+         "search, hidden",
+         "checkbox, radio, submit, reset"
+        ]
+       ],
+       "color": "blue",
+       "size": 25,
+       "hdr": false,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      }
+     ]
+    },
+    {
+     "say": "And the validation attributes to remember: required; min and max for numbers and dates; minlength and maxlength for text; step; pattern, with a regular expression; plus placeholder for a hint, autofocus, readonly, which can't be edited but is still sent, and disabled, which can't be edited and is not sent. But always validate again on the server, because anyone can switch off browser checks or send a request directly.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "[h:required] · [h:min] [h:max] [h:step] · [h:minlength] [h:maxlength] · [h:pattern] · placeholder · autofocus",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 816,
+       "s": "[h:readonly]: can't edit, still sent  ·  [h:disabled]: can't edit, [r:not sent]",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 924,
+       "s": "[r:Always validate again on the server]: browser checks can be switched off",
+       "size": 30,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "stamp",
+       "x": 1550,
+       "y": 870,
+       "text": "EXAM TIP",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "URL Encoding: Numerical",
+   "ch": 9,
+   "beats": [
+    {
+     "say": "How does form data travel? With the default enctype, the browser U R L-encodes it. Let's do it by hand for two fields: name equals Riya Sharma, and message equals: Hi, exclamation mark, fifty percent off, ampersand, more. The rules: pairs are joined with ampersands. Letters, digits and a few symbols stay as they are. A space becomes a plus. Every other character becomes a percent sign and its two-digit hexadecimal code.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 236,
+       "cw": [
+        360,
+        360
+       ],
+       "rh": 50,
+       "rows": [
+        [
+         "name",
+         "value"
+        ],
+        [
+         "name",
+         "Riya Sharma"
+        ],
+        [
+         "msg",
+         "Hi! 50% off & more"
+        ]
+       ],
+       "color": "blue",
+       "size": 27,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      },
+      {
+       "t": "table",
+       "x": 1000,
+       "y": 236,
+       "cw": [
+        220,
+        250,
+        250
+       ],
+       "rh": 50,
+       "rows": [
+        [
+         "Char",
+         "ASCII (hex)",
+         "Encoded"
+        ],
+        [
+         "space",
+         "20",
+         "+"
+        ],
+        [
+         "!",
+         "21",
+         "%21"
+        ],
+        [
+         "%",
+         "25",
+         "%25"
+        ],
+        [
+         "&",
+         "26",
+         "%26"
+        ]
+       ],
+       "color": "black",
+       "size": 27,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "Rules: pairs joined by [h:&] · letters, digits, - _ . ~ stay · space -> [h:+] · others -> [h:%XX] (hex code)",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "So name equals Riya plus Sharma. And the message: Hi, percent two one, plus, fifty, percent two five, plus, off, plus, percent two six, plus, more. Why encode the ampersand? Because a raw ampersand would start a new pair and break the data. And the percent sign itself must be encoded, because percent starts a code. I checked this exact string with Python's urlencode, which uses the same rules. With G E T, this goes after the question mark in the U R L; with post, in the body.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "name=Riya+Sharma&msg=Hi%21+50%25+off+%26+more",
+       "size": 36,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "hl",
+       "x": 677,
+       "y": 620,
+       "w": 65,
+       "h": 44,
+       "color": "yellow"
+      },
+      {
+       "t": "hl",
+       "x": 806,
+       "y": 620,
+       "w": 65,
+       "h": 44,
+       "color": "yellow"
+      },
+      {
+       "t": "hl",
+       "x": 979,
+       "y": 620,
+       "w": 65,
+       "h": 44,
+       "color": "yellow"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "Why encode [h:&]? A raw & would start a new pair. Why encode [h:%]? % starts a code.",
+       "size": 29,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 816,
+       "s": "Checked with Python urllib.parse.urlencode: same string",
+       "size": 28,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 870,
+       "s": "GET:  /register?name=Riya+Sharma&msg=H…     POST: same string in the body",
+       "size": 27,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "stamp",
+       "x": 1600,
+       "y": 212,
+       "text": "NUMERICAL",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "HTML5: Semantics, Media & APIs",
+   "ch": 10,
+   "beats": [
+    {
+     "say": "Chapter ten. H T M L 5: semantics, media and A P Is.",
+     "els": []
+    }
+   ],
+   "num": 10,
+   "subs": [
+    "Semantic tags",
+    "Frames, iframes, audio, video",
+    "Canvas, SVG, storage, drag and drop"
+   ],
+   "stars": 4
+  },
+  {
+   "kind": "page",
+   "title": "Semantic HTML5 Layout",
+   "ch": 10,
+   "beats": [
+    {
+     "say": "Before H T M L 5, every page was built from divs, with names like div class header. H T M L 5 added semantic elements, whose names describe their meaning. Header for the top of a page or section. Nav for the main navigation links. Main for the main content, once per page. Section for a themed group of content, usually with a heading. Article for a self-contained piece that makes sense on its own, like a blog post or a product card. Aside for side content, and footer for the bottom.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 250,
+       "w": 880,
+       "h": 80,
+       "label": "<header>",
+       "color": "blue",
+       "size": 30,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 345,
+       "w": 880,
+       "h": 60,
+       "label": "<nav>",
+       "color": "blue",
+       "size": 28,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 420,
+       "w": 620,
+       "h": 330,
+       "label": null,
+       "color": "green",
+       "size": 32,
+       "fill": "green",
+       "lc": "green"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 455,
+       "s": "<main>",
+       "size": 28,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 210,
+       "y": 475,
+       "w": 560,
+       "h": 120,
+       "label": "<section>",
+       "color": "black",
+       "size": 26,
+       "fill": "yellow",
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 210,
+       "y": 610,
+       "w": 270,
+       "h": 120,
+       "label": "<article>",
+       "color": "black",
+       "size": 26,
+       "fill": "yellow",
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 500,
+       "y": 610,
+       "w": 270,
+       "h": 120,
+       "label": "<article>",
+       "color": "black",
+       "size": 26,
+       "fill": "yellow",
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 820,
+       "y": 420,
+       "w": 240,
+       "h": 330,
+       "label": "<aside>",
+       "color": "red",
+       "size": 28,
+       "fill": "pink",
+       "lc": "red"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 765,
+       "w": 880,
+       "h": 70,
+       "label": "<footer>",
+       "color": "blue",
+       "size": 28,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "table",
+       "x": 1110,
+       "y": 250,
+       "cw": [
+        230,
+        380
+       ],
+       "rh": 46,
+       "rows": [
+        [
+         "Tag",
+         "Meaning"
+        ],
+        [
+         "<header>",
+         "top of page/section"
+        ],
+        [
+         "<nav>",
+         "main navigation links"
+        ],
+        [
+         "<main>",
+         "main content (once)"
+        ],
+        [
+         "<section>",
+         "themed group + heading"
+        ],
+        [
+         "<article>",
+         "self-contained item"
+        ],
+        [
+         "<aside>",
+         "side content"
+        ],
+        [
+         "<footer>",
+         "bottom: copyright, links"
+        ],
+        [
+         "<figure>",
+         "image + <figcaption>"
+        ],
+        [
+         "<time>",
+         "machine-readable date"
+        ]
+       ],
+       "color": "blue",
+       "size": 24,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      }
+     ]
+    },
+    {
+     "say": "Why bother? Three reasons. Accessibility: screen readers let users jump straight to the nav or the main content. S E O: search engines understand your page better. And clean, readable code. Our portfolio project uses exactly this structure. A div still exists, for grouping with no meaning, just for styling.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 924,
+       "s": "Why? [h:accessibility] (jump to nav/main) · [h:SEO] · readable code.  <div> = grouping with no meaning",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "stamp",
+       "x": 1550,
+       "y": 958,
+       "text": "MOST ASKED",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "HTML5 Audio, Video & Captions",
+   "ch": 10,
+   "beats": [
+    {
+     "say": "Before H T M L 5, video needed plug-ins like Flash. Now the video tag plays it directly. Controls shows play, pause and volume. You can list several source elements in different formats; the browser plays the first one it supports. Here, Chrome chose the WebM file. The track element adds captions from a web V T T file: important for deaf viewers, and for watching on mute. The text inside video shows only in very old browsers.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "media.html (lines 9-19)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1040,
+       "h": 389,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 247,
+       "s": "  <h3>Video with captions</h3>",
+       "size": 23,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 280,
+       "s": "  <video id=\"v\" width=\"480\" height=\"270\" controls muted>",
+       "size": 23,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 313,
+       "s": "    <source src=\"intro.webm\" type=\"video/webm\">",
+       "size": 23,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 346,
+       "s": "    <source src=\"intro.mp4\" type=\"video/mp4\">",
+       "size": 23,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 379,
+       "s": "    <track src=\"intro.vtt\" kind=\"captions\" srclang=\"en\"",
+       "size": 23,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 412,
+       "s": "           label=\"English\" default>",
+       "size": 23,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 445,
+       "s": "    Your browser does not support the video tag.",
+       "size": 23,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 478,
+       "s": "  </video>",
+       "size": 23,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 511,
+       "s": "  <h3>Audio</h3>",
+       "size": 23,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 544,
+       "s": "  <audio controls src=\"intro.webm\"></audio>",
+       "size": 23,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 577,
+       "s": "</body>",
+       "size": 23,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "img",
+       "x": 1290,
+       "y": 250,
+       "w": 430,
+       "h": 361,
+       "src": "shots/media.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 648,
+       "s": "captions file intro.vtt:",
+       "size": 27,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 698,
+       "s": "WEBVTT   00:00:00.000 --> 00:00:02.000   Welcome to the Web Club!",
+       "size": 24,
+       "font": "mono",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Useful attributes: controls, autoplay, loop, muted, and poster, an image shown before the video starts. Note that browsers block autoplay with sound, so autoplay usually needs muted. Formats: MP4 with H 264 plays everywhere; WebM and Ogg are open formats. For audio, MP3, Ogg and WAV. This demo page was tested in Chrome: the video loaded and both captions were read from the file.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 752,
+       "cw": [
+        300,
+        1240
+       ],
+       "rh": 48,
+       "rows": [
+        [
+         "Attribute",
+         "Effect"
+        ],
+        [
+         "controls",
+         "play/pause/volume bar"
+        ],
+        [
+         "autoplay + muted",
+         "browsers block autoplay with sound"
+        ],
+        [
+         "loop · poster",
+         "repeat · image before playing"
+        ],
+        [
+         "formats",
+         "video: MP4 (H.264), WebM, Ogg · audio: MP3, Ogg, WAV"
+        ]
+       ],
+       "color": "black",
+       "size": 25,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Canvas vs SVG",
+   "ch": 10,
+   "beats": [
+    {
+     "say": "H T M L 5 gives two ways to draw. Canvas is a rectangle of pixels that you draw on with JavaScript: get its 2 D context, set fillStyle, draw an arc for a circle, fillRect for a square. S V G, scalable vector graphics, describes shapes in markup: a circle element, a rect element. Both pictures look the same here, but they work very differently.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "canvas_svg.html (lines 11-25)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1540,
+       "h": 476,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 244,
+       "s": "    <canvas id=\"c\" width=\"260\" height=\"160\" style=\"border:1px solid #999\"></canvas>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 274,
+       "s": "  </div>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 304,
+       "s": "  <div>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 334,
+       "s": "    <h3>SVG (shapes, part of the DOM)</h3>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 364,
+       "s": "    <svg width=\"260\" height=\"160\" style=\"border:1px solid #999\">",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 394,
+       "s": "      <circle cx=\"80\" cy=\"80\" r=\"50\" fill=\"#f59e0b\" />",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 424,
+       "s": "      <rect x=\"150\" y=\"40\" width=\"80\" height=\"80\" fill=\"#0f766e\" />",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 454,
+       "s": "    </svg>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 484,
+       "s": "  </div>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 514,
+       "s": "  <script>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 544,
+       "s": "    const ctx = document.getElementById(\"c\").getContext(\"2d\");",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 574,
+       "s": "    ctx.fillStyle = \"#f59e0b\";",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 604,
+       "s": "    ctx.beginPath(); ctx.arc(80, 80, 50, 0, 2 * Math.PI); ctx.fill();",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 634,
+       "s": "    ctx.fillStyle = \"#0f766e\";",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 664,
+       "s": "    ctx.fillRect(150, 40, 80, 80);",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "img",
+       "x": 180,
+       "y": 750,
+       "w": 620,
+       "h": 224,
+       "src": "shots/canvas_svg.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "Canvas is raster: it's just pixels, so zooming makes it blurry, and once drawn, the shapes are gone: there are no objects to click. It's fast for thousands of moving things: games, charts with lots of data, photo editing. S V G is vector: sharp at any size, each shape is part of the dom, so you can style it with C S S and attach click events. It's great for logos, icons, maps and diagrams, but slows down with very many shapes.",
+     "els": [
+      {
+       "t": "table",
+       "x": 1000,
+       "y": 714,
+       "cw": [
+        180,
+        260,
+        260
+       ],
+       "rh": 44,
+       "rows": [
+        [
+         "",
+         "Canvas",
+         "SVG"
+        ],
+        [
+         "Type",
+         "raster (pixels)",
+         "vector (shapes)"
+        ],
+        [
+         "Zoom",
+         "blurry",
+         "always sharp"
+        ],
+        [
+         "In DOM?",
+         "no",
+         "yes: CSS, events"
+        ],
+        [
+         "Speed",
+         "many objects",
+         "few objects"
+        ],
+        [
+         "Use",
+         "games, big charts",
+         "logos, icons, maps"
+        ]
+       ],
+       "color": "blue",
+       "size": 24,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      },
+      {
+       "t": "stamp",
+       "x": 1480,
+       "y": 110,
+       "text": "COMPARE",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "HTML5 APIs & Accessibility",
+   "ch": 10,
+   "beats": [
+    {
+     "say": "H T M L 5 also brought JavaScript A P Is that turned web pages into apps. Web storage: localStorage keeps data even after closing the browser, and sessionStorage until the tab closes: our to-do project uses localStorage. Geolocation gets the user's location, with permission. Drag and drop. Web workers run heavy JavaScript in the background. web sockets give a two-way live connection for chat and games. The History A P I changes the U R L without reloading. And service workers make apps work offline.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 236,
+       "cw": [
+        330,
+        1210
+       ],
+       "rh": 48,
+       "rows": [
+        [
+         "API",
+         "What it does"
+        ],
+        [
+         "localStorage / sessionStorage",
+         "save data in the browser: forever / until the tab closes  (Project 2)"
+        ],
+        [
+         "Geolocation",
+         "user's location, only with permission"
+        ],
+        [
+         "Drag and Drop",
+         "draggable=\"true\" + drag events"
+        ],
+        [
+         "Web Workers",
+         "run heavy JS in a background thread"
+        ],
+        [
+         "WebSockets",
+         "two-way live connection: chat, games, live scores"
+        ],
+        [
+         "History API",
+         "change the URL without reloading (single-page apps)"
+        ],
+        [
+         "Service Workers",
+         "offline apps, caching, push notifications (PWA)"
+        ]
+       ],
+       "color": "blue",
+       "size": 25,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      }
+     ]
+    },
+    {
+     "say": "Last, accessibility: making pages usable by everyone, including blind users with screen readers and people who can't use a mouse. The basics: alt text on images; labels for every input; semantic tags and headings in order; the lang attribute; enough colour contrast; and everything usable by keyboard. A R I A attributes fill gaps, like aria-label on an icon button. The standard to follow is W C A G, the Web Content Accessibility Guidelines; the current version is 2.2.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "[h:Accessibility] (a11y): alt text · <label> for inputs · semantic tags · headings in order · lang",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 816,
+       "s": "colour contrast · works with keyboard only · [h:ARIA]: aria-label=\"Close\" on an icon button",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 870,
+       "s": "Standard: [h:WCAG 2.2] (Web Content Accessibility Guidelines, W3C)",
+       "size": 29,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1550,
+       "y": 934,
+       "text": "MODERN",
+       "color": "red",
+       "rot": -6,
+       "size": 34
       }
      ]
     }

@@ -1,0 +1,9 @@
+count: 4
+QUERY cgpa > 8.5: [{"name":"Riya","cgpa":9.1},{"name":"Meera","cgpa":9.6}]
+SORT top 3: Meera, Riya, Arjun
+UPDATE: Arjun -> 8.7 | Riya -> 9.2
+DELETE: count now 3
+JOIN ($lookup):
+   {"name":"Arjun","course":"Database Systems","credits":4}
+   {"name":"Meera","course":"Web Technology","credits":4}
+   {"name":"Riya","course":"Web Technology","credits":4}

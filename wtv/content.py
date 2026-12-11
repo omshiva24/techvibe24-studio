@@ -122,6 +122,15 @@ def Out(top, lines, label='output', size=24, gap=36, **kw):
     return Card(top, lines, label, size=size, gap=gap, lab_color='blue', **kw)
 def H(s, n=8): return s[:n] + '…'
 def Img(x, y, w, h, src, frame='card'): return dict(t='img', x=round(x), y=round(y), w=round(w), h=round(h), src='shots/' + src, frame=frame)
+def ImgW(x, y, w, src, frame='card'):
+    '''screenshot at width w, height from its own aspect ratio'''
+    from PIL import Image as _I
+    W, Hh = _I.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'shots', src)).size
+    return Img(x, y, w, w * Hh / W, src, frame)
+def ImgH(x, y, h, src, frame='card'):
+    from PIL import Image as _I
+    W, Hh = _I.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'shots', src)).size
+    return Img(x, y, h * W / Hh, h, src, frame)
 def HLc(top, gap, i0, n, w=1400, color='yellow'): return HL(180, top + gap * i0 + 6, w, gap * n, color)   # highlight code lines i0..i0+n-1 of a Card
 CHAPTERS = [
  (1, 'How the Web Works', ['What happens when you open a website', 'The syllabus map', 'Front end, back end, full stack'], 3),

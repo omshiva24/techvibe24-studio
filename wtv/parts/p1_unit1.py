@@ -21,7 +21,7 @@ beat(p, '''Web development has two sides. The front end, or client side, is ever
      *[T(0, s, x=1070, y=370 + 52 * i, size=30, color='black') for i, s in enumerate(['PHP, Java (Servlets, JSP), Node.js', 'business logic, logins, payments', 'databases: MySQL, MongoDB', 'runs on the server', 'sends HTML or JSON to the client'])],
      Arr(884, 420, 1016, 420, 'black', 'HTTP', both=True))
 beat(p, '''A full-stack developer works on both. Popular stacks have short names. LAMP: Linux, Apache, MySQL, P H P. MERN: MongoDB, Express, React, Node. MEAN is the same with Angular. And the Java stack uses Tomcat with servlets, J S P and J D B C. In this video, you'll build with three of these stacks.''',
-     Tab(180, L(8) + 10, [300, 1240], 52, [['Stack', 'Parts'], ['LAMP', 'Linux · Apache · MySQL · PHP   (units 6, chapter 40)'], ['MERN / MEAN', 'MongoDB · Express · React / Angular · Node.js   (unit 8, chapter 41)'],
+     Tab(180, L(8) + 10, [300, 1240], 52, [['Stack', 'Parts'], ['LAMP', 'Linux · Apache · MySQL · PHP   (unit 6, chapter 40)'], ['MERN / MEAN', 'MongoDB · Express · React / Angular · Node.js   (unit 8, chapter 41)'],
                                           ['Java EE / Jakarta EE', 'Tomcat · Servlets · JSP · JDBC   (unit 7)']], color='blue', size=28))
 
 # ===================================================================================== CH 2: HISTORY
@@ -61,8 +61,8 @@ beat(p, '''Students often mix these up. The internet is the global network of ne
      Tab(180, 236, [360, 590, 590], 60, [['', 'Internet', 'World Wide Web'], ['What', 'network of networks (infrastructure)', 'a service on the internet'],
                                          ['Made of', 'cables, routers, TCP/IP', 'web pages, hyperlinks, HTTP'], ['Started', '1969 (ARPANET), TCP/IP in 1983', '1989-1991 (Tim Berners-Lee)'],
                                          ['Accessed by', 'any network app', 'a web browser'], ['Other services', 'email, FTP, VoIP, gaming', '(only the web)']], color='blue', size=28),
-     T(13, 'Analogy: the internet is the [h:road network]; the web is one kind of [h:traffic] on it.', size=31, color='green'),
-     Stamp(1550, L(11), 'COMPARE', rot=-6))
+     T(8, 'Analogy: the internet is the [h:road network]; the web is one kind of [h:traffic] on it.', size=31, color='green'),
+     Stamp(1550, L(10), 'COMPARE', rot=-6))
 
 p = page('Client-Server Computing', 3)
 beat(p, '''The web is built on client-server computing. A client asks for a service; a server provides it. Your browser is the client; the machine that hosts the website is the server. One server can serve thousands of clients at once. In a peer-to-peer system, by contrast, every computer is both client and server, like BitTorrent.''',
@@ -136,11 +136,11 @@ beat(p, f'''H T T P, the hypertext transfer protocol, is a request-response prot
 beat(p, '''The response has the same shape: a status line, H T T P one point one, two hundred, OK; headers like Content-Type, Content-Length, Set-Cookie and Cache-Control; a blank line; and the body, here the H T M L page. Open your browser's developer tools, press F twelve, and the Network tab shows these messages for every request.''',
      Card(L(9) - 2, ['HTTP/1.1 200 OK                                <- status line', 'Content-Type: text/html; charset=UTF-8', 'Set-Cookie: PHPSESSID=9f2c...; HttpOnly; Secure',
                      'Cache-Control: no-store', '', '<!DOCTYPE html><html>...'], 'HTTP response', size=24, gap=36, fill='green', color='green', lab_color='green'),
-     Stamp(1580, L(9) + 10, 'F12 > NETWORK', rot=-6))
+     Stamp(1480, 110, 'F12 > NETWORK', rot=-6))
 
 p = page('HTTP Methods & Status Codes', 5)
 MET = [('GET', 'read a resource', 'no', 'yes', 'yes'), ('POST', 'create / submit data', 'yes', 'no', 'no'), ('PUT', 'replace a resource', 'yes', 'no', 'yes'),
-       ('PATCH', 'change part of it', 'yes', 'no', 'no*'), ('DELETE', 'delete it', 'optional', 'no', 'yes'), ('HEAD', 'headers only, no body', 'no', 'yes', 'yes'),
+       ('PATCH', 'change part of it', 'yes', 'no', 'no'), ('DELETE', 'delete it', 'optional', 'no', 'yes'), ('HEAD', 'headers only, no body', 'no', 'yes', 'yes'),
        ('OPTIONS', 'which methods are allowed (CORS)', 'no', 'yes', 'yes')]
 beat(p, '''H T T P methods say what you want to do. GET reads, POST creates or submits, PUT replaces, PATCH changes part of something, DELETE deletes, HEAD gets only the headers, and OPTIONS asks what's allowed. Two exam words. Safe means it doesn't change anything on the server: GET, HEAD and OPTIONS. Idempotent means doing it twice has the same effect as doing it once: GET, PUT and DELETE are idempotent; POST is not, which is why the browser warns you before resubmitting a payment form.''',
      Tab(180, 236, [220, 560, 220, 220, 300], 50, [['Method', 'Purpose', 'Body?', 'Safe?', 'Idempotent?']] + [list(r) for r in MET], color='blue', size=26))
@@ -171,12 +171,12 @@ p = chapter(6, 'Chapter six. Web development strategies, services and tools.')
 
 p = page('Web Development Strategy & Writing Web Projects', 6)
 beat(p, '''A successful website needs a plan, not just code. A typical web development strategy has seven steps. Define the goals and the audience. Plan the content and a sitemap. Design wireframes and the user interface. Develop the front end and back end. Test on different browsers and phones, and for accessibility and security. Deploy to a host with a domain and H T T P S. And maintain it: updates, backups, S E O and analytics.''',
-     Flow(180, L(0) + 20, ['goals,\naudience', 'plan: content,\nsitemap', 'design: wire-\nframes, UI/UX', 'develop:\nfront + back', 'test: browsers,\naccessibility', 'deploy:\nhost, domain', 'maintain:\nSEO, updates'],
-          w=200, h=110, gap=23, color='blue', size=22))
+     Flow(180, L(0) + 10, ['1. goals,\naudience', '2. plan: content,\nsitemap', '3. design: wire-\nframes, UI/UX', '4. develop:\nfront + back'], w=330, h=96, gap=73, color='blue', size=27),
+     Flow(180, L(2) + 30, ['5. test: browsers,\naccessibility', '6. deploy:\nhost, domain', '7. maintain:\nSEO, updates'], w=330, h=96, gap=73, color='green', size=27))
 beat(p, '''Some strategy terms to know. Mobile-first: design for small screens, then enhance for larger ones. Progressive enhancement: a basic page that works everywhere, with extras for modern browsers; its opposite is graceful degradation. And when writing a web project, keep a clean folder structure, use version control with Git, test locally on a development server like XAMPP for P H P, Tomcat for Java or Node for JavaScript, and only then deploy.''',
-     T(4, '[h:Mobile-first]: design for phones first, then enhance for bigger screens', size=30, color='black'),
-     T(5, '[h:Progressive enhancement]: basic page works everywhere, extras where supported (opposite: [h:graceful degradation])', size=28, color='black'),
-     Card(L(7), ['my-site/', '  index.html      css/style.css      js/app.js      images/', '  (server side) php/ or src/ + a database', 'git init -> commit -> test locally (XAMPP / Tomcat / Node) -> deploy'],
+     T(5, '[h:Mobile-first]: design for phones first, then enhance for bigger screens', size=30, color='black'),
+     T(6, '[h:Progressive enhancement]: basic page works everywhere, extras where supported (opposite: [h:graceful degradation])', size=28, color='black'),
+     Card(L(8) - 10, ['my-site/', '  index.html      css/style.css      js/app.js      images/', '  (server side) php/ or src/ + a database', 'git init -> commit -> test locally (XAMPP / Tomcat / Node) -> deploy'],
           'writing a web project', size=27, gap=46),
      Stamp(1550, L(13), 'LONG ANSWER', rot=-6))
 

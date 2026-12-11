@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>HTML5 audio and video</title>
+  <style>body { font-family: Arial, sans-serif; margin: 24px; }</style>
+</head>
+<body>
+  <h3>Video with captions</h3>
+  <video id="v" width="480" height="270" controls muted>
+    <source src="intro.webm" type="video/webm">
+    <source src="intro.mp4" type="video/mp4">
+    <track src="intro.vtt" kind="captions" srclang="en"
+           label="English" default>
+    Your browser does not support the video tag.
+  </video>
+  <h3>Audio</h3>
+  <audio controls src="intro.webm"></audio>
+</body>
+</html>

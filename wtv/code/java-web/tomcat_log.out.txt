@@ -1,0 +1,17 @@
+com.techvibe.web.HelloServlet: HelloServlet init() called once
+FILTER /portal/ took 806 ms
+FILTER /portal/hello took 1 ms
+FILTER /portal/hello took 0 ms
+FILTER /portal/hello took 0 ms
+FILTER /portal/register took 260 ms
+FILTER /portal/register took 1 ms
+FILTER /portal/register took 1 ms
+FILTER /portal/register took 6 ms
+FILTER /portal/register took 3 ms
+FILTER /portal/students took 256 ms
+FILTER /portal/visits took 1 ms
+FILTER /portal/visits took 0 ms
+FILTER /portal/visits took 2 ms
+FILTER /portal/jspdemo.jsp took 118 ms
+FILTER /portal/nope took 0 ms
+com.techvibe.web.HelloServlet: HelloServlet destroy() called, served 3 requests
