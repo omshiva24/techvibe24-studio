@@ -1,5 +1,6 @@
 InetAddress   : localhost -> 127.0.0.1  loopback=true
 From bytes    : 192.168.1.10  siteLocal=true
 URL parts     : protocol=https host=www.example.com port=8443 path=/students/list.php query=branch=CSE&year=3 ref=top
+URLConnection : type=text/html length=33 body=<h1>Hello from a Java server</h1>
 TCP reply     : ECHO: HELLO WEB TECHNOLOGY
 UDP received  : UDP packet: no connection, no guarantee (39 bytes)

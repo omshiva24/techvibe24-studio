@@ -8,6 +8,9 @@ public class DB {
     private static final String URL = "jdbc:h2:mem:portal;DB_CLOSE_DELAY=-1";
 
     static {
+        try {
+            Class.forName("org.h2.Driver");                           // step 1: load the driver (MySQL: com.mysql.cj.jdbc.Driver)
+        } catch (ClassNotFoundException e) { throw new RuntimeException("JDBC driver jar missing", e); }
         try (Connection c = get(); Statement st = c.createStatement()) {
             st.executeUpdate("CREATE TABLE IF NOT EXISTS students (roll VARCHAR(20) PRIMARY KEY, "
                     + "name VARCHAR(60) NOT NULL, branch VARCHAR(10), cgpa DECIMAL(4,2))");

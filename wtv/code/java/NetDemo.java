@@ -1,5 +1,6 @@
 import java.io.*;
 import java.net.*;
+import com.sun.net.httpserver.HttpServer;
 
 // Java networking: InetAddress, URL, TCP sockets and UDP datagrams in one program
 public class NetDemo {
@@ -16,7 +17,23 @@ public class NetDemo {
         System.out.println("URL parts     : protocol=" + url.getProtocol() + " host=" + url.getHost()
                 + " port=" + url.getPort() + " path=" + url.getPath() + " query=" + url.getQuery() + " ref=" + url.getRef());
 
-        // 3. TCP: a server thread that turns text into upper case, and a client that uses it
+        // 3. URLConnection: read a web page (from a tiny local Java web server) with headers
+        HttpServer web = HttpServer.create(new InetSocketAddress("localhost", 0), 0);
+        web.createContext("/", ex -> {
+            byte[] body = "<h1>Hello from a Java server</h1>".getBytes();
+            ex.getResponseHeaders().add("Content-Type", "text/html");
+            ex.sendResponseHeaders(200, body.length);
+            try (OutputStream os = ex.getResponseBody()) { os.write(body); }
+        });
+        web.start();
+        URLConnection con = new URI("http://localhost:" + web.getAddress().getPort() + "/").toURL().openConnection();
+        try (BufferedReader r = new BufferedReader(new InputStreamReader(con.getInputStream()))) {
+            System.out.println("URLConnection : type=" + con.getContentType() + " length=" + con.getContentLength()
+                    + " body=" + r.readLine());
+        }
+        web.stop(0);
+
+        // 4. TCP: a server thread that turns text into upper case, and a client that uses it
         try (ServerSocket server = new ServerSocket(0)) {               // port 0 = any free port
             int port = server.getLocalPort();
             Thread t = new Thread(() -> {
@@ -36,7 +53,7 @@ public class NetDemo {
             t.join();
         }
 
-        // 4. UDP: connectionless datagrams
+        // 5. UDP: connectionless datagrams
         try (DatagramSocket receiver = new DatagramSocket(0); DatagramSocket sender = new DatagramSocket()) {
             byte[] msg = "UDP packet: no connection, no guarantee".getBytes();
             sender.send(new DatagramPacket(msg, msg.length, InetAddress.getLoopbackAddress(), receiver.getLocalPort()));

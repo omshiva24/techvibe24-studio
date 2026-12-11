@@ -435,10 +435,10 @@ def cover_parts(outro):
     ld.rounded_rectangle([0, 0, 1179, 639], radius=36, fill=(251, 248, 239, 255))
     for i in range(6): ld.line([(40, 250 + 62 * i), (1140, 250 + 62 * i)], fill=(176, 200, 232, 255), width=2)
     if not outro:
-        ld.text((590, 162), 'BLOCKCHAIN TECHNOLOGY', font=font('bold', 56), fill=INK['black'] + (255,), anchor='ms')
-        ld.text((590, 236), 'Full syllabus + hands-on skills  ·  one shot', font=font('body', 46), fill=INK['blue'] + (255,), anchor='ms')
-        ld.text((590, 360), 'B.Tech · M.Tech · MCA · all universities', font=font('body', 40), fill=INK['red'] + (255,), anchor='ms')
-        ld.text((590, 470), 'Numericals + Python + Solidity + DApp', font=font('body', 44), fill=INK['green'] + (255,), anchor='ms')
+        ld.text((590, 162), 'WEB TECHNOLOGY', font=font('bold', 64), fill=INK['black'] + (255,), anchor='ms')
+        ld.text((590, 236), 'All universities\' syllabus + 4 projects  ·  one shot', font=font('body', 46), fill=INK['blue'] + (255,), anchor='ms')
+        ld.text((590, 360), 'B.Tech · MCA · MSc · M.Tech', font=font('body', 40), fill=INK['red'] + (255,), anchor='ms')
+        ld.text((590, 470), 'HTML · CSS · JS · XML · PHP · JSP · Node.js', font=font('body', 44), fill=INK['green'] + (255,), anchor='ms')
         ld.text((590, 590), 'Name: ____________     @TECHVIBE24', font=font('cav', 50), fill=INK['blue'] + (255,), anchor='ms')
     else:
         ld.text((590, 170), 'All the best!', font=font('bold', 120), fill=INK['black'] + (255,), anchor='ms')

@@ -23,7 +23,7 @@ check "JSP expression"             "$JSP"                                       
 check "JSP declaration method"     "$JSP"                                           "grade(86) = A+"
 check "jsp:useBean / getProperty"  "$JSP"                                           "Riya Sharma, cgpa"
 check "EL reads a parameter"       "$JSP"                                           "Puducherry"
-check "custom 404 page"            "$(curl -s -w ' %{http_code}' "$B/nope")"         "page not found.* 404"
+check "custom 404 page"            "$(curl -s -w ' status=%{http_code}' "$B/nope" | tr -d '\n')"  "page not found.*status=404"
 echo "--- students page HTML ---"; echo "$PAGE"
 echo "--- jspdemo HTML ---"; echo "$JSP"
 echo "RESULT: $pass passed, $fail failed"; rm -f $J; [ $fail -eq 0 ]

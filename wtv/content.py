@@ -1,5 +1,5 @@
 '''Web Technology one-shot: narration beats + handwritten note elements.
-Standard university syllabus (6 units) + 4 hands-on skill tracks. Every number comes from wt_numericals.py; all code is in code/ and is tested.
+Merged syllabus of major universities (B.Tech, MCA, MSc, M.Tech) + 4 hands-on projects. Every number comes from wt_numericals.py or measured output; all code is in code/ and is run.
 Chapters live in parts/*.py (run in this namespace, in order).
 Markup inside text: [r:red] [g:green] [k:black] [h:yellow highlight] [p:pink highlight]'''
 import os, json, math, os, sys
@@ -8,18 +8,23 @@ from wt_numericals import *
 
 PAGES = []
 import re
-SPEAK = {'SimpleStorage': 'Simple Storage', 'NumberChanged': 'Number Changed', 'CorDapps': 'Cor-dapps', 'CouchDB': 'Couch D B', 'LevelDB': 'Level D B', 'AES': 'A E S', 'SHA-256': 'sha 256', 'SHA256': 'sha 256', 'ECDSA': 'E C D S A', 'ECC': 'E C C', 'RSA': 'R S A', 'UTXOs': 'U T X Os', 'UTXO': 'U T X O', 'PBFT': 'P B F T', 'BFT': 'B F T', 'CFT': 'C F T',
-         'EVM': 'E V M', 'EOA': 'E O A', 'EOAs': 'E O As', 'ERC-20': 'E R C 20', 'ERC-721': 'E R C 721', 'ERC-1155': 'E R C 1155', 'ERC-4337': 'E R C 4337', 'EIP-1559': 'E I P 1559',
-         'EIP-4844': 'E I P 4844', 'EIP': 'E I P', 'EIPs': 'E I Ps', 'NFT': 'N F T', 'NFTs': 'N F Ts', 'DAO': 'D A O', 'DAOs': 'D A Os', 'DApp': 'dap', 'DApps': 'daps', 'DeFi': 'dee fye', 'MEV': 'M E V',
-         'ZKP': 'Z K P', 'zk-SNARK': 'Z K snark', 'zk-SNARKs': 'Z K snarks', 'zk-STARK': 'Z K stark', 'zk-STARKs': 'Z K starks', 'SPV': 'S P V', 'P2P': 'peer to peer', 'P2PKH': 'P 2 P K H',
-         'HD': 'H D', 'BIP39': 'B I P 39', 'BIP32': 'B I P 32', 'BIP44': 'B I P 44', 'CBDC': 'C B D C', 'CBDCs': 'C B D Cs', 'TDS': 'T D S', 'KYC': 'K Y C', 'AML': 'A M L', 'IPFS': 'I P F S',
-         'ABI': 'A B I', 'MSP': 'M S P', 'MVCC': 'M V C C', 'TPS': 'T P S', 'AMM': 'A M M', 'AMMs': 'A M Ms', 'DEX': 'dex', 'ETH': 'E T H', 'BTC': 'B T C', 'RPC': 'R P C', 'IDE': 'I D E',
-         'SSI': 'S S I', 'DIDs': 'D I Ds', 'IoT': 'I o T', 'API': 'A P I', 'TVT': 'T V T', 'TVC': 'T V C', 'FLP': 'F L P', 'SGX': 'S G X', 'PoW': 'proof of work', 'PoS': 'proof of stake',
-         'DPoS': 'delegated proof of stake', 'PoA': 'proof of authority', 'PoET': 'proof of elapsed time', 'PoB': 'proof of burn', 'DLT': 'D L T', 'CA': 'C A', 'ID': 'I D', 'RAM': 'ram',
-         'ePBS': 'E P B S', 'L2': 'layer 2', 'L1': 'layer 1', 'MPT': 'M P T', 'RIPEMD-160': 'ripe M D 160', 'Base58Check': 'base 58 check', 'secp256k1': 'sec P 256 K 1', 'gwei': 'gway',
-         'USDC': 'U S D C', 'USDT': 'U S D T', 'OZ': 'open zeppelin', 'CEI': 'C E I', 'JSON': 'jason', 'URI': 'U R I', 'SBT': 'S B T', 'SBTs': 'S B Ts', 'CLI': 'C L I', 'VM': 'V M',
-         'BPO': 'B P O', 'PeerDAS': 'peer das', 'SmartBFT': 'smart B F T', 'IBM': 'I B M', 'RBI': 'R B I', 'NPCI': 'N P C I', 'UPI': 'U P I', 'GPU': 'G P U', 'GPUs': 'G P Us',
-         'ASIC': 'ay sick', 'ASICs': 'ay sicks', 'CPU': 'C P U', 'TLS': 'T L S', 'HTTP': 'H T T P', 'HTML': 'H T M L', 'ATM': 'A T M'}
+SPEAK = {'HTTPS': 'H T T P S', 'HTTP/1.1': 'H T T P 1 point 1', 'HTTP/2': 'H T T P 2', 'HTTP/3': 'H T T P 3', 'HTTP': 'H T T P', 'HTML5': 'H T M L 5', 'HTML': 'H T M L', 'XHTML': 'X H T M L',
+         'DHTML': 'D H T M L', 'CSS3': 'C S S 3', 'CSS': 'C S S', 'XML': 'X M L', 'XSLT': 'X S L T', 'XSL': 'X S L', 'XSD': 'X S D', 'DTD': 'D T D', 'DTDs': 'D T Ds', 'XPath': 'X path',
+         'DOM': 'dom', 'BOM': 'bom', 'SAX': 'sax', 'JSON': 'jason', 'AJAX': 'ajax', 'API': 'A P I', 'APIs': 'A P Is', 'URL': 'U R L', 'URLs': 'U R Ls', 'URI': 'U R I', 'URN': 'U R N',
+         'TCP/IP': 'T C P I P', 'TCP': 'T C P', 'UDP': 'U D P', 'IP': 'I P', 'IPv4': 'I P v 4', 'IPv6': 'I P v 6', 'DNS': 'D N S', 'FTP': 'F T P', 'SMTP': 'S M T P', 'POP3': 'pop 3',
+         'IMAP': 'eye map', 'MIME': 'mime', 'TLS': 'T L S', 'SSL': 'S S L', 'QUIC': 'quick', 'W3C': 'W 3 C', 'WWW': 'W W W', 'WHATWG': 'what W G', 'CERN': 'sern', 'NCSA': 'N C S A',
+         'ARPANET': 'arpanet', 'NSFNET': 'N S F net', 'ISP': 'I S P', 'ISPs': 'I S Ps', 'LAN': 'lan', 'CGI': 'C G I', 'MVC': 'M V C', 'CRUD': 'crud', 'NPM': 'N P M', 'npm': 'N P M',
+         'REPL': 'repple', 'PDO': 'P D O', 'XSS': 'X S S', 'CSRF': 'C S R F', 'CORS': 'cors', 'SOAP': 'soap', 'WSDL': 'W S D L', 'UDDI': 'U D D I', 'REST': 'rest', 'RESTful': 'restful',
+         'JSTL': 'J S T L', 'JSP': 'J S P', 'JSPs': 'J S Ps', 'JDBC': 'J D B C', 'ODBC': 'O D B C', 'EJB': 'E J B', 'EJBs': 'E J Bs', 'JPA': 'J P A', 'JVM': 'J V M', 'JDK': 'J D K',
+         'BDK': 'B D K', 'PHP': 'P H P', 'MySQL': 'my S Q L', 'SQL': 'S Q L', 'SQLite': 'S Q Lite', 'NoSQL': 'no S Q L', 'SVG': 'S V G', 'UI': 'U I', 'UX': 'U X', 'IDE': 'I D E',
+         'OOP': 'O O P', 'SEO': 'S E O', 'ARIA': 'aria', 'CDN': 'C D N', 'SPA': 'S P A', 'SPAs': 'S P As', 'PWA': 'P W A', 'JS': 'J S', 'ES6': 'E S 6', 'ES2015': 'E S 2015', 'V8': 'V 8',
+         'GET': 'get', 'POST': 'post', 'PUT': 'put', 'PATCH': 'patch', 'DELETE': 'delete', 'HEAD': 'head', 'OPTIONS': 'options', 'ID': 'I D', 'IDs': 'I Ds', 'OWASP': 'oh wasp',
+         'XHR': 'X H R', 'jQuery': 'jay query', 'AngularJS': 'angular J S', 'Node.js': 'node J S', 'Express.js': 'express J S', 'MERN': 'mern', 'MEAN': 'mean', 'LAMP': 'lamp',
+         'WAR': 'war', 'WAMP': 'wamp', 'XAMPP': 'zamp', 'CSV': 'C S V', 'PDF': 'P D F', 'RGB': 'R G B', 'HSL': 'H S L', 'em': 'em', 'rem': 'rem', 'vw': 'V W', 'vh': 'V H',
+         'px': 'pixels', 'UTF-8': 'U T F 8', 'GUI': 'G U I', 'CLI': 'C L I', 'OS': 'O S', 'CPU': 'C P U', 'RAM': 'ram', 'Mbps': 'megabits per second', 'MB': 'megabytes',
+         'KB': 'kilobytes', 'ms': 'milliseconds', 'RTT': 'round trip', 'RTTs': 'round trips', 'AKTU': 'A K T U', 'VTU': 'V T U', 'KTU': 'K T U', 'JNTU': 'J N T U', 'MCA': 'M C A',
+         'MSc': 'M Sc', 'B.Tech': 'B tech', 'M.Tech': 'M tech', 'CSE': 'C S E', 'IT': 'I T', 'ECE': 'E C E', 'CGPA': 'C G P A', 'BaaS': 'bass', 'FaaS': 'fass', 'AWS': 'A W S',
+         'H2': 'H 2', 'GUID': 'goo-id', 'MDN': 'M D N', 'VS': 'V S', 'AI': 'A I', 'LLM': 'L L M', 'LLMs': 'L L Ms', 'WebSocket': 'web socket', 'WebSockets': 'web sockets'}
 def L(n): return 222 + 54 * n            # baseline of ruled line n (0..14)
 def page(title, ch, kind='page', **kw): p = dict(kind=kind, title=title, ch=ch, beats=[], **kw); PAGES.append(p); return p
 def beat(p, say, *els):
@@ -116,43 +121,52 @@ def Out(top, lines, label='output', size=24, gap=36, **kw):
     kw.setdefault('fill', 'sky'); kw.setdefault('color', 'blue')
     return Card(top, lines, label, size=size, gap=gap, lab_color='blue', **kw)
 def H(s, n=8): return s[:n] + '…'
+def Img(x, y, w, h, src, frame='card'): return dict(t='img', x=round(x), y=round(y), w=round(w), h=round(h), src='shots/' + src, frame=frame)
 def HLc(top, gap, i0, n, w=1400, color='yellow'): return HL(180, top + gap * i0 + 6, w, gap * n, color)   # highlight code lines i0..i0+n-1 of a Card
 CHAPTERS = [
- (1, 'Why Blockchain?', ['The trust problem', 'Double spending', 'History: DigiCash to Bitcoin'], 4),
- (2, 'Blockchain Basics', ['Structure of a block', 'Chain and immutability', 'Distributed ledger, nodes'], 4),
- (3, 'Types of Blockchain', ['Public, private, consortium, hybrid', 'Permissioned vs permissionless', 'Blockchain 1.0, 2.0, 3.0'], 3),
- (4, 'Features, Limits & CAP Theorem', ['Features and benefits', 'Limitations', 'CAP theorem'], 3),
- (5, 'Hash Functions', ['Properties', 'SHA-256 numerical', 'Avalanche effect numerical'], 4),
- (6, 'Merkle Trees', ['Build a Merkle tree numerical', 'Merkle proof numerical', 'SPV, Patricia tries'], 5),
- (7, 'Public-Key Cryptography & RSA', ['Symmetric vs asymmetric', 'RSA numerical', 'Digital signatures'], 4),
- (8, 'Elliptic Curve Cryptography', ['Elliptic curves', 'Point doubling numerical', 'secp256k1'], 5),
- (9, 'ECDSA, Keys & Addresses', ['ECDSA numerical', 'Bitcoin and Ethereum addresses', 'Real address numerical'], 5),
- (10, 'Zero-Knowledge Proofs', ['The idea', 'zk-SNARKs vs zk-STARKs', 'Uses'], 3),
- (11, 'Bitcoin Transactions & UTXO', ['UTXO numerical', 'Bitcoin Script numerical', 'Transaction life cycle'], 4),
- (12, 'Mining & Proof of Work', ['Nonce numerical', 'Difficulty numerical', 'Halving and 21 million numerical'], 5),
- (13, 'Forks, Double Spending & Attacks', ['Longest chain', 'Soft vs hard forks', '51% attack numerical'], 4),
- (14, 'Wallets', ['Hot vs cold, custodial', 'HD wallets, seed phrase numerical', 'Keeping keys safe'], 3),
- (15, 'Consensus & Byzantine Fault Tolerance', ['Byzantine generals', '3f + 1 numerical', 'Permissioned vs permissionless'], 4),
- (16, 'Proof of Stake & Other Mechanisms', ['Proof of stake numerical', "Ethereum's slots and finality", 'DPoS, PoA, PoET, PoB'], 5),
- (17, 'PBFT & Raft', ['PBFT phases numerical', 'Raft numerical', 'CFT vs BFT'], 4),
- (18, 'Ethereum Architecture', ['Accounts and world state', 'EVM, function selector numerical', 'The Merge and upgrades'], 5),
- (19, 'Gas & Fees', ['Why gas', 'EIP-1559 fee numerical', 'Base fee numerical'], 4),
- (20, 'Smart Contracts, DApps & DAOs', ['Smart contracts', 'Oracles, DApps', 'DAOs, the DAO hack'], 4),
- (21, 'Tokens, DeFi & NFTs', ['ERC standards', 'AMM numerical', 'NFTs, stablecoins'], 4),
- (22, 'Hyperledger Fabric Architecture', ['LF Decentralized Trust', 'Peers, orderers, MSP, channels', 'Ledger, chaincode'], 4),
- (23, 'Fabric Transaction Flow', ['Execute-order-validate', 'Endorsement policy numerical', 'MVCC numerical'], 4),
- (24, 'Other Permissioned Platforms', ['Corda', 'Besu, Quorum', 'IOTA, Hedera, comparison'], 3),
- (25, 'Blockchain Applications', ['Finance, CBDC, e-rupee', 'Supply chain', 'Health, identity, government'], 4),
- (26, 'Scalability & Layer 2', ['Trilemma, TPS numerical', 'Lightning numerical', 'Rollups, sharding'], 4),
- (27, 'Security, Privacy & Regulation', ['Smart contract bugs', 'Privacy', 'Regulation, India'], 4),
- (28, 'Skill 1: Build a Blockchain in Python', ['Hashing and Merkle root', 'Blocks and proof of work', 'Validation and tampering'], 5),
- (29, 'Skill 2: Solidity Basics in Remix', ['Remix setup', 'SimpleStorage', 'Bank: payable, mapping'], 5),
- (30, 'Skill 2: Voting Contract & Testing', ['Voting contract', 'Testing with Foundry', 'Reentrancy attack lab'], 5),
- (31, 'Skill 3: Your Own ERC-20 Token', ['OpenZeppelin', 'Decimals numerical', 'Deploy and add to MetaMask'], 4),
- (32, 'Skill 3: Certificate NFT (ERC-721)', ['ERC-721 code', 'Metadata and IPFS', 'Soulbound tokens'], 4),
- (33, 'Skill 4: Web3 DApp with MetaMask', ['MetaMask and Sepolia', 'ethers.js code', 'Deploy and run'], 5),
- (34, 'Blockchain Developer Roadmap', ['Tools', 'Projects to build', 'Careers'], 3),
- (35, 'Revision & Exam Questions', ['All formulas', 'Comparisons', 'Most asked questions'], 5),
+ (1, 'How the Web Works', ['What happens when you open a website', 'The syllabus map', 'Front end, back end, full stack'], 3),
+ (2, 'History of the Internet & Web', ['ARPANET to TCP/IP', 'Tim Berners-Lee and the WWW', 'Web 1.0, 2.0, 3.0'], 4),
+ (3, 'Client-Server Computing', ['Internet vs WWW', 'Browsers and web servers', '2-tier, 3-tier, n-tier'], 4),
+ (4, 'Internet Protocols & URLs', ['TCP/IP model', 'IP, DNS, email and FTP', 'URL anatomy numerical'], 4),
+ (5, 'HTTP in Depth', ['Request and response messages', 'Methods and status codes', 'HTTP/1.1, 2, 3 and page-load numerical'], 5),
+ (6, 'Web Development Strategies', ['Planning a web project', 'Internet services and tools', 'Hosting, domains, connecting'], 3),
+ (7, 'HTML Basics', ['Document structure', 'Elements, attributes, entities', 'HTML vs XHTML vs HTML5'], 4),
+ (8, 'Lists, Links, Images & Tables', ['Lists and links', 'Images and image maps', 'Tables: rowspan and colspan'], 4),
+ (9, 'HTML Forms', ['Form controls', 'HTML5 validation', 'GET vs POST, URL-encoding numerical'], 5),
+ (10, 'HTML5: Semantics, Media & APIs', ['Semantic tags', 'Frames, iframes, audio, video', 'Canvas, SVG, storage, drag and drop'], 4),
+ (11, 'CSS Basics & Selectors', ['Three ways to add CSS', 'All selector types', 'Colours and backgrounds'], 4),
+ (12, 'Cascade & Specificity', ['The cascade and inheritance', 'Specificity numerical', '!important'], 5),
+ (13, 'Box Model, Text & Units', ['Box model numerical', 'Margin collapsing', 'em, rem, %, vw numerical'], 5),
+ (14, 'Positioning, Flexbox & Grid', ['Display, position, float', 'Flexbox numerical', 'CSS Grid'], 5),
+ (15, 'Responsive Design & CSS3 Effects', ['Media queries', 'Transitions, transforms, animations', 'Bootstrap grid numerical'], 4),
+ (16, 'JavaScript Basics', ['Variables and data types', 'Type coercion numerical', 'Operators, control, pop-up boxes'], 4),
+ (17, 'Functions, Objects & Built-ins', ['Functions, scope, closures', 'Arrays and objects', 'Built-in objects, exceptions'], 4),
+ (18, 'DOM, BOM & Events', ['The DOM tree', 'Changing the page', 'Events, bubbling, delegation'], 5),
+ (19, 'Form Validation with JavaScript', ['Regular expressions', 'Validation code', 'Test results'], 4),
+ (20, 'ES6+, JSON & Asynchronous JS', ['Modern syntax', 'JSON', 'Event loop numerical'], 5),
+ (21, 'AJAX, Fetch, jQuery & Frameworks', ['XMLHttpRequest and readyState', 'fetch and CORS', 'jQuery, Angular, React'], 4),
+ (22, 'XML Basics', ['XML rules', 'Well-formed vs valid', 'Namespaces, XML vs HTML'], 4),
+ (23, 'DTD & XML Schema', ['DTD', 'XML Schema (XSD)', 'Validation output'], 5),
+ (24, 'DOM, SAX, XPath & XSLT', ['DOM vs SAX parsers', 'XPath numerical', 'XSLT transformation'], 5),
+ (25, 'Web Services: SOAP & REST', ['SOAP, WSDL, UDDI', 'REST principles', 'XML vs JSON numerical'], 4),
+ (26, 'PHP Basics', ['How PHP runs', 'Variables, arrays, functions', 'Superglobals'], 4),
+ (27, 'PHP Forms, Cookies & Sessions', ['Form handling', 'Cookies and sessions', 'State management compared'], 5),
+ (28, 'PHP with MySQL, Security & MVC', ['PDO CRUD', 'SQL injection demo', 'MVC and Laravel'], 5),
+ (29, 'Java Servlets', ['CGI vs servlets', 'Servlet life cycle', 'Forward vs redirect'], 5),
+ (30, 'Session Tracking, Cookies & Filters', ['Four techniques', 'HttpSession and cookies', 'Filters'], 4),
+ (31, 'JSP', ['JSP life cycle', 'Elements and implicit objects', 'Actions, EL, JSTL, MVC'], 5),
+ (32, 'JDBC', ['Architecture and drivers', 'Steps to connect', 'PreparedStatement'], 4),
+ (33, 'JavaBeans & EJB', ['JavaBean rules', 'Bound properties', 'Session, entity, message beans'], 4),
+ (34, 'Java Networking', ['InetAddress and URL', 'TCP sockets', 'UDP datagrams'], 3),
+ (35, 'Node.js Fundamentals', ['Event loop and non-blocking I/O', 'Modules, NPM, REPL', 'Events, callbacks, http server'], 4),
+ (36, 'Express, REST APIs & MongoDB', ['Routing and middleware', 'REST API code', 'MongoDB CRUD and join'], 5),
+ (37, 'Web Security & Performance', ['XSS, SQL injection, CSRF', 'HTTPS, CORS, cookies', 'Speed and SEO'], 4),
+ (38, 'Project 1: Responsive Portfolio', ['HTML and CSS code', 'Mobile view', 'Deploy on GitHub Pages'], 4),
+ (39, 'Project 2: JavaScript To-Do App', ['State and rendering', 'Events and storage', 'fetch and async'], 4),
+ (40, 'Project 3: PHP Student Portal', ['Register and login', 'CRUD dashboard', 'Tests'], 5),
+ (41, 'Project 4: Full-Stack REST App', ['Express API', 'fetch client', 'Tests'], 5),
+ (42, 'Web Developer Roadmap', ['Front end, back end, full stack', 'Projects and portfolio', 'Careers'], 3),
+ (43, 'Revision & Exam Questions', ['Comparisons', 'Numbers to remember', 'Most asked questions'], 5),
 ]
 def chapter(i, say=None):
     n, t, subs, stars = CHAPTERS[i - 1]
