@@ -1,0 +1,10 @@
+readyState 0: UNSENT
+readyState 1
+readyState 2
+readyState 3
+readyState 4, status 200
+XHR: got 3 students
+fetch: top student is Meera Iyer (9.6)
+fetch missing.json: status 404, ok = false
+jQuery: 2 CSE students
+jQuery version: 4.1.0

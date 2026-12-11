@@ -1,0 +1,11 @@
+{"name":"Riya","cgpa":9.1,"skills":["HTML","PHP"],"placed":true} | type: string
+PHP | type: object
+{
+  "a": 1,
+  "b": [
+    1,
+    2
+  ]
+}
+invalid JSON: SyntaxError
+{"when":"2026-12-11T00:00:00.000Z"}

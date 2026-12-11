@@ -1,0 +1,5 @@
+5 5 42 Hello, student! Hello, Riya!
+rest: 254 | spread max: 91
+closure: 1 2 3
+map: [ 'Riya', 'Arjun', 'Meera' ] | filter: [ 'Riya', 'Meera' ] | avg: 9.03
+callback got: pass

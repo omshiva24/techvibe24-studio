@@ -1,0 +1,11 @@
+hoisted var: undefined
+let before declaration: ReferenceError
+count outside block: 1 | var ignores blocks
+const: TypeError
+number, number, string, boolean, object, undefined, bigint, symbol, object, object, function
+7 / 2 = 3.5 | 7 % 2 = 1 | 2 ** 10 = 1024
+x++ = 5 then x = 6 | ++x = 7
+&&: yes | ||: default | 0 || 10: 10 | 0 ?? 10: 0 | ternary: big
+93:O 86:A+ 74:A 60:B 
+switch: Wed
+while sum without 3: 12

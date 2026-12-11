@@ -31,7 +31,7 @@
         span.className = "msg " + (result === "OK" ? "ok" : "err");
         if (result !== "OK") allOk = false;
       }
-      if (!allOk) e.preventDefault();          // block submission until every field is valid
+      if (!allOk) e.preventDefault();   // block until every field is valid
     });
   </script>
 </body>

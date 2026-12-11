@@ -1,0 +1,10 @@
+Riya (9.1) [ 'name', 'cgpa', 'intro', 'year' ]
+Meera: O | guide: Dr. Rao | count: 1 | instanceof Student: true
+prototype chain: true
+destructuring: Meera 9.6 10 [ 20, 30 ]
+String: WEB TECH [ 'web', 'tech' ] pad
+Math: 5 4 5 8
+Date: Fri Dec 11 2026 | day of week: 5
+Array sort: [ 10, 100, 9 ] vs [ 9, 10, 100 ]
+caught MarksError -> invalid marks: 120
+finally always runs

@@ -10288,6 +10288,5956 @@
      ]
     }
    ]
+  },
+  {
+   "kind": "chapter",
+   "title": "JavaScript Basics",
+   "ch": 16,
+   "beats": [
+    {
+     "say": "Unit four: JavaScript. Chapter sixteen. JavaScript basics.",
+     "els": []
+    }
+   ],
+   "num": 16,
+   "subs": [
+    "Variables and data types",
+    "Type coercion numerical",
+    "Operators, control, pop-up boxes"
+   ],
+   "stars": 4
+  },
+  {
+   "kind": "page",
+   "title": "What Is JavaScript? Adding It to a Page",
+   "ch": 16,
+   "beats": [
+    {
+     "say": "JavaScript is the programming language of the web. H T M L is the structure, C S S the style, and JavaScript the behaviour: it reacts to clicks, checks forms, and changes the page without reloading. Brendan Eich created it at Netscape in 1995. Its official standard is called ECMAScript; the big update was E S 6, also called E S 2015, and now there's a new edition every year. Browsers run it with engines like V 8 in Chrome; node J S runs the same V 8 on servers. And no, it has nothing to do with Java, apart from the name.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 236,
+       "cw": [
+        380,
+        580,
+        580
+       ],
+       "rh": 48,
+       "rows": [
+        [
+         "",
+         "JavaScript",
+         "Java"
+        ],
+        [
+         "Runs in",
+         "browser (and Node.js)",
+         "JVM"
+        ],
+        [
+         "Typing",
+         "dynamic (let x = 5; x = \"hi\")",
+         "static (int x = 5;)"
+        ],
+        [
+         "Compiled?",
+         "interpreted / JIT by the engine",
+         "compiled to bytecode"
+        ],
+        [
+         "Objects",
+         "prototypes (+ class syntax)",
+         "classes"
+        ]
+       ],
+       "color": "blue",
+       "size": 26,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "Standard: [h:ECMAScript] · ES6 = ES2015 · new edition every year · engines: [h:V8] (Chrome, Node), SpiderMonkey (Firefox)",
+       "size": 27,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "Like C S S, there are three ways to add it. Inline, in an event attribute like onclick: avoid this. Internal, inside a script element. And external, a dot j s file with script src: the best way. Where to put the script tag? Either just before the closing body tag, or in the head with the defer attribute, so the H T M L is fully parsed before your code runs. And for output: console dot log goes to the developer console, F twelve; to show things on the page, change the dom. Document dot write is old and should be avoided.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 642,
+       "s": "three ways to add JavaScript",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 654,
+       "w": 1540,
+       "h": 146,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 690,
+       "s": "<button onclick=\"alert('Hi')\">Inline (avoid)</button>",
+       "size": 25,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 730,
+       "s": "<script> console.log(\"internal\"); </script>",
+       "size": 25,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 770,
+       "s": "<script src=\"app.js\" defer></script>   <!-- external: best; defer = run after HTML is parsed -->",
+       "size": 25,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 924,
+       "s": "Output: [h:console.log()] (F12 console) · change the DOM (page) · alert() (pop-up) · [r:document.write()]: old, avoid",
+       "size": 27,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "var, let, const & Data Types",
+   "ch": 16,
+   "beats": [
+    {
+     "say": "Variables. Var is the old way: it's function-scoped, it ignores blocks, and it's hoisted, so using it before the declaration gives undefined instead of an error. Let and const, from E S 6, are block-scoped. Using a let before its declaration throws a ReferenceError: the temporal dead zone. And a const can't be reassigned. Look at the real output: hoisted var is undefined; let throws ReferenceError; the count inside the block didn't change the outer count; var leaked out of its block; and reassigning the const gave a TypeError.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "basics.js (lines 2-11)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1540,
+       "h": 326,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 244,
+       "s": "// 1. var vs let vs const",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 274,
+       "s": "console.log(\"hoisted var:\", early);   // var is hoisted: undefined, no error",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 304,
+       "s": "var early = \"now set\";",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 334,
+       "s": "try { console.log(later); } catch (e) { console.log(\"let before declaration:\", e.name); }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 364,
+       "s": "let later = \"TDZ over\";",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 394,
+       "s": "let count = 1;            // block-scoped, can change",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 424,
+       "s": "const PI = 3.14;          // block-scoped, cannot be reassigned",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 454,
+       "s": "{ let count = 99; var leak = \"var ignores blocks\"; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 484,
+       "s": "console.log(\"count outside block:\", count, \"|\", leak);",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 514,
+       "s": "try { PI = 3; } catch (e) { console.log(\"const:\", e.constructor.name); }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 568,
+       "s": "real output: basics.out.txt",
+       "size": 26,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 580,
+       "w": 760,
+       "h": 146,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 606,
+       "s": "hoisted var: undefined",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 636,
+       "s": "let before declaration: ReferenceError",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 666,
+       "s": "count outside block: 1 | var ignores blocks",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 696,
+       "s": "const: TypeError",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "table",
+       "x": 980,
+       "y": 580,
+       "cw": [
+        190,
+        180,
+        180,
+        190
+       ],
+       "rh": 44,
+       "rows": [
+        [
+         "",
+         "var",
+         "let",
+         "const"
+        ],
+        [
+         "Scope",
+         "function",
+         "block",
+         "block"
+        ],
+        [
+         "Hoisting",
+         "undefined",
+         "TDZ error",
+         "TDZ error"
+        ],
+        [
+         "Reassign",
+         "yes",
+         "yes",
+         "[r:no]"
+        ]
+       ],
+       "color": "blue",
+       "size": 25,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      }
+     ]
+    },
+    {
+     "say": "JavaScript has eight data types. Seven primitives: number, for both integers and decimals; string; boolean; null, meaning no value on purpose; undefined, meaning not assigned yet; bigint for huge integers; and symbol for unique keys. And one non-primitive: object, which includes arrays and functions. The typeof operator tells you the type. Note two surprises in the output: typeof null is object, a famous old bug, and arrays are objects too, so use Array dot isArray.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 770,
+       "s": "typeof each value (real output)",
+       "size": 26,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 782,
+       "w": 1540,
+       "h": 58,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 810,
+       "s": "number, number, string, boolean, object, undefined, bigint, symbol, object, object, function",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 924,
+       "s": "primitives: number · string · boolean · null · undefined · bigint · symbol   |   object (arrays, functions)",
+       "size": 27,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 978,
+       "s": "[r:typeof null] -> \"object\" (old bug) · arrays: use [h:Array.isArray()]",
+       "size": 27,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Type Coercion Numerical: Predict the Output",
+   "ch": 16,
+   "beats": [
+    {
+     "say": "Now a numerical every interviewer loves: type coercion, where JavaScript converts types automatically. Pause and predict each answer, then check. Quote five plus three: when plus meets a string, it joins text, so the answer is the string fifty-three. Quote five minus three: minus only works on numbers, so the string becomes five: two. Quote five times quote two: both become numbers: ten. True plus one: true becomes one: two.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 236,
+       "cw": [
+        440,
+        420,
+        680
+       ],
+       "rh": 44,
+       "rows": [
+        [
+         "Expression",
+         "Result (node)",
+         "Why"
+        ],
+        [
+         "\"5\" + 3",
+         "\"53\"",
+         "+ with a string joins text"
+        ],
+        [
+         "\"5\" - 3",
+         "2",
+         "- only works on numbers"
+        ],
+        [
+         "\"5\" * \"2\"",
+         "10",
+         "* converts both strings"
+        ],
+        [
+         "true + 1",
+         "2",
+         "true becomes 1"
+        ]
+       ],
+       "color": "blue",
+       "size": 26,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      }
+     ]
+    },
+    {
+     "say": "Equality. Double equals converts types before comparing, so quote five double-equals five is true. Triple equals doesn't convert, so it's false: always use triple equals. Null double-equals undefined is true by a special rule, but triple equals is false. NaN is never equal to anything, not even itself: use Number dot isNaN. Point one plus point two is not exactly point three, because computers store decimals in binary: round money values. And the typeof results we saw before. All results come from running this file in Node.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 456,
+       "cw": [
+        440,
+        420,
+        680
+       ],
+       "rh": 44,
+       "rows": [
+        [
+         "\"5\" == 5",
+         "true",
+         "== converts types first"
+        ],
+        [
+         "\"5\" === 5",
+         "false",
+         "=== no conversion: types differ"
+        ],
+        [
+         "null == undefined",
+         "true",
+         "special rule"
+        ],
+        [
+         "null === undefined",
+         "false",
+         "different types"
+        ],
+        [
+         "NaN === NaN",
+         "false",
+         "NaN never equals anything"
+        ],
+        [
+         "0.1 + 0.2",
+         "0.30000000000000004",
+         "binary floating point"
+        ],
+        [
+         "typeof null",
+         "\"object\"",
+         "a 1995 bug, kept forever"
+        ],
+        [
+         "typeof []",
+         "\"object\"",
+         "arrays are objects"
+        ],
+        [
+         "typeof function(){}",
+         "\"function\"",
+         "functions get their own"
+        ]
+       ],
+       "color": "black",
+       "size": 26,
+       "hdr": false,
+       "order": "row",
+       "colors": {
+        "0,1": "green",
+        "1,1": "red"
+       },
+       "fills": {}
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 978,
+       "s": "Rule: always use [h:===] · NaN: [h:Number.isNaN()] · money: round, or use integers (paise)",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "stamp",
+       "x": 1600,
+       "y": 110,
+       "text": "NUMERICAL",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Operators",
+   "ch": 16,
+   "beats": [
+    {
+     "say": "Operators. Arithmetic: plus, minus, times, divide, percent for the remainder, and double star for power: seven divided by two is three point five, because JavaScript has no integer division; seven mod two is one; two to the power ten is ten twenty-four. Increment: x plus plus returns the old value, then adds one; plus plus x adds first. In the output, x plus plus gave five, then x was six, and plus plus x gave seven.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "basics.js (lines 18-22)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1540,
+       "h": 186,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 246,
+       "s": "// 3. operators",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 278,
+       "s": "console.log(\"7 / 2 =\", 7 / 2, \"| 7 % 2 =\", 7 % 2, \"| 2 ** 10 =\", 2 ** 10);",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 310,
+       "s": "let x = 5; console.log(\"x++ =\", x++, \"then x =\", x, \"| ++x =\", ++x);",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 342,
+       "s": "console.log(\"&&:\", true && \"yes\", \"| ||:\", null || \"default\", \"| 0 || 10:\", 0 || 10,",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 374,
+       "s": "            \"| 0 ?? 10:\", 0 ?? 10, \"| ternary:\", 9 > 5 ? \"big\" : \"small\");",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 430,
+       "s": "real output: basics.out.txt",
+       "size": 26,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 442,
+       "w": 1540,
+       "h": 122,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 470,
+       "s": "7 / 2 = 3.5 | 7 % 2 = 1 | 2 ** 10 = 1024",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 502,
+       "s": "x++ = 5 then x = 6 | ++x = 7",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 534,
+       "s": "&&: yes | ||: default | 0 || 10: 10 | 0 ?? 10: 0 | ternary: big",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "Logical operators return one of their values, not just true or false. And returns the first falsy value or the last one: true and yes gives yes. Or returns the first truthy value: null or default gives default: that's how default values were written. But zero or ten gives ten, because zero is falsy. The newer nullish operator, double question mark, only skips null and undefined, so zero double-question-mark ten keeps zero. And the ternary operator is a one-line if-else.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 654,
+       "cw": [
+        380,
+        1160
+       ],
+       "rh": 46,
+       "rows": [
+        [
+         "Type",
+         "Operators"
+        ],
+        [
+         "Arithmetic",
+         "+  -  *  /  %  **  ++  --"
+        ],
+        [
+         "Assignment",
+         "=  +=  -=  *=  /=  ??="
+        ],
+        [
+         "Comparison",
+         "==  ===  !=  !==  <  >  <=  >="
+        ],
+        [
+         "Logical",
+         "&& (and)  || (or)  ! (not)  ?? (nullish)"
+        ],
+        [
+         "Other",
+         "cond ? a : b (ternary) · typeof · instanceof · ?. (optional chaining)"
+        ]
+       ],
+       "color": "blue",
+       "size": 26,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 978,
+       "s": "falsy values: [h:false, 0, \"\", null, undefined, NaN] · everything else is truthy",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Control Flow & Loops",
+   "ch": 16,
+   "beats": [
+    {
+     "say": "Control flow works like C or Java. If, else if, else: here a function turns marks into grades. Switch compares one value against cases; don't forget break, or execution falls through to the next case. For loops: the classic for with a counter; while, which checks before each run; do-while, which always runs at least once; for-of, which loops over the values of an array; and for-in, which loops over the keys of an object. Break exits a loop; continue skips to the next round.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "basics.js (lines 24-41)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1180,
+       "h": 566,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 244,
+       "s": "// 4. control flow: grade with if/else, switch, loops",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 274,
+       "s": "function grade(m) {",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 304,
+       "s": "  if (m >= 90) return \"O\";",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 334,
+       "s": "  else if (m >= 80) return \"A+\";",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 364,
+       "s": "  else if (m >= 70) return \"A\";",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 394,
+       "s": "  else return \"B\";",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 424,
+       "s": "}",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 454,
+       "s": "for (const m of [93, 86, 74, 60]) process.stdout.write(m + \":\" + grade(m) + \" \");",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 484,
+       "s": "console.log();",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 514,
+       "s": "const day = 3;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 544,
+       "s": "switch (day) {",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 574,
+       "s": "  case 1: console.log(\"Mon\"); break;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 604,
+       "s": "  case 3: console.log(\"switch: Wed\"); break;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 634,
+       "s": "  default: console.log(\"other day\");",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 664,
+       "s": "}",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 694,
+       "s": "let i = 0, sum = 0;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 724,
+       "s": "while (i < 5) { i++; if (i === 3) continue; sum += i; }   // skips 3",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 754,
+       "s": "console.log(\"while sum without 3:\", sum);",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1380,
+       "y": 206,
+       "s": "real output: basics.out.txt",
+       "size": 26,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 1380,
+       "y": 218,
+       "w": 340,
+       "h": 122,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1406,
+       "y": 246,
+       "s": "93:O 86:A+ 74:A 60:B ",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1406,
+       "y": 278,
+       "s": "switch: Wed",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1406,
+       "y": 310,
+       "s": "while sum without 3: 12",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "The output: ninety-three is O, eighty-six is A plus, seventy-four is A, sixty is B. The switch printed Wednesday. And the while loop added one, two, four and five, skipping three with continue: twelve.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 822,
+       "cw": [
+        380,
+        1160
+       ],
+       "rh": 44,
+       "rows": [
+        [
+         "Loop",
+         "Use"
+        ],
+        [
+         "for (let i = 0; i < n; i++)",
+         "counting"
+        ],
+        [
+         "while / do...while",
+         "unknown count / runs at least once"
+        ],
+        [
+         "for...of  /  for...in",
+         "values of an array  /  keys of an object"
+        ]
+       ],
+       "color": "black",
+       "size": 25,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Pop-up Boxes: alert, confirm, prompt",
+   "ch": 16,
+   "beats": [
+    {
+     "say": "Browsers have three built-in pop-up boxes. Alert shows a message with an OK button and returns nothing. Confirm asks a yes-or-no question with OK and Cancel, and returns true or false. Prompt asks the user to type something, with an optional default value, and returns the text, or null if they press Cancel. Here they work together: ask the name, confirm, then welcome.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "dom.js (lines 45-51)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1540,
+       "h": 278,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 250,
+       "s": "// 7. pop-up boxes: prompt, confirm, alert",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 286,
+       "s": "document.getElementById(\"ask\").addEventListener(\"click\", () => {",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 322,
+       "s": "  const name = prompt(\"Your name?\", \"guest\");    // text or null",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 358,
+       "s": "  const ok = confirm(`Join as ${name}?`);         // true or false",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 394,
+       "s": "  alert(ok ? `Welcome, ${name}!` : \"Maybe later\");",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 430,
+       "s": "  log(`pop-ups: prompt -> ${name}, confirm -> ${ok}`);",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 466,
+       "s": "});",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "table",
+       "x": 180,
+       "y": 556,
+       "cw": [
+        260,
+        560,
+        720
+       ],
+       "rh": 48,
+       "rows": [
+        [
+         "Box",
+         "Shows",
+         "Returns"
+        ],
+        [
+         "alert(msg)",
+         "message + OK",
+         "undefined"
+        ],
+        [
+         "confirm(msg)",
+         "question + OK / Cancel",
+         "true / false"
+        ],
+        [
+         "prompt(msg, default)",
+         "question + text box",
+         "the text, or null if Cancel"
+        ]
+       ],
+       "color": "blue",
+       "size": 26,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      }
+     ]
+    },
+    {
+     "say": "I tested this in Chrome with an automated test: the three boxes appeared in order, the test typed Riya and pressed OK, and the page logged prompt Riya and confirm true. One warning: pop-ups block the whole page until closed, and they look old-fashioned, so real websites use custom dialogs, like the H T M L dialog element.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 808,
+       "s": "real test in Chrome: the dialogs that appeared",
+       "size": 26,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 820,
+       "w": 1540,
+       "h": 62,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 852,
+       "s": "dialogs: prompt: Your name? | confirm: Join as Riya? | alert: Welcome, Riya!",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 978,
+       "s": "pop-ups [r:block the page] until closed · modern sites use custom dialogs (HTML [h:<dialog>])",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "Functions, Objects & Built-ins",
+   "ch": 17,
+   "beats": [
+    {
+     "say": "Chapter seventeen. Functions, objects and built-in objects.",
+     "els": []
+    }
+   ],
+   "num": 17,
+   "subs": [
+    "Functions, scope, closures",
+    "Arrays and objects",
+    "Built-in objects, exceptions"
+   ],
+   "stars": 4
+  },
+  {
+   "kind": "page",
+   "title": "Functions, Scope & Closures",
+   "ch": 17,
+   "beats": [
+    {
+     "say": "Four ways to write a function. A declaration, with the function keyword: it's hoisted, so you can call it before it's written. A function expression, stored in a variable. An arrow function, shorter, from E S 6: if the body is one expression, it's returned automatically. And parameters can have default values. Template literals, with backticks, insert values with dollar curly braces. Rest parameters, three dots in the parameter list, collect any number of arguments into an array; spread, three dots in a call, does the opposite.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "functions.js (lines 2-10)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1540,
+       "h": 314,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 246,
+       "s": "function add(a, b) { return a + b; }               // declaration (hoisted)",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 278,
+       "s": "const sub = function (a, b) { return a - b; };     // expression",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 310,
+       "s": "const mul = (a, b) => a * b;                       // arrow function",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 342,
+       "s": "const greet = (name = \"student\") => `Hello, ${name}!`;   // default + template",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 374,
+       "s": "console.log(add(2, 3), sub(9, 4), mul(6, 7), greet(), greet(\"Riya\"));",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 406,
+       "s": "",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 438,
+       "s": "const total = (...marks) => marks.reduce((s, m) => s + m, 0);   // rest",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 470,
+       "s": "const list = [78, 91, 85];",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 502,
+       "s": "console.log(\"rest:\", total(...list), \"| spread max:\", Math.max(...list)); // spread",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 558,
+       "s": "real output: functions.out.txt",
+       "size": 26,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 570,
+       "w": 900,
+       "h": 98,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 602,
+       "s": "5 5 42 Hello, student! Hello, Riya!",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 638,
+       "s": "rest: 254 | spread max: 91",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "Scope means where a variable can be seen: global, function, or block. And a closure is a function that remembers the variables from where it was created, even after that outer function has finished. Make counter returns an arrow function that still sees count. Each call adds one: one, two, three. Closures give you private data: nothing outside can touch count.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 696,
+       "s": "functions.js (lines 13-18)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 708,
+       "w": 900,
+       "h": 206,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 734,
+       "s": "function makeCounter() {",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 764,
+       "s": "  let count = 0;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 794,
+       "s": "  return () => ++count;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 824,
+       "s": "}",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 854,
+       "s": "const next = makeCounter();",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 884,
+       "s": "console.log(\"closure:\", next(), next(), next());",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1140,
+       "y": 696,
+       "s": "real output: functions.out.txt",
+       "size": 26,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 1140,
+       "y": 708,
+       "w": 580,
+       "h": 62,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1166,
+       "y": 740,
+       "s": "closure: 1 2 3",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1140,
+       "y": 870,
+       "s": "[h:closure] = function + the variables",
+       "size": 26,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1140,
+       "y": 924,
+       "s": "it remembers -> private data",
+       "size": 26,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "stamp",
+       "x": 1550,
+       "y": 110,
+       "text": "MOST ASKED",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Arrays & Higher-Order Functions: map, filter, reduce",
+   "ch": 17,
+   "beats": [
+    {
+     "say": "Arrays hold lists. A higher-order function takes another function as input. The three most important: map makes a new array by transforming each item: here, students into names. Filter keeps only items that pass a test: students with C G P A nine or more. Reduce combines all items into one value: here, the total C G P A, which we divide by three for the average: nine point zero three. None of them change the original array.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "functions.js (lines 21-26)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1540,
+       "h": 218,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 246,
+       "s": "const students = [{ name: \"Riya\", cgpa: 9.1 }, { name: \"Arjun\", cgpa: 8.4 },",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 278,
+       "s": "                  { name: \"Meera\", cgpa: 9.6 }];",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 310,
+       "s": "const names = students.map(s => s.name);",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 342,
+       "s": "const toppers = students.filter(s => s.cgpa >= 9).map(s => s.name);",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 374,
+       "s": "const avg = students.reduce((s, x) => s + x.cgpa, 0) / students.length;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 406,
+       "s": "console.log(\"map:\", names, \"| filter:\", toppers, \"| avg:\", avg.toFixed(2));",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 454,
+       "s": "real output: functions.out.txt",
+       "size": 26,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 466,
+       "w": 1540,
+       "h": 58,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 494,
+       "s": "map: [ 'Riya', 'Arjun', 'Meera' ] | filter: [ 'Riya', 'Meera' ] | avg: 9.03",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "Other array methods to know. Push and pop add and remove at the end; unshift and shift at the start. Slice copies a part; splice inserts or deletes in place. IndexOf and includes search; find returns the first match. ForEach just loops. And sort: by default it sorts as text, which surprises everyone, as we'll see next. A callback is any function you pass to another function to be called later, like the result arrow here.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 600,
+       "cw": [
+        460,
+        640
+       ],
+       "rh": 44,
+       "rows": [
+        [
+         "Method",
+         "Does"
+        ],
+        [
+         "push / pop",
+         "add / remove at the end"
+        ],
+        [
+         "unshift / shift",
+         "add / remove at the start"
+        ],
+        [
+         "slice(1, 3)",
+         "copy part (original unchanged)"
+        ],
+        [
+         "splice(i, n, ...)",
+         "delete / insert in place"
+        ],
+        [
+         "indexOf, includes, find",
+         "search"
+        ],
+        [
+         "forEach, map, filter, reduce",
+         "loop / transform / keep / combine"
+        ]
+       ],
+       "color": "blue",
+       "size": 25,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      },
+      {
+       "t": "text",
+       "x": 1330,
+       "y": 608,
+       "s": "callback (real output)",
+       "size": 26,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 1330,
+       "y": 620,
+       "w": 390,
+       "h": 56,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1356,
+       "y": 646,
+       "s": "callback got: pass",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Objects, Classes & Prototypes",
+   "ch": 17,
+   "beats": [
+    {
+     "say": "Objects hold key-value pairs. An object literal uses curly braces, and a method is a function inside an object; this refers to the object itself. You can add or delete properties at any time. Object dot keys lists them: name, C G P A, intro and year, since we deleted skills.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "objects.js (lines 2-7)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1540,
+       "h": 218,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 246,
+       "s": "const riya = {",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 278,
+       "s": "  name: \"Riya\", cgpa: 9.1, skills: [\"HTML\", \"CSS\"],",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 310,
+       "s": "  intro() { return `${this.name} (${this.cgpa})`; },   // method uses this",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 342,
+       "s": "};",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 374,
+       "s": "riya.year = 3; delete riya.skills;                       // add + remove",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 406,
+       "s": "console.log(riya.intro(), Object.keys(riya));",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 458,
+       "s": "real output: objects.out.txt",
+       "size": 26,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 470,
+       "w": 900,
+       "h": 58,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 498,
+       "s": "Riya (9.1) [ 'name', 'cgpa', 'intro', 'year' ]",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "Classes, from E S 6, are a cleaner syntax for creating objects. A constructor sets up each new object. A static property belongs to the class itself: a counter. A getter computes a value like a property. Extends creates a child class, and super calls the parent's constructor. Under the hood, JavaScript uses prototypes: every object links to a prototype object, and looks up missing properties along this chain. The output confirms it: Meera is an instance of Student, and the prototype chain is linked.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 574,
+       "s": "objects.js (lines 9-18)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 586,
+       "w": 1540,
+       "h": 286,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 608,
+       "s": "class Student {",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 634,
+       "s": "  static count = 0;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 660,
+       "s": "  constructor(name, cgpa) { this.name = name; this.cgpa = cgpa; Student.count++; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 686,
+       "s": "  get grade() { return this.cgpa >= 9 ? \"O\" : \"A+\"; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 712,
+       "s": "  toString() { return `${this.name}: ${this.grade}`; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 738,
+       "s": "}",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 764,
+       "s": "class PGStudent extends Student {",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 790,
+       "s": "  constructor(name, cgpa, guide) { super(name, cgpa); this.guide = guide; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 816,
+       "s": "}",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 842,
+       "s": "const m = new PGStudent(\"Meera\", 9.6, \"Dr. Rao\");",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 894,
+       "s": "real output: objects.out.txt",
+       "size": 26,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 906,
+       "w": 1540,
+       "h": 80,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 929,
+       "s": "Meera: O | guide: Dr. Rao | count: 1 | instanceof Student: true",
+       "size": 21,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 956,
+       "s": "prototype chain: true",
+       "size": 21,
+       "font": "mono",
+       "color": "black"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Built-in Objects & Exceptions",
+   "ch": 17,
+   "beats": [
+    {
+     "say": "JavaScript has built-in objects. String: toUpperCase, split, trim and many more. Math: round, floor, ceil, max, random. Date: careful, months start at zero, so eleven is December; the eleventh of December 2026 is a Friday, day five. And Array sort: by default it converts items to strings, so a hundred comes before nine. Pass a compare function, a minus b, to sort numbers correctly. Destructuring unpacks values from objects and arrays into variables.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "objects.js (lines 23-32)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1540,
+       "h": 326,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 244,
+       "s": "const { name, cgpa = 0 } = m;              // object destructuring",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 274,
+       "s": "const [first, ...rest] = [10, 20, 30];     // array destructuring",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 304,
+       "s": "console.log(\"destructuring:\", name, cgpa, first, rest);",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 334,
+       "s": "",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 364,
+       "s": "// built-in objects",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 394,
+       "s": "console.log(\"String:\", \"web tech\".toUpperCase(), \"web tech\".split(\" \"), \" pad \".trim());",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 424,
+       "s": "console.log(\"Math:\", Math.round(4.5), Math.floor(4.9), Math.ceil(4.1), Math.max(3, 8));",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 454,
+       "s": "const d = new Date(2026, 11, 11);          // months start at 0: 11 = December",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 484,
+       "s": "console.log(\"Date:\", d.toDateString(), \"| day of week:\", d.getDay());",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 514,
+       "s": "console.log(\"Array sort:\", [10, 9, 100].sort(), \"vs\", [10, 9, 100].sort((a, b) => a - b));",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 574,
+       "s": "real output: objects.out.txt",
+       "size": 26,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 586,
+       "w": 1540,
+       "h": 176,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 612,
+       "s": "destructuring: Meera 9.6 10 [ 20, 30 ]",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 642,
+       "s": "String: WEB TECH [ 'web', 'tech' ] pad",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 672,
+       "s": "Math: 5 4 5 8",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 702,
+       "s": "Date: Fri Dec 11 2026 | day of week: 5",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 732,
+       "s": "Array sort: [ 10, 100, 9 ] vs [ 9, 10, 100 ]",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "Errors. Throw creates an error; try runs risky code; catch handles the error; finally always runs, error or not. You can make your own error class by extending Error. Here, checking a hundred twenty marks throws a MarksError, it's caught, and finally runs. Built-in error types: SyntaxError, ReferenceError for unknown variables, TypeError for wrong types, and RangeError.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 784,
+       "s": "objects.js (lines 38-44)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 796,
+       "w": 1000,
+       "h": 201,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 817,
+       "s": "function check(marks) {",
+       "size": 20,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 842,
+       "s": "  if (marks < 0 || marks > 100) throw new MarksError(`invalid marks: ${marks}`);",
+       "size": 20,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 867,
+       "s": "  return marks;",
+       "size": 20,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 892,
+       "s": "}",
+       "size": 20,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 917,
+       "s": "try { check(120); }",
+       "size": 20,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 942,
+       "s": "catch (e) { console.log(\"caught\", e.name, \"->\", e.message); }",
+       "size": 20,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 967,
+       "s": "finally { console.log(\"finally always runs\"); }",
+       "size": 20,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1220,
+       "y": 784,
+       "s": "real output: objects.out.txt",
+       "size": 26,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 1220,
+       "y": 796,
+       "w": 500,
+       "h": 82,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1246,
+       "y": 820,
+       "s": "caught MarksError -> invalid marks: 120",
+       "size": 20,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1246,
+       "y": 848,
+       "s": "finally always runs",
+       "size": 20,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1220,
+       "y": 934,
+       "s": "SyntaxError · ReferenceError",
+       "size": 24,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1220,
+       "y": 974,
+       "s": "TypeError · RangeError",
+       "size": 24,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "DOM, BOM & Events",
+   "ch": 18,
+   "beats": [
+    {
+     "say": "Chapter eighteen. The dom, the bom and events.",
+     "els": []
+    }
+   ],
+   "num": 18,
+   "subs": [
+    "The DOM tree",
+    "Changing the page",
+    "Events, bubbling, delegation"
+   ],
+   "stars": 5
+  },
+  {
+   "kind": "page",
+   "title": "The DOM Tree",
+   "ch": 18,
+   "beats": [
+    {
+     "say": "When the browser loads a page, it builds the dom, the Document Object Model: a tree of objects, one for every element, piece of text and attribute. JavaScript reads and changes this tree, and the page updates immediately. At the top is document. Under it, the html element, with two children, head and body. Elements are element nodes; the words inside are text nodes. Elements have parents, children and siblings, just like a family tree.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 760,
+       "y": 250,
+       "w": 240,
+       "h": 64,
+       "label": "document",
+       "color": "black",
+       "size": 28,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 760,
+       "y": 360,
+       "w": 240,
+       "h": 64,
+       "label": "<html>",
+       "color": "blue",
+       "size": 28,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 480,
+       "y": 470,
+       "w": 220,
+       "h": 64,
+       "label": "<head>",
+       "color": "blue",
+       "size": 28,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 1060,
+       "y": 470,
+       "w": 220,
+       "h": 64,
+       "label": "<body>",
+       "color": "blue",
+       "size": 28,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 480,
+       "y": 580,
+       "w": 220,
+       "h": 64,
+       "label": "<title>",
+       "color": "blue",
+       "size": 26,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 880,
+       "y": 580,
+       "w": 200,
+       "h": 64,
+       "label": "<h2>",
+       "color": "blue",
+       "size": 26,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 1200,
+       "y": 580,
+       "w": 200,
+       "h": 64,
+       "label": "<ul>",
+       "color": "blue",
+       "size": 26,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 470,
+       "y": 690,
+       "w": 240,
+       "h": 64,
+       "label": "\"Web Club\"",
+       "color": "green",
+       "size": 24,
+       "fill": "green",
+       "lc": "green"
+      },
+      {
+       "t": "rect",
+       "x": 860,
+       "y": 690,
+       "w": 240,
+       "h": 64,
+       "label": "\"Members\"",
+       "color": "green",
+       "size": 24,
+       "fill": "green",
+       "lc": "green"
+      },
+      {
+       "t": "rect",
+       "x": 1140,
+       "y": 690,
+       "w": 140,
+       "h": 64,
+       "label": "<li>",
+       "color": "blue",
+       "size": 24,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 1320,
+       "y": 690,
+       "w": 140,
+       "h": 64,
+       "label": "<li>",
+       "color": "blue",
+       "size": 24,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        880,
+        314
+       ],
+       "p2": [
+        880,
+        356
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        840,
+        424
+       ],
+       "p2": [
+        620,
+        466
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        920,
+        424
+       ],
+       "p2": [
+        1150,
+        466
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        590,
+        534
+       ],
+       "p2": [
+        590,
+        576
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1130,
+        534
+       ],
+       "p2": [
+        990,
+        576
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1200,
+        534
+       ],
+       "p2": [
+        1290,
+        576
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        590,
+        644
+       ],
+       "p2": [
+        590,
+        686
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        980,
+        644
+       ],
+       "p2": [
+        980,
+        686
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1260,
+        644
+       ],
+       "p2": [
+        1210,
+        686
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1330,
+        644
+       ],
+       "p2": [
+        1390,
+        686
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 1500,
+       "y": 600,
+       "s": "element node",
+       "size": 26,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1500,
+       "y": 720,
+       "s": "text node",
+       "size": 26,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "A few facts for exams. The dom is language-independent, but in browsers we use it from JavaScript. It was standardised by the W 3 C in levels one, two and three; today it's the what W G dom living standard. And remember: the dom is not your H T M L file. The browser fixes mistakes and JavaScript changes it, so the live dom can differ from the source you wrote.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 870,
+       "s": "DOM = live tree of the page · standards: W3C DOM Level 1-3 -> now [h:WHATWG DOM Living Standard]",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 924,
+       "s": "node relations: parentNode · children · firstElementChild · nextElementSibling",
+       "size": 28,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 978,
+       "s": "the live DOM can differ from your HTML source (browser fixes errors, JS changes it)",
+       "size": 28,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Selecting & Changing Elements",
+   "ch": 18,
+   "beats": [
+    {
+     "say": "To change the page, first select an element. GetElementById returns one element. GetElementsByClassName and getElementsByTagName return live collections. QuerySelector takes any C S S selector and returns the first match; querySelectorAll returns all matches. Then change it: textContent sets text; style changes inline C S S; classList adds, removes or toggles classes. In our demo, the h2 became Web Club 2026, teal and big.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "dom.js (lines 3-12)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1180,
+       "h": 326,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 244,
+       "s": "// 1. select elements",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 274,
+       "s": "const title = document.getElementById(\"title\");",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 304,
+       "s": "const info = document.querySelector(\".info\");",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 334,
+       "s": "const buttons = document.querySelectorAll(\"button\");",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 364,
+       "s": "log(`selected: <${title.tagName}>, .${info.className}, ${buttons.length} buttons`);",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 394,
+       "s": "",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 424,
+       "s": "// 2. change content and style",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 454,
+       "s": "title.textContent = \"Web Club 2026\";      // text only (safe)",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 484,
+       "s": "title.style.color = \"#0f766e\";            // inline style",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 514,
+       "s": "title.classList.add(\"big\");               // add a CSS class",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "img",
+       "x": 1420,
+       "y": 250,
+       "w": 300,
+       "h": 300,
+       "src": "shots/dom_demo.png",
+       "frame": "card"
+      },
+      {
+       "t": "table",
+       "x": 180,
+       "y": 590,
+       "cw": [
+        560,
+        680
+       ],
+       "rh": 44,
+       "rows": [
+        [
+         "Select",
+         "Returns"
+        ],
+        [
+         "getElementById(\"title\")",
+         "one element"
+        ],
+        [
+         "getElementsByClassName / ByTagName",
+         "live HTMLCollection"
+        ],
+        [
+         "querySelector(\".info\")",
+         "first match (any CSS selector)"
+        ],
+        [
+         "querySelectorAll(\"button\")",
+         "static NodeList of all"
+        ]
+       ],
+       "color": "blue",
+       "size": 24,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      }
+     ]
+    },
+    {
+     "say": "Important: textContent versus innerHTML. TextContent treats everything as plain text. InnerHTML parses H T M L tags, which is powerful but dangerous: if you put user input into innerHTML, an attacker can inject a script. That's cross-site scripting, X S S. So use textContent for user data. To build new elements: createElement, set its text, and appendChild; remove deletes it. And setAttribute changes attributes like href or src.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 850,
+       "cw": [
+        500,
+        1040
+       ],
+       "rh": 46,
+       "rows": [
+        [
+         "",
+         "Use"
+        ],
+        [
+         "textContent",
+         "plain text: [g:safe] for user input"
+        ],
+        [
+         "innerHTML",
+         "parses HTML: [r:XSS risk] with user input"
+        ]
+       ],
+       "color": "black",
+       "size": 26,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      },
+      {
+       "t": "stamp",
+       "x": 1480,
+       "y": 110,
+       "text": "SECURITY",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Events: Listeners, Bubbling & Delegation",
+   "ch": 18,
+   "beats": [
+    {
+     "say": "Events are things that happen: a click, a key press, a form submit, the page loading. AddEventListener attaches a function that runs when the event happens. Our Add button creates a new list item on each click. Common events: click and double-click, mouseover, keydown and keyup, input and change on form fields, submit on forms, and DOMContentLoaded when the H T M L is ready. The function receives an event object with details, like e dot target: the element that was clicked.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "dom.js (lines 15-31)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1060,
+       "h": 485,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 241,
+       "s": "let count = 0;",
+       "size": 20,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 268,
+       "s": "document.getElementById(\"add\").addEventListener(\"click\", () => {",
+       "size": 20,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 295,
+       "s": "  count++;",
+       "size": 20,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 322,
+       "s": "  document.getElementById(\"count\").textContent = count;",
+       "size": 20,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 349,
+       "s": "  const li = document.createElement(\"li\");",
+       "size": 20,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 376,
+       "s": "  li.textContent = `Member ${count}`;",
+       "size": 20,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 403,
+       "s": "  document.getElementById(\"list\").appendChild(li);",
+       "size": 20,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 430,
+       "s": "});",
+       "size": 20,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 457,
+       "s": "",
+       "size": 20,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 484,
+       "s": "// 4. event delegation: ONE listener on <ul> handles every <li>",
+       "size": 20,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 511,
+       "s": "document.getElementById(\"list\").addEventListener(\"click\", e => {",
+       "size": 20,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 538,
+       "s": "  if (e.target.tagName === \"LI\") {",
+       "size": 20,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 565,
+       "s": "    e.target.remove();",
+       "size": 20,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 592,
+       "s": "    log(`delegation: removed ${e.target.textContent}`);",
+       "size": 20,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 619,
+       "s": "  }",
+       "size": 20,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 646,
+       "s": "});",
+       "size": 20,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 673,
+       "s": "",
+       "size": 20,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "table",
+       "x": 1290,
+       "y": 236,
+       "cw": [
+        220,
+        210
+       ],
+       "rh": 42,
+       "rows": [
+        [
+         "Event",
+         "When"
+        ],
+        [
+         "click",
+         "mouse click"
+        ],
+        [
+         "dblclick",
+         "double click"
+        ],
+        [
+         "mouseover",
+         "pointer enters"
+        ],
+        [
+         "keydown",
+         "key pressed"
+        ],
+        [
+         "input / change",
+         "field edited"
+        ],
+        [
+         "submit",
+         "form sent"
+        ],
+        [
+         "DOMContentLoaded",
+         "HTML ready"
+        ],
+        [
+         "load",
+         "all loaded"
+        ]
+       ],
+       "color": "blue",
+       "size": 22,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      }
+     ]
+    },
+    {
+     "say": "Now, event flow. A click travels in three phases: capture, from the document down to the target; target; then bubbling, back up through every parent. Listeners run in the bubbling phase by default; pass true to listen during capture. Our test clicked the inner button: the log shows outer capture, then inner target, then outer bubble. Event delegation uses bubbling: one listener on the u l handles clicks on every l i, even ones added later. Clicking member two removed it. StopPropagation stops bubbling; preventDefault stops the browser's default action, like following a link.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 740,
+       "s": "real test in Chrome: #log",
+       "size": 26,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 752,
+       "w": 860,
+       "h": 176,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 778,
+       "s": "delegation: removed Member 2",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 808,
+       "s": "1 outer (capture)",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 838,
+       "s": "2 inner (target)",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 868,
+       "s": "3 outer (bubble)",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 898,
+       "s": "link: default prevented, page not changed",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "rect",
+       "x": 1080,
+       "y": 762,
+       "w": 170,
+       "h": 80,
+       "label": "capture\n(down)",
+       "color": "red",
+       "size": 24,
+       "fill": null,
+       "lc": "red"
+      },
+      {
+       "t": "rect",
+       "x": 1300,
+       "y": 762,
+       "w": 170,
+       "h": 80,
+       "label": "target",
+       "color": "red",
+       "size": 24,
+       "fill": null,
+       "lc": "red"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1256,
+        802
+       ],
+       "p2": [
+        1294,
+        802
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 1520,
+       "y": 762,
+       "w": 170,
+       "h": 80,
+       "label": "bubble\n(up)",
+       "color": "red",
+       "size": 24,
+       "fill": null,
+       "lc": "red"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1476,
+        802
+       ],
+       "p2": [
+        1514,
+        802
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 1080,
+       "y": 890,
+       "s": "[h:delegation]: one listener on the parent",
+       "size": 25,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1080,
+       "y": 940,
+       "s": "[h:stopPropagation()] stops bubbling",
+       "size": 25,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1080,
+       "y": 990,
+       "s": "[h:preventDefault()] stops the default action",
+       "size": 25,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "The BOM: window, location, history, navigator",
+   "ch": 18,
+   "beats": [
+    {
+     "say": "The B O M, Browser Object Model, is everything about the browser outside the page. The top object is window: global variables become its properties, and it has the pop-up methods, timers like setTimeout and setInterval, and the window size. Location holds the current U R L and can redirect. History moves back and forward. Navigator describes the browser: language, online status, geolocation. And screen has the display size. Our demo logged the protocol, language and width.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 236,
+       "cw": [
+        300,
+        1240
+       ],
+       "rh": 50,
+       "rows": [
+        [
+         "Object",
+         "Useful members"
+        ],
+        [
+         "window",
+         "innerWidth, setTimeout(), setInterval(), alert(), open()"
+        ],
+        [
+         "location",
+         "href, protocol, hostname, reload(), assign(url)"
+        ],
+        [
+         "history",
+         "back(), forward(), go(-1), pushState()"
+        ],
+        [
+         "navigator",
+         "language, onLine, userAgent, geolocation"
+        ],
+        [
+         "screen",
+         "width, height"
+        ],
+        [
+         "document",
+         "the DOM (it is window.document)"
+        ]
+       ],
+       "color": "blue",
+       "size": 26,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 642,
+       "s": "real output (dom.js, line 54)",
+       "size": 26,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 654,
+       "w": 1540,
+       "h": 62,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 686,
+       "s": "BOM: http: | en-US | 640px wide",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "The difference in one line: the dom is the page's content; the B O M is the browser around it. Document is actually a property of window, so the dom lives inside the B O M. Note that unlike the dom, the B O M had no official standard for years; today, parts of it are defined in the H T M L living standard.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 816,
+       "cw": [
+        300,
+        620,
+        620
+       ],
+       "rh": 48,
+       "rows": [
+        [
+         "",
+         "DOM",
+         "BOM"
+        ],
+        [
+         "Is about",
+         "the page content",
+         "the browser window"
+        ],
+        [
+         "Top object",
+         "document",
+         "window (contains document)"
+        ]
+       ],
+       "color": "black",
+       "size": 26,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      },
+      {
+       "t": "stamp",
+       "x": 1480,
+       "y": 110,
+       "text": "COMPARE",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "Form Validation with JavaScript",
+   "ch": 19,
+   "beats": [
+    {
+     "say": "Chapter nineteen. Form validation with JavaScript.",
+     "els": []
+    }
+   ],
+   "num": 19,
+   "subs": [
+    "Regular expressions",
+    "Validation code",
+    "Test results"
+   ],
+   "stars": 4
+  },
+  {
+   "kind": "page",
+   "title": "Regular Expressions for Validation",
+   "ch": 19,
+   "beats": [
+    {
+     "say": "Form validation needs regular expressions: patterns that describe text. Caret means start, dollar means end, so the whole value must match. Square brackets list allowed characters: A to Z, or six to nine. Backslash d is a digit, backslash w a word character, backslash s a space. Curly braces count: exactly nine, or three to thirty. Plus means one or more, star zero or more, question mark optional. And brackets with question-mark equals are a lookahead: a check that something exists somewhere, without using it up.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 236,
+       "cw": [
+        220,
+        520,
+        220,
+        580
+       ],
+       "rh": 46,
+       "rows": [
+        [
+         "Symbol",
+         "Meaning",
+         "Symbol",
+         "Meaning"
+        ],
+        [
+         "^  $",
+         "start, end of text",
+         "{9}  {3,30}",
+         "exactly 9 / 3 to 30 times"
+        ],
+        [
+         "[A-Za-z ]",
+         "one of these characters",
+         "+  *  ?",
+         "1+ / 0+ / optional"
+        ],
+        [
+         "\\d  \\w  \\s",
+         "digit, word char, space",
+         "(?=.*\\d)",
+         "lookahead: has a digit"
+        ],
+        [
+         ".",
+         "any character",
+         "[^\\w\\s]",
+         "NOT word or space: a symbol"
+        ]
+       ],
+       "color": "blue",
+       "size": 25,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      }
+     ]
+    },
+    {
+     "say": "Now our four rules. Name: three to thirty letters and spaces. Email: some word characters, an at sign, a domain, a dot, and more. Mobile: starts with six to nine, then exactly nine more digits: a ten-digit Indian mobile number. Password: four lookaheads require a lowercase letter, an uppercase letter, a digit and a symbol, and then dot, eight or more, means at least eight characters. The same rules file runs in the browser and in Node, so we can test it automatically.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 540,
+       "s": "rules.js (lines 2-13)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 552,
+       "w": 1540,
+       "h": 386,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 578,
+       "s": "const rules = {",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 608,
+       "s": "  name:     { re: /^[A-Za-z ]{3,30}$/,          msg: \"3-30 letters and spaces\" },",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 638,
+       "s": "  email:    { re: /^[\\w.+-]+@[\\w-]+\\.[\\w.-]+$/,  msg: \"like name@example.com\" },",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 668,
+       "s": "  mobile:   { re: /^[6-9]\\d{9}$/,                msg: \"10 digits, starts with 6-9\" },",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 698,
+       "s": "  password: { re: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[^\\w\\s]).{8,}$/,",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 728,
+       "s": "              msg: \"8+ chars with upper, lower, digit and symbol\" },",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 758,
+       "s": "};",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 788,
+       "s": "",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 818,
+       "s": "function validate(field, value) {",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 848,
+       "s": "  const r = rules[field];",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 878,
+       "s": "  return r.re.test(value) ? \"OK\" : \"Invalid: \" + r.msg;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 908,
+       "s": "}",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Validation Code & Test Results",
+   "ch": 19,
+   "beats": [
+    {
+     "say": "Here's the page's script. The form has novalidate, which turns off the browser's own checks so our JavaScript does the job. On submit, it loops through every input, validates the trimmed value, and writes OK or the error message next to the field, coloured green or red. If anything is invalid, preventDefault stops the form from being sent. In the screenshot, I filled the form with mixed values: two fields pass, two fail.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "validate/index.html (lines 24-36)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1150,
+       "h": 390,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 242,
+       "s": "    const form = document.getElementById(\"f\");",
+       "size": 21,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 270,
+       "s": "    form.addEventListener(\"submit\", e => {",
+       "size": 21,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 298,
+       "s": "      let allOk = true;",
+       "size": 21,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 326,
+       "s": "      for (const input of form.querySelectorAll(\"input\")) {",
+       "size": 21,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 354,
+       "s": "        const result = validate(input.name, input.value.trim());",
+       "size": 21,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 382,
+       "s": "        const span = input.parentElement.nextElementSibling;",
+       "size": 21,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 410,
+       "s": "        span.textContent = result;",
+       "size": 21,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 438,
+       "s": "        span.className = \"msg \" + (result === \"OK\" ? \"ok\" : \"err\");",
+       "size": 21,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 466,
+       "s": "        if (result !== \"OK\") allOk = false;",
+       "size": 21,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 494,
+       "s": "      }",
+       "size": 21,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 522,
+       "s": "      if (!allOk) e.preventDefault();   // block until every field is valid",
+       "size": 21,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 550,
+       "s": "    });",
+       "size": 21,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 578,
+       "s": "  </script>",
+       "size": 21,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "img",
+       "x": 1390,
+       "y": 250,
+       "w": 330,
+       "h": 217,
+       "src": "shots/validate.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "And the automated test: nine cases, valid and invalid, run in Node with the same rules file. Riya Sharma passes; R 2 fails. A full email passes; riya at com fails, because there's no dot in the domain. A mobile starting with five fails, and so does a five-digit one. Web at 2026 x passes the password rule; password one two three fails, with no uppercase or symbol. Remember: client-side validation is for user experience. Always validate again on the server.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 652,
+       "s": "node test.js  (real output)",
+       "size": 26,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 664,
+       "w": 1540,
+       "h": 278,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 688,
+       "s": "name      \"Riya Sharma\"        OK",
+       "size": 21,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 716,
+       "s": "name      \"R2\"                 Invalid: 3-30 letters and spaces",
+       "size": 21,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 744,
+       "s": "email     \"riya@example.com\"   OK",
+       "size": 21,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 772,
+       "s": "email     \"riya@com\"           Invalid: like name@example.com",
+       "size": 21,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 800,
+       "s": "mobile    \"9876543210\"         OK",
+       "size": 21,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 828,
+       "s": "mobile    \"5876543210\"         Invalid: 10 digits, starts with 6-9",
+       "size": 21,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 856,
+       "s": "mobile    \"98765\"              Invalid: 10 digits, starts with 6-9",
+       "size": 21,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 884,
+       "s": "password  \"Web@2026x\"          OK",
+       "size": 21,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 912,
+       "s": "password  \"password123\"        Invalid: 8+ chars with upper, lower, digit and symbol",
+       "size": 21,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "stamp",
+       "x": 1550,
+       "y": 654,
+       "text": "TESTED",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "ES6+, JSON & Asynchronous JS",
+   "ch": 20,
+   "beats": [
+    {
+     "say": "Chapter twenty. E S 6 plus, jason and asynchronous JavaScript.",
+     "els": []
+    }
+   ],
+   "num": 20,
+   "subs": [
+    "Modern syntax",
+    "JSON",
+    "Event loop numerical"
+   ],
+   "stars": 5
+  },
+  {
+   "kind": "page",
+   "title": "Modern JavaScript: ES6 and After",
+   "ch": 20,
+   "beats": [
+    {
+     "say": "E S 6, in 2015, was the biggest update in JavaScript's history, and new features arrive every year. Here are the ones to know, and where you've already seen them in this video. Let and const. Arrow functions. Template literals with backticks. Destructuring. Spread and rest, three dots. Default parameters. Classes. Promises, and async and await from 2017. Modules with import and export. And newer ones: optional chaining, question-mark dot, which stops safely at null, and the nullish operator.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 236,
+       "cw": [
+        500,
+        560,
+        480
+       ],
+       "rh": 46,
+       "rows": [
+        [
+         "Feature",
+         "Example",
+         "Seen in"
+        ],
+        [
+         "let / const",
+         "const PI = 3.14;",
+         "basics.js"
+        ],
+        [
+         "arrow function",
+         "const mul = (a, b) => a * b;",
+         "functions.js"
+        ],
+        [
+         "template literal",
+         "`Hello, ${name}!`",
+         "functions.js"
+        ],
+        [
+         "destructuring",
+         "const { name } = m;",
+         "objects.js"
+        ],
+        [
+         "spread / rest",
+         "Math.max(...list)",
+         "functions.js"
+        ],
+        [
+         "class, extends",
+         "class PGStudent extends Student",
+         "objects.js"
+        ],
+        [
+         "Promise, async/await (2017)",
+         "await fetch(url)",
+         "ajax.js"
+        ],
+        [
+         "modules",
+         "import { add } from \"./math.js\";",
+         "Node chapter"
+        ],
+        [
+         "?.  and  ??",
+         "e.target.closest(\"li\")?.dataset",
+         "todo app.js"
+        ]
+       ],
+       "color": "blue",
+       "size": 25,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      }
+     ]
+    },
+    {
+     "say": "Also Map and Set, for key-value pairs and unique values, and for-of loops. Two tips: put type equals module on a script tag to use import in the browser, and remember these features work in every modern browser, so there's no reason to write old var-style code today.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 924,
+       "s": "also: [h:Map], [h:Set], for...of, Array.includes, Object.entries · browser modules: <script type=\"module\">",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "stamp",
+       "x": 1550,
+       "y": 944,
+       "text": "MODERN",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "JSON: JavaScript Object Notation",
+   "ch": 20,
+   "beats": [
+    {
+     "say": "jason is the most common format for sending data between a browser and a server. It looks like a JavaScript object, but the rules are strict. Keys must be in double quotes. Strings use double quotes only. Values can be: string, number, true, false, null, an array, or an object. No functions, no undefined, no comments, and no trailing commas. Two methods convert: jason dot stringify turns an object into a jason string; jason dot parse turns the string back into an object.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "json.js (lines 2-10)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1540,
+       "h": 296,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 244,
+       "s": "const student = { name: \"Riya\", cgpa: 9.1, skills: [\"HTML\", \"PHP\"], placed: true };",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 274,
+       "s": "const text = JSON.stringify(student);          // object -> JSON string",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 304,
+       "s": "console.log(text, \"| type:\", typeof text);",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 334,
+       "s": "const back = JSON.parse(text);                 // JSON string -> object",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 364,
+       "s": "console.log(back.skills[1], \"| type:\", typeof back);",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 394,
+       "s": "console.log(JSON.stringify({ a: 1, b: [1, 2] }, null, 2));",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 424,
+       "s": "try { JSON.parse(\"{name: 'Riya'}\"); }          // keys need \"double quotes\"",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 454,
+       "s": "catch (e) { console.log(\"invalid JSON:\", e.name); }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 484,
+       "s": "console.log(JSON.stringify({ when: new Date(Date.UTC(2026, 11, 11)), f() {}, u: undefined }));",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "The real output: stringify gave this compact string, and its type is string. Parse gave back an object, so skills index one is P H P. Passing two as the third argument pretty-prints with indentation. Parsing name colon single-quote Riya throws a SyntaxError, because the key and string aren't in double quotes. And the last line shows what stringify drops: the date became an I S O text, and the function and the undefined value disappeared.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 538,
+       "s": "real output: json.out.txt",
+       "size": 26,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 550,
+       "w": 1540,
+       "h": 86,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 576,
+       "s": "{\"name\":\"Riya\",\"cgpa\":9.1,\"skills\":[\"HTML\",\"PHP\"],\"placed\":true} | type: string",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 606,
+       "s": "PHP | type: object",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 690,
+       "s": "more real output",
+       "size": 26,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 702,
+       "w": 1540,
+       "h": 86,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 728,
+       "s": "invalid JSON: SyntaxError",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 758,
+       "s": "{\"when\":\"2026-12-11T00:00:00.000Z\"}",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 924,
+       "s": "JSON values: string · number · true/false · null · array · object   [r:no]: functions, undefined, comments, 'single'",
+       "size": 27,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 978,
+       "s": "JSON.[h:stringify](obj) -> text      JSON.[h:parse](text) -> obj",
+       "size": 28,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Callbacks, Promises & async/await",
+   "ch": 20,
+   "beats": [
+    {
+     "say": "JavaScript runs on one thread, so slow work, like a network request or a timer, must not block. It runs asynchronously: you start it, carry on, and get the result later. There are three styles, all doing the same job here. First, a callback: pass a function that's called when the work is done. Too many nested callbacks become callback hell. Second, a promise: an object for a future result, in one of three states: pending, fulfilled, or rejected. Then handles success, catch handles errors.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "async.js (lines 2-8)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1540,
+       "h": 222,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 242,
+       "s": "function getMarksCb(id, cb) { setTimeout(() => cb(null, { id, marks: 86 }), 100); }",
+       "size": 21,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 270,
+       "s": "",
+       "size": 21,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 298,
+       "s": "const getMarks = id => new Promise((resolve, reject) =>",
+       "size": 21,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 326,
+       "s": "  setTimeout(() => (id > 0 ? resolve({ id, marks: 86 }) : reject(new Error(\"bad id\"))), 100));",
+       "size": 21,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 354,
+       "s": "",
+       "size": 21,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 382,
+       "s": "getMarksCb(1, (err, r) => console.log(\"callback:\", r));",
+       "size": 21,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 410,
+       "s": "getMarks(2).then(r => console.log(\"promise :\", r)).catch(e => console.log(e.message));",
+       "size": 21,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 502,
+       "w": 300,
+       "h": 80,
+       "label": "pending",
+       "color": "blue",
+       "size": 26,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 560,
+       "y": 502,
+       "w": 300,
+       "h": 80,
+       "label": "fulfilled\n(resolve)",
+       "color": "blue",
+       "size": 26,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        486,
+        542
+       ],
+       "p2": [
+        554,
+        542
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 940,
+       "y": 502,
+       "w": 300,
+       "h": 80,
+       "label": "rejected\n(reject)",
+       "color": "blue",
+       "size": 26,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        866,
+        542
+       ],
+       "p2": [
+        934,
+        542
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      }
+     ]
+    },
+    {
+     "say": "Third, async and await: an async function can await a promise, and the code reads top to bottom like normal code. Errors are handled with try and catch. In the output, all three got marks eighty-six, and the await with a bad I D was caught: bad id. Async-await is built on promises, so it's the same machinery with nicer syntax.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 642,
+       "s": "async.js (lines 10-18)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 654,
+       "w": 900,
+       "h": 278,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 678,
+       "s": "(async () => {",
+       "size": 21,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 706,
+       "s": "  try {",
+       "size": 21,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 734,
+       "s": "    const r = await getMarks(3);",
+       "size": 21,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 762,
+       "s": "    console.log(\"await   :\", r);",
+       "size": 21,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 790,
+       "s": "    await getMarks(-1);",
+       "size": 21,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 818,
+       "s": "  } catch (e) {",
+       "size": 21,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 846,
+       "s": "    console.log(\"caught  :\", e.message);",
+       "size": 21,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 874,
+       "s": "  }",
+       "size": 21,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 902,
+       "s": "})();",
+       "size": 21,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1140,
+       "y": 642,
+       "s": "real output: async.out.txt",
+       "size": 26,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 1140,
+       "y": 654,
+       "w": 580,
+       "h": 154,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1166,
+       "y": 682,
+       "s": "callback: { id: 1, marks: 86 }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1166,
+       "y": 714,
+       "s": "promise : { id: 2, marks: 86 }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1166,
+       "y": 746,
+       "s": "await   : { id: 3, marks: 86 }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1166,
+       "y": 778,
+       "s": "caught  : bad id",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "The Event Loop Numerical: Predict the Order",
+   "ch": 20,
+   "beats": [
+    {
+     "say": "Here's a puzzle. Six log statements. Predict the order before I show it. To solve it, you need the event loop. JavaScript has a call stack that runs normal code. Timers like setTimeout put their callback in the macrotask queue. Promise callbacks, then and the code after await, go in the microtask queue. The rule: first finish the current script; then run all microtasks; only then take the next macrotask, even a zero-millisecond timer.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "eventloop.js (lines 2-14)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1000,
+       "h": 416,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 244,
+       "s": "console.log(\"1: script start\");",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 274,
+       "s": "",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 304,
+       "s": "setTimeout(() => console.log(\"2: setTimeout (macrotask)\"), 0);",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 334,
+       "s": "",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 364,
+       "s": "Promise.resolve().then(() => console.log(\"3: promise.then (microtask)\"));",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 394,
+       "s": "",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 424,
+       "s": "(async () => {",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 454,
+       "s": "  console.log(\"4: async function body runs now\");",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 484,
+       "s": "  await null;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 514,
+       "s": "  console.log(\"5: after await (microtask)\");",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 544,
+       "s": "})();",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 574,
+       "s": "",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 604,
+       "s": "console.log(\"6: script end\");",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "rect",
+       "x": 1250,
+       "y": 250,
+       "w": 470,
+       "h": 70,
+       "label": "call stack: the script",
+       "color": "black",
+       "size": 24,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 1250,
+       "y": 350,
+       "w": 470,
+       "h": 70,
+       "label": "microtasks: then, after await",
+       "color": "green",
+       "size": 24,
+       "fill": "green",
+       "lc": "green"
+      },
+      {
+       "t": "rect",
+       "x": 1250,
+       "y": 450,
+       "w": 470,
+       "h": 70,
+       "label": "macrotasks: setTimeout",
+       "color": "red",
+       "size": 24,
+       "fill": "pink",
+       "lc": "red"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1222,
+        285
+       ],
+       "p2": [
+        1222,
+        485
+       ],
+       "color": "blue",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Solution. Running the script: one, script start. The timeout callback is queued as a macrotask. The promise's then is queued as a microtask. The async function's body runs immediately: four. At await, the rest is queued as a microtask. Then six, script end. The script is done, so microtasks run: three, then five. Finally, the macrotask: two. The order is one, four, six, three, five, two, and Node printed exactly that. Lesson: a zero-millisecond setTimeout doesn't mean now.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 660,
+       "s": "real output: eventloop.out.txt",
+       "size": 26,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 672,
+       "w": 900,
+       "h": 206,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 698,
+       "s": "1: script start",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 728,
+       "s": "4: async function body runs now",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 758,
+       "s": "6: script end",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 788,
+       "s": "3: promise.then (microtask)",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 818,
+       "s": "5: after await (microtask)",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 848,
+       "s": "2: setTimeout (macrotask)",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1150,
+       "y": 708,
+       "s": "order: [h:1, 4, 6] (script) ->",
+       "size": 30,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1150,
+       "y": 762,
+       "s": "[h:3, 5] (microtasks) ->",
+       "size": 30,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 1150,
+       "y": 816,
+       "s": "[h:2] (macrotask)",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 1150,
+       "y": 924,
+       "s": "setTimeout(fn, 0) ≠ \"now\"",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "stamp",
+       "x": 1600,
+       "y": 110,
+       "text": "NUMERICAL",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "AJAX, Fetch, jQuery & Frameworks",
+   "ch": 21,
+   "beats": [
+    {
+     "say": "Chapter twenty-one. ajax, fetch, jay query and frameworks.",
+     "els": []
+    }
+   ],
+   "num": 21,
+   "subs": [
+    "XMLHttpRequest and readyState",
+    "fetch and CORS",
+    "jQuery, Angular, React"
+   ],
+   "stars": 4
+  },
+  {
+   "kind": "page",
+   "title": "AJAX & XMLHttpRequest",
+   "ch": 21,
+   "beats": [
+    {
+     "say": "ajax means Asynchronous JavaScript and X M L. It's a technique, not a language: JavaScript requests data from the server in the background and updates part of the page, with no full reload. Think of Google Maps loading new tiles as you drag, or a like button. The name was coined in 2005, and despite the X in its name, today the data is usually jason. The classic tool is the XMLHttpRequest object.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 250,
+       "w": 340,
+       "h": 220,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 290,
+       "s": "Classic",
+       "size": 28,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 340,
+       "s": "click -> whole page",
+       "size": 26,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 380,
+       "s": "reloads -> wait",
+       "size": 26,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "rect",
+       "x": 580,
+       "y": 250,
+       "w": 400,
+       "h": 220,
+       "label": null,
+       "color": "green",
+       "size": 32,
+       "fill": "green",
+       "lc": "green"
+      },
+      {
+       "t": "text",
+       "x": 600,
+       "y": 290,
+       "s": "AJAX",
+       "size": 28,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 600,
+       "y": 340,
+       "s": "click -> JS requests data",
+       "size": 26,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 600,
+       "y": 380,
+       "s": "-> updates one part",
+       "size": 26,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 600,
+       "y": 420,
+       "s": "(no reload)",
+       "size": 26,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1040,
+       "y": 276,
+       "s": "AJAX = [h:A]synchronous [h:J]avaScript [h:a]nd [h:X]ML",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1040,
+       "y": 330,
+       "s": "term coined in 2005",
+       "size": 26,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "text",
+       "x": 1040,
+       "y": 384,
+       "s": "today: data is usually [h:JSON]",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1040,
+       "y": 438,
+       "s": "tools: XMLHttpRequest -> fetch()",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "The steps: create the object, set onreadystatechange, open with the method and U R L, and send. ReadyState goes from zero to four: zero unsent, one opened, two headers received, three loading, four done. When it's four and the status is two hundred, parse the response. Our test in Chrome logged every state and loaded three students.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 500,
+       "s": "ajax.js (lines 5-18)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 512,
+       "w": 1040,
+       "h": 390,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 534,
+       "s": "document.getElementById(\"xhr\").addEventListener(\"click\", () => {",
+       "size": 20,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 560,
+       "s": "  const xhr = new XMLHttpRequest();",
+       "size": 20,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 586,
+       "s": "  show(`readyState ${xhr.readyState}: UNSENT`);",
+       "size": 20,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 612,
+       "s": "  xhr.onreadystatechange = () => {",
+       "size": 20,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 638,
+       "s": "    const extra = xhr.readyState === 4 ? `, status ${xhr.status}` : \"\";",
+       "size": 20,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 664,
+       "s": "    show(`readyState ${xhr.readyState}${extra}`);",
+       "size": 20,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 690,
+       "s": "    if (xhr.readyState === 4 && xhr.status === 200) {",
+       "size": 20,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 716,
+       "s": "      const data = JSON.parse(xhr.responseText);",
+       "size": 20,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 742,
+       "s": "      show(`XHR: got ${data.length} students`);",
+       "size": 20,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 768,
+       "s": "    }",
+       "size": 20,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 794,
+       "s": "  };",
+       "size": 20,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 820,
+       "s": "  xhr.open(\"GET\", \"students.json\");   // async by default",
+       "size": 20,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 846,
+       "s": "  xhr.send();",
+       "size": 20,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 872,
+       "s": "});",
+       "size": 20,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "table",
+       "x": 1260,
+       "y": 512,
+       "cw": [
+        90,
+        370
+       ],
+       "rh": 40,
+       "rows": [
+        [
+         "State",
+         "Meaning"
+        ],
+        [
+         "0",
+         "UNSENT"
+        ],
+        [
+         "1",
+         "OPENED"
+        ],
+        [
+         "2",
+         "HEADERS_RECEIVED"
+        ],
+        [
+         "3",
+         "LOADING"
+        ],
+        [
+         "4",
+         "DONE"
+        ]
+       ],
+       "color": "blue",
+       "size": 22,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      },
+      {
+       "t": "text",
+       "x": 1260,
+       "y": 776,
+       "s": "real output (Chrome)",
+       "size": 26,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 1260,
+       "y": 788,
+       "w": 460,
+       "h": 158,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1286,
+       "y": 806,
+       "s": "readyState 0: UNSENT",
+       "size": 18,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1286,
+       "y": 828,
+       "s": "readyState 1",
+       "size": 18,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1286,
+       "y": 850,
+       "s": "readyState 2",
+       "size": 18,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1286,
+       "y": 872,
+       "s": "readyState 3",
+       "size": 18,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1286,
+       "y": 894,
+       "s": "readyState 4, status 200",
+       "size": 18,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1286,
+       "y": 916,
+       "s": "XHR: got 3 students",
+       "size": 18,
+       "font": "mono",
+       "color": "black"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "fetch(), async/await & CORS",
+   "ch": 21,
+   "beats": [
+    {
+     "say": "The modern way is fetch. It returns a promise, so it works with await. Await the response; check res dot ok, which is true for status two hundred to two ninety-nine; then await res dot json to parse the body. Important: fetch does not throw on a four oh four. In our test, fetching a missing file gave status four oh four and ok false, with no error. So always check ok yourself. Fetch only throws on network failures.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "ajax.js (lines 21-33)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1540,
+       "h": 416,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 244,
+       "s": "document.getElementById(\"fetch\").addEventListener(\"click\", async () => {",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 274,
+       "s": "  try {",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 304,
+       "s": "    const res = await fetch(\"students.json\");",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 334,
+       "s": "    if (!res.ok) throw new Error(`HTTP ${res.status}`);",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 364,
+       "s": "    const data = await res.json();",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 394,
+       "s": "    const top = data.sort((a, b) => b.cgpa - a.cgpa)[0];",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 424,
+       "s": "    show(`fetch: top student is ${top.name} (${top.cgpa})`);",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 454,
+       "s": "    const missing = await fetch(\"missing.json\");",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 484,
+       "s": "    show(`fetch missing.json: status ${missing.status}, ok = ${missing.ok}`);",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 514,
+       "s": "  } catch (e) {",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 544,
+       "s": "    show(`error: ${e.message}`);",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 574,
+       "s": "  }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 604,
+       "s": "});",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 656,
+       "s": "real output (Chrome)",
+       "size": 26,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 668,
+       "w": 1540,
+       "h": 98,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 700,
+       "s": "fetch: top student is Meera Iyer (9.6)",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 736,
+       "s": "fetch missing.json: status 404, ok = false",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "And cors. For security, browsers follow the same-origin policy: a page can only read responses from its own origin: the same scheme, host and port. To allow another site to read its data, a server sends the header Access-Control-Allow-Origin. Without it, the browser blocks the response. This is enforced by the browser, not the server.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 816,
+       "s": "[h:same-origin policy]: a page reads responses only from its own origin = scheme + host + port",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 876,
+       "s": "Access-Control-Allow-Origin: https://riya.dev",
+       "size": 28,
+       "font": "mono",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 978,
+       "s": "CORS = the server allowing other origins · enforced by the [h:browser]",
+       "size": 28,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1550,
+       "y": 880,
+       "text": "MOST ASKED",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "jQuery",
+   "ch": 21,
+   "beats": [
+    {
+     "say": "jay query is a JavaScript library from 2006 that made dom work, events, effects and ajax much shorter, and smoothed out browser differences. The dollar function selects elements with C S S selectors. Dot on attaches events. Dot text and dot css change elements. Dollar dot getJSON loads jason in one line. Our demo used jay query 4.1.0, the current version, and it counted two C S E students and changed the button.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "ajax.js (lines 36-41)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1540,
+       "h": 218,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 246,
+       "s": "$(\"#jq\").on(\"click\", () => {",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 278,
+       "s": "  $.getJSON(\"students.json\", data => {",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 310,
+       "s": "    show(`jQuery: ${data.filter(s => s.branch === \"CSE\").length} CSE students`);",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 342,
+       "s": "    $(\"#jq\").text(\"Loaded!\").css(\"background\", \"#a7f3d0\");",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 374,
+       "s": "  });",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 406,
+       "s": "});",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 458,
+       "s": "real output: test.out.txt",
+       "size": 26,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 470,
+       "w": 900,
+       "h": 98,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 502,
+       "s": "jQuery: 2 CSE students",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 538,
+       "s": "jQuery version: 4.1.0",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "img",
+       "x": 1290,
+       "y": 460,
+       "w": 430,
+       "h": 349,
+       "src": "shots/ajax_demo.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "A comparison: plain JavaScript uses document dot querySelector, addEventListener and fetch; jay query uses dollar, on and getJSON. Modern browsers now have all of this built in, so new projects rarely need jay query, but millions of existing websites still use it, so you'll meet it at work.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 708,
+       "cw": [
+        240,
+        470,
+        340
+       ],
+       "rh": 46,
+       "rows": [
+        [
+         "Task",
+         "Plain JavaScript",
+         "jQuery"
+        ],
+        [
+         "select",
+         "document.querySelector(\"#jq\")",
+         "$(\"#jq\")"
+        ],
+        [
+         "event",
+         "el.addEventListener(\"click\", f)",
+         "$(\"#jq\").on(\"click\", f)"
+        ],
+        [
+         "change text",
+         "el.textContent = \"Hi\"",
+         "$(\"#jq\").text(\"Hi\")"
+        ],
+        [
+         "AJAX",
+         "await fetch(url)",
+         "$.getJSON(url, f)"
+        ]
+       ],
+       "color": "blue",
+       "size": 25,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 978,
+       "s": "jQuery effects: .hide() .show() .fadeIn() .slideUp() · new projects: plain JS or a framework",
+       "size": 27,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Front-End Frameworks: React, Angular, Vue",
+   "ch": 21,
+   "beats": [
+    {
+     "say": "For big apps, developers use frameworks. Most build single-page applications: the page loads once, and JavaScript swaps views and fetches data, like Gmail. The three big names. React, from Meta, is a library for building UIs from components, written in J S X, and it updates the page efficiently with a virtual dom. Angular, from Google, is a complete framework using TypeScript. Vue is a lighter, easy-to-learn framework. Note: angular J S, version one, in some syllabi, reached end of life in 2021; modern Angular is a rewrite.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 236,
+       "cw": [
+        240,
+        300,
+        500,
+        500
+       ],
+       "rh": 48,
+       "rows": [
+        [
+         "",
+         "Made by",
+         "Type",
+         "Key ideas"
+        ],
+        [
+         "React",
+         "Meta (2013)",
+         "UI library",
+         "components, JSX, virtual DOM"
+        ],
+        [
+         "Angular",
+         "Google (2016)",
+         "full framework",
+         "TypeScript, components, services"
+        ],
+        [
+         "Vue",
+         "Evan You (2014)",
+         "progressive framework",
+         "easy to learn, components"
+        ],
+        [
+         "AngularJS (1.x)",
+         "Google (2010)",
+         "old framework",
+         "[r:end of life Dec 2021]"
+        ]
+       ],
+       "color": "blue",
+       "size": 25,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "[h:SPA] (single-page app): load once, then JS swaps views + fetches JSON (Gmail, Google Maps)",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "What they share: the page is built from reusable components; the U I is a function of the data, so when the data changes, the view updates; and they talk to back-end A P Is with jason, exactly like the fetch code we wrote. Learn plain JavaScript and the dom first. Then any framework becomes easy. Related tools: TypeScript adds types to JavaScript, and meta-frameworks like Next.js add server rendering.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "Shared ideas: [h:components] · UI = f(data) (state -> view) · [h:JSON APIs] (like our fetch code)",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "Learn plain JavaScript + the DOM first; a framework is then easy",
+       "size": 28,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 816,
+       "s": "Related: [h:TypeScript] (JS + types) · [h:Next.js] (React + server rendering)",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "stamp",
+       "x": 1550,
+       "y": 870,
+       "text": "CAREER TIP",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
   }
  ],
  "chapters": [

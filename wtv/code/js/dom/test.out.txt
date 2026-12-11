@@ -1,0 +1,11 @@
+dialogs: prompt: Your name? | confirm: Join as Riya? | alert: Welcome, Riya!
+title: Web Club 2026 | count: 3 | list: ['Member 1', 'Member 3'] | url unchanged: True
+--- #log ---
+selected: <H2>, .info, 3 buttons
+BOM: http: | en-US | 640px wide
+delegation: removed Member 2
+1 outer (capture)
+2 inner (target)
+3 outer (bubble)
+link: default prevented, page not changed
+pop-ups: prompt -> Riya, confirm -> true

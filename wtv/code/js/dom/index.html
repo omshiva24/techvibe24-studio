@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DOM, events and BOM</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    #outer { padding: 14px; background: #e0f2fe; margin: 10px 0; }
+    li { cursor: pointer; }
+    .big { font-size: 34px; }
+    #log { background: #1e293b; color: #a7f3d0; padding: 10px; }
+  </style>
+</head>
+<body>
+  <h2 id="title">Web Club</h2>
+  <p class="info">Members: <span id="count">0</span></p>
+  <button id="add">Add member</button> <button id="ask">Join (pop-ups)</button>
+  <ul id="list"></ul>
+  <div id="outer">outer div <button id="inner">inner button</button></div>
+  <a id="link" href="https://example.com/">a link (default stopped)</a>
+  <pre id="log"></pre>
+  <script src="dom.js"></script>
+</body>
+</html>
