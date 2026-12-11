@@ -465,8 +465,8 @@
    "num": 1,
    "subs": [
     "What happens when you open a website",
-    "The syllabus map",
-    "Front end, back end, full stack"
+    "Front end, back end, full stack",
+    "Tech stacks: LAMP, MERN, Java"
    ],
    "stars": 3
   },
@@ -4007,9 +4007,9 @@
    ],
    "num": 8,
    "subs": [
-    "Lists and links",
-    "Images and image maps",
-    "Tables: rowspan and colspan"
+    "Lists, links and images",
+    "Tables: rowspan and colspan numerical",
+    "Frames and iframes"
    ],
    "stars": 4
   },
@@ -4907,9 +4907,9 @@
    ],
    "num": 9,
    "subs": [
-    "Form controls",
-    "HTML5 validation",
-    "GET vs POST, URL-encoding numerical"
+    "GET vs POST",
+    "Form controls and HTML5 validation",
+    "URL-encoding numerical"
    ],
    "stars": 5
   },
@@ -5686,8 +5686,8 @@
    "num": 10,
    "subs": [
     "Semantic tags",
-    "Frames, iframes, audio, video",
-    "Canvas, SVG, storage, drag and drop"
+    "Audio, video, captions",
+    "Canvas, SVG, HTML5 APIs, accessibility"
    ],
    "stars": 4
   },
@@ -6433,6 +6433,3861 @@
      ]
     }
    ]
+  },
+  {
+   "kind": "chapter",
+   "title": "CSS Basics & Selectors",
+   "ch": 11,
+   "beats": [
+    {
+     "say": "Unit three: C S S. Chapter eleven. C S S basics and selectors.",
+     "els": []
+    }
+   ],
+   "num": 11,
+   "subs": [
+    "Three ways to add CSS",
+    "All selector types",
+    "Colours and backgrounds"
+   ],
+   "stars": 4
+  },
+  {
+   "kind": "page",
+   "title": "What Is CSS? Rule Syntax & Three Ways to Add It",
+   "ch": 11,
+   "beats": [
+    {
+     "say": "C S S means Cascading Style Sheets. H T M L gives the structure; C S S gives the look: colours, fonts, spacing and layout. A C S S rule has two parts. The selector chooses which elements to style: here, every h1. Then, inside curly braces, the declaration block. Each declaration is a property, a colon, a value, and a semicolon: colour navy, font-size thirty-two pixels.",
+     "els": [
+      {
+       "t": "text",
+       "x": 300,
+       "y": 330,
+       "s": "h1 { color: navy; font-size: 32px; }",
+       "size": 46,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         300,
+         348
+        ],
+        [
+         355,
+         348
+        ]
+       ],
+       "color": "red",
+       "w": 4
+      },
+      {
+       "t": "text",
+       "x": 280,
+       "y": 398,
+       "s": "selector",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         438,
+         348
+        ],
+        [
+         742,
+         348
+        ]
+       ],
+       "color": "green",
+       "w": 4
+      },
+      {
+       "t": "text",
+       "x": 466,
+       "y": 398,
+       "s": "declaration",
+       "size": 30,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 438,
+       "y": 260,
+       "s": "property",
+       "size": 28,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 631,
+       "y": 260,
+       "s": "value",
+       "size": 28,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        521,
+        268
+       ],
+       "p2": [
+        521,
+        294
+       ],
+       "color": "blue",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        686,
+        268
+       ],
+       "p2": [
+        686,
+        294
+       ],
+       "color": "blue",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "blue"
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         383,
+         418
+        ],
+        [
+         1294,
+         418
+        ]
+       ],
+       "color": "grey",
+       "w": 3
+      },
+      {
+       "t": "text",
+       "x": 686,
+       "y": 454,
+       "s": "declaration block { ... }",
+       "size": 28,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "text",
+       "x": 1430,
+       "y": 276,
+       "s": "Why CSS? one file styles",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1430,
+       "y": 324,
+       "s": "the whole site · cached",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1430,
+       "y": 372,
+       "s": "· easy to change · same look",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1430,
+       "y": 420,
+       "s": "· responsive layouts",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "There are three ways to add C S S. Inline: a style attribute on one element; it's quick but messy, and it overrides the others. Internal: a style element in the head, which styles one page. External: a separate dot c s s file linked with a link tag. External is the best: one file styles the whole site, and the browser caches it, so later pages load faster. Our portfolio uses an external file.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 546,
+       "cw": [
+        220,
+        620,
+        300,
+        400
+       ],
+       "rh": 50,
+       "rows": [
+        [
+         "Way",
+         "Code",
+         "Styles",
+         "Notes"
+        ],
+        [
+         "Inline",
+         "<p style=\"color: red\">",
+         "one element",
+         "highest priority, messy"
+        ],
+        [
+         "Internal",
+         "<style> p { color: red; } </style>",
+         "one page",
+         "in the <head>"
+        ],
+        [
+         "External",
+         "<link rel=\"stylesheet\" href=\"style.css\">",
+         "whole site",
+         "best: reusable, cached"
+        ]
+       ],
+       "color": "blue",
+       "size": 26,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {
+        "3,0": "green"
+       }
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 816,
+       "s": "Also: [h:@import url(\"other.css\");] at the top of a CSS file (slower: loads one after another)",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "stamp",
+       "x": 1550,
+       "y": 870,
+       "text": "MOST ASKED",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "CSS Selectors: The Complete List",
+   "ch": 11,
+   "beats": [
+    {
+     "say": "Selectors choose what to style. The basic ones: the universal selector, star, selects everything. A type selector, like p, selects all elements of that type. A class selector starts with a dot and selects every element with that class: many elements can share a class. An I D selector starts with a hash and selects the one element with that I D. And a comma groups selectors to share one rule.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 236,
+       "cw": [
+        300,
+        500,
+        740
+       ],
+       "rh": 50,
+       "rows": [
+        [
+         "Selector",
+         "Example",
+         "Selects"
+        ],
+        [
+         "Universal",
+         "*",
+         "every element"
+        ],
+        [
+         "Type",
+         "p",
+         "every <p>"
+        ],
+        [
+         "Class",
+         ".note",
+         "class=\"note\""
+        ],
+        [
+         "ID",
+         "#intro",
+         "id=\"intro\" (unique)"
+        ],
+        [
+         "Group",
+         "h1, h2",
+         "every h1 and h2"
+        ]
+       ],
+       "color": "blue",
+       "size": 26,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      }
+     ]
+    },
+    {
+     "say": "Combinators use relationships. A space means descendant: any p inside a div, at any depth. Greater-than means direct child only. Plus means the very next sibling, tilde means all following siblings. Square brackets select by attribute. A pseudo-class, with one colon, selects a state, like hover, focus or checked, or a position, like first-child or nth-child two n for every even item. A pseudo-element, with two colons, selects part of an element, like the first line, or inserts content with before and after.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 536,
+       "cw": [
+        300,
+        500,
+        740
+       ],
+       "rh": 50,
+       "rows": [
+        [
+         "Descendant",
+         "div p",
+         "p anywhere inside a div"
+        ],
+        [
+         "Child",
+         "ul > li",
+         "li directly inside ul"
+        ],
+        [
+         "Adjacent sibling",
+         "h2 + p",
+         "the p right after an h2"
+        ],
+        [
+         "General sibling",
+         "h2 ~ p",
+         "every p after an h2"
+        ],
+        [
+         "Attribute",
+         "input[type=\"email\"]",
+         "inputs of type email"
+        ],
+        [
+         "Pseudo-class",
+         "a:hover, li:nth-child(2n)",
+         "a state or position"
+        ],
+        [
+         "Pseudo-element",
+         "p::first-line, ::before",
+         "a part of an element"
+        ]
+       ],
+       "color": "black",
+       "size": 26,
+       "hdr": false,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      },
+      {
+       "t": "stamp",
+       "x": 1550,
+       "y": 968,
+       "text": "MEMORISE",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Colours, Backgrounds & Fonts",
+   "ch": 11,
+   "beats": [
+    {
+     "say": "Colours can be written in several ways: a name like red; hex, hash followed by red, green and blue as two hex digits each; R G B with numbers from zero to two fifty-five; R G B A, where A is the alpha, the opacity, from zero to one; and H S L: hue, saturation, lightness. A quick numerical: convert hash zero f seven six six e to R G B. Zero f is fifteen, seven six is one hundred eighteen, six e is one hundred ten. So it's R G B fifteen, one eighteen, one ten: the teal in our portfolio. With two fifty-six levels per channel, that's two fifty-six cubed, over sixteen point seven million colours.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 236,
+       "cw": [
+        300,
+        560
+       ],
+       "rh": 48,
+       "rows": [
+        [
+         "Format",
+         "Example"
+        ],
+        [
+         "name",
+         "red"
+        ],
+        [
+         "hex",
+         "#ff0000  or short  #f00"
+        ],
+        [
+         "rgb",
+         "rgb(255, 0, 0)"
+        ],
+        [
+         "rgba",
+         "rgba(255, 0, 0, 0.5)  (50% opacity)"
+        ],
+        [
+         "hsl",
+         "hsl(0, 100%, 50%)"
+        ]
+       ],
+       "color": "blue",
+       "size": 26,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      },
+      {
+       "t": "text",
+       "x": 1110,
+       "y": 276,
+       "s": "#0f766e:",
+       "size": 32,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1110,
+       "y": 330,
+       "s": "0f = 0×16 + 15 = [h:15]",
+       "size": 30,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1110,
+       "y": 384,
+       "s": "76 = 7×16 + 6 = [h:118]",
+       "size": 30,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1110,
+       "y": 438,
+       "s": "6e = 6×16 + 14 = [h:110]",
+       "size": 30,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1110,
+       "y": 492,
+       "s": "-> rgb(15, 118, 110)",
+       "size": 32,
+       "font": "mono",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 1110,
+       "y": 546,
+       "s": "256³ = 16,777,216 colours",
+       "size": 28,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "stamp",
+       "x": 1600,
+       "y": 140,
+       "text": "NUMERICAL",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    },
+    {
+     "say": "Backgrounds: background-color; background-image with a U R L; background-repeat, to repeat or not; background-position; background-size, where cover fills the box and contain fits the whole image inside; and background-attachment fixed, which keeps it still while you scroll. Fonts: font-family takes a list, with a generic family last as a fallback; font-size, font-weight for bold, font-style for italic, and line-height for spacing. Text: text-align, text-decoration, text-transform and letter-spacing.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 632,
+       "s": "backgrounds + fonts",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 644,
+       "w": 1540,
+       "h": 186,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 680,
+       "s": "body { background: #eef6f5 url(\"bg.png\") no-repeat center / cover; }",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 720,
+       "s": "p    { font-family: \"Segoe UI\", Arial, sans-serif;  /* fallbacks; generic last */",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 760,
+       "s": "       font-size: 18px; font-weight: 600; font-style: italic; line-height: 1.6;",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 800,
+       "s": "       text-align: justify; text-decoration: underline; text-transform: uppercase; }",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 924,
+       "s": "background-size: [h:cover] fills the box (may crop) · [h:contain] shows the whole image",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 978,
+       "s": "web fonts: [h:@font-face] or a Google Fonts <link>",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "Cascade & Specificity",
+   "ch": 12,
+   "beats": [
+    {
+     "say": "Chapter twelve. The cascade and specificity.",
+     "els": []
+    }
+   ],
+   "num": 12,
+   "subs": [
+    "The cascade and inheritance",
+    "Specificity numerical",
+    "!important"
+   ],
+   "stars": 5
+  },
+  {
+   "kind": "page",
+   "title": "The Cascade & Inheritance",
+   "ch": 12,
+   "beats": [
+    {
+     "say": "When two rules set the same property on the same element, which one wins? That's decided by the cascade: the C in C S S. The browser checks three things, in order. First, importance and origin: an important declaration beats a normal one, and the author's styles beat the browser's defaults. Second, specificity: the more specific selector wins. Third, source order: if everything else is equal, the rule written last wins.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 242,
+       "w": 420,
+       "h": 110,
+       "label": "1. importance\n+ origin",
+       "color": "blue",
+       "size": 30,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 740,
+       "y": 242,
+       "w": 420,
+       "h": 110,
+       "label": "2. specificity",
+       "color": "blue",
+       "size": 30,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        606,
+        297
+       ],
+       "p2": [
+        734,
+        297
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 1300,
+       "y": 242,
+       "w": 420,
+       "h": 110,
+       "label": "3. source order\n(last one wins)",
+       "color": "blue",
+       "size": 30,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1166,
+        297
+       ],
+       "p2": [
+        1294,
+        297
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "origin: browser defaults < your styles  ·  [h:!important] jumps ahead of normal declarations",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "Inheritance is different. Some properties pass from a parent to its children automatically. Mostly text properties: colour, font, line-height, text-align, visibility. Set the font on the body, and every element inside gets it. But box properties don't inherit: margin, padding, border, width, height and background. Imagine if every child copied its parent's border! You can force it with the keyword inherit, reset with initial, or use unset.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 492,
+       "cw": [
+        770,
+        770
+       ],
+       "rh": 50,
+       "rows": [
+        [
+         "Inherited (mostly text)",
+         "Not inherited (box)"
+        ],
+        [
+         "color, font-family, font-size",
+         "margin, padding, border"
+        ],
+        [
+         "line-height, text-align",
+         "width, height"
+        ],
+        [
+         "visibility, cursor, list-style",
+         "background, display, position"
+        ]
+       ],
+       "color": "blue",
+       "size": 27,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "Force: [h:inherit] (copy parent) · [h:initial] (CSS default) · [h:unset]",
+       "size": 29,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 808,
+       "s": "inheritance",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 820,
+       "w": 1540,
+       "h": 68,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 858,
+       "s": "body { font-family: Arial; color: #1d2433; }  /* every element inside gets these */",
+       "size": 26,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "stamp",
+       "x": 1550,
+       "y": 944,
+       "text": "MOST ASKED",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Specificity Numerical: Which Colour Wins?",
+   "ch": 12,
+   "beats": [
+    {
+     "say": "Specificity is a score with three columns: I Ds, then classes, attributes and pseudo-classes, then element types and pseudo-elements. Compare column by column from the left, like comparing version numbers: any I D beats any number of classes. Let's test it. Here are six rules, all setting colour, with their scores in the comments: p is zero zero one, dot note is zero one zero, hash intro is one zero zero, div p dot note is zero one two, hash box dot note is one one zero, and another p written last.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "specificity.html (lines 7-12)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1120,
+       "h": 242,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 250,
+       "s": "    p              { color: black;  }   /* (0,0,1) */",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 286,
+       "s": "    .note          { color: blue;   }   /* (0,1,0) */",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 322,
+       "s": "    #intro         { color: green;  }   /* (1,0,0) */",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 358,
+       "s": "    div p.note     { color: purple; }   /* (0,1,2) */",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 394,
+       "s": "    #box .note     { color: orange; }   /* (1,1,0) */",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 430,
+       "s": "    p              { color: red;    }   /* (0,0,1) later, still loses */",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 480,
+       "s": "specificity.html (lines 16-21)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 492,
+       "w": 1120,
+       "h": 230,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 522,
+       "s": "  <div id=\"box\">",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 556,
+       "s": "    <p id=\"intro\" class=\"note\">Paragraph A</p>",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 590,
+       "s": "    <p class=\"note\">Paragraph B</p>",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 624,
+       "s": "    <p>Paragraph C</p>",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 658,
+       "s": "  </div>",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 692,
+       "s": "  <p class=\"note\">Paragraph D</p>",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "table",
+       "x": 1360,
+       "y": 226,
+       "cw": [
+        120,
+        120,
+        120
+       ],
+       "rh": 50,
+       "rows": [
+        [
+         "IDs",
+         "classes",
+         "types"
+        ],
+        [
+         "a",
+         "b",
+         "c"
+        ]
+       ],
+       "color": "blue",
+       "size": 26,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      },
+      {
+       "t": "text",
+       "x": 1360,
+       "y": 374,
+       "s": "compare left to right",
+       "size": 26,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 1360,
+       "y": 422,
+       "s": "(1,0,0) > (0,9,9)",
+       "size": 28,
+       "font": "mono",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "Now each paragraph. Paragraph A has i d intro and class note, inside the box. It matches all the rules; the highest score is hash box dot note, one one zero, so it's orange. Paragraph B matches dot note, div p dot note and hash box dot note: again one one zero wins, orange. Paragraph C matches only the two p rules: a tie, so the later one wins: red. Paragraph D is outside the div, so only p and dot note match: zero one zero beats zero zero one: blue. And Chrome agrees with all four.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 766,
+       "cw": [
+        220,
+        640,
+        250,
+        230,
+        200
+       ],
+       "rh": 48,
+       "rows": [
+        [
+         "Paragraph",
+         "Matching rules (best score)",
+         "Prediction",
+         "Chrome",
+         ""
+        ],
+        [
+         "A",
+         "all; best #box .note (1,1,0)",
+         "orange",
+         "orange",
+         "✓"
+        ],
+        [
+         "B",
+         ".note, div p.note, #box .note (1,1,0)",
+         "orange",
+         "orange",
+         "✓"
+        ],
+        [
+         "C",
+         "p, p: tie (0,0,1) -> last wins",
+         "red",
+         "red",
+         "✓"
+        ],
+        [
+         "D",
+         "p, .note (0,1,0)",
+         "blue",
+         "blue",
+         "✓"
+        ]
+       ],
+       "color": "black",
+       "size": 25,
+       "hdr": true,
+       "order": "row",
+       "colors": {
+        "1,4": "green",
+        "2,4": "green",
+        "3,4": "green",
+        "4,4": "green"
+       },
+       "fills": {}
+      },
+      {
+       "t": "img",
+       "x": 1440,
+       "y": 482,
+       "w": 200,
+       "h": 282,
+       "src": "shots/specificity_crop.png",
+       "frame": "card"
+      },
+      {
+       "t": "stamp",
+       "x": 1600,
+       "y": 120,
+       "text": "NUMERICAL",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "More Specificity Practice & !important",
+   "ch": 12,
+   "beats": [
+    {
+     "say": "Let's practise six more. U l space l i: two types, zero zero two. Nav a colon hover: a pseudo-class counts as a class: zero one two. Hash menu l i dot active a: one I D, one class, two types: one one two. Input with an attribute selector: attributes count as classes: zero one one. P double-colon first-line: pseudo-elements count as types: zero zero two. And body hash main dot card h2: one one two. The universal selector and combinators count zero.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 236,
+       "cw": [
+        560,
+        200,
+        200,
+        200,
+        300
+       ],
+       "rh": 50,
+       "rows": [
+        [
+         "Selector",
+         "IDs",
+         "classes",
+         "types",
+         "score"
+        ],
+        [
+         "ul li",
+         "0",
+         "0",
+         "2",
+         "(0,0,2)"
+        ],
+        [
+         "nav a:hover",
+         "0",
+         "1",
+         "2",
+         "(0,1,2)"
+        ],
+        [
+         "#menu li.active a",
+         "1",
+         "1",
+         "2",
+         "(1,1,2)"
+        ],
+        [
+         "input[type=\"email\"]",
+         "0",
+         "1",
+         "1",
+         "(0,1,1)"
+        ],
+        [
+         "p::first-line",
+         "0",
+         "0",
+         "2",
+         "(0,0,2)"
+        ],
+        [
+         "body #main .card h2",
+         "1",
+         "1",
+         "2",
+         "(1,1,2)"
+        ]
+       ],
+       "color": "blue",
+       "size": 27,
+       "hdr": true,
+       "order": "row",
+       "colors": {
+        "1,4": "red",
+        "2,4": "red",
+        "3,4": "red",
+        "4,4": "red",
+        "5,4": "red",
+        "6,4": "red"
+       },
+       "fills": {}
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "pseudo-class (:hover) and [attribute] = class column · pseudo-element (::first-line) = type column · * and > + ~ = 0",
+       "size": 27,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "Two special cases. An inline style attribute beats every selector, even I Ds. And important beats everything that isn't important. Use important only as a last resort, because the only way to override it is another important rule, and that gets messy fast. Good habits: style with classes, not I Ds, and keep specificity low and flat. Modern C S S even has a where pseudo-class, whose specificity is always zero.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "[h:inline style] beats any selector · [r:!important] beats normal declarations (only another !important can override)",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 808,
+       "s": "important",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 820,
+       "w": 1400,
+       "h": 68,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 858,
+       "s": "p { color: green !important; }   /* wins even over #intro { color: red; } */",
+       "size": 26,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 978,
+       "s": "Good habits: style with classes, not IDs · avoid !important · :where() has zero specificity",
+       "size": 28,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1550,
+       "y": 890,
+       "text": "EXAM TIP",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "Box Model, Text & Units",
+   "ch": 13,
+   "beats": [
+    {
+     "say": "Chapter thirteen. The box model, text and units.",
+     "els": []
+    }
+   ],
+   "num": 13,
+   "subs": [
+    "Box model numerical",
+    "Margin collapsing",
+    "em, rem, %, vw numerical"
+   ],
+   "stars": 5
+  },
+  {
+   "kind": "page",
+   "title": "The Box Model Numerical",
+   "ch": 13,
+   "beats": [
+    {
+     "say": "Every element is a box with four layers. In the middle is the content. Around it, padding: space inside the border. Then the border. Then margin: space outside, pushing other boxes away. By default, box-sizing is content-box, and width means the content only. So a div with width three hundred, padding twenty, border five and margin thirty is three hundred plus two times twenty plus two times five: three hundred fifty pixels wide on screen. With the margins, it takes four hundred ten pixels of space.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 250,
+       "w": 640,
+       "h": 400,
+       "label": null,
+       "color": "grey",
+       "size": 32,
+       "fill": "yellow",
+       "lc": "grey"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 285,
+       "s": "margin 30",
+       "size": 26,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "rect",
+       "x": 230,
+       "y": 300,
+       "w": 540,
+       "h": 300,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 250,
+       "y": 335,
+       "s": "border 5",
+       "size": 26,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "rect",
+       "x": 270,
+       "y": 350,
+       "w": 460,
+       "h": 200,
+       "label": null,
+       "color": "green",
+       "size": 32,
+       "fill": "green",
+       "lc": "green"
+      },
+      {
+       "t": "text",
+       "x": 290,
+       "y": 385,
+       "s": "padding 20",
+       "size": 26,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "rect",
+       "x": 330,
+       "y": 410,
+       "w": 340,
+       "h": 90,
+       "label": "content 300",
+       "color": "blue",
+       "size": 28,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 880,
+       "y": 206,
+       "s": "boxmodel.html (lines 7-10)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 880,
+       "y": 218,
+       "w": 840,
+       "h": 162,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 906,
+       "y": 248,
+       "s": "    div { width: 300px; padding: 20px;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 906,
+       "y": 282,
+       "s": "          border: 5px solid #333; margin: 30px; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 906,
+       "y": 316,
+       "s": "    #a { box-sizing: content-box; background: #fde68a; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 906,
+       "y": 350,
+       "s": "    #b { box-sizing: border-box;  background: #a7f3d0; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 880,
+       "y": 438,
+       "s": "content-box: 300 + 2×20 + 2×5 = [h:350 px]",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 880,
+       "y": 492,
+       "s": "+ margins 2×30 -> [h:410 px] of space",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 880,
+       "y": 546,
+       "s": "Chrome #a width: 350 px ✓",
+       "size": 28,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "With box-sizing border-box, width means the whole box including padding and border. So the same div is exactly three hundred pixels wide, and the content shrinks to three hundred minus forty minus ten: two hundred fifty. This is much easier to work with, which is why most modern C S S, and Bootstrap, set border-box on everything. Chrome measured box A at three fifty and box B at three hundred, exactly as calculated.",
+     "els": [
+      {
+       "t": "text",
+       "x": 880,
+       "y": 654,
+       "s": "border-box: total = [h:300 px], content = 300 − 40 − 10 = [h:250 px]",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 880,
+       "y": 708,
+       "s": "Chrome #b width: 300 px ✓",
+       "size": 28,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 760,
+       "s": "tip",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 772,
+       "w": 1540,
+       "h": 68,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 810,
+       "s": "* { box-sizing: border-box; }   /* most modern sites, and Bootstrap, do this */",
+       "size": 26,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 480,
+       "y": 924,
+       "s": "padding: 10px 20px  = top/bottom 10, left/right 20",
+       "size": 27,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 480,
+       "y": 978,
+       "s": "margin: 5px 10px 15px 20px = top, right, bottom, left (clockwise)",
+       "size": 27,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "stamp",
+       "x": 1600,
+       "y": 120,
+       "text": "NUMERICAL",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Margin Collapsing & Padding vs Margin",
+   "ch": 13,
+   "beats": [
+    {
+     "say": "A surprising rule: when two block elements are stacked, their vertical margins collapse. Box C has margin-bottom forty, box D has margin-top twenty-five. You might expect a gap of sixty-five pixels. But the two margins merge, and the gap is just the larger one: forty. Chrome measured C's bottom at 294 and D's top at 334: a gap of exactly forty. Collapsing happens only with vertical margins, only between blocks in normal flow: not in flexbox or grid, and not with padding.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 300,
+       "y": 260,
+       "w": 420,
+       "h": 90,
+       "label": "box C",
+       "color": "blue",
+       "size": 30,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 300,
+       "y": 430,
+       "w": 420,
+       "h": 90,
+       "label": "box D",
+       "color": "green",
+       "size": 30,
+       "fill": "green",
+       "lc": "green"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        760,
+        354
+       ],
+       "p2": [
+        760,
+        426
+       ],
+       "color": "red",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": true,
+       "lc": "red"
+      },
+      {
+       "t": "text",
+       "x": 790,
+       "y": 400,
+       "s": "gap = max(40, 25) = [h:40 px]",
+       "size": 30,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 790,
+       "y": 446,
+       "s": "(not 40 + 25 = 65)    Chrome: 334 − 294 = 40 px ✓",
+       "size": 28,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 300,
+       "y": 376,
+       "s": "margin-bottom: 40px",
+       "size": 24,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "text",
+       "x": 300,
+       "y": 420,
+       "s": "margin-top: 25px",
+       "size": 24,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "Only [h:vertical] margins · only blocks in normal flow · not in flex/grid · not across padding or border",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "And a common question: padding versus margin. Padding is inside the border: it takes the element's background colour, and it can't be negative. Margin is outside the border: it's always transparent, it can be negative, it collapses vertically, and margin auto on left and right centres a block with a fixed width.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 674,
+       "cw": [
+        300,
+        620,
+        620
+       ],
+       "rh": 50,
+       "rows": [
+        [
+         "",
+         "Padding",
+         "Margin"
+        ],
+        [
+         "Where",
+         "inside the border",
+         "outside the border"
+        ],
+        [
+         "Background",
+         "shows the element's background",
+         "always transparent"
+        ],
+        [
+         "Negative?",
+         "no",
+         "yes"
+        ],
+        [
+         "Collapses?",
+         "no",
+         "yes, vertically"
+        ],
+        [
+         "Trick",
+         "",
+         "margin: 0 auto  centres a block"
+        ]
+       ],
+       "color": "blue",
+       "size": 26,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      },
+      {
+       "t": "stamp",
+       "x": 1480,
+       "y": 110,
+       "text": "COMPARE",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "CSS Units Numerical: px, em, rem, %, vw",
+   "ch": 13,
+   "beats": [
+    {
+     "say": "C S S units are absolute or relative. Absolute units are fixed: pixels, and print units like centimetres, inches and points, where one inch is ninety-six C S S pixels and one point is one seventy-second of an inch. Relative units depend on something else. E m is relative to the font size of the element, or its parent for font-size. Rem is relative to the root, the html element. Percent is relative to the parent. V w and v h are one percent of the viewport's width and height.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 236,
+       "cw": [
+        180,
+        620
+       ],
+       "rh": 48,
+       "rows": [
+        [
+         "Unit",
+         "Relative to"
+        ],
+        [
+         "px",
+         "fixed (1in = 96px, 1pt = 1/72 in)"
+        ],
+        [
+         "em",
+         "font-size (parent's, for font-size)"
+        ],
+        [
+         "rem",
+         "root <html> font-size"
+        ],
+        [
+         "%",
+         "the parent"
+        ],
+        [
+         "vw / vh",
+         "1% of viewport width / height"
+        ]
+       ],
+       "color": "blue",
+       "size": 26,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      },
+      {
+       "t": "text",
+       "x": 1020,
+       "y": 206,
+       "s": "units.html (lines 7-13)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 1020,
+       "y": 218,
+       "w": 700,
+       "h": 264,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 1046,
+       "y": 248,
+       "s": "    html  { font-size: 16px; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1046,
+       "y": 282,
+       "s": "    .card { font-size: 20px; width: 800px; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1046,
+       "y": 316,
+       "s": "    .em   { font-size: 1.5em; }  /* parent 20px */",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1046,
+       "y": 350,
+       "s": "    .rem  { font-size: 1.5rem; } /* root 16px */",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1046,
+       "y": 384,
+       "s": "    .pad  { padding: 2em; }      /* own 20px */",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1046,
+       "y": 418,
+       "s": "    .half { width: 50%; }        /* of 800px */",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1046,
+       "y": 452,
+       "s": "    .vw   { width: 25vw; }       /* of 1280px */",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "Now the numerical. The root font is sixteen pixels; the card's font is twenty pixels and its width eight hundred. Dot em: one point five e m of the parent's twenty: thirty pixels. Dot rem: one point five times the root's sixteen: twenty-four. Dot pad: padding two e m. For padding, e m uses the element's own font size, twenty, so forty pixels. Dot half: fifty percent of eight hundred: four hundred. Dot v w: twenty-five v w of a twelve eighty pixel window: three twenty. All five match Chrome. Tip: use rem for font sizes, so users who enlarge their browser font can still read your page.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 620,
+       "cw": [
+        180,
+        560,
+        260,
+        260
+       ],
+       "rh": 48,
+       "rows": [
+        [
+         "Class",
+         "Calculation",
+         "Answer",
+         "Chrome"
+        ],
+        [
+         ".em",
+         "1.5 × 20px (parent font)",
+         "30px",
+         "30px"
+        ],
+        [
+         ".rem",
+         "1.5 × 16px (root font)",
+         "24px",
+         "24px"
+        ],
+        [
+         ".pad",
+         "2 × 20px (own font)",
+         "40px",
+         "40px"
+        ],
+        [
+         ".half",
+         "50% × 800px (parent)",
+         "400px",
+         "400px"
+        ],
+        [
+         ".vw",
+         "25 × 1280px / 100",
+         "320px",
+         "320px"
+        ]
+       ],
+       "color": "black",
+       "size": 26,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {
+        "1,3": "green",
+        "2,3": "green",
+        "3,3": "green",
+        "4,3": "green",
+        "5,3": "green"
+       }
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 978,
+       "s": "Tip: [h:rem] for font sizes (respects the user's browser setting) · % / fr / vw for layout",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "stamp",
+       "x": 1600,
+       "y": 654,
+       "text": "NUMERICAL",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "Positioning, Flexbox & Grid",
+   "ch": 14,
+   "beats": [
+    {
+     "say": "Chapter fourteen. Positioning, flexbox and grid.",
+     "els": []
+    }
+   ],
+   "num": 14,
+   "subs": [
+    "Display, position, float",
+    "Flexbox numerical",
+    "CSS Grid"
+   ],
+   "stars": 5
+  },
+  {
+   "kind": "page",
+   "title": "Display, Visibility & Float",
+   "ch": 14,
+   "beats": [
+    {
+     "say": "The display property controls how a box behaves. Block takes the full width and starts on a new line. Inline flows inside text, and ignores width and height. Inline-block flows inline but accepts width and height: good for buttons. None removes the element completely. And flex and grid turn on the modern layout systems. A most asked question: display none versus visibility hidden. Display none removes the element: no space is kept. Visibility hidden makes it invisible, but its space stays.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 236,
+       "cw": [
+        300,
+        1240
+       ],
+       "rh": 50,
+       "rows": [
+        [
+         "display",
+         "Behaviour"
+        ],
+        [
+         "block",
+         "new line, full width, width/height work"
+        ],
+        [
+         "inline",
+         "inside text, width/height ignored"
+        ],
+        [
+         "inline-block",
+         "inside text, but width/height work (buttons, badges)"
+        ],
+        [
+         "none",
+         "removed: takes no space"
+        ],
+        [
+         "flex / grid",
+         "modern layout for children"
+        ]
+       ],
+       "color": "blue",
+       "size": 26,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      },
+      {
+       "t": "table",
+       "x": 180,
+       "y": 598,
+       "cw": [
+        420,
+        560,
+        560
+       ],
+       "rh": 50,
+       "rows": [
+        [
+         "",
+         "display: none",
+         "visibility: hidden"
+        ],
+        [
+         "Visible?",
+         "no",
+         "no"
+        ],
+        [
+         "Space kept?",
+         "[r:no] (layout changes)",
+         "[g:yes] (empty gap)"
+        ]
+       ],
+       "color": "black",
+       "size": 26,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      },
+      {
+       "t": "stamp",
+       "x": 1480,
+       "y": 110,
+       "text": "MOST ASKED",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    },
+    {
+     "say": "Before flexbox, layouts used float. Float left pushes a box to the left and lets text wrap around it: still the right tool for an image inside an article. Clear both makes the next element start below any floats. And overflow decides what happens when content is too big: visible, hidden, scroll, or auto, which shows scrollbars only when needed.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 804,
+       "s": "float, clear, overflow",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 816,
+       "w": 1540,
+       "h": 146,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 852,
+       "s": "img.photo { float: left; margin-right: 16px; }   /* text wraps around the image */",
+       "size": 25,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 892,
+       "s": "footer    { clear: both; }                      /* start below floats */",
+       "size": 25,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 932,
+       "s": ".box      { overflow: auto; }                  /* scrollbars only when needed */",
+       "size": 25,
+       "font": "mono",
+       "color": "black"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Position: static, relative, absolute, fixed, sticky",
+   "ch": 14,
+   "beats": [
+    {
+     "say": "The position property moves elements. Static is the default: normal flow, and top or left do nothing. Relative stays in the flow, but is shifted from its normal spot; the space it left stays empty. Absolute is taken out of the flow and placed relative to its nearest positioned ancestor: here, the dashed box, which is position relative. Fixed is placed relative to the browser window, and stays there when you scroll. Sticky acts normal until you scroll to its offset, then sticks.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "position.html (lines 10-17)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1050,
+       "h": 282,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 246,
+       "s": "    .box { position: relative; width: 420px; height: 200px; margin: 20px;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 278,
+       "s": "           border: 2px dashed #555; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 310,
+       "s": "    .box div { width: 120px; padding: 8px; color: #fff; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 342,
+       "s": "    .s { position: static;   background: #64748b; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 374,
+       "s": "    .r { position: relative; top: 10px; left: 40px; background: #0f766e; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 406,
+       "s": "    .a { position: absolute; top: 0; right: 0; background: #b91c1c; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 438,
+       "s": "    .f { position: fixed; bottom: 10px; right: 10px; background: #7c3aed;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 470,
+       "s": "         color: #fff; padding: 8px; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "img",
+       "x": 1300,
+       "y": 250,
+       "w": 420,
+       "h": 248,
+       "src": "shots/position.png",
+       "frame": "card"
+      },
+      {
+       "t": "table",
+       "x": 180,
+       "y": 556,
+       "cw": [
+        260,
+        560,
+        720
+       ],
+       "rh": 48,
+       "rows": [
+        [
+         "position",
+         "Placed relative to",
+         "In normal flow?"
+        ],
+        [
+         "static",
+         "(not moved)",
+         "yes"
+        ],
+        [
+         "relative",
+         "its own normal position",
+         "yes: its space stays"
+        ],
+        [
+         "absolute",
+         "nearest positioned ancestor",
+         "no"
+        ],
+        [
+         "fixed",
+         "the browser window (viewport)",
+         "no: stays when scrolling"
+        ],
+        [
+         "sticky",
+         "normal, then sticks at its offset",
+         "yes, until it sticks"
+        ]
+       ],
+       "color": "blue",
+       "size": 26,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      }
+     ]
+    },
+    {
+     "say": "Chrome's measurements, measured from the dashed box. Static sits at two, two, just inside the two-pixel border. Relative would be at two, thirty-six, under the static box; top ten and left forty move it to 42, 46. Absolute: top zero, right zero, so its left edge is two plus four twenty minus its width of one thirty-six: 286. And z-index decides which positioned element is on top when they overlap: higher is in front.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 924,
+       "s": "Chrome: static (2,2) · relative (2+40, 36+10) = (42,46) · absolute left = 2+420−136 = 286 ✓",
+       "size": 27,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 978,
+       "s": "[h:z-index]: which positioned element is on top (higher = in front)",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Flexbox: Main Axis & Cross Axis",
+   "ch": 14,
+   "beats": [
+    {
+     "say": "Flexbox lays out items in one direction: a row or a column. Set display flex on the container, and its children become flex items. The main axis follows flex-direction: row, left to right, by default. The cross axis is perpendicular. Justify-content aligns items along the main axis: start, center, space-between, space-around, space-evenly. Align-items aligns them along the cross axis: stretch, center, start, end. Flex-wrap lets items move to a new line, and gap sets the space between them.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 260,
+       "w": 760,
+       "h": 230,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 230,
+       "y": 310,
+       "w": 180,
+       "h": 130,
+       "label": "item 1",
+       "color": "black",
+       "size": 28,
+       "fill": "yellow",
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 460,
+       "y": 310,
+       "w": 180,
+       "h": 130,
+       "label": "item 2",
+       "color": "black",
+       "size": 28,
+       "fill": "yellow",
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 690,
+       "y": 310,
+       "w": 180,
+       "h": 130,
+       "label": "item 3",
+       "color": "black",
+       "size": 28,
+       "fill": "yellow",
+       "lc": "black"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        200,
+        520
+       ],
+       "p2": [
+        920,
+        520
+       ],
+       "color": "red",
+       "label": "main axis (flex-direction: row)",
+       "lx": 0,
+       "ly": 30,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "red"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        970,
+        270
+       ],
+       "p2": [
+        970,
+        480
+       ],
+       "color": "green",
+       "label": "cross axis",
+       "lx": 80,
+       "ly": 0,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "green"
+      },
+      {
+       "t": "table",
+       "x": 1120,
+       "y": 250,
+       "cw": [
+        330,
+        270
+       ],
+       "rh": 46,
+       "rows": [
+        [
+         "Container",
+         "Values"
+        ],
+        [
+         "flex-direction",
+         "row, column"
+        ],
+        [
+         "justify-content",
+         "main axis"
+        ],
+        [
+         "align-items",
+         "cross axis"
+        ],
+        [
+         "flex-wrap",
+         "nowrap, wrap"
+        ],
+        [
+         "gap",
+         "10px"
+        ]
+       ],
+       "color": "blue",
+       "size": 25,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      }
+     ]
+    },
+    {
+     "say": "Items have their own properties. Flex-basis is the starting size. Flex-grow says how much of the extra space an item takes. Flex-shrink says how much it gives up when there isn't enough. The shorthand flex takes grow, shrink and basis. Order changes the visual order, and align-self overrides alignment for one item. Our portfolio header uses flex with space-between to push the logo left and the links right.",
+     "els": [
+      {
+       "t": "table",
+       "x": 1120,
+       "y": 600,
+       "cw": [
+        330,
+        270
+       ],
+       "rh": 46,
+       "rows": [
+        [
+         "Item",
+         "Meaning"
+        ],
+        [
+         "flex-basis",
+         "starting size"
+        ],
+        [
+         "flex-grow",
+         "share of extra space"
+        ],
+        [
+         "flex-shrink",
+         "share of shrinking"
+        ],
+        [
+         "flex: 1 0 100px",
+         "grow shrink basis"
+        ],
+        [
+         "order, align-self",
+         "per item"
+        ]
+       ],
+       "color": "black",
+       "size": 25,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 872,
+       "s": "portfolio style.css (lines 11-12): space-between -> logo left, links right",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 884,
+       "w": 1540,
+       "h": 94,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 914,
+       "s": ".site-header { display: flex; justify-content: space-between; align-items: center;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 948,
+       "s": "               padding: 1rem 1.5rem; background: var(--ink); position: sticky; top: 0; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Flexbox Numerical: flex-grow & flex-shrink",
+   "ch": 14,
+   "beats": [
+    {
+     "say": "Now a numerical most videos skip. Row one: a six hundred pixel container with three items, each with a basis of one hundred, and grow values one, two and three. Free space: six hundred minus three hundred: three hundred pixels. It's shared one to two to three, so in sixths: fifty, one hundred and one fifty. Add each basis: one fifty, two hundred, and two fifty. Chrome measured exactly those.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "flex.html (lines 9-16)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1300,
+       "h": 282,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 246,
+       "s": "    /* grow: 600 - (100 + 100 + 100) = 300 px of free space, shared 1 : 2 : 3 */",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 278,
+       "s": "    #g1 { flex: 1 0 100px; background: #fca5a5; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 310,
+       "s": "    #g2 { flex: 2 0 100px; background: #fde68a; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 342,
+       "s": "    #g3 { flex: 3 0 100px; background: #a7f3d0; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 374,
+       "s": "    /* shrink: (300 + 300 + 200) - 600 = 200 px too wide, shrink by shrink x basis */",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 406,
+       "s": "    #s1 { flex: 0 1 300px; background: #c4b5fd; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 438,
+       "s": "    #s2 { flex: 0 2 300px; background: #93c5fd; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 470,
+       "s": "    #s3 { flex: 0 1 200px; background: #f9a8d4; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "Grow: free = 600 − 300 = [h:300 px] -> 300 × 1/6, 2/6, 3/6 = 50, 100, 150",
+       "size": 29,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "widths = 100 + 50, 100 + 100, 100 + 150 = [h:150, 200, 250]     Chrome: 150, 200, 250 ✓",
+       "size": 29,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "img",
+       "x": 1520,
+       "y": 250,
+       "w": 200,
+       "h": 61,
+       "src": "shots/flex.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "Row two: items with basis three hundred, three hundred and two hundred: eight hundred in total, two hundred too wide. Shrinking is weighted by shrink times basis: three hundred, six hundred and two hundred, total eleven hundred. So item one loses two hundred times three over eleven: fifty-four point five five, leaving two forty-five point four five. Item two loses one oh nine point oh nine, leaving one ninety point nine one. Item three loses thirty-six point three six, leaving one sixty-three point six four. Chrome agrees to two decimals.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "Shrink: overflow = 800 − 600 = [h:200 px];  weights = shrink × basis = 300, 600, 200 (sum 1100)",
+       "size": 29,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "table",
+       "x": 180,
+       "y": 752,
+       "cw": [
+        200,
+        520,
+        300,
+        300
+       ],
+       "rh": 48,
+       "rows": [
+        [
+         "Item",
+         "Loses 200 × weight / 1100",
+         "Width",
+         "Chrome"
+        ],
+        [
+         "s1",
+         "200 × 300/1100 = 54.55",
+         "245.45",
+         "245.45"
+        ],
+        [
+         "s2",
+         "200 × 600/1100 = 109.09",
+         "190.91",
+         "190.91"
+        ],
+        [
+         "s3",
+         "200 × 200/1100 = 36.36",
+         "163.64",
+         "163.64"
+        ]
+       ],
+       "color": "blue",
+       "size": 26,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {
+        "1,3": "green",
+        "2,3": "green",
+        "3,3": "green"
+       }
+      },
+      {
+       "t": "stamp",
+       "x": 1600,
+       "y": 762,
+       "text": "NUMERICAL",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "CSS Grid & the fr Unit Numerical",
+   "ch": 14,
+   "beats": [
+    {
+     "say": "Flexbox is one-dimensional: a row or a column. Grid is two-dimensional: rows and columns together, perfect for page layouts. Grid-template-columns defines the columns, and grid-template-areas lets you draw the layout with names: header across the top, aside and main in the middle, footer at the bottom. Each child then takes its place with grid-area.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "grid.html (lines 9-17)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1000,
+       "h": 314,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 246,
+       "s": "    .page { display: grid; gap: 10px; width: 600px;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 278,
+       "s": "            grid-template-columns: 150px 1fr;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 310,
+       "s": "            grid-template-areas: \"head head\"",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 342,
+       "s": "                                 \"side main\"",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 374,
+       "s": "                                 \"foot foot\"; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 406,
+       "s": "    .page > * { padding: 12px; color: #fff; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 438,
+       "s": "    header { grid-area: head; background: #1e3a8a; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 470,
+       "s": "    aside  { grid-area: side; background: #0f766e; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 502,
+       "s": "    main   { grid-area: main; background: #7c3aed; height: 90px; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "img",
+       "x": 1240,
+       "y": 250,
+       "w": 480,
+       "h": 149,
+       "src": "shots/grid.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1240,
+       "y": 438,
+       "s": "[h:Flexbox] = 1-D: a row OR a column",
+       "size": 26,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1240,
+       "y": 492,
+       "s": "[h:Grid] = 2-D: rows AND columns",
+       "size": 26,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "The f r unit means a fraction of the free space. A one thousand pixel grid with columns two hundred, one f r and two f r, and a twenty pixel gap. Free space: one thousand minus two hundred minus two gaps of twenty: seven sixty. That's split into three fractions: one f r is two fifty-three point three three, two f r is five oh six point six seven. Chrome measured 253.33 and 506.67. Our portfolio uses repeat three, one f r, for three equal project cards.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 598,
+       "s": "grid.html (lines 19-21)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 610,
+       "w": 1540,
+       "h": 134,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 642,
+       "s": "    /* fr numerical: 1000 - 200 - 2 gaps x 20 = 760 px shared 1 : 2 */",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 678,
+       "s": "    .cols { display: grid; width: 1000px; gap: 20px; margin-top: 20px;",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 714,
+       "s": "            grid-template-columns: 200px 1fr 2fr; }",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 816,
+       "s": "free = 1000 − 200 − 2 × 20 (gaps) = [h:760 px]  ->  1fr = 760 / 3",
+       "size": 29,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "table",
+       "x": 180,
+       "y": 856,
+       "cw": [
+        180,
+        220,
+        220,
+        220
+       ],
+       "rh": 48,
+       "rows": [
+        [
+         "Column",
+         "200px",
+         "1fr",
+         "2fr"
+        ],
+        [
+         "Width",
+         "200",
+         "253.33",
+         "506.67"
+        ],
+        [
+         "Chrome",
+         "200",
+         "253.33",
+         "506.67"
+        ]
+       ],
+       "color": "blue",
+       "size": 26,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {
+        "2,1": "green",
+        "2,2": "green",
+        "2,3": "green"
+       }
+      },
+      {
+       "t": "text",
+       "x": 1080,
+       "y": 924,
+       "s": "portfolio: grid-template-columns: [h:repeat(3, 1fr)]",
+       "size": 26,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1600,
+       "y": 708,
+       "text": "NUMERICAL",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "Responsive Design & CSS3 Effects",
+   "ch": 15,
+   "beats": [
+    {
+     "say": "Chapter fifteen. Responsive design and C S S 3 effects.",
+     "els": []
+    }
+   ],
+   "num": 15,
+   "subs": [
+    "Media queries",
+    "Transitions, transforms, animations",
+    "Bootstrap grid numerical"
+   ],
+   "stars": 4
+  },
+  {
+   "kind": "page",
+   "title": "Responsive Design & Media Queries",
+   "ch": 15,
+   "beats": [
+    {
+     "say": "Responsive design means one website that adapts to every screen: phone, tablet and desktop. It has four ingredients. The viewport meta tag, so phones don't zoom out. Fluid layouts, using percent, f r and max-width instead of fixed pixels. Flexible images, with max-width one hundred percent. And media queries: C S S that applies only when a condition is true, like the screen being seven sixty-eight pixels wide or less.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 232,
+       "s": "1. [h:viewport] meta · 2. [h:fluid] widths (%, fr, max-width) · 3. img { [h:max-width: 100%]; } · 4. [h:media queries]",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 284,
+       "s": "portfolio style.css (lines 41-45)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 296,
+       "w": 880,
+       "h": 216,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 330,
+       "s": "@media (max-width: 768px) {",
+       "size": 25,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 368,
+       "s": "  .grid { grid-template-columns: 1fr; }",
+       "size": 25,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 406,
+       "s": "  .site-header { flex-direction: column; gap: .5rem; }",
+       "size": 25,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 444,
+       "s": "  nav a { margin: 0 .6rem; }",
+       "size": 25,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 482,
+       "s": "}",
+       "size": 25,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 556,
+       "s": "screen ≤ 768px:",
+       "size": 27,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 604,
+       "s": "cards: 3 columns -> 1 column",
+       "size": 27,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 652,
+       "s": "header: row -> column",
+       "size": 27,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "img",
+       "x": 1110,
+       "y": 310,
+       "w": 380,
+       "h": 242,
+       "src": "shots/portfolio_desktop.png",
+       "frame": "card"
+      },
+      {
+       "t": "img",
+       "x": 1540,
+       "y": 300,
+       "w": 190,
+       "h": 380,
+       "src": "shots/portfolio_mobile.png",
+       "frame": "phone"
+      },
+      {
+       "t": "text",
+       "x": 1250,
+       "y": 590,
+       "s": "desktop",
+       "size": 26,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "text",
+       "x": 1590,
+       "y": 716,
+       "s": "phone",
+       "size": 26,
+       "font": "body",
+       "color": "grey"
+      }
+     ]
+    },
+    {
+     "say": "Two strategies. Desktop-first writes the big layout, then fixes small screens with max-width queries, like our portfolio. Mobile-first writes the phone layout first, then adds bigger layouts with min-width queries. Mobile-first is recommended, because most users browse on phones. Common breakpoints are five seventy-six, seven sixty-eight, nine ninety-two and twelve hundred pixels. And clamp sets a fluid font size with a minimum and maximum, as in our heading.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 762,
+       "cw": [
+        380,
+        560,
+        600
+       ],
+       "rh": 48,
+       "rows": [
+        [
+         "Strategy",
+         "Query",
+         "Start with"
+        ],
+        [
+         "Desktop-first",
+         "@media (max-width: 768px)",
+         "big screens, fix small ones"
+        ],
+        [
+         "Mobile-first",
+         "@media (min-width: 768px)",
+         "phones, add bigger layouts (recommended)"
+        ]
+       ],
+       "color": "black",
+       "size": 26,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 978,
+       "s": "breakpoints ≈ 576 · 768 · 992 · 1200 px    h1 { font-size: [h:clamp(1.8rem, 5vw, 3rem)]; }",
+       "size": 27,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "CSS3 Effects: Transitions, Transforms & Animations",
+   "ch": 15,
+   "beats": [
+    {
+     "say": "C S S 3 added effects that used to need images or JavaScript. Border-radius rounds corners. Box-shadow adds a shadow: x offset, y offset, blur and colour. Linear-gradient blends colours. Transform rotates, scales, moves or skews an element without changing the layout around it. Text-shadow adds a shadow to text. Every tile in this screenshot uses one of these.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "effects.html (lines 11-21)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1060,
+       "h": 367,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 245,
+       "s": "    .round  { border-radius: 20px; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 276,
+       "s": "    .shadow { box-shadow: 0 8px 20px rgba(0, 0, 0, .35); }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 307,
+       "s": "    .grad   { background: linear-gradient(135deg, #f59e0b, #ef4444);",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 338,
+       "s": "              color: #fff; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 369,
+       "s": "    .rotate { transform: rotate(-8deg); }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 400,
+       "s": "    .text   { text-shadow: 2px 2px 4px #94a3b8; font-size: 22px; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 431,
+       "s": "    .btn    { transition: transform .3s, background-color .3s; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 462,
+       "s": "    .btn:hover { transform: scale(1.1); background-color: #a7f3d0; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 493,
+       "s": "    @keyframes pulse { 50% { transform: scale(1.15); } }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 524,
+       "s": "    .pulse  { animation: pulse 1.2s ease-in-out infinite; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 555,
+       "s": "  </style>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "img",
+       "x": 1290,
+       "y": 250,
+       "w": 430,
+       "h": 187,
+       "src": "shots/effects.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "Transitions and animations add motion. A transition animates a property change between two states, usually triggered by hover or a class change: here, the tile scales up over point three seconds. An animation uses keyframes, can have many steps, and can run on its own and loop forever, like the pulse. Animate transform and opacity when you can: the browser handles them smoothly.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 650,
+       "cw": [
+        330,
+        600,
+        610
+       ],
+       "rh": 48,
+       "rows": [
+        [
+         "",
+         "transition",
+         "animation"
+        ],
+        [
+         "Trigger",
+         "a change (hover, class)",
+         "runs by itself (on load)"
+        ],
+        [
+         "Steps",
+         "start -> end",
+         "many, with @keyframes"
+        ],
+        [
+         "Repeat",
+         "no",
+         "yes: infinite"
+        ],
+        [
+         "Example",
+         "transition: transform .3s;",
+         "animation: pulse 1.2s infinite;"
+        ]
+       ],
+       "color": "blue",
+       "size": 26,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 978,
+       "s": "Smooth: animate [h:transform] and [h:opacity] · transform does not move other boxes",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "stamp",
+       "x": 1550,
+       "y": 914,
+       "text": "COMPARE",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "CSS Sprites & a Navigation Bar",
+   "ch": 15,
+   "beats": [
+    {
+     "say": "Two classic topics. A C S S sprite is one image that holds many small icons. Instead of six image files, six H T T P requests, the browser downloads one, and C S S shows a thirty-two by thirty-two window of it by moving background-position. Our sprite has three icons on top, grey, and the same three in white below for hover. Home is at zero zero, profile at minus thirty-two zero, contact at minus sixty-four zero; on hover, shift up thirty-two pixels.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "sprite_nav.html (lines 12-21)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1060,
+       "h": 346,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 246,
+       "s": "    nav a:hover { background: #0f766e; color: #fff; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 278,
+       "s": "    /* sprite: ONE image holds all icons; show a 32 x 32 window of it */",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 310,
+       "s": "    nav a::before { content: \"\"; width: 32px; height: 32px;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 342,
+       "s": "                    background: url(sprite.png) no-repeat; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 374,
+       "s": "    .home::before { background-position:    0     0; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 406,
+       "s": "    .user::before { background-position: -32px   0; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 438,
+       "s": "    .mail::before { background-position: -64px   0; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 470,
+       "s": "    .home:hover::before { background-position:    0  -32px; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 502,
+       "s": "    .user:hover::before { background-position: -32px -32px; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 534,
+       "s": "    .mail:hover::before { background-position: -64px -32px; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "img",
+       "x": 1330,
+       "y": 260,
+       "w": 288,
+       "h": 192,
+       "src": "shots/sprite_zoom.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1350,
+       "y": 240,
+       "s": "home",
+       "size": 22,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "text",
+       "x": 1452,
+       "y": 240,
+       "s": "user",
+       "size": 22,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "text",
+       "x": 1545,
+       "y": 240,
+       "s": "mail",
+       "size": 22,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "text",
+       "x": 1350,
+       "y": 480,
+       "s": "0 0",
+       "size": 22,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1430,
+       "y": 480,
+       "s": "-32px 0",
+       "size": 22,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1530,
+       "y": 480,
+       "s": "-64px 0",
+       "size": 22,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1330,
+       "y": 510,
+       "s": "row 2 (y = -32px): hover",
+       "size": 22,
+       "font": "body",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "And a navigation bar is just a list of links, styled. A u l inside nav, with list-style none, display flex for a horizontal row, links as display block or flex with padding so the whole area is clickable, and a hover colour. In the screenshot, the mouse is over Profile: the background turns teal and the sprite shifts to the white icon. One image, one request, two states.",
+     "els": [
+      {
+       "t": "img",
+       "x": 180,
+       "y": 806,
+       "w": 640,
+       "h": 123,
+       "src": "shots/sprite_nav.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 900,
+       "y": 826,
+       "s": "nav bar = <nav><ul><li><a> + list-style: none",
+       "size": 27,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 900,
+       "y": 874,
+       "s": "+ display: flex + padding + :hover",
+       "size": 27,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 900,
+       "y": 924,
+       "s": "sprite: 1 image = 1 HTTP request for all icons",
+       "size": 27,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Bootstrap & the 12-Column Grid Numerical",
+   "ch": 15,
+   "beats": [
+    {
+     "say": "Bootstrap is the most popular C S S framework: ready-made, responsive styles. Add its C S S file, and use classes. Container centres the content with a maximum width. Row holds columns. And the grid has twelve columns: col dash md dash four means: on medium screens and above, take four of the twelve columns, one third. Below medium, col dash twelve takes the full width. The breakpoints: s m five seventy-six, m d seven sixty-eight, l g nine ninety-two, x l twelve hundred, x x l fourteen hundred.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "bootstrap.html (lines 14-20)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 900,
+       "h": 250,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 246,
+       "s": "  <div class=\"container mt-4\">",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 278,
+       "s": "    <div class=\"alert alert-success\">Registrations are open!</div>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 310,
+       "s": "    <div class=\"row g-3\">",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 342,
+       "s": "      <div class=\"col-12 col-md-4\">",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 374,
+       "s": "        <div class=\"card p-3\"><h5>HTML</h5><p>Structure</p></div>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 406,
+       "s": "      </div>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 438,
+       "s": "      <div class=\"col-12 col-md-4\">",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "table",
+       "x": 1130,
+       "y": 236,
+       "cw": [
+        160,
+        220,
+        210
+       ],
+       "rh": 44,
+       "rows": [
+        [
+         "Class",
+         "Screen width",
+         "Container"
+        ],
+        [
+         "(xs)",
+         "< 576 px",
+         "100%"
+        ],
+        [
+         "sm",
+         "≥ 576",
+         "540"
+        ],
+        [
+         "md",
+         "≥ 768",
+         "720"
+        ],
+        [
+         "lg",
+         "≥ 992",
+         "960"
+        ],
+        [
+         "xl",
+         "≥ 1200",
+         "1140"
+        ],
+        [
+         "xxl",
+         "≥ 1400",
+         "1320"
+        ]
+       ],
+       "color": "blue",
+       "size": 24,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 596,
+       "s": "col-md-4 = [h:4/12 = 33.33%] of the row on md+ screens · col-12 = full width below md",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "Let's verify with numbers. In a one thousand pixel window, that's l g, so the container is nine sixty. Its padding is twelve pixels per side, and the row's gutter adds back eight per side, so the row is nine fifty-two. Each col dash m d dash four is a third: three seventeen point three three. Chrome measured three seventeen for all three. In a four hundred pixel phone, the columns stack, each the full 392 pixels. Other frameworks: Tailwind C S S, with utility classes, and Foundation. And Sass is a preprocessor that adds variables and nesting to C S S.",
+     "els": [
+      {
+       "t": "img",
+       "x": 180,
+       "y": 674,
+       "w": 560,
+       "h": 235,
+       "src": "shots/bootstrap_desktop.png",
+       "frame": "card"
+      },
+      {
+       "t": "img",
+       "x": 800,
+       "y": 674,
+       "w": 132,
+       "h": 250,
+       "src": "shots/bootstrap_mobile.png",
+       "frame": "phone"
+      },
+      {
+       "t": "text",
+       "x": 1000,
+       "y": 708,
+       "s": "1000px window -> lg -> container 960",
+       "size": 27,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1000,
+       "y": 762,
+       "s": "row = 960 − 2×12 (padding) + 2×8 (gutter) = [h:952]",
+       "size": 27,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1000,
+       "y": 816,
+       "s": "col-md-4 = 952 / 3 = [h:317.33]   Chrome: 317 ✓",
+       "size": 27,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 1000,
+       "y": 870,
+       "s": "400px phone: col-12 = 392 px each (stacked)",
+       "size": 27,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 1000,
+       "y": 934,
+       "s": "also: Tailwind CSS · Foundation · Sass (variables, nesting)",
+       "size": 26,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "stamp",
+       "x": 1600,
+       "y": 120,
+       "text": "NUMERICAL",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
   }
  ],
  "chapters": [
@@ -6441,8 +10296,8 @@
    "How the Web Works",
    [
     "What happens when you open a website",
-    "The syllabus map",
-    "Front end, back end, full stack"
+    "Front end, back end, full stack",
+    "Tech stacks: LAMP, MERN, Java"
    ],
    3
   ],
@@ -6510,9 +10365,9 @@
    8,
    "Lists, Links, Images & Tables",
    [
-    "Lists and links",
-    "Images and image maps",
-    "Tables: rowspan and colspan"
+    "Lists, links and images",
+    "Tables: rowspan and colspan numerical",
+    "Frames and iframes"
    ],
    4
   ],
@@ -6520,9 +10375,9 @@
    9,
    "HTML Forms",
    [
-    "Form controls",
-    "HTML5 validation",
-    "GET vs POST, URL-encoding numerical"
+    "GET vs POST",
+    "Form controls and HTML5 validation",
+    "URL-encoding numerical"
    ],
    5
   ],
@@ -6531,8 +10386,8 @@
    "HTML5: Semantics, Media & APIs",
    [
     "Semantic tags",
-    "Frames, iframes, audio, video",
-    "Canvas, SVG, storage, drag and drop"
+    "Audio, video, captions",
+    "Canvas, SVG, HTML5 APIs, accessibility"
    ],
    4
   ],

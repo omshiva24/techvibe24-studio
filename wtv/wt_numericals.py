@@ -25,6 +25,7 @@ IPV4 = 2 ** 32; IPV6 = 2 ** 128
 
 # ---------------------------------------------------------------- Unit 3: CSS (all measured in Chrome by code/css/*.html)
 MEAS = json.load(open(os.path.join(CODE, 'css', 'measured.json')))
+MEAS2 = json.load(open(os.path.join(CODE, 'css', 'measured2.json')))     # position, grid fr, Bootstrap columns (Chrome)
 SPEC = [('p', (0, 0, 1)), ('.note', (0, 1, 0)), ('#intro', (1, 0, 0)), ('div p.note', (0, 1, 2)), ('#box .note', (1, 1, 0)),
         ('p (written last)', (0, 0, 1))]
 def specificity(sel):

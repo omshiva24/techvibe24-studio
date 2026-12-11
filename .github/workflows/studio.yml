@@ -878,11 +878,12 @@ jobs:
           S api_json 900,420 http://localhost:3000/api/students
           ls -la $GITHUB_WORKSPACE/wt_shots
           grep -q "RESULT: .* 0 failed" api_test.txt
-      - uses: actions/upload-artifact@v4
+      - name: publish screenshots as a release asset
         if: always()
-        with:
-          name: wt-shots
-          path: wt_shots
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          tar czf wt_shots.tgz wt_shots
+          gh release create "wtshots-${{ github.run_id }}" wt_shots.tgz -R "${{ github.repository }}" --title "Web Tech server screenshots" --notes "Chrome screenshots of the Tomcat and Express pages" --prerelease
   quote:
     if: contains(github.event.head_commit.message, '[quote]')
     runs-on: ubuntu-latest

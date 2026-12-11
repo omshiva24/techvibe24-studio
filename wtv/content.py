@@ -133,16 +133,16 @@ def ImgH(x, y, h, src, frame='card'):
     return Img(x, y, h * W / Hh, h, src, frame)
 def HLc(top, gap, i0, n, w=1400, color='yellow'): return HL(180, top + gap * i0 + 6, w, gap * n, color)   # highlight code lines i0..i0+n-1 of a Card
 CHAPTERS = [
- (1, 'How the Web Works', ['What happens when you open a website', 'The syllabus map', 'Front end, back end, full stack'], 3),
+ (1, 'How the Web Works', ['What happens when you open a website', 'Front end, back end, full stack', 'Tech stacks: LAMP, MERN, Java'], 3),
  (2, 'History of the Internet & Web', ['ARPANET to TCP/IP', 'Tim Berners-Lee and the WWW', 'Web 1.0, 2.0, 3.0'], 4),
  (3, 'Client-Server Computing', ['Internet vs WWW', 'Browsers and web servers', '2-tier, 3-tier, n-tier'], 4),
  (4, 'Internet Protocols & URLs', ['TCP/IP model', 'IP, DNS, email and FTP', 'URL anatomy numerical'], 4),
  (5, 'HTTP in Depth', ['Request and response messages', 'Methods and status codes', 'HTTP/1.1, 2, 3 and page-load numerical'], 5),
  (6, 'Web Development Strategies', ['Planning a web project', 'Internet services and tools', 'Hosting, domains, connecting'], 3),
  (7, 'HTML Basics', ['Document structure', 'Elements, attributes, entities', 'HTML vs XHTML vs HTML5'], 4),
- (8, 'Lists, Links, Images & Tables', ['Lists and links', 'Images and image maps', 'Tables: rowspan and colspan'], 4),
- (9, 'HTML Forms', ['Form controls', 'HTML5 validation', 'GET vs POST, URL-encoding numerical'], 5),
- (10, 'HTML5: Semantics, Media & APIs', ['Semantic tags', 'Frames, iframes, audio, video', 'Canvas, SVG, storage, drag and drop'], 4),
+ (8, 'Lists, Links, Images & Tables', ['Lists, links and images', 'Tables: rowspan and colspan numerical', 'Frames and iframes'], 4),
+ (9, 'HTML Forms', ['GET vs POST', 'Form controls and HTML5 validation', 'URL-encoding numerical'], 5),
+ (10, 'HTML5: Semantics, Media & APIs', ['Semantic tags', 'Audio, video, captions', 'Canvas, SVG, HTML5 APIs, accessibility'], 4),
  (11, 'CSS Basics & Selectors', ['Three ways to add CSS', 'All selector types', 'Colours and backgrounds'], 4),
  (12, 'Cascade & Specificity', ['The cascade and inheritance', 'Specificity numerical', '!important'], 5),
  (13, 'Box Model, Text & Units', ['Box model numerical', 'Margin collapsing', 'em, rem, %, vw numerical'], 5),

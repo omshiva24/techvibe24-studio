@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CSS positioning</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; height: 900px; }
+    .bar { position: sticky; top: 0; background: #1e3a8a; color: #fff;
+           padding: 10px; }
+    .box { position: relative; width: 420px; height: 200px; margin: 20px;
+           border: 2px dashed #555; }
+    .box div { width: 120px; padding: 8px; color: #fff; }
+    .s { position: static;   background: #64748b; }
+    .r { position: relative; top: 10px; left: 40px; background: #0f766e; }
+    .a { position: absolute; top: 0; right: 0; background: #b91c1c; }
+    .f { position: fixed; bottom: 10px; right: 10px; background: #7c3aed;
+         color: #fff; padding: 8px; }
+  </style>
+</head>
+<body>
+  <div class="bar">sticky header: stays at top: 0 when you scroll</div>
+  <div class="box">
+    <div class="s">static</div>
+    <div class="r">relative</div>
+    <div class="a">absolute</div>
+  </div>
+  <div class="f">fixed: always here</div>
+</body>
+</html>

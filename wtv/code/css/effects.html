@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CSS3 effects: radius, shadow, gradient, transform, animation</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; display: flex;
+           gap: 30px; flex-wrap: wrap; }
+    .tile { width: 150px; height: 100px; display: grid; place-items: center;
+            background: #e0f2fe; font-weight: bold; }
+    .round  { border-radius: 20px; }
+    .shadow { box-shadow: 0 8px 20px rgba(0, 0, 0, .35); }
+    .grad   { background: linear-gradient(135deg, #f59e0b, #ef4444);
+              color: #fff; }
+    .rotate { transform: rotate(-8deg); }
+    .text   { text-shadow: 2px 2px 4px #94a3b8; font-size: 22px; }
+    .btn    { transition: transform .3s, background-color .3s; }
+    .btn:hover { transform: scale(1.1); background-color: #a7f3d0; }
+    @keyframes pulse { 50% { transform: scale(1.15); } }
+    .pulse  { animation: pulse 1.2s ease-in-out infinite; }
+  </style>
+</head>
+<body>
+  <div class="tile round">border-radius</div>
+  <div class="tile shadow">box-shadow</div>
+  <div class="tile grad">gradient</div>
+  <div class="tile rotate">transform</div>
+  <div class="tile text">text-shadow</div>
+  <div class="tile btn">hover me</div>
+  <div class="tile pulse round">animation</div>
+</body>
+</html>
