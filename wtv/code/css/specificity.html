@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Specificity: which colour wins?</title>
+  <style>
+    p              { color: black;  }   /* (0,0,1) */
+    .note          { color: blue;   }   /* (0,1,0) */
+    #intro         { color: green;  }   /* (1,0,0) */
+    div p.note     { color: purple; }   /* (0,1,2) */
+    #box .note     { color: orange; }   /* (1,1,0) */
+    p              { color: red;    }   /* (0,0,1) later, still loses */
+  </style>
+</head>
+<body>
+  <div id="box">
+    <p id="intro" class="note">Paragraph A</p>
+    <p class="note">Paragraph B</p>
+    <p>Paragraph C</p>
+  </div>
+  <p class="note">Paragraph D</p>
+</body>
+</html>

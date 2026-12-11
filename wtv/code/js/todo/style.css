@@ -1,0 +1,16 @@
+body { font-family: system-ui, Arial, sans-serif; background: #f1f5f9; margin: 0; }
+.app { max-width: 520px; margin: 40px auto; background: #fff; padding: 28px;
+       border-radius: 14px; box-shadow: 0 6px 24px rgba(0, 0, 0, .08); }
+h1 { margin-top: 0; color: #0f766e; }
+#add-form { display: flex; gap: 8px; }
+#task { flex: 1; padding: 10px; font-size: 1rem; border: 1px solid #cbd5e1; border-radius: 8px; }
+button { padding: 10px 16px; border: 0; border-radius: 8px; background: #0f766e; color: #fff; cursor: pointer; }
+.filters { margin: 14px 0; display: flex; gap: 6px; }
+.filters button { background: #e2e8f0; color: #1e293b; }
+.filters button.active { background: #1e293b; color: #fff; }
+ul { list-style: none; padding: 0; }
+li { display: flex; align-items: center; gap: 10px; padding: 10px; border-bottom: 1px solid #e2e8f0; }
+li.done span { text-decoration: line-through; color: #94a3b8; }
+li span { flex: 1; }
+li .del { background: #fee2e2; color: #b91c1c; padding: 4px 10px; }
+.tip { color: #475569; font-style: italic; }

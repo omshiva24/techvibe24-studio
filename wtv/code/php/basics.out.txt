@@ -1,0 +1,8 @@
+Hello, Riya! CGPA: 9.1
+Single quotes: $name stays as it is
+Marks: 78, 91, 85, 88  avg = 85.5
+name => Riya
+branch => CSE
+78 -> A  91 -> O  85 -> A+  88 -> A+  
+WEB TECH | 3 | I like PHP
+5 == '5': true,  5 === '5': false

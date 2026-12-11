@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Form validation with JavaScript</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; }
+    label { display: block; margin-top: 12px; font-weight: bold; }
+    input { padding: 6px; width: 280px; }
+    .err { color: #dc2626; font-size: .9rem; }
+    .ok  { color: #16a34a; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <form id="f" novalidate>
+    <label>Name <input name="name"></label>         <span class="msg"></span>
+    <label>Email <input name="email"></label>       <span class="msg"></span>
+    <label>Mobile <input name="mobile"></label>     <span class="msg"></span>
+    <label>Password <input name="password" type="password"></label> <span class="msg"></span>
+    <p><button>Register</button></p>
+  </form>
+  <script src="rules.js"></script>
+  <script>
+    const form = document.getElementById("f");
+    form.addEventListener("submit", e => {
+      let allOk = true;
+      for (const input of form.querySelectorAll("input")) {
+        const result = validate(input.name, input.value.trim());
+        const span = input.parentElement.nextElementSibling;
+        span.textContent = result;
+        span.className = "msg " + (result === "OK" ? "ok" : "err");
+        if (result !== "OK") allOk = false;
+      }
+      if (!allOk) e.preventDefault();          // block submission until every field is valid
+    });
+  </script>
+</body>
+</html>

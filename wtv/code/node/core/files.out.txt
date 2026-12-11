@@ -1,0 +1,4 @@
+1. start reading (callback)
+2. Node did not wait: this prints before the file is read
+3. callback got 3 lines
+4. await got: HTML, CSS, JavaScript

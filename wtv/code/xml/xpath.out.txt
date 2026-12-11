@@ -1,0 +1,6 @@
+//student[branch='CSE']/name/text()      => Riya Sharma Meera Iyer 
+count(//student)                         => 3 
+//student[cgpa > 9]/@id                  =>  id="s101"  id="s103" 
+sum(//cgpa) div count(//cgpa)            => 9.03333 
+//student[last()]/name/text()            => Meera Iyer 
+count(//skill)                           => 6 

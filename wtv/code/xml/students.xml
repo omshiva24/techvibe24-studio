@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE students SYSTEM "students.dtd">
+<?xml-stylesheet type="text/xsl" href="students.xsl"?>
+<students>
+  <student id="s101" year="3">
+    <name>Riya Sharma</name>
+    <branch>CSE</branch>
+    <cgpa>9.1</cgpa>
+    <email>riya@example.com</email>
+    <skill>HTML</skill>
+    <skill>PHP</skill>
+  </student>
+  <student id="s102" year="2">
+    <name>Arjun Nair</name>
+    <branch>IT</branch>
+    <cgpa>8.4</cgpa>
+    <skill>JavaScript</skill>
+  </student>
+  <student id="s103">
+    <name>Meera Iyer</name>
+    <branch>CSE</branch>
+    <cgpa>9.6</cgpa>
+    <email>meera@example.com</email>
+    <skill>Java</skill>
+    <skill>Node.js</skill>
+    <skill>XML</skill>
+  </student>
+</students>

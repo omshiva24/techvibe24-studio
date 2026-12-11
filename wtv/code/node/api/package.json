@@ -1,0 +1,14 @@
+{
+  "name": "student-api",
+  "version": "1.0.0",
+  "description": "REST API with Node.js, Express and MongoDB (TechVibe24 Web Technology one-shot)",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "mongo-demo": "node mongo_ops.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "mongodb": "^6.10.0"
+  }
+}

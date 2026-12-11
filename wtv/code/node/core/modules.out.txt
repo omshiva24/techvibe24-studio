@@ -1,0 +1,4 @@
+add(2, 3) = 5
+percent(43, 50) = 86%
+path.extname('report.pdf') = .pdf
+platform: linux | CPUs: yes

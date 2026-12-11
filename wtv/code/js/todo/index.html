@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart To-Do</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Smart To-Do</h1>
+    <form id="add-form">
+      <input id="task" type="text" placeholder="What do you need to do?" required>
+      <button type="submit">Add</button>
+    </form>
+    <div class="filters">
+      <button data-filter="all" class="active">All</button>
+      <button data-filter="open">Open</button>
+      <button data-filter="done">Done</button>
+    </div>
+    <ul id="list"></ul>
+    <p id="count"></p>
+    <p id="tip" class="tip"></p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

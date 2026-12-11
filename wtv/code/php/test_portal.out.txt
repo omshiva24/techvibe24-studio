@@ -1,0 +1,13 @@
+1. dashboard without login     -> 302 http://127.0.0.1:8090/login.php
+2. register with bad data      -> Name must have 3+ characters;Enter a valid email;Password must have 8+ characters
+3. register Riya               -> 302 http://127.0.0.1:8090/login.php?registered=1
+4. same email again            -> already registered
+5. wrong password              -> Wrong email or password
+6. correct login               -> 302 http://127.0.0.1:8090/dashboard.php
+7. CSRF token length           -> 32
+8. rows after 4 adds           -> 4
+9. script tag escaped?         -> 1 escaped, 0 raw
+10. add without CSRF token     -> 403 
+11. rows after delete          -> 3
+12. top student (ORDER BY)     -> Meera Iyer
+13. logout then dashboard      -> 302 http://127.0.0.1:8090/login.php / 302 http://127.0.0.1:8090/login.php

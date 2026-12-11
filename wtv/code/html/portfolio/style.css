@@ -1,0 +1,45 @@
+/* ---------- base ---------- */
+* { box-sizing: border-box; margin: 0; }
+:root { --ink: #1d2433; --accent: #0f766e; --soft: #eef6f5; }
+html { font-size: 18px; }
+body { font-family: system-ui, Arial, sans-serif; color: var(--ink); line-height: 1.6; }
+h1 { font-size: clamp(1.8rem, 5vw, 3rem); line-height: 1.2; }
+h2 { font-size: 1.6rem; margin-bottom: 1rem; }
+section { padding: 3rem 1.5rem; max-width: 960px; margin: auto; scroll-margin-top: 70px; }
+
+/* ---------- header: flexbox ---------- */
+.site-header { display: flex; justify-content: space-between; align-items: center;
+               padding: 1rem 1.5rem; background: var(--ink); position: sticky; top: 0; }
+.site-header a { color: #fff; text-decoration: none; }
+.logo { font-weight: 700; font-size: 1.3rem; }
+nav a { margin-left: 1.2rem; }
+nav a:hover { color: #5eead4; }
+
+/* ---------- hero ---------- */
+.hero { padding: 4rem 2rem; margin-top: 2rem; border-radius: 16px;
+        background: linear-gradient(135deg, #ccfbf1, #e0e7ff); }
+.tag { color: var(--accent); font-weight: 600; }
+.btn { display: inline-block; margin-top: 1.5rem; padding: .7rem 1.4rem; border: 0;
+       border-radius: 8px; background: var(--accent); color: #fff; text-decoration: none;
+       font-size: 1rem; cursor: pointer; transition: transform .2s; }
+.btn:hover { transform: translateY(-3px); }
+
+/* ---------- skills + project cards: flexbox and grid ---------- */
+.skills { display: flex; flex-wrap: wrap; gap: .6rem; padding: 0; list-style: none; margin-top: 1rem; }
+.skills li { background: var(--soft); padding: .3rem .9rem; border-radius: 999px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+.card { padding: 1.4rem; border-radius: 12px; background: var(--soft);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, .08); }
+
+/* ---------- form ---------- */
+.contact { display: grid; gap: .5rem; max-width: 480px; }
+input, textarea { padding: .6rem; border: 1px solid #b6c2cf; border-radius: 6px; font: inherit; }
+input:invalid:not(:placeholder-shown) { border-color: #dc2626; }
+footer { text-align: center; padding: 2rem; color: #6b7280; }
+
+/* ---------- responsive: tablets and phones ---------- */
+@media (max-width: 768px) {
+  .grid { grid-template-columns: 1fr; }
+  .site-header { flex-direction: column; gap: .5rem; }
+  nav a { margin: 0 .6rem; }
+}

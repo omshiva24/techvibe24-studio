@@ -1,0 +1,7 @@
+start student id=s101
+  name: Riya Sharma
+start student id=s102
+  name: Arjun Nair
+start student id=s103
+  name: Meera Iyer
+element events: 42, average cgpa: 9.03

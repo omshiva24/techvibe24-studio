@@ -1,0 +1,4 @@
+callback: { id: 1, marks: 86 }
+promise : { id: 2, marks: 86 }
+await   : { id: 3, marks: 86 }
+caught  : bad id

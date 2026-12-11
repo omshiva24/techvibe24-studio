@@ -1,0 +1,9 @@
+name      "Riya Sharma"        OK
+name      "R2"                 Invalid: 3-30 letters and spaces
+email     "riya@example.com"   OK
+email     "riya@com"           Invalid: like name@example.com
+mobile    "9876543210"         OK
+mobile    "5876543210"         Invalid: 10 digits, starts with 6-9
+mobile    "98765"              Invalid: 10 digits, starts with 6-9
+password  "Web@2026x"          OK
+password  "password123"        Invalid: 8+ chars with upper, lower, digit and symbol

@@ -1,0 +1,4 @@
+Root: students, students: 3
+s101  Riya Sharma  cgpa=9.1  skills=2
+s102  Arjun Nair   cgpa=8.4  skills=1
+s103  Meera Iyer   cgpa=9.6  skills=3

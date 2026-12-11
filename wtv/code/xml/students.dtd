@@ -1,0 +1,9 @@
+<!ELEMENT students (student+)>
+<!ELEMENT student  (name, branch, cgpa, email?, skill*)>
+<!ATTLIST student  id   ID    #REQUIRED
+                   year (1|2|3|4) "3">
+<!ELEMENT name    (#PCDATA)>
+<!ELEMENT branch  (#PCDATA)>
+<!ELEMENT cgpa    (#PCDATA)>
+<!ELEMENT email   (#PCDATA)>
+<!ELEMENT skill   (#PCDATA)>

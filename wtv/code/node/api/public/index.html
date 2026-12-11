@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Students (REST + fetch)</title>
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; max-width: 640px; margin: 40px auto; }
+    table { width: 100%; border-collapse: collapse; } td, th { padding: 8px; border-bottom: 1px solid #ddd; text-align: left; }
+    form { display: flex; gap: 6px; margin: 16px 0; } input, select { padding: 6px; }
+    #msg { color: #b91c1c; }
+  </style>
+</head>
+<body>
+  <h1>Students</h1>
+  <form id="f">
+    <input name="name" placeholder="Name" required>
+    <select name="branch"><option>CSE</option><option>IT</option><option>ECE</option></select>
+    <input name="cgpa" type="number" step="0.1" placeholder="CGPA" required>
+    <button>Add</button>
+  </form>
+  <p id="msg"></p>
+  <table><thead><tr><th>Name</th><th>Branch</th><th>CGPA</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+  <script src="client.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+1: script start
+4: async function body runs now
+6: script end
+3: promise.then (microtask)
+5: after await (microtask)
+2: setTimeout (macrotask)

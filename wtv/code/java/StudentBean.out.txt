@@ -1,0 +1,6 @@
+changed cgpa: 0.0 -> 8.9
+changed cgpa: 8.9 -> 9.1
+Riya, cgpa 9.1, placed true
+property: cgpa (double)
+property: name (String)
+property: placed (boolean)

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Box model: content-box vs border-box</title>
+  <style>
+    div { width: 300px; padding: 20px; border: 5px solid #333; margin: 30px; }
+    #a { box-sizing: content-box; background: #fde68a; }
+    #b { box-sizing: border-box;  background: #a7f3d0; }
+    #c { margin-bottom: 40px; }
+    #d { margin-top: 25px; }
+  </style>
+</head>
+<body>
+  <div id="a">content-box</div>
+  <div id="b">border-box</div>
+  <div id="c">margin-bottom 40px</div>
+  <div id="d">margin-top 25px</div>
+</body>
+</html>

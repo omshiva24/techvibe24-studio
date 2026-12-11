@@ -1,0 +1,5 @@
+Unsafe SQL : SELECT * FROM users WHERE email = 'anything' OR '1'='1' AND password = 'anything' OR '1'='1'
+Rows found : 1  -> attacker is logged in!
+
+Prepared   : SELECT * FROM users WHERE email = ? AND password = ?
+Rows found : 0  -> attack blocked

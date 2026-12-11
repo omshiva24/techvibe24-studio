@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Flexbox: flex-grow and flex-shrink</title>
+  <style>
+    .row { display: flex; width: 600px; margin: 20px; }
+    .row div { padding: 0; border: 0; height: 60px; }
+    /* grow: 600 - (100 + 100 + 100) = 300 px of free space, shared 1 : 2 : 3 */
+    #g1 { flex: 1 0 100px; background: #fca5a5; }
+    #g2 { flex: 2 0 100px; background: #fde68a; }
+    #g3 { flex: 3 0 100px; background: #a7f3d0; }
+    /* shrink: (300 + 300 + 200) - 600 = 200 px too wide, shrink by shrink x basis */
+    #s1 { flex: 0 1 300px; background: #c4b5fd; }
+    #s2 { flex: 0 2 300px; background: #93c5fd; }
+    #s3 { flex: 0 1 200px; background: #f9a8d4; }
+  </style>
+</head>
+<body>
+  <div class="row"><div id="g1"></div><div id="g2"></div><div id="g3"></div></div>
+  <div class="row"><div id="s1"></div><div id="s2"></div><div id="s3"></div></div>
+</body>
+</html>

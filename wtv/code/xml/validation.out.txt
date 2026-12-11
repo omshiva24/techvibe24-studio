@@ -1,0 +1,8 @@
+$ xmllint --noout --valid students.xml
+students.xml validates against students.dtd
+$ xmllint --noout --schema students.xsd students-xsd.xml
+students-xsd.xml validates
+$ xmllint --noout --schema students.xsd invalid.xml
+invalid.xml:5: element branch: Schemas validity error : Element 'branch': [facet 'enumeration'] The value 'MECH' is not an element of the set {'CSE', 'IT', 'ECE'}.
+invalid.xml:6: element cgpa: Schemas validity error : Element 'cgpa': [facet 'maxInclusive'] The value '11.2' is greater than the maximum value allowed ('10').
+invalid.xml fails to validate

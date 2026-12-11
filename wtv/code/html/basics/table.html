@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Timetable: rowspan and colspan</title>
+  <style>
+    table { border-collapse: collapse; font-family: Arial, sans-serif; }
+    th, td { border: 2px solid #333; padding: 10px 18px; text-align: center; }
+    th { background: #dbeafe; }
+    caption { font-weight: bold; padding: 8px; }
+  </style>
+</head>
+<body>
+  <table>
+    <caption>CSE Timetable</caption>
+    <tr><th>Day</th><th>9-10</th><th>10-11</th><th>11-12</th></tr>
+    <tr><td rowspan="2">Mon</td><td>WT</td><td colspan="2">WT Lab</td></tr>
+    <tr><td>DBMS</td><td>CN</td><td>OS</td></tr>
+    <tr><td>Tue</td><td colspan="3">Seminar</td></tr>
+  </table>
+</body>
+</html>
