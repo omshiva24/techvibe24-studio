@@ -1,38 +1,3 @@
-[36;1mgrep -q "RESULT: .* 0 failed" api_test.txt[0m
-shell: /usr/bin/bash -e {0}
-env:
-  JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
-  JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
-##[endgroup]
-
-added 77 packages in 3s
-student-api@1.0.0 /home/runner/work/techvibe24-studio/techvibe24-studio/wtv/code/node/api
-├── express@5.3.0
-└── mongodb@6.22.0
-
-count: 4
-QUERY cgpa > 8.5: [{"name":"Riya","cgpa":9.1},{"name":"Meera","cgpa":9.6}]
-SORT top 3: Meera, Riya, Arjun
-UPDATE: Arjun -> 8.7 | Riya -> 9.2
-DELETE: count now 3
-JOIN ($lookup):
-   {"name":"Arjun","course":"Database Systems","credits":4}
-   {"name":"Meera","course":"Web Technology","credits":4}
-   {"name":"Riya","course":"Web Technology","credits":4}
-PASS POST create -> 201
-PASS POST invalid -> 400
-PASS GET list (3 docs)
-PASS GET ?branch=CSE&sort=cgpa
-PASS GET one by id
-PASS GET bad id -> 400
-PASS PUT update
-PASS updated value
-PASS DELETE -> 204
-PASS GET deleted -> 404
-PASS unknown route -> 404
-PASS static front-end served
-RESULT: 12 passed, 0 failed
---- request log ---
 API ready on http://localhost:3000
 POST /api/students
 POST /api/students

@@ -11,8 +11,12 @@ echo "Marks: " . implode(", ", $marks) . "  avg = " . array_sum($marks) / count(
 foreach ($student as $key => $value) echo "$key => $value\n";
 
 function grade(float $m): string {                       // function with types
-    return match (true) { $m >= 90 => "O", $m >= 80 => "A+", $m >= 70 => "A", default => "B" };
+    return match (true) {                                 // match: PHP 8
+        $m >= 90 => "O", $m >= 80 => "A+", $m >= 70 => "A", default => "B",
+    };
 }
 foreach ($marks as $m) echo "$m -> " . grade($m) . "  ";
-echo "\n" . strtoupper("web tech") . " | " . strlen("PHP") . " | " . str_replace("Java", "PHP", "I like Java") . "\n";
-echo "5 == '5': " . var_export(5 == "5", true) . ",  5 === '5': " . var_export(5 === "5", true) . "\n";
+echo "\n" . strtoupper("web tech") . " | " . strlen("PHP") . " | ";
+echo str_replace("Java", "PHP", "I like Java") . "\n";
+echo "5 == '5': " . var_export(5 == "5", true);
+echo ",  5 === '5': " . var_export(5 === "5", true) . "\n";

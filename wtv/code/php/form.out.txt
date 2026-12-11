@@ -1,0 +1,8 @@
+$ curl "http://127.0.0.1:8091/form.php?q=<script>alert(1)</script>"
+  <p>You searched for: &lt;script&gt;alert(1)&lt;/script&gt;</p>
+$ curl -d "name=Ri&branch=MECH&cgpa=12" http://127.0.0.1:8091/form.php
+  <p class="err">Name must have 3+ characters</p>
+  <p class="err">Choose a valid branch</p>
+  <p class="err">CGPA must be 0 to 10</p>
+$ curl -d "name=Riya Sharma&branch=CSE&cgpa=9.1" http://127.0.0.1:8091/form.php
+Saved: Riya Sharma (CSE, CGPA 9.1)

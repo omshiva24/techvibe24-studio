@@ -1,0 +1,10 @@
+$ xmllint --noout notwellformed.xml
+notwellformed.xml:3: parser error : AttValue: " or ' expected
+notwellformed.xml:3: parser error : attributes construct error
+notwellformed.xml:3: parser error : Couldn't find end of Start Tag student line 3
+notwellformed.xml:4: parser error : Opening and ending tag mismatch: name line 4 and Name
+notwellformed.xml:5: parser error : Opening and ending tag mismatch: cgpa line 5 and branch
+notwellformed.xml:5: parser error : Opening and ending tag mismatch: branch line 5 and cgpa
+notwellformed.xml:6: parser error : Opening and ending tag mismatch: students line 2 and student
+$ xmllint --noout namespaces.xml
+namespaces.xml is well-formed

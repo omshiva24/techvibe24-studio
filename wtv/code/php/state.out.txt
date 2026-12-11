@@ -1,0 +1,18 @@
+--- request 1: ?theme=dark (response headers + body)
+Set-Cookie: PHPSESSID=e968om...; path=/
+Set-Cookie: theme=dark; Max-Age=604800; HttpOnly; SameSite=Lax
+Visits in this session: 1
+Theme cookie: (no cookie yet)
+--- request 2: same browser (cookies sent back)
+Visits in this session: 2
+Theme cookie: dark
+--- request 3: a different browser (no cookies)
+Visits in this session: 1
+Theme cookie: (no cookie yet)
+--- request 4: same browser, ?logout=1
+Visits in this session: 3
+Theme cookie: dark
+Logged out: session destroyed, cookie deleted
+--- request 5: same browser after logout
+Visits in this session: 1
+Theme cookie: (no cookie yet)

@@ -1,7 +1,11 @@
 # ===================================================================================== CH 16: JAVASCRIPT BASICS
-def OutF(top, path, a=0, b=None, label=None, **kw):
-    '''real output lines a..b of code/<path>'''
-    return Out(top, out(path)[a:b], label or 'real output: ' + path.split('/')[-1], **kw)
+def OutF(top, path, a=0, b=None, label=None, wrap=None, **kw):
+    '''real output lines a..b of code/<path>; wrap=N folds long lines (continuation indented)'''
+    import textwrap
+    ls = out(path)[a:b]
+    if wrap: ls = [w for l in ls for w in (textwrap.wrap(l, wrap, subsequent_indent='    ', break_on_hyphens=False) or [''])]
+    lab = label if label is not None else 'real output: ' + path.split('/')[-1]
+    return Out(top, ls, lab or None, **kw)      # label='' -> no label
 
 p = chapter(16, 'Unit four: JavaScript. Chapter sixteen. JavaScript basics.')
 

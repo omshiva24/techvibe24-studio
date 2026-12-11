@@ -1,0 +1,12 @@
+$ node     (REPL: Read, Evaluate, Print, Loop)
+> 2 + 3
+5
+> const marks = [78, 91, 85]
+undefined
+> marks.map(m => m + 5)
+[ 83, 96, 90 ]
+> Math.max(...marks)
+91
+> _
+91
+> .exit

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- two vocabularies both use <title>: namespaces keep them apart -->
+<library xmlns:book="https://example.com/books"
+         xmlns:mov="https://example.com/movies">
+  <book:item><book:title>Web Technology</book:title></book:item>
+  <mov:item><mov:title>The Social Network</mov:title></mov:item>
+</library>
