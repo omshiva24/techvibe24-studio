@@ -6,7 +6,7 @@
    "ch": 0,
    "beats": [
     {
-     "say": "Web Technology, the complete subject in one video. I collected the Web Technology syllabus of many universities, A K T U, Anna University, J N T U, V T U, K T U, and M C A and M Sc courses, and merged them into one course. So whatever your university, B tech, M C A, M Sc or M tech, your syllabus is inside this video.",
+     "say": "Web Technology, the complete subject in one video. I collected the Web Technology syllabus of many universities, A K T U, Anna University, J N T U, V T U, K T U, Delhi University, and B Sc, B C A, M C A and M Sc courses, and merged them into one course. So whatever your course, B tech, B Sc, B C A, M C A, M Sc or M tech, your syllabus is inside this video. And it's two courses in one: the full exam syllabus, plus the job skills, with four real projects.",
      "els": []
     },
     {
@@ -138,20 +138,21 @@
    "ch": 0,
    "beats": [
     {
-     "say": "Different universities teach different parts. A K T U's B C S 502 includes Java networking, Enterprise Java Beans, and node J S with MongoDB. Anna University's C C S 375 includes P H P, X M L, servlets, J S P, and angular J S with other frameworks. J N T U focuses on P H P, X M L, servlets and J S P. V T U and K T U focus on P H P, my S Q L, and frameworks like jay query and Laravel.",
+     "say": "Different universities teach different parts. A K T U's B C S 502 includes Java networking, Enterprise Java Beans, and node J S with MongoDB. Anna University's C C S 375 includes P H P, X M L, servlets, J S P, and angular J S with other frameworks. J N T U focuses on P H P, X M L, servlets and J S P. V T U and K T U focus on P H P, my S Q L, and frameworks like jay query and Laravel. B Sc and B C A courses, like Delhi University's web design course, cover H T M L, C S S, JavaScript, P H P and my S Q L, and some add X M L, servlets and J D B C.",
      "els": [
       {
        "t": "table",
        "x": 180,
        "y": 236,
        "cw": [
-        420,
-        190,
-        190,
-        190,
-        190,
-        190,
-        190
+        372,
+        167,
+        167,
+        167,
+        167,
+        167,
+        167,
+        167
        ],
        "rh": 52,
        "rows": [
@@ -162,10 +163,12 @@
          "JNTU",
          "VTU",
          "KTU CST463",
-         "MCA (many)"
+         "BSc / BCA",
+         "MCA"
         ],
         [
          "Internet, HTTP, protocols",
+         "✓",
          "✓",
          "✓",
          "✓",
@@ -180,10 +183,12 @@
          "✓",
          "✓",
          "✓",
+         "✓",
          "✓"
         ],
         [
          "CSS3, Bootstrap",
+         "✓",
          "✓",
          "✓",
          "✓",
@@ -198,6 +203,7 @@
          "✓",
          "✓",
          "✓",
+         "✓",
          "✓"
         ],
         [
@@ -207,6 +213,7 @@
          "✓",
          "✓",
          "",
+         "✓",
          "✓"
         ],
         [
@@ -216,11 +223,13 @@
          "",
          "✓",
          "✓",
+         "",
          ""
         ],
         [
          "PHP + MySQL",
          "",
+         "✓",
          "✓",
          "✓",
          "✓",
@@ -234,6 +243,7 @@
          "✓",
          "",
          "",
+         "✓",
          "✓"
         ],
         [
@@ -243,11 +253,13 @@
          "✓",
          "",
          "",
+         "",
          "✓"
         ],
         [
          "Java networking",
          "✓",
+         "",
          "",
          "",
          "",
@@ -261,6 +273,7 @@
          "",
          "",
          "",
+         "",
          "✓"
         ],
         [
@@ -270,11 +283,12 @@
          "",
          "✓",
          "✓",
+         "",
          ""
         ]
        ],
        "color": "black",
-       "size": 23,
+       "size": 22,
        "hdr": true,
        "order": "row",
        "colors": {},
@@ -285,19 +299,20 @@
         "0,3": "sky",
         "0,4": "sky",
         "0,5": "sky",
-        "0,6": "sky"
+        "0,6": "sky",
+        "0,7": "sky"
        }
       }
      ]
     },
     {
-     "say": "This video covers the union of all of them, so you can find your topics using the chapter list. Note: M C A courses differ a lot between universities, so treat that column as the common pattern. Always check your own syllabus copy, and skip what's not in it.",
+     "say": "This video covers the union of all of them, so you can find your topics using the chapter list. Note: B Sc, B C A and M C A courses differ a lot between universities, so treat those columns as the common pattern. Always check your own syllabus copy, and skip what's not in it.",
      "els": [
       {
        "t": "text",
        "x": 180,
        "y": 978,
-       "s": "This video = the union of all of them.  MCA column = common pattern; check your own syllabus copy.",
+       "s": "This video = the union of all of them.  BSc/BCA/MCA = common pattern; check your own syllabus copy.",
        "size": 27,
        "font": "body",
        "color": "green"
@@ -28750,7 +28765,7 @@
        "t": "text",
        "x": 180,
        "y": 544,
-       "s": "files.js (lines 4-17)",
+       "s": "files.js (lines 5-17)",
        "size": 26,
        "font": "bold",
        "color": "green"
@@ -28760,7 +28775,7 @@
        "x": 180,
        "y": 556,
        "w": 1020,
-       "h": 362,
+       "h": 338,
        "label": null,
        "color": "black",
        "size": 32,
@@ -28771,15 +28786,6 @@
        "t": "text",
        "x": 206,
        "y": 576,
-       "s": "",
-       "size": 18,
-       "font": "mono",
-       "color": "black"
-      },
-      {
-       "t": "text",
-       "x": 206,
-       "y": 600,
        "s": "fs.writeFileSync(\"notes.txt\", \"HTML\\nCSS\\nJavaScript\\n\");",
        "size": 18,
        "font": "mono",
@@ -28788,7 +28794,7 @@
       {
        "t": "text",
        "x": 206,
-       "y": 624,
+       "y": 600,
        "s": "console.log(\"1. start reading (callback)\");",
        "size": 18,
        "font": "mono",
@@ -28797,7 +28803,7 @@
       {
        "t": "text",
        "x": 206,
-       "y": 648,
+       "y": 624,
        "s": "fs.readFile(\"notes.txt\", \"utf8\", (err, data) => {              // error-first callback",
        "size": 18,
        "font": "mono",
@@ -28806,7 +28812,7 @@
       {
        "t": "text",
        "x": 206,
-       "y": 672,
+       "y": 648,
        "s": "  if (err) return console.error(err);",
        "size": 18,
        "font": "mono",
@@ -28815,7 +28821,7 @@
       {
        "t": "text",
        "x": 206,
-       "y": 696,
+       "y": 672,
        "s": "  console.log(\"3. callback got\", data.trim().split(\"\\n\").length, \"lines\");",
        "size": 18,
        "font": "mono",
@@ -28824,7 +28830,7 @@
       {
        "t": "text",
        "x": 206,
-       "y": 720,
+       "y": 696,
        "s": "});",
        "size": 18,
        "font": "mono",
@@ -28833,7 +28839,7 @@
       {
        "t": "text",
        "x": 206,
-       "y": 744,
+       "y": 720,
        "s": "console.log(\"2. Node did not wait: this prints before the file is read\");",
        "size": 18,
        "font": "mono",
@@ -28842,7 +28848,7 @@
       {
        "t": "text",
        "x": 206,
-       "y": 768,
+       "y": 744,
        "s": "",
        "size": 18,
        "font": "mono",
@@ -28851,7 +28857,7 @@
       {
        "t": "text",
        "x": 206,
-       "y": 792,
+       "y": 768,
        "s": "(async () => {",
        "size": 18,
        "font": "mono",
@@ -28860,7 +28866,7 @@
       {
        "t": "text",
        "x": 206,
-       "y": 816,
+       "y": 792,
        "s": "  const text = await fsp.readFile(\"notes.txt\", \"utf8\");",
        "size": 18,
        "font": "mono",
@@ -28869,7 +28875,7 @@
       {
        "t": "text",
        "x": 206,
-       "y": 840,
+       "y": 816,
        "s": "  console.log(\"4. await got:\", text.trim().replace(/\\n/g, \", \"));",
        "size": 18,
        "font": "mono",
@@ -28878,7 +28884,7 @@
       {
        "t": "text",
        "x": 206,
-       "y": 864,
+       "y": 840,
        "s": "  await fsp.unlink(\"notes.txt\");",
        "size": 18,
        "font": "mono",
@@ -28887,7 +28893,7 @@
       {
        "t": "text",
        "x": 206,
-       "y": 888,
+       "y": 864,
        "s": "})();",
        "size": 18,
        "font": "mono",
@@ -29856,7 +29862,7 @@
       {
        "t": "text",
        "x": 180,
-       "y": 716,
+       "y": 744,
        "s": "real output (requests to the server)",
        "size": 26,
        "font": "bold",
@@ -29865,7 +29871,7 @@
       {
        "t": "rect",
        "x": 180,
-       "y": 728,
+       "y": 756,
        "w": 1540,
        "h": 146,
        "label": null,
@@ -29877,7 +29883,7 @@
       {
        "t": "text",
        "x": 206,
-       "y": 748,
+       "y": 776,
        "s": "Server running at http://localhost:3011/",
        "size": 17,
        "font": "mono",
@@ -29886,7 +29892,7 @@
       {
        "t": "text",
        "x": 206,
-       "y": 772,
+       "y": 800,
        "s": "GET /              -> <h1>Hello from Node.js</h1>  [200 text/html]",
        "size": 17,
        "font": "mono",
@@ -29895,7 +29901,7 @@
       {
        "t": "text",
        "x": 206,
-       "y": 796,
+       "y": 824,
        "s": "GET /api/students  -> [{\"id\":1,\"name\":\"Riya\",\"cgpa\":9.1},{\"id\":2,\"name\":\"Arjun\",\"cgpa\":8.4}]  [200",
        "size": 17,
        "font": "mono",
@@ -29904,7 +29910,7 @@
       {
        "t": "text",
        "x": 206,
-       "y": 820,
+       "y": 848,
        "s": "    application/json]",
        "size": 17,
        "font": "mono",
@@ -29913,7 +29919,7 @@
       {
        "t": "text",
        "x": 206,
-       "y": 844,
+       "y": 872,
        "s": "GET /x             -> Not found  [404 text/plain]",
        "size": 17,
        "font": "mono",
@@ -32101,6 +32107,4485 @@
        "size": 28,
        "font": "body",
        "color": "green"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "Project 1: Responsive Portfolio",
+   "ch": 38,
+   "beats": [
+    {
+     "say": "Now the four projects, which you can put on your resume. Chapter thirty-eight. Project one: a responsive portfolio website.",
+     "els": []
+    }
+   ],
+   "num": 38,
+   "subs": [
+    "HTML and CSS code",
+    "Mobile view",
+    "Deploy on GitHub Pages"
+   ],
+   "stars": 4
+  },
+  {
+   "kind": "page",
+   "title": "Project 1: A Responsive Portfolio: The HTML",
+   "ch": 38,
+   "beats": [
+    {
+     "say": "Project one is a personal portfolio website: the first thing a recruiter looks at. It uses only H T M L and C S S, everything from units two and three. The page has a sticky header with navigation links, a hero section with a headline and a button, an about section with skill tags, three project cards, and a contact form. The H T M L is fully semantic: header, nav, main, sections, articles and footer.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "portfolio/index.html (lines 11-33)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1000,
+       "h": 532,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 236,
+       "s": "  <header class=\"site-header\">",
+       "size": 17,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 258,
+       "s": "    <a class=\"logo\" href=\"#home\">Riya.dev</a>",
+       "size": 17,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 280,
+       "s": "    <nav>",
+       "size": 17,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 302,
+       "s": "      <a href=\"#about\">About</a>",
+       "size": 17,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 324,
+       "s": "      <a href=\"#projects\">Projects</a>",
+       "size": 17,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 346,
+       "s": "      <a href=\"#contact\">Contact</a>",
+       "size": 17,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 368,
+       "s": "    </nav>",
+       "size": 17,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 390,
+       "s": "  </header>",
+       "size": 17,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 412,
+       "s": "",
+       "size": 17,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 434,
+       "s": "  <main>",
+       "size": 17,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 456,
+       "s": "    <section id=\"home\" class=\"hero\">",
+       "size": 17,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 478,
+       "s": "      <p class=\"tag\">B.Tech CSE · Web Developer</p>",
+       "size": 17,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 500,
+       "s": "      <h1>Hi, I'm Riya. I build fast, friendly websites.</h1>",
+       "size": 17,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 522,
+       "s": "      <a class=\"btn\" href=\"#projects\">See my work</a>",
+       "size": 17,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 544,
+       "s": "    </section>",
+       "size": 17,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 566,
+       "s": "",
+       "size": 17,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 588,
+       "s": "    <section id=\"about\">",
+       "size": 17,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 610,
+       "s": "      <h2>About me</h2>",
+       "size": 17,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 632,
+       "s": "      <p>I love turning ideas into clean, responsive web pages.</p>",
+       "size": 17,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 654,
+       "s": "      <ul class=\"skills\">",
+       "size": 17,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 676,
+       "s": "        <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>PHP</li><li>Node.js</li>",
+       "size": 17,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 698,
+       "s": "      </ul>",
+       "size": 17,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 720,
+       "s": "    </section>",
+       "size": 17,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "img",
+       "x": 1230,
+       "y": 250,
+       "w": 490,
+       "h": 312,
+       "src": "shots/portfolio_desktop.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "Notice the details that make it professional: the meta viewport tag for phones; a meta description for search results; nav links that jump to section I Ds; and a skills list built as a real u l, styled into tags. Good H T M L structure first, then style.",
+     "els": [
+      {
+       "t": "text",
+       "x": 1230,
+       "y": 664,
+       "s": "[h:semantic]: header · nav · main · section · article · footer",
+       "size": 22,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1230,
+       "y": 718,
+       "s": "links jump to ids: href=\"#projects\"",
+       "size": 22,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1230,
+       "y": 772,
+       "s": "skills = a real <ul>, styled as tags",
+       "size": 22,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1230,
+       "y": 826,
+       "s": "viewport + description meta tags",
+       "size": 22,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Project 1: The CSS: Variables, Flexbox & Grid",
+   "ch": 38,
+   "beats": [
+    {
+     "say": "The C S S. Line two sets box-sizing border-box everywhere and removes default margins. Line three defines C S S custom properties, variables, for the colours, used later with var. The heading size uses clamp, so it scales smoothly with the screen. The header is a flexbox with space-between, and position sticky, so it stays at the top. The hero has a linear gradient background, and the button lifts up on hover with a transition.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "portfolio/style.css (lines 1-25)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1200,
+       "h": 501,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 233,
+       "s": "/* ---------- base ---------- */",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 252,
+       "s": "* { box-sizing: border-box; margin: 0; }",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 271,
+       "s": ":root { --ink: #1d2433; --accent: #0f766e; --soft: #eef6f5; }",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 290,
+       "s": "html { font-size: 18px; }",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 309,
+       "s": "body { font-family: system-ui, Arial, sans-serif; color: var(--ink); line-height: 1.6; }",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 328,
+       "s": "h1 { font-size: clamp(1.8rem, 5vw, 3rem); line-height: 1.2; }",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 347,
+       "s": "h2 { font-size: 1.6rem; margin-bottom: 1rem; }",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 366,
+       "s": "section { padding: 3rem 1.5rem; max-width: 960px; margin: auto; scroll-margin-top: 70px; }",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 385,
+       "s": "",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 404,
+       "s": "/* ---------- header: flexbox ---------- */",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 423,
+       "s": ".site-header { display: flex; justify-content: space-between; align-items: center;",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 442,
+       "s": "               padding: 1rem 1.5rem; background: var(--ink); position: sticky; top: 0; }",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 461,
+       "s": ".site-header a { color: #fff; text-decoration: none; }",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 480,
+       "s": ".logo { font-weight: 700; font-size: 1.3rem; }",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 499,
+       "s": "nav a { margin-left: 1.2rem; }",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 518,
+       "s": "nav a:hover { color: #5eead4; }",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 537,
+       "s": "",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 556,
+       "s": "/* ---------- hero ---------- */",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 575,
+       "s": ".hero { padding: 4rem 2rem; margin-top: 2rem; border-radius: 16px;",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 594,
+       "s": "        background: linear-gradient(135deg, #ccfbf1, #e0e7ff); }",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 613,
+       "s": ".tag { color: var(--accent); font-weight: 600; }",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 632,
+       "s": ".btn { display: inline-block; margin-top: 1.5rem; padding: .7rem 1.4rem; border: 0;",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 651,
+       "s": "       border-radius: 8px; background: var(--accent); color: #fff; text-decoration: none;",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 670,
+       "s": "       font-size: 1rem; cursor: pointer; transition: transform .2s; }",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 689,
+       "s": ".btn:hover { transform: translateY(-3px); }",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "Skills use flex-wrap, so the tags flow onto new lines. The project cards use grid with repeat three, one f r: three equal columns. And the contact form is a grid too. Everything you learned, in about forty-five lines of C S S.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 756,
+       "s": "portfolio/style.css (lines 28-32)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 768,
+       "w": 1200,
+       "h": 121,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 783,
+       "s": ".skills { display: flex; flex-wrap: wrap; gap: .6rem; padding: 0; list-style: none; margin-top: 1rem; }",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 802,
+       "s": ".skills li { background: var(--soft); padding: .3rem .9rem; border-radius: 999px; }",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 821,
+       "s": ".grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 840,
+       "s": ".card { padding: 1.4rem; border-radius: 12px; background: var(--soft);",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 859,
+       "s": "        box-shadow: 0 4px 14px rgba(0, 0, 0, .08); }",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1420,
+       "y": 276,
+       "s": "variables: --ink",
+       "size": 24,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1420,
+       "y": 330,
+       "s": "clamp() font",
+       "size": 24,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1420,
+       "y": 384,
+       "s": "flex header",
+       "size": 24,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1420,
+       "y": 438,
+       "s": "sticky top: 0",
+       "size": 24,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1420,
+       "y": 492,
+       "s": "gradient hero",
+       "size": 24,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1420,
+       "y": 546,
+       "s": "hover transition",
+       "size": 24,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1420,
+       "y": 836,
+       "s": "grid: 3 x 1fr",
+       "size": 24,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 1420,
+       "y": 890,
+       "s": "flex-wrap tags",
+       "size": 24,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Project 1: Mobile View & Deploying on GitHub Pages",
+   "ch": 38,
+   "beats": [
+    {
+     "say": "On a phone, the media query at seven sixty-eight pixels switches the grid to one column and stacks the header. Here's the real phone screenshot from Chrome, at a phone width of three ninety pixels, next to the project cards on desktop. One H T M L file, two layouts, no JavaScript.",
+     "els": [
+      {
+       "t": "img",
+       "x": 180,
+       "y": 250,
+       "w": 210,
+       "h": 420,
+       "src": "shots/portfolio_mobile.png",
+       "frame": "phone"
+      },
+      {
+       "t": "img",
+       "x": 480,
+       "y": 250,
+       "w": 620,
+       "h": 395,
+       "src": "shots/portfolio_projects.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 714,
+       "s": "390px phone: 1 column",
+       "size": 24,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "text",
+       "x": 520,
+       "y": 714,
+       "s": "desktop: 3 columns",
+       "size": 24,
+       "font": "body",
+       "color": "grey"
+      }
+     ]
+    },
+    {
+     "say": "Now put it online for free with GitHub Pages. Create a GitHub repository, push your files with git, then open Settings, Pages, choose deploy from the main branch, and save. In a minute, your site is live at your username dot github dot io slash the repository name. Netlify, Vercel and Cloudflare Pages work the same way. GitHub Pages hosts static sites only: no P H P or Node on the server.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 746,
+       "s": "push to GitHub",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 758,
+       "w": 900,
+       "h": 176,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 784,
+       "s": "git init",
+       "size": 21,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 814,
+       "s": "git add . && git commit -m \"My portfolio\"",
+       "size": 21,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 844,
+       "s": "git branch -M main",
+       "size": 21,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 874,
+       "s": "git remote add origin https://github.com/<you>/portfolio.git",
+       "size": 21,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 904,
+       "s": "git push -u origin main",
+       "size": 21,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1160,
+       "y": 772,
+       "s": "Settings -> Pages ->",
+       "size": 26,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1160,
+       "y": 820,
+       "s": "Deploy from branch: main",
+       "size": 26,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1160,
+       "y": 876,
+       "s": "https://<you>.github.io/portfolio/",
+       "size": 22,
+       "font": "mono",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1160,
+       "y": 930,
+       "s": "also: Netlify · Vercel · Cloudflare Pages",
+       "size": 24,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 1160,
+       "y": 974,
+       "s": "[r:static files only]",
+       "size": 24,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "Project 2: JavaScript To-Do App",
+   "ch": 39,
+   "beats": [
+    {
+     "say": "Chapter thirty-nine. Project two: a JavaScript to-do app.",
+     "els": []
+    }
+   ],
+   "num": 39,
+   "subs": [
+    "State and rendering",
+    "Events and storage",
+    "fetch and async"
+   ],
+   "stars": 4
+  },
+  {
+   "kind": "page",
+   "title": "Project 2: State & Rendering",
+   "ch": 39,
+   "beats": [
+    {
+     "say": "Project two is a to-do app in plain JavaScript, using everything from unit four. The key idea, used by React and every modern framework: keep the data in one place, the state, and rebuild the screen from it. Our state is an array of tasks, loaded from localStorage, or empty at first. Save writes it back as jason. Render clears the list, filters the tasks, creates one l i per task, and updates the count.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "todo/app.js (lines 1-28)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1120,
+       "h": 558,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 233,
+       "s": "// ---------- state: an array of tasks, saved in localStorage ----------",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 252,
+       "s": "let tasks = JSON.parse(localStorage.getItem(\"tasks\")) || [];",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 271,
+       "s": "let filter = \"all\";",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 290,
+       "s": "",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 309,
+       "s": "const form = document.getElementById(\"add-form\");",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 328,
+       "s": "const input = document.getElementById(\"task\");",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 347,
+       "s": "const list = document.getElementById(\"list\");",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 366,
+       "s": "",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 385,
+       "s": "function save() {",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 404,
+       "s": "  localStorage.setItem(\"tasks\", JSON.stringify(tasks));",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 423,
+       "s": "}",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 442,
+       "s": "",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 461,
+       "s": "// ---------- render: rebuild the list from the array (DOM manipulation) ----------",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 480,
+       "s": "function render() {",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 499,
+       "s": "  list.innerHTML = \"\";",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 518,
+       "s": "  const shown = tasks.filter(t => filter === \"all\" || (filter === \"done\") === t.done);",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 537,
+       "s": "  for (const t of shown) {",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 556,
+       "s": "    const li = document.createElement(\"li\");",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 575,
+       "s": "    li.className = t.done ? \"done\" : \"\";",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 594,
+       "s": "    li.innerHTML = `<input type=\"checkbox\" ${t.done ? \"checked\" : \"\"}>",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 613,
+       "s": "                    <span></span><button class=\"del\">Delete</button>`;",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 632,
+       "s": "    li.querySelector(\"span\").textContent = t.text;   // textContent: safe from XSS",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 651,
+       "s": "    li.dataset.id = t.id;",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 670,
+       "s": "    list.appendChild(li);",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 689,
+       "s": "  }",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 708,
+       "s": "  const open = tasks.filter(t => !t.done).length;",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 727,
+       "s": "  document.getElementById(\"count\").textContent = `${open} of ${tasks.length} tasks left`;",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 746,
+       "s": "}",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "img",
+       "x": 1350,
+       "y": 250,
+       "w": 370,
+       "h": 338,
+       "src": "shots/todo_all.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "Look at line twenty-two: the task text goes in with textContent, not innerHTML. That's the X S S defence from chapter eighteen: our test added a task that was really an image tag with a script, and zero image elements appeared: the text was shown safely.",
+     "els": [
+      {
+       "t": "text",
+       "x": 1350,
+       "y": 772,
+       "s": "line 22: [h:textContent] -> safe",
+       "size": 24,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1350,
+       "y": 826,
+       "s": "XSS test: 0 <img> created",
+       "size": 24,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 1350,
+       "y": 880,
+       "s": "state -> render()",
+       "size": 24,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1350,
+       "y": 930,
+       "s": "(the React idea)",
+       "size": 24,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Project 2: Events, Delegation & localStorage",
+   "ch": 39,
+   "beats": [
+    {
+     "say": "The events. On submit, preventDefault stops the page from reloading; the new task is pushed into the array; then save and render. One click listener on the whole list handles both the checkboxes and the delete buttons: event delegation, using closest and matches to find what was clicked. The filter buttons set the filter and re-render. Every change follows the same pattern: update the state, save, render.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "todo/app.js (lines 30-52)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1540,
+       "h": 463,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 233,
+       "s": "// ---------- events ----------",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 252,
+       "s": "form.addEventListener(\"submit\", e => {",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 271,
+       "s": "  e.preventDefault();                       // stop the page from reloading",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 290,
+       "s": "  const text = input.value.trim();",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 309,
+       "s": "  if (!text) return;",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 328,
+       "s": "  tasks.push({ id: Date.now(), text, done: false });",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 347,
+       "s": "  input.value = \"\";",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 366,
+       "s": "  save(); render();",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 385,
+       "s": "});",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 404,
+       "s": "",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 423,
+       "s": "list.addEventListener(\"click\", e => {      // event delegation: one listener for all items",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 442,
+       "s": "  const id = Number(e.target.closest(\"li\")?.dataset.id);",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 461,
+       "s": "  if (e.target.matches(\".del\")) tasks = tasks.filter(t => t.id !== id);",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 480,
+       "s": "  if (e.target.matches(\"input\")) tasks = tasks.map(t => t.id === id ? { ...t, done: !t.done } : t);",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 499,
+       "s": "  save(); render();",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 518,
+       "s": "});",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 537,
+       "s": "",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 556,
+       "s": "document.querySelector(\".filters\").addEventListener(\"click\", e => {",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 575,
+       "s": "  if (!e.target.dataset.filter) return;",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 594,
+       "s": "  filter = e.target.dataset.filter;",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 613,
+       "s": "  document.querySelectorAll(\".filters button\").forEach(b => b.classList.toggle(\"active\", b === e.target));",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 632,
+       "s": "  render();",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 651,
+       "s": "});",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "The automated test in Chrome: four tasks added and one ticked: three of four tasks left. The filter done showed one item. After a full page reload, still three of four, because localStorage kept the data. Deleting one: two of three. That's a complete, persistent app with no server at all.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 706,
+       "s": "real test in Chrome",
+       "size": 26,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 718,
+       "w": 1540,
+       "h": 201,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 739,
+       "s": "after adding 4 tasks, ticking 1: 3 of 4 tasks left",
+       "size": 19,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 764,
+       "s": "tip loaded by fetch: Tip: Practise previous year questions.",
+       "size": 19,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 789,
+       "s": "localStorage \"tasks\": 233 characters of JSON",
+       "size": 19,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 814,
+       "s": "filter \"done\": 1 item(s) shown",
+       "size": 19,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 839,
+       "s": "after page reload: 3 of 4 tasks left (saved in localStorage)",
+       "size": 19,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 864,
+       "s": "after deleting one: 2 of 3 tasks left",
+       "size": 19,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 889,
+       "s": "XSS test: <img> elements inside the list = 0 (text shown safely)",
+       "size": 19,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "stamp",
+       "x": 1550,
+       "y": 708,
+       "text": "TESTED",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Project 2: fetch & async: A Daily Tip",
+   "ch": 39,
+   "beats": [
+    {
+     "say": "Finally, the app loads a study tip from a jason file with fetch and await, inside try and catch. If the response isn't ok, we throw; if anything fails, the page shows a friendly message instead of crashing. The day of the month, modulo the number of tips, picks today's tip. In a real app, this would be an A P I on a server, like project four.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "todo/app.js (lines 54-67)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1540,
+       "h": 376,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 239,
+       "s": "// ---------- fetch + async/await: load a study tip from a JSON file ----------",
+       "size": 19,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 264,
+       "s": "async function loadTip() {",
+       "size": 19,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 289,
+       "s": "  try {",
+       "size": 19,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 314,
+       "s": "    const res = await fetch(\"tips.json\");",
+       "size": 19,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 339,
+       "s": "    if (!res.ok) throw new Error(\"HTTP \" + res.status);",
+       "size": 19,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 364,
+       "s": "    const tips = await res.json();",
+       "size": 19,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 389,
+       "s": "    document.getElementById(\"tip\").textContent = \"Tip: \" + tips[new Date().getDate() % tips.length];",
+       "size": 19,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 414,
+       "s": "  } catch (err) {",
+       "size": 19,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 439,
+       "s": "    document.getElementById(\"tip\").textContent = \"Could not load tips (\" + err.message + \")\";",
+       "size": 19,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 464,
+       "s": "  }",
+       "size": 19,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 489,
+       "s": "}",
+       "size": 19,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 514,
+       "s": "",
+       "size": 19,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 539,
+       "s": "render();",
+       "size": 19,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 564,
+       "s": "loadTip();",
+       "size": 19,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 620,
+       "s": "tips.json",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 632,
+       "w": 900,
+       "h": 176,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 653,
+       "s": "[",
+       "size": 19,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 678,
+       "s": "  \"Revise one unit per day.\",",
+       "size": 19,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 703,
+       "s": "  \"Write the code, then explain it in your own words.\",",
+       "size": 19,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 728,
+       "s": "  \"Draw the diagram first, then write the answer.\",",
+       "size": 19,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 753,
+       "s": "  \"Practise previous year questions.\"",
+       "size": 19,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 778,
+       "s": "]",
+       "size": 19,
+       "font": "mono",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "Ideas to extend it, for your portfolio: due dates and sorting; drag and drop to reorder; editing a task with a double-click; a dark mode toggle saved in localStorage; or syncing with the rest A P I from project four. Each one is a good interview talking point.",
+     "els": [
+      {
+       "t": "text",
+       "x": 1140,
+       "y": 654,
+       "s": "Extend it:",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1160,
+       "y": 708,
+       "s": "· due dates + sorting",
+       "size": 25,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1160,
+       "y": 758,
+       "s": "· drag and drop to reorder",
+       "size": 25,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1160,
+       "y": 808,
+       "s": "· double-click to edit",
+       "size": 25,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1160,
+       "y": 858,
+       "s": "· dark mode (localStorage)",
+       "size": 25,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1160,
+       "y": 908,
+       "s": "· sync with Project 4's API",
+       "size": 25,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "Project 3: PHP Student Portal",
+   "ch": 40,
+   "beats": [
+    {
+     "say": "Chapter forty. Project three: a P H P student portal with login.",
+     "els": []
+    }
+   ],
+   "num": 40,
+   "subs": [
+    "Register and login",
+    "CRUD dashboard",
+    "Tests"
+   ],
+   "stars": 5
+  },
+  {
+   "kind": "page",
+   "title": "Project 3: Architecture & Login",
+   "ch": 40,
+   "beats": [
+    {
+     "say": "Project three is a real web application with accounts: a student portal in P H P with a database. Users register and log in; then a protected dashboard lets them add, list and delete students. Six files: d b dot p h p for the connection, helpers and security; register, login, dashboard and logout; and a style sheet. The flow: register, then login, then the dashboard, then logout.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 236,
+       "cw": [
+        300,
+        680
+       ],
+       "rh": 46,
+       "rows": [
+        [
+         "File",
+         "Does"
+        ],
+        [
+         "db.php",
+         "PDO connection, tables, e(), CSRF helpers"
+        ],
+        [
+         "register.php",
+         "validate + password_hash + INSERT"
+        ],
+        [
+         "login.php",
+         "SELECT + password_verify + session"
+        ],
+        [
+         "dashboard.php",
+         "login guard + CRUD + CSRF"
+        ],
+        [
+         "logout.php",
+         "destroy session + cookie"
+        ]
+       ],
+       "color": "blue",
+       "size": 24,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      },
+      {
+       "t": "img",
+       "x": 1220,
+       "y": 250,
+       "w": 500,
+       "h": 341,
+       "src": "shots/php_login.png",
+       "frame": "card"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 600,
+       "w": 230,
+       "h": 76,
+       "label": "register",
+       "color": "green",
+       "size": 24,
+       "fill": null,
+       "lc": "green"
+      },
+      {
+       "t": "rect",
+       "x": 470,
+       "y": 600,
+       "w": 230,
+       "h": 76,
+       "label": "login",
+       "color": "green",
+       "size": 24,
+       "fill": null,
+       "lc": "green"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        416,
+        638
+       ],
+       "p2": [
+        464,
+        638
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 760,
+       "y": 600,
+       "w": 230,
+       "h": 76,
+       "label": "dashboard\n(CRUD)",
+       "color": "green",
+       "size": 24,
+       "fill": null,
+       "lc": "green"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        706,
+        638
+       ],
+       "p2": [
+        754,
+        638
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 1050,
+       "y": 600,
+       "w": 230,
+       "h": 76,
+       "label": "logout",
+       "color": "green",
+       "size": 24,
+       "fill": null,
+       "lc": "green"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        996,
+        638
+       ],
+       "p2": [
+        1044,
+        638
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      }
+     ]
+    },
+    {
+     "say": "The register page validates the name, the email with filter-var, and the password length, then stores the user with a prepared INSERT and a password hash. A duplicate email hits the UNIQUE constraint, which we catch and show as a friendly message. Login looks up the email with a prepared statement, checks the password with password-verify, regenerates the session I D, and redirects to the dashboard.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 706,
+       "s": "register.php (lines 8-19)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 718,
+       "w": 1540,
+       "h": 266,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 734,
+       "s": "    if (strlen($name) < 3)                          $errors[] = \"Name must have 3+ characters\";",
+       "size": 16,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 754,
+       "s": "    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $errors[] = \"Enter a valid email\";",
+       "size": 16,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 774,
+       "s": "    if (strlen($pass) < 8)                          $errors[] = \"Password must have 8+ characters\";",
+       "size": 16,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 794,
+       "s": "    if (!$errors) {",
+       "size": 16,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 814,
+       "s": "        try {",
+       "size": 16,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 834,
+       "s": "            $stmt = $pdo->prepare(\"INSERT INTO users (name, email, password) VALUES (?, ?, ?)\");",
+       "size": 16,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 854,
+       "s": "            $stmt->execute([$name, $email, password_hash($pass, PASSWORD_DEFAULT)]);",
+       "size": 16,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 874,
+       "s": "            header(\"Location: login.php?registered=1\");",
+       "size": 16,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 894,
+       "s": "            exit;",
+       "size": 16,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 914,
+       "s": "        } catch (PDOException $ex) {",
+       "size": 16,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 934,
+       "s": "            $errors[] = \"That email is already registered\";",
+       "size": 16,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 954,
+       "s": "        }",
+       "size": 16,
+       "font": "mono",
+       "color": "black"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Project 3: Dashboard & 13 Automated Tests",
+   "ch": 40,
+   "beats": [
+    {
+     "say": "The dashboard you saw in chapter twenty-eight. Here it is running: logged in as Riya, three students sorted by C G P A, with delete buttons, and a form to add more. Every form includes the hidden C S R F token. To test the whole app automatically, a shell script starts P H P's built-in server and walks through every step with curl, keeping cookies in a jar file, exactly like a browser would.",
+     "els": [
+      {
+       "t": "img",
+       "x": 180,
+       "y": 250,
+       "w": 640,
+       "h": 437,
+       "src": "shots/php_dashboard.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 900,
+       "y": 206,
+       "s": "test_portal.sh (lines 5-8)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 900,
+       "y": 218,
+       "w": 820,
+       "h": 146,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 926,
+       "y": 234,
+       "s": "php -S 127.0.0.1:8090 >/dev/null 2>&1 & PID=$!; trap \"kill $PID; rm -f jar.txt\" EXIT; ",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 926,
+       "y": 254,
+       "s": "      sleep 1",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 926,
+       "y": 274,
+       "s": "U=http://127.0.0.1:8090; C=\"curl -s -b jar.txt -c jar.txt\"",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 926,
+       "y": 294,
+       "s": "code() { curl -s -o /dev/null -w \"%{http_code} %{redirect_url}\" -b jar.txt -c jar.txt ",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 926,
+       "y": 314,
+       "s": "      \"$@\"; }",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 926,
+       "y": 334,
+       "s": "echo \"1. dashboard without login     -> $(code $U/dashboard.php)\"",
+       "size": 15,
+       "font": "mono",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "Thirteen checks, all passing. Without login, the dashboard redirects to login. Bad registration data shows three errors. A good registration redirects. The same email again is rejected. A wrong password is rejected; the right one redirects to the dashboard. The C S R F token is thirty-two hex characters. Four adds, four rows. A script tag is escaped. A form without the token gets four oh three. After a delete, three rows; Meera is on top; and after logout, the dashboard is locked again.",
+     "els": [
+      {
+       "t": "text",
+       "x": 900,
+       "y": 632,
+       "s": "real output: bash test_portal.sh (PHP 8.3)",
+       "size": 26,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 900,
+       "y": 644,
+       "w": 820,
+       "h": 341,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 926,
+       "y": 661,
+       "s": "1. dashboard without login     -> 302 http://127.0.0.1:8090/login.php",
+       "size": 16,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 926,
+       "y": 682,
+       "s": "2. register with bad data      -> Name must have 3+ characters;Enter a valid",
+       "size": 16,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 926,
+       "y": 703,
+       "s": "    email;Password must have 8+ characters",
+       "size": 16,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 926,
+       "y": 724,
+       "s": "3. register Riya               -> 302 http://127.0.0.1:8090/login.php?registered=1",
+       "size": 16,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 926,
+       "y": 745,
+       "s": "4. same email again            -> already registered",
+       "size": 16,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 926,
+       "y": 766,
+       "s": "5. wrong password              -> Wrong email or password",
+       "size": 16,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 926,
+       "y": 787,
+       "s": "6. correct login               -> 302 http://127.0.0.1:8090/dashboard.php",
+       "size": 16,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 926,
+       "y": 808,
+       "s": "7. CSRF token length           -> 32",
+       "size": 16,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 926,
+       "y": 829,
+       "s": "8. rows after 4 adds           -> 4",
+       "size": 16,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 926,
+       "y": 850,
+       "s": "9. script tag escaped?         -> 1 escaped, 0 raw",
+       "size": 16,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 926,
+       "y": 871,
+       "s": "10. add without CSRF token     -> 403",
+       "size": 16,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 926,
+       "y": 892,
+       "s": "11. rows after delete          -> 3",
+       "size": 16,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 926,
+       "y": 913,
+       "s": "12. top student (ORDER BY)     -> Meera Iyer",
+       "size": 16,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 926,
+       "y": 934,
+       "s": "13. logout then dashboard      -> 302 http://127.0.0.1:8090/login.php / 302",
+       "size": 16,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 926,
+       "y": 955,
+       "s": "    http://127.0.0.1:8090/login.php",
+       "size": 16,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "stamp",
+       "x": 1550,
+       "y": 110,
+       "text": "TESTED",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "Project 4: Full-Stack REST App",
+   "ch": 41,
+   "beats": [
+    {
+     "say": "Chapter forty-one. Project four: a full-stack rest app with Node, Express and MongoDB.",
+     "els": []
+    }
+   ],
+   "num": 41,
+   "subs": [
+    "Express API",
+    "fetch client",
+    "Tests"
+   ],
+   "stars": 5
+  },
+  {
+   "kind": "page",
+   "title": "Project 4: Full-Stack Architecture",
+   "ch": 41,
+   "beats": [
+    {
+     "say": "Project four puts the whole stack together, the mern way without the R: a MongoDB database, an Express A P I on Node, and a front end in plain JavaScript with fetch. The browser loads index dot h t m l and client dot j s, served by Express as static files. The client calls the rest A P I with jason; the A P I validates and talks to MongoDB. Each layer can be replaced: swap the front end for React, and the A P I doesn't change.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 260,
+       "w": 420,
+       "h": 200,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 300,
+       "s": "Browser",
+       "size": 28,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 350,
+       "s": "index.html + client.js",
+       "size": 24,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 390,
+       "s": "fetch() + JSON",
+       "size": 24,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "rect",
+       "x": 740,
+       "y": 260,
+       "w": 440,
+       "h": 200,
+       "label": null,
+       "color": "green",
+       "size": 32,
+       "fill": "green",
+       "lc": "green"
+      },
+      {
+       "t": "text",
+       "x": 760,
+       "y": 300,
+       "s": "Express API (Node)",
+       "size": 28,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 760,
+       "y": 350,
+       "s": "app.js: routes, validation",
+       "size": 24,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 760,
+       "y": 390,
+       "s": "express.static(public)",
+       "size": 24,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "rect",
+       "x": 1320,
+       "y": 260,
+       "w": 400,
+       "h": 200,
+       "label": null,
+       "color": "red",
+       "size": 32,
+       "fill": "pink",
+       "lc": "red"
+      },
+      {
+       "t": "text",
+       "x": 1340,
+       "y": 300,
+       "s": "MongoDB",
+       "size": 28,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 1340,
+       "y": 350,
+       "s": "college.students",
+       "size": 24,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        604,
+        340
+       ],
+       "p2": [
+        736,
+        340
+       ],
+       "color": "black",
+       "label": "HTTP + JSON",
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": true,
+       "lc": "black"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1184,
+        340
+       ],
+       "p2": [
+        1316,
+        340
+       ],
+       "color": "black",
+       "label": "driver",
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": true,
+       "lc": "black"
+      }
+     ]
+    },
+    {
+     "say": "To run it yourself: install Node and MongoDB, or use a free MongoDB Atlas cloud database. In the api folder, run N P M install, set the MONGO underscore U R L environment variable if your database isn't local, and run N P M start. Open localhost three thousand. Our package dot json defines the start script.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 642,
+       "s": "run it",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 654,
+       "w": 1540,
+       "h": 154,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 682,
+       "s": "cd node/api",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 714,
+       "s": "npm install",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 746,
+       "s": "export MONGO_URL=\"mongodb+srv://<user>:<password>@<cluster>/\"   # only for a cloud database",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 778,
+       "s": "npm start          # -> API ready on http://localhost:3000",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 924,
+       "s": "local MongoDB (port 27017) or free [h:MongoDB Atlas] · open http://localhost:3000",
+       "size": 27,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Project 4: The fetch Client",
+   "ch": 41,
+   "beats": [
+    {
+     "say": "The client. Load sends get with sort equals C G P A, receives jason, and builds the table rows. Again, names go in with textContent, never innerHTML, so the data can't inject code. Each delete button sends a delete request with that student's I D, then reloads the list. The form's submit handler sends post with a jason body and the Content-Type header, then shows validation errors from the A P I, or clears the form and reloads.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "public/client.js",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1140,
+       "h": 602,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 232,
+       "s": "// client.js - the browser side: fetch() talks to the REST API with JSON",
+       "size": 14,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 250,
+       "s": "const API = \"/api/students\";",
+       "size": 14,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 268,
+       "s": "",
+       "size": 14,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 286,
+       "s": "async function load() {",
+       "size": 14,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 304,
+       "s": "  const res = await fetch(API + \"?sort=cgpa\");                     // GET",
+       "size": 14,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 322,
+       "s": "  const list = await res.json();",
+       "size": 14,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 340,
+       "s": "  document.getElementById(\"rows\").innerHTML = \"\";",
+       "size": 14,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 358,
+       "s": "  for (const s of list) {",
+       "size": 14,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 376,
+       "s": "    const tr = document.createElement(\"tr\");",
+       "size": 14,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 394,
+       "s": "    tr.innerHTML = \"<td></td><td></td><td></td><td><button>Delete</button></td>\";",
+       "size": 14,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 412,
+       "s": "    tr.cells[0].textContent = s.name; tr.cells[1].textContent = s.branch; tr.cells[2].textContent = s.cgpa;",
+       "size": 14,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 430,
+       "s": "    tr.querySelector(\"button\").onclick = async () => {",
+       "size": 14,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 448,
+       "s": "      await fetch(`${API}/${s._id}`, { method: \"DELETE\" });         // DELETE",
+       "size": 14,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 466,
+       "s": "      load();",
+       "size": 14,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 484,
+       "s": "    };",
+       "size": 14,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 502,
+       "s": "    document.getElementById(\"rows\").appendChild(tr);",
+       "size": 14,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 520,
+       "s": "  }",
+       "size": 14,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 538,
+       "s": "}",
+       "size": 14,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 556,
+       "s": "",
+       "size": 14,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 574,
+       "s": "document.getElementById(\"f\").addEventListener(\"submit\", async e => {",
+       "size": 14,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 592,
+       "s": "  e.preventDefault();",
+       "size": 14,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 610,
+       "s": "  const f = e.target;",
+       "size": 14,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 628,
+       "s": "  const body = { name: f.name.value, branch: f.branch.value, cgpa: Number(f.cgpa.value) };",
+       "size": 14,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 646,
+       "s": "  const res = await fetch(API, {                                    // POST",
+       "size": 14,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 664,
+       "s": "    method: \"POST\", headers: { \"Content-Type\": \"application/json\" }, body: JSON.stringify(body),",
+       "size": 14,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 682,
+       "s": "  });",
+       "size": 14,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 700,
+       "s": "  const data = await res.json();",
+       "size": 14,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 718,
+       "s": "  document.getElementById(\"msg\").textContent = res.ok ? \"\" : data.errors.join(\", \");",
+       "size": 14,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 736,
+       "s": "  if (res.ok) { f.reset(); load(); }",
+       "size": 14,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 754,
+       "s": "});",
+       "size": 14,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 772,
+       "s": "",
+       "size": 14,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 790,
+       "s": "load();",
+       "size": 14,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "img",
+       "x": 1360,
+       "y": 250,
+       "w": 360,
+       "h": 136,
+       "src": "shots/srv_api_client.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "This is the same pattern as every modern web app: the server is a jason A P I, and the front end renders the data. The screenshot is from the GitHub test run: after the tests, two students were left, Meera and Arjun, sorted by C G P A.",
+     "els": [
+      {
+       "t": "text",
+       "x": 1360,
+       "y": 546,
+       "s": "GET  -> list",
+       "size": 24,
+       "font": "mono",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1360,
+       "y": 600,
+       "s": "POST -> create",
+       "size": 24,
+       "font": "mono",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1360,
+       "y": 654,
+       "s": "DELETE -> remove",
+       "size": 24,
+       "font": "mono",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1360,
+       "y": 718,
+       "s": "textContent: safe",
+       "size": 24,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Project 4: Automated Testing on GitHub Actions",
+   "ch": 41,
+   "beats": [
+    {
+     "say": "How do we know it works? Continuous integration. Every time I push with a tag in the commit message, GitHub Actions starts a fresh Linux machine, starts a real MongoDB eight database as a service, installs Node, runs the MongoDB demo, starts the A P I, and runs the test script. Here are the real lines from our workflow file. The same job also builds the Java war and tests it on Tomcat.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 210,
+       "s": ".github/workflows/studio.yml (real lines)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 222,
+       "w": 1060,
+       "h": 312,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 244,
+       "s": "  wttest:",
+       "size": 19,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 270,
+       "s": "    runs-on: ubuntu-latest",
+       "size": 19,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 296,
+       "s": "    services:",
+       "size": 19,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 322,
+       "s": "      mongo:",
+       "size": 19,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 348,
+       "s": "        image: mongo:8",
+       "size": 19,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 374,
+       "s": "        ports: ['27017:27017']",
+       "size": 19,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 400,
+       "s": "      - name: Express + MongoDB",
+       "size": 19,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 426,
+       "s": "          npm install --no-audit --no-fund",
+       "size": 19,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 452,
+       "s": "          node mongo_ops.js",
+       "size": 19,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 478,
+       "s": "          (node app.js > server.log 2>&1 &)",
+       "size": 19,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 504,
+       "s": "          bash test_api.sh http://localhost:3000 | tee api_test.txt",
+       "size": 19,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 210,
+       "s": "real result",
+       "size": 26,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 1300,
+       "y": 222,
+       "w": 420,
+       "h": 299,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1326,
+       "y": 239,
+       "s": "PASS POST create -> 201",
+       "size": 16,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1326,
+       "y": 260,
+       "s": "PASS POST invalid -> 400",
+       "size": 16,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1326,
+       "y": 281,
+       "s": "PASS GET list (3 docs)",
+       "size": 16,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1326,
+       "y": 302,
+       "s": "PASS GET ?branch=CSE&sort=cgpa",
+       "size": 16,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1326,
+       "y": 323,
+       "s": "PASS GET one by id",
+       "size": 16,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1326,
+       "y": 344,
+       "s": "PASS GET bad id -> 400",
+       "size": 16,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1326,
+       "y": 365,
+       "s": "PASS PUT update",
+       "size": 16,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1326,
+       "y": 386,
+       "s": "PASS updated value",
+       "size": 16,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1326,
+       "y": 407,
+       "s": "PASS DELETE -> 204",
+       "size": 16,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1326,
+       "y": 428,
+       "s": "PASS GET deleted -> 404",
+       "size": 16,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1326,
+       "y": 449,
+       "s": "PASS unknown route -> 404",
+       "size": 16,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1326,
+       "y": 470,
+       "s": "PASS static front-end served",
+       "size": 16,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1326,
+       "y": 491,
+       "s": "RESULT: 12 passed, 0 failed",
+       "size": 16,
+       "font": "mono",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "Why this matters: professional teams never ship untested code. Tests run automatically on every change, so bugs are caught early, like the J D B C driver bug we found. Putting a CI badge and tests in your GitHub projects tells recruiters you work like a professional.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 870,
+       "s": "CI = [h:test automatically on every push] · catches bugs early (our JDBC driver bug!)",
+       "size": 27,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 924,
+       "s": "Add tests + CI to your GitHub projects: recruiters notice",
+       "size": 28,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1550,
+       "y": 924,
+       "text": "TESTED",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "Web Developer Roadmap",
+   "ch": 42,
+   "beats": [
+    {
+     "say": "Chapter forty-two. The web developer roadmap: what to learn next.",
+     "els": []
+    }
+   ],
+   "num": 42,
+   "subs": [
+    "Front end, back end, full stack",
+    "Projects and portfolio",
+    "Careers"
+   ],
+   "stars": 3
+  },
+  {
+   "kind": "page",
+   "title": "Front End, Back End or Full Stack: What Next?",
+   "ch": 42,
+   "beats": [
+    {
+     "say": "You now know the foundations of the whole web. Here's a roadmap for what comes next. Front-end path: modern C S S like Tailwind, TypeScript, then one framework, React is the most in demand, and testing. Back-end path: pick one language and go deep: Node with Express, Java with Spring Boot, P H P with Laravel, or Python with Django; plus S Q L databases, rest and authentication. Both paths share: Git and GitHub, the command line, deployment and the cloud, and security.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 232,
+       "w": 220,
+       "h": 90,
+       "label": "HTML, CSS,\nJavaScript",
+       "color": "blue",
+       "size": 22,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 444,
+       "y": 232,
+       "w": 220,
+       "h": 90,
+       "label": "Git +\nGitHub",
+       "color": "blue",
+       "size": 22,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        406,
+        277
+       ],
+       "p2": [
+        438,
+        277
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 708,
+       "y": 232,
+       "w": 220,
+       "h": 90,
+       "label": "React or\nAngular",
+       "color": "blue",
+       "size": 22,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        670,
+        277
+       ],
+       "p2": [
+        702,
+        277
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 972,
+       "y": 232,
+       "w": 220,
+       "h": 90,
+       "label": "Node / Java /\nPHP / Python",
+       "color": "blue",
+       "size": 22,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        934,
+        277
+       ],
+       "p2": [
+        966,
+        277
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 1236,
+       "y": 232,
+       "w": 220,
+       "h": 90,
+       "label": "SQL +\nMongoDB",
+       "color": "blue",
+       "size": 22,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1198,
+        277
+       ],
+       "p2": [
+        1230,
+        277
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 1500,
+       "y": 232,
+       "w": 220,
+       "h": 90,
+       "label": "deploy +\ncloud",
+       "color": "blue",
+       "size": 22,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1462,
+        277
+       ],
+       "p2": [
+        1494,
+        277
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "table",
+       "x": 180,
+       "y": 384,
+       "cw": [
+        380,
+        580,
+        580
+       ],
+       "rh": 46,
+       "rows": [
+        [
+         "Role",
+         "Main skills",
+         "Build"
+        ],
+        [
+         "Front-end developer",
+         "HTML, CSS, JS, TypeScript, React",
+         "UIs, single-page apps"
+        ],
+        [
+         "Back-end developer",
+         "Node / Spring Boot / Laravel, SQL, REST",
+         "APIs, databases, auth"
+        ],
+        [
+         "Full-stack developer",
+         "both + deployment",
+         "complete products (Project 4)"
+        ],
+        [
+         "Also",
+         "UI/UX design · DevOps · web security · testing",
+         ""
+        ]
+       ],
+       "color": "black",
+       "size": 24,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      }
+     ]
+    },
+    {
+     "say": "And today, A I coding assistants are part of the job. Use them to learn faster and to write boilerplate, but understand every line you ship: interviews and real bugs will test that. The fundamentals in this video, H T T P, the dom, S Q L, security, are exactly what lets you judge whether generated code is right.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 816,
+       "s": "AI assistants: use them to learn + speed up, but [h:understand every line you ship]",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 870,
+       "s": "Fundamentals (HTTP, DOM, SQL, security) let you judge generated code",
+       "size": 28,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Build a Portfolio That Gets Interviews",
+   "ch": 42,
+   "beats": [
+    {
+     "say": "Projects beat certificates. Put this video's four projects on GitHub, each with a clear README: what it does, a screenshot, how to run it, and a live link. Deploy the portfolio and to-do app on GitHub Pages, and the full-stack app on a free host. Then build one project of your own that solves a real problem, for your college, a shop, or a club. Commit regularly, so your GitHub shows steady work.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 236,
+       "cw": [
+        600,
+        940
+       ],
+       "rh": 48,
+       "rows": [
+        [
+         "Project",
+         "Shows"
+        ],
+        [
+         "1. Responsive portfolio",
+         "HTML5, CSS3, flexbox, grid, media queries"
+        ],
+        [
+         "2. JavaScript to-do",
+         "DOM, events, localStorage, fetch, XSS-safe"
+        ],
+        [
+         "3. PHP student portal",
+         "sessions, PDO, password hashing, CSRF, 13 tests"
+        ],
+        [
+         "4. Full-stack REST app",
+         "Express, MongoDB, REST, fetch, CI on GitHub"
+        ],
+        [
+         "5. Your own idea",
+         "a real problem you solved"
+        ]
+       ],
+       "color": "blue",
+       "size": 25,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      }
+     ]
+    },
+    {
+     "say": "Where to practise and apply: build daily, read M D N web docs, contribute small fixes to open source, and apply for internships. In interviews, expect exactly the questions in this video: what happens when you type a U R L, get versus post, cookies versus sessions, the event loop, S Q L injection. Our revision chapter is next.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "README for every repo: what · screenshot · how to run · live link",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "Learn from: [h:MDN Web Docs] · official docs · build daily · open source · internships",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "Interview favourites: URL -> page · GET vs POST · cookies vs sessions · event loop · SQL injection",
+       "size": 27,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1550,
+       "y": 816,
+       "text": "CAREER TIP",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "Revision & Exam Questions",
+   "ch": 43,
+   "beats": [
+    {
+     "say": "Chapter forty-three. Revision and the most asked exam questions.",
+     "els": []
+    }
+   ],
+   "num": 43,
+   "subs": [
+    "Comparisons",
+    "Numbers to remember",
+    "Most asked questions"
+   ],
+   "stars": 5
+  },
+  {
+   "kind": "page",
+   "title": "Revision: Top Comparisons",
+   "ch": 43,
+   "beats": [
+    {
+     "say": "Let's revise. Here are the sixteen comparisons that appear most often in exams, each with a one-line answer and the chapter to revise. Pause here, and cover the middle column to test yourself.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 236,
+       "cw": [
+        470,
+        880,
+        190
+       ],
+       "rh": 44,
+       "rows": [
+        [
+         "Compare",
+         "One-line answer",
+         "Chapter"
+        ],
+        [
+         "Internet vs WWW",
+         "network of networks vs a service on it (pages + HTTP)",
+         "3"
+        ],
+        [
+         "TCP vs UDP",
+         "reliable, ordered vs fast, no guarantee",
+         "4"
+        ],
+        [
+         "GET vs POST",
+         "data in URL, cached vs in body, any size",
+         "9"
+        ],
+        [
+         "HTML vs XHTML / XML",
+         "forgiving vs strict; display vs carry data",
+         "7, 22"
+        ],
+        [
+         "Block vs inline",
+         "new line, full width vs inside a line",
+         "7"
+        ],
+        [
+         "display:none vs visibility:hidden",
+         "space removed vs space kept",
+         "14"
+        ],
+        [
+         "== vs ===",
+         "converts types vs no conversion",
+         "16"
+        ],
+        [
+         "let vs var vs const",
+         "block vs function scope; const not reassigned",
+         "16"
+        ]
+       ],
+       "color": "blue",
+       "size": 24,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      }
+     ]
+    },
+    {
+     "say": "The second half: dom versus bom, D T D versus X S D, dom versus sax parsers, soap versus rest, cookies versus sessions, forward versus redirect, servlet versus J S P, and Statement versus PreparedStatement. In a long answer, always present a comparison as a table: it's quick to read and easy to mark.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 632,
+       "cw": [
+        470,
+        880,
+        190
+       ],
+       "rh": 44,
+       "rows": [
+        [
+         "DOM vs BOM",
+         "page content vs the browser window",
+         "18"
+        ],
+        [
+         "DTD vs XSD",
+         "no types vs data types + XML syntax",
+         "23"
+        ],
+        [
+         "DOM vs SAX parser",
+         "whole tree in memory vs event stream",
+         "24"
+        ],
+        [
+         "SOAP vs REST",
+         "XML protocol vs HTTP style, JSON",
+         "25"
+        ],
+        [
+         "Cookie vs session",
+         "stored in browser vs on server",
+         "27"
+        ],
+        [
+         "Forward vs redirect",
+         "same request vs new request (302)",
+         "29"
+        ],
+        [
+         "Servlet vs JSP",
+         "Java writing HTML vs HTML with Java",
+         "31"
+        ],
+        [
+         "Statement vs PreparedStatement",
+         "fixed SQL vs ? params, injection-safe",
+         "32"
+        ]
+       ],
+       "color": "black",
+       "size": 24,
+       "hdr": false,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      },
+      {
+       "t": "stamp",
+       "x": 1480,
+       "y": 110,
+       "text": "REVISE",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Revision: Numbers to Remember",
+   "ch": 43,
+   "beats": [
+    {
+     "say": "Numbers examiners love. Ports: eighty for H T T P, four four three for H T T P S, twenty-one F T P, twenty-two S S H, twenty-five S M T P, fifty-three D N S, plus thirty-three oh six for my S Q L, eight oh eight oh for Tomcat, twenty-seven oh one seven for MongoDB. Status codes: two hundred, two oh one, two oh four, three oh one, three oh two, three oh four, four hundred, four oh one, four oh three, four oh four, five hundred.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 236,
+       "cw": [
+        300,
+        1240
+       ],
+       "rh": 46,
+       "rows": [
+        [
+         "Ports (web)",
+         "HTTP 80 · HTTPS 443 · FTP 20/21 · SSH 22 · SMTP 25 · DNS 53"
+        ],
+        [
+         "Ports (more)",
+         "POP3 110 · IMAP 143 · MySQL 3306 · Tomcat 8080 · MongoDB 27017"
+        ],
+        [
+         "Status 2xx, 3xx",
+         "200 OK · 201 Created · 204 No Content · 301 · 302 · 304 Not Modified"
+        ],
+        [
+         "Status 4xx, 5xx",
+         "400 Bad Request · 401 · 403 Forbidden · 404 Not Found · 500 · 503"
+        ],
+        [
+         "Addresses",
+         "IPv4 32 bits = 2³² ≈ 4.3 billion · IPv6 128 bits ≈ 3.4 × 10³⁸"
+        ]
+       ],
+       "color": "blue",
+       "size": 24,
+       "hdr": false,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      }
+     ]
+    },
+    {
+     "say": "Years: arpanet 1969, T C P I P switch 1983, the Web proposed 1989, JavaScript and P H P 1995, X M L 1998, ajax named 2005, Node 2009, H T M L 5 2014, E S 6 2015, H T T P 3 2022, and the oh wasp Top 10 2025. Limits: a cookie about four kilobytes; P H P sessions twenty-four minutes by default, our Java app thirty. And Core Web Vitals: L C P two and a half seconds, I N P two hundred milliseconds, C L S point one.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 546,
+       "cw": [
+        300,
+        1240
+       ],
+       "rh": 46,
+       "rows": [
+        [
+         "Years (1)",
+         "ARPANET 1969 · TCP/IP 1983 · WWW 1989 · JavaScript + PHP 1995 · XML 1998"
+        ],
+        [
+         "Years (2)",
+         "AJAX 2005 · Node.js 2009 · HTML5 2014 · ES6 2015 · HTTP/3 2022 · OWASP 2025"
+        ],
+        [
+         "Limits",
+         "cookie ≈ 4 KB · PHP session 1440 s = 24 min · our web.xml 30 min"
+        ],
+        [
+         "Cookie maths",
+         "7 days = 7 × 24 × 60 × 60 = 604,800 s"
+        ],
+        [
+         "Web Vitals",
+         "LCP ≤ 2.5 s · INP ≤ 200 ms · CLS ≤ 0.1"
+        ],
+        [
+         "Bootstrap",
+         "12 columns · sm 576 · md 768 · lg 992 · xl 1200 · xxl 1400"
+        ]
+       ],
+       "color": "black",
+       "size": 24,
+       "hdr": false,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      },
+      {
+       "t": "stamp",
+       "x": 1480,
+       "y": 110,
+       "text": "MEMORISE",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Revision: Every Numerical in This Video",
+   "ch": 43,
+   "beats": [
+    {
+     "say": "Every numerical, with its answer, all checked by real code or measured in Chrome. If you can solve these sixteen without looking, you're ready for the numerical part of any web technology paper. Pause and try them.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 236,
+       "cw": [
+        360,
+        1000,
+        180
+       ],
+       "rh": 42,
+       "rows": [
+        [
+         "Numerical",
+         "Answer",
+         "Chapter"
+        ],
+        [
+         "URL parts",
+         "scheme, host, port 8443, path, query, fragment",
+         "4"
+        ],
+        [
+         "URL encoding",
+         "space -> +, ! -> %21, % -> %25, & -> %26",
+         "9"
+        ],
+        [
+         "Page load",
+         "2.5 MB at 20 Mbps = 1 s + 4 RTT = 1.2 s",
+         "5"
+        ],
+        [
+         "rowspan/colspan",
+         "12 cells for a 4 × 4 grid",
+         "8"
+        ],
+        [
+         "Hex colour",
+         "#0f766e = rgb(15, 118, 110)",
+         "11"
+        ],
+        [
+         "Specificity",
+         "(1,1,0) beats (0,1,2); tie -> last wins",
+         "12"
+        ],
+        [
+         "Box model",
+         "content-box 350 px; border-box 300 px",
+         "13"
+        ],
+        [
+         "Margin collapse",
+         "max(40, 25) = 40 px",
+         "13"
+        ],
+        [
+         "Units",
+         "em 30 · rem 24 · % 400 · vw 320 px",
+         "13"
+        ],
+        [
+         "Flex grow/shrink",
+         "150/200/250 · 245.45/190.91/163.64",
+         "14"
+        ],
+        [
+         "Grid fr",
+         "760 / 3 -> 253.33 and 506.67",
+         "14"
+        ],
+        [
+         "Bootstrap",
+         "col-md-4 = 952 / 3 = 317.33 px",
+         "15"
+        ],
+        [
+         "Coercion",
+         "\"5\" + 3 = \"53\"; \"5\" - 3 = 2",
+         "16"
+        ],
+        [
+         "Event loop",
+         "order 1, 4, 6, 3, 5, 2",
+         "20"
+        ],
+        [
+         "SAX events",
+         "21 elements × 2 = 42",
+         "24"
+        ],
+        [
+         "XML vs JSON",
+         "487 vs 331 bytes: 32% smaller",
+         "25"
+        ]
+       ],
+       "color": "blue",
+       "size": 23,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      },
+      {
+       "t": "stamp",
+       "x": 1480,
+       "y": 110,
+       "text": "NUMERICAL",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Most Asked Questions (2-5 marks)",
+   "ch": 43,
+   "beats": [
+    {
+     "say": "The most asked short questions, each with a one-line answer and its chapter. These alone cover a big part of most question papers.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 236,
+       "cw": [
+        700,
+        680,
+        160
+       ],
+       "rh": 54,
+       "rows": [
+        [
+         "Question",
+         "Key points",
+         "Ch"
+        ],
+        [
+         "What happens when you type a URL and press Enter?",
+         "DNS -> TCP -> TLS -> HTTP request -> response -> render",
+         "1"
+        ],
+        [
+         "Why is HTTP called stateless? How do sites remember users?",
+         "no memory of requests; cookies, sessions",
+         "5, 27"
+        ],
+        [
+         "Difference between GET and POST",
+         "URL vs body; cached vs not; size limit vs none",
+         "9"
+        ],
+        [
+         "What are semantic elements? Give examples",
+         "tags with meaning: header, nav, main, article",
+         "10"
+        ],
+        [
+         "Explain the CSS box model",
+         "content + padding + border + margin",
+         "13"
+        ],
+        [
+         "What is event bubbling? What is delegation?",
+         "event travels up; one listener on a parent",
+         "18"
+        ],
+        [
+         "What is AJAX? List the readyState values",
+         "update without reload; 0-4",
+         "21"
+        ],
+        [
+         "Well-formed vs valid XML",
+         "syntax OK vs also matches DTD/XSD",
+         "22"
+        ],
+        [
+         "What is a JavaBean? List its rules",
+         "public, no-arg constructor, getters/setters, Serializable",
+         "33"
+        ],
+        [
+         "What is JSON? Write an example",
+         "text format: {\"name\": \"Riya\"}",
+         "20"
+        ]
+       ],
+       "color": "blue",
+       "size": 22,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      },
+      {
+       "t": "stamp",
+       "x": 1480,
+       "y": 110,
+       "text": "MOST ASKED",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Most Asked Questions (10-16 marks)",
+   "ch": 43,
+   "beats": [
+    {
+     "say": "And the most asked long questions, each with the chapters to revise. Notice how many ask you to write code: our tested code is perfect material, because you know it actually runs.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 236,
+       "cw": [
+        1360,
+        180
+       ],
+       "rh": 50,
+       "rows": [
+        [
+         "Question",
+         "Chapter"
+        ],
+        [
+         "Explain client-server architecture with 2-tier and 3-tier models",
+         "3"
+        ],
+        [
+         "Explain HTTP: request/response format, methods, status codes",
+         "5"
+        ],
+        [
+         "Design a registration form with HTML5 validation and JavaScript",
+         "9, 19"
+        ],
+        [
+         "Explain CSS: selectors, specificity, box model, flexbox (with numericals)",
+         "11-14"
+        ],
+        [
+         "Explain the DOM; write JavaScript to add and remove elements",
+         "18"
+        ],
+        [
+         "Explain AJAX with XMLHttpRequest and fetch, with code",
+         "21"
+        ],
+        [
+         "Explain DTD and XSD with an example; compare them",
+         "23"
+        ],
+        [
+         "Explain DOM and SAX parsers; write XPath and XSLT examples",
+         "24"
+        ],
+        [
+         "Explain the servlet life cycle; session tracking techniques",
+         "29, 30"
+        ],
+        [
+         "Explain JSP elements, implicit objects and JDBC steps",
+         "31, 32"
+        ],
+        [
+         "Write a PHP program for login with sessions and MySQL",
+         "26-28, 40"
+        ],
+        [
+         "Explain Node.js, Express and a REST API with MongoDB",
+         "35, 36"
+        ]
+       ],
+       "color": "blue",
+       "size": 24,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      }
+     ]
+    },
+    {
+     "say": "How to write a top-scoring long answer: start with a one-line definition. Draw a neat, labelled diagram. Explain in numbered points. Add a short code example or a numerical. Mention advantages and disadvantages, or a comparison table. And end with a one-line conclusion.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 912,
+       "s": "the 6-step answer format",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 924,
+       "w": 1540,
+       "h": 70,
+       "label": null,
+       "color": "green",
+       "size": 32,
+       "fill": "green",
+       "lc": "green"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 964,
+       "s": "definition -> diagram -> numbered points -> code / numerical -> pros & cons -> conclusion",
+       "size": 25,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "stamp",
+       "x": 1480,
+       "y": 110,
+       "text": "MOST ASKED",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "You Did It!",
+   "ch": 43,
+   "beats": [
+    {
+     "say": "And that's the complete Web Technology course. You've covered the syllabus of every major university: the internet and H T T P; H T M L 5; C S S 3 with flexbox, grid and Bootstrap; JavaScript, the dom, ajax and jason; X M L with D T D, schemas, parsers and web services; P H P with my S Q L; servlets, J S P and J D B C; and node J S with Express and MongoDB. You solved sixteen numericals, and every one was checked by real code.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "You learned",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 276,
+       "s": "8 units: Internet + HTTP · HTML5 · CSS3 · JavaScript · XML + web services · PHP · Java (Servlets, JSP, JDBC) · Node.js",
+       "size": 27,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 330,
+       "s": "16 numericals: URL encoding, specificity, box model, flexbox, grid, event loop, XPath, ... all checked by real code",
+       "size": 27,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "You built",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 492,
+       "s": "a responsive portfolio · a JavaScript to-do app · a PHP portal with login (13 tests) · a full-stack REST app (12 tests)",
+       "size": 27,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "The notes P D F and all the tested code are linked in the description. If this helped, please like, subscribe to TechVibe twenty-four, and share it with your classmates before the exam. Tell me in the comments which project you'll build first. All the best for your exams, and keep building!",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 558,
+       "w": 1540,
+       "h": 190,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 220,
+       "y": 600,
+       "s": "[k:Notes PDF + tested code: links in the description]",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 220,
+       "y": 654,
+       "s": "Like · Subscribe to @TECHVIBE24 · Share with your classmates",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 220,
+       "y": 708,
+       "s": "Comment: which project will you build first?",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 870,
+       "s": "All the best for your exams, and keep building!",
+       "size": 36,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 978,
+       "s": "Made by P Om Shiva, M.Tech CSE (2nd year), Pondicherry University · Voiceover is AI-generated",
+       "size": 24,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "stamp",
+       "x": 1480,
+       "y": 110,
+       "text": "THE END",
+       "color": "red",
+       "rot": -6,
+       "size": 34
       }
      ]
     }

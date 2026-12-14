@@ -9,7 +9,7 @@ beat(p, '''Node.js runs JavaScript outside the browser, on servers. Ryan Dahl cr
      T(0, 'good for: APIs, chat, real-time', x=1420, y=L(1), size=24, color='green'), T(0, '(I/O-heavy work)', x=1420, y=L(2) - 6, size=24, color='green'),
      T(0, 'not for: heavy CPU work', x=1420, y=L(3) + 10, size=24, color='red'), T(0, '(it blocks the one thread)', x=1420, y=L(4) + 4, size=24, color='red'))
 beat(p, '''See it happen. This program asks to read a file with a callback, then prints line two. Node does not wait: line two prints first, then the callback prints three lines. Then the promise version with await prints the file content. Blocking code, like readFileSync, stops everything until it finishes: fine in a start-up script, bad in a server. Our demos ran on Node twenty-two, an L T S, long-term support, release.''',
-     CodeFile(L(6) + 10, 'node/core/files.js', 4, 17, size=18, gap=24, w=1020, label='files.js (lines 4-17)'),
+     CodeFile(L(6) + 10, 'node/core/files.js', 5, 17, size=18, gap=24, w=1020, label='files.js (lines 5-17)'),
      OutF(L(6) + 10, 'node/core/files.out.txt', 0, 4, size=18, gap=26, x=1240, w=480, wrap=42, label='real output (Node 22)'),
      T(14, '[h:non-blocking]: start the I/O, keep going, run the callback later · [r:readFileSync] blocks', size=26, color='black', y=L(14) + 6))
 
@@ -37,7 +37,7 @@ p = page('A Web Server with the http Module', 35)
 beat(p, '''Node can be the web server itself, with no Apache. The built-in h t t p module's createServer takes a function that runs for every request, with a request object and a response object. We parse the U R L, then route by method and path: slash returns H T M L, slash A P I slash students returns JSON, and anything else returns four oh four. WriteHead sets the status and headers; end sends the body. Listen starts the server on port three thousand.''',
      CodeFile(L(0) - 4, 'node/core/server.js', 1, 20, size=18, gap=24, label='server.js (lines 1-20)'))
 beat(p, '''The real test: H T M L with status two hundred, JSON with status two hundred, and four oh four for an unknown path. It works, but routing with if-else gets painful as the app grows: no easy U R L parameters, no body parsing, no middleware. That's exactly what Express adds.''',
-     OutF(L(9) + 20, 'node/core/server.out.txt', 0, 4, size=17, gap=24, wrap=110, label='real output (requests to the server)'),
+     OutF(756, 'node/core/server.out.txt', 0, 4, size=17, gap=24, wrap=110, label='real output (requests to the server)'),
      T(14, 'Plain http: routing by hand · no :params · no body parsing -> use [h:Express]', size=27, color='black'))
 
 # ===================================================================================== CH 36: EXPRESS, REST, MONGODB

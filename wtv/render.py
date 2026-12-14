@@ -437,7 +437,7 @@ def cover_parts(outro):
     if not outro:
         ld.text((590, 162), 'WEB TECHNOLOGY', font=font('bold', 64), fill=INK['black'] + (255,), anchor='ms')
         ld.text((590, 236), 'All universities\' syllabus + 4 projects  ·  one shot', font=font('body', 46), fill=INK['blue'] + (255,), anchor='ms')
-        ld.text((590, 360), 'B.Tech · MCA · MSc · M.Tech', font=font('body', 40), fill=INK['red'] + (255,), anchor='ms')
+        ld.text((590, 360), 'B.Tech · BSc · BCA · MCA · MSc · M.Tech', font=font('body', 40), fill=INK['red'] + (255,), anchor='ms')
         ld.text((590, 470), 'HTML · CSS · JS · XML · PHP · JSP · Node.js', font=font('body', 44), fill=INK['green'] + (255,), anchor='ms')
         ld.text((590, 590), 'Name: ____________     @TECHVIBE24', font=font('cav', 50), fill=INK['blue'] + (255,), anchor='ms')
     else:

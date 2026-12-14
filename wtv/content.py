@@ -112,10 +112,14 @@ def PixGrid(x0, y0, cell, xr, yr, pix=(), fill='sky', line=None, num=True, size=
     if line: out.append(Ln([(cx(line[0]), cy(line[1])), (cx(line[2]), cy(line[3]))], 'red', 3))
     return out, cx, cy
 
-def CodeFile(top, path, start=1, end=None, label=None, size=24, gap=36, **kw):
-    '''show lines start..end (1-based, inclusive) of a real, tested file in code/'''
+def CodeFile(top, path, start=1, end=None, label=None, size=24, gap=36, wrap=None, **kw):
+    '''show lines start..end (1-based, inclusive) of a real, tested file in code/; wrap=N folds long lines'''
     lines = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'code', path)).read().rstrip('\n').split('\n')
     sel = [l.rstrip() for l in lines[start - 1:end]]
+    if wrap:
+        import textwrap
+        sel = [w for l in sel for w in (textwrap.wrap(l, wrap, subsequent_indent=' ' * (len(l) - len(l.lstrip()) + 6),
+                                                     break_on_hyphens=False, drop_whitespace=False) or [''])]
     return Code(top, sel, label or f'{path}  (lines {start}-{end or len(lines)})', size=size, gap=gap, **kw)
 def Out(top, lines, label='output', size=24, gap=36, **kw):
     kw.setdefault('fill', 'sky'); kw.setdefault('color', 'blue')
