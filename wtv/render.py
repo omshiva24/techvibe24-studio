@@ -568,7 +568,7 @@ if __name__ == '__main__':
         d = sys.argv[2]; os.makedirs(d, exist_ok=True)
         lo = int(os.environ.get('PAGES_FROM', 0))      # preview only pages from this index on
         for pg in TL['pages']:
-            if pg['i'] < lo: continue
+            if pg['i'] < lo or pg['i'] > int(os.environ.get('PAGES_TO', 10 ** 9)): continue
             if pg['kind'] == 'page': Image.fromarray(PageState(pg).final()).save(f'{d}/page_{pg["i"]:03d}.png')
             elif pg['kind'] == 'cover': Image.fromarray(cover_frame(pg, 99)).save(f'{d}/page_{pg["i"]:03d}.png')
         print('pages saved')
