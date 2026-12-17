@@ -928,6 +928,22 @@ jobs:
           n=$(ls wttts/en-US-AndrewMultilingualNeural/*.mp3 2>/dev/null | wc -l); echo "mp3 files: $n"; if [ "$n" -lt 10 ]; then echo 'too few files, not publishing'; exit 1; fi
           tar czf wt_voice.tgz wttts
           gh release create "wttts-${{ github.run_number }}" wt_voice.tgz --title "Web Technology voiceover ${{ github.run_number }}" --notes "Beat voiceovers" -R "${{ github.repository }}"
+  fictts:
+    if: contains(github.event.head_commit.message, '[fictts]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install edge-tts
+      - run: python ficv/tts.py ficv/script.json fictts
+      - name: publish
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          tar czf fic_voice.tgz fictts
+          gh release create "fictts-${{ github.run_number }}" fic_voice.tgz --title "FICCI award video voiceover ${{ github.run_number }}" --notes "Segment voiceovers with word timings" -R "${{ github.repository }}"
+
   quote:
     if: contains(github.event.head_commit.message, '[quote]')
     runs-on: ubuntu-latest

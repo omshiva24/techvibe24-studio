@@ -1,0 +1,25 @@
+{
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "+0%",
+  "show": {"Fikki": "FICCI", "Tech Vibe 24": "TechVibe24", "Hack to Skill": "Hack2Skill", "Prompt Wars": "PromptWars", "M Tech": "M.Tech", "D Y Patil": "D.Y. Patil"},
+  "segments": [
+    {"id": "m01", "say": "On the 16th of December 2026, in New Delhi, our project Story Teacher won second runner-up at the Fikki Poster Presentation Competition, at the Fikki Bharat Innovation Summit 2026. And I received the award from the Lieutenant Governor of Delhi, Shri Taranjit Singh Sandhu."},
+    {"id": "m02", "say": "Hi, I'm P Om Shiva, an M Tech Computer Science student at Pondicherry University, and welcome to Tech Vibe 24. In this video, I'll show you the project, the journey, and the big moment on stage."},
+    {"id": "m03", "say": "The summit's theme was Unlocking India's Innovation Potential. Posters came from universities and institutes across India, like BITS Pilani, Chandigarh University and D Y Patil International University. And Pondicherry University was right there on the board."},
+    {"id": "m04", "say": "Our poster started with a real problem. The Annual Status of Education Report 2024 found that in rural India, only 44.8 percent of Class 5 children can read a Class 2 text, and only 30.7 percent can do a simple division. In crowded classrooms, science and maths often reach children as dry pages to memorise, and teachers cannot see what each child has understood."},
+    {"id": "m05", "say": "So I built Story Teacher. A child, or a parent, types any topic and picks the child's age, from play school to Class 12. Add the child's name, and the child becomes the hero of the story."},
+    {"id": "m06", "say": "In one go, the app makes a narrated story video with captions, a picture that shows how it works, a matching game, a quiz inside the story with kind feedback, and a learning report for parents and teachers."},
+    {"id": "m07", "say": "What makes it special? One Gemini AI call builds the whole lesson. Facts are checked with Google Search grounding, and the sources are listed in the report. A safety filter blocks unsafe topics, and every answer from the AI is checked before a child sees it. It runs in a phone browser, follows accessibility guidelines, and has more than 245 automated tests."},
+    {"id": "m08", "say": "Story Teacher first won Rank 2 at Prompt Wars, The Prompt Arena, at Pondicherry University, with Hack to Skill and Google for Developers. Then our poster, by team P Om Shiva and Chintha Hasa Sri, was shortlisted for the Fikki competition in New Delhi."},
+    {"id": "m09", "say": "On the day, I stood beside our poster and presented Story Teacher to the judges and visitors, next to work from some of India's top institutes."},
+    {"id": "m10", "say": "Then came the valedictory session. Story Teacher was announced as the second runner-up, and I walked on stage to receive the award from the Lieutenant Governor of Delhi, Shri Taranjit Singh Sandhu. A moment I will never forget."},
+    {"id": "m11", "say": "The certificate of recognition reads: P Om Shiva, Pondicherry University, second runner-up in the Poster Presentation Competition, held during the Fikki Bharat Innovation Summit 2026."},
+    {"id": "m12", "say": "Standing with the other winners and the guests was a proud moment, for me, for my team, and for Pondicherry University."},
+    {"id": "m13", "say": "A big thank you to Fikki, to my teammate Chintha Hasa Sri, to the Department of Computer Science at Pondicherry University, and to everyone who supported us. My message to every student: build something that solves a real problem. It can take you from your classroom to a national stage."},
+    {"id": "m14", "say": "You can try Story Teacher yourself. The link is in the description. If this inspired you, like, share, and subscribe to Tech Vibe 24. See you in the next video."},
+    {"id": "s01", "say": "I received this award from the Lieutenant Governor of Delhi, Shri Taranjit Singh Sandhu!"},
+    {"id": "s02", "say": "Our AI app, Story Teacher, won second runner-up at the Fikki Poster Presentation Competition, at the Bharat Innovation Summit 2026 in New Delhi."},
+    {"id": "s03", "say": "Story Teacher turns any topic into a story where the child is the hero, with a narrated video, a game, a quiz and a report for parents, and facts checked with Google Search."},
+    {"id": "s04", "say": "From a classroom at Pondicherry University to a national stage. Watch the full story on Tech Vibe 24, and follow for more."}
+  ]
+}
