@@ -134,8 +134,8 @@ def panel(w, h, r=22, fill=(16, 22, 64, 215), outline=None, width=2):
         ImageDraw.Draw(im).rounded_rectangle([0, 0, w * 2 - 1, h * 2 - 1], r * 2, fill=fill, outline=outline, width=width * 2)
         _pl[key] = to_bgra(im.resize((w, h), Image.LANCZOS))
     return _pl[key]
-def bottom_shade(dst, h0, strength=0.85):
-    H = dst.shape[0]; g = np.linspace(0, 1, h0, dtype=np.float32) ** 1.4 * strength
+def bottom_shade(dst, h0, strength=0.85, power=1.4):
+    H = dst.shape[0]; g = np.linspace(0, 1, h0, dtype=np.float32) ** power * strength
     roi = dst[H - h0:]; roi[:] = (roi.astype(np.float32) * (1 - g[:, None, None])).astype(np.uint8)
 def left_shade(dst, w0, strength=0.8):
     g = np.linspace(1, 0, w0, dtype=np.float32) ** 1.3 * strength

@@ -22,8 +22,8 @@ class Scene:
                 if k == n: return a + s.off
         raise KeyError(f'{s.sid}: {word}')
 
-def lower_third(f, t, title, sub, t0=0.4, y=800, sub_col=TEAL, size=62):
-    bottom_shade(f, 430)
+def lower_third(f, t, title, sub, t0=0.4, y=800, sub_col=GOLD, size=62):
+    bottom_shade(f, 1080 - y + 170, 0.95, 0.9)
     a = appear(t, t0); put_text(f, title, 110, y, a, 26, k='b', size=size)
     put_text(f, sub, 112, y + int(size * 1.25), appear(t, t0 + 0.3), 20, k='isb', size=36, color=sub_col)
 def chip(f, s, x, y, a=1.0, size=32, k='isb', fill=(16, 22, 64, 215), outline=TEAL, color=WHITE, padx=26, pady=12):
@@ -40,11 +40,11 @@ class Hook(Scene):                                    # m01: the award on stage
     def setup(s):
         s.kb = KB(photo('stage'), W, H, 1.0, 1.10, (0.5, 0.52), (0.47, 0.47), s.dur)
     def frame(s, t):
-        f = s.kb.frame(t); bottom_shade(f, 520, 0.9); left_shade(f, 700, 0.35)
+        f = s.kb.frame(t); bottom_shade(f, 430, 0.95); left_shade(f, 700, 0.3)
         chip(f, '16 December 2026  |  New Delhi', 110, 80, appear(t, 0.2))
-        put_text(f, '2nd RUNNER-UP', 108, 655, appear(t, 0.5), 40, k='b', size=128, color=GOLD)
-        put_text(f, 'FICCI Poster Presentation Competition 2026', 114, 815, appear(t, 1.0), 24, k='m', size=48)
-        put_text(f, 'Award presented by Shri Taranjit Singh Sandhu, Lieutenant Governor of Delhi', 114, 890,
+        put_text(f, '2nd RUNNER-UP', 108, 735, appear(t, 0.5), 40, k='b', size=118, color=GOLD)
+        put_text(f, 'FICCI Poster Presentation Competition 2026', 114, 885, appear(t, 1.0), 24, k='m', size=46)
+        put_text(f, 'Award presented by Shri Taranjit Singh Sandhu, Lieutenant Governor of Delhi', 114, 955,
                  appear(t, s.w('received') - 0.2), 20, k='isb', size=34, color=SOFT)
         return f
 
@@ -72,12 +72,12 @@ class Event(Scene):                                   # m03: the summit, then ou
         s.b = KB(photo('board'), W, H, 1.0, 1.12, (0.5, 0.19), (0.5, 0.17), s.dur - s.tB + 0.5)
     def frame(s, t):
         if t < s.tB + 0.45:
-            f = s.a.frame(t); lower_third(f, t, 'FICCI Bharat Innovation Summit 2026', 'Unlocking India\u2019s Innovation Potential', y=740)
+            f = s.a.frame(t); lower_third(f, t, 'FICCI Bharat Innovation Summit 2026', 'Unlocking India\u2019s Innovation Potential', y=770)
             x = 112
             for word, lab in (('BITS', 'BITS Pilani'), ('Chandigarh', 'Chandigarh University'), ('Patil', 'D.Y. Patil International University')):
-                x += chip(f, lab, x, 930, appear(t, s.w(word) - 0.1), size=30) + 16
+                x += chip(f, lab, x, 950, appear(t, s.w(word) - 0.1), size=30) + 16
         if t >= s.tB:
-            g = s.b.frame(t - s.tB); lower_third(g, t - s.tB, 'Pondicherry University', 'On the board at the FICCI Bharat Innovation Summit 2026', t0=0.25, y=820)
+            g = s.b.frame(t - s.tB); chip(g, 'Our board at the summit', 110, 80, appear(t - s.tB, 0.3), size=34, k='ib', fill=(247, 179, 43, 240), outline=None, color=NAVY)
             k = ease((t - s.tB) / 0.45); f = g if k >= 1 else cv2.addWeighted(f, 1 - k, g, k, 0)
         return f
 
@@ -92,11 +92,17 @@ class Problem(Scene):                                 # m04: the numbers
         blend(f, panel(780, 330, 26, (16, 22, 64, 225), TEAL), x, 300 + (1 - a) * 20, a)
         v = val * ease((t - t0 + 0.1) / 1.1)
         put_text(f, f'{v:.1f}%', x + 44, 318, a, k='b', size=150, color=GOLD)
-        put_text(f, desc, x + 48, 515, a, k='isb', size=38, max_w=690)
+        put_text(f, desc, x + 48, 515, a, k='isb', size=33, max_w=720)
     def frame(s, t):
         f = s.bg.copy()
         put_text(f, 'THE PROBLEM', 130, 100, appear(t, 0.1), k='ib', size=32, color=TEAL)
         put_text(f, 'Our poster started with a real problem', 128, 145, appear(t, 0.25), 20, k='b', size=64)
+        ta = s.w('Annual') - 0.2; k = appear(t, ta) * (1 - appear(t, s.t1 - 0.6, 0.35))
+        if k > 0:
+            bw, _ = text_size('ASER 2024', k='b', size=150); put_text(f, 'ASER 2024', (W - bw) // 2, 330, k, 24, k='b', size=150, color=GOLD)
+            sub = 'Annual Status of Education Report'; sw_, _ = text_size(sub, k='isb', size=44); put_text(f, sub, (W - sw_) // 2, 530, k, 18, k='isb', size=44)
+            r = 'Rural India'; rw, _ = text_size(r, k='isb', size=38, shadow=False)
+            chip(f, r, (W - rw - 52) // 2, 620, k * appear(t, s.w('rural') - 0.2), size=38)
         s.stat(f, t, s.t1, 44.8, 'of Class 5 children can read a Class 2 text', 130)
         s.stat(f, t, s.t2, 30.7, 'of Class 5 children can do a simple division', 1010)
         put_text(f, 'Source: ASER 2024 (Annual Status of Education Report), rural India', 132, 655, appear(t, s.t1 + 0.6), k='im', size=28, color=SOFT)
@@ -129,9 +135,10 @@ class Features(Scene):                                # m06: one topic in, a ful
     def setup(s):
         s.bg = solid_bg(W, H); s.fr = []
         for word, lab, fn in s.ITEMS:
-            im, m = browser_frame(SS_(fn), 1080); s.fr.append((s.w(word) - 0.2, lab, im, m))
-        hmax = max(x[2].shape[0] for x in s.fr); s.fx = 760; s.fy = (H - hmax) // 2 + 40
-        shadow_into(s.bg, s.fx, s.fy, 1080, s.fr[0][2].shape[0])
+            sh_ = SS_(fn); bw = min(1060, int(760 * sh_.shape[1] / sh_.shape[0]))
+            im, m = browser_frame(sh_, bw); s.fr.append((s.w(word) - 0.2, lab, im, m))
+        s.pos = [(1310 - x[2].shape[1] // 2, 230) for x in s.fr]
+        shadow_into(s.bg, s.pos[0][0], 230, s.fr[0][2].shape[1], s.fr[0][2].shape[0])
     def frame(s, t):
         f = s.bg.copy()
         put_text(f, 'One topic in. A full lesson out.', 110, 90, appear(t, 0.05), 20, k='b', size=58)
@@ -140,16 +147,15 @@ class Features(Scene):                                # m06: one topic in, a ful
             a = appear(t, t0)
             if a <= 0: continue
             y = 250 + i * 128
-            if i == cur: blend(f, panel(600, 104, 22, (247, 179, 43, 235)), 96, y - 14, a)
+            if i == cur: blend(f, panel(660, 104, 22, (247, 179, 43, 235)), 90, y - 14, a)
             cv2.circle(f, (150, y + 38), 26, (NAVY if i == cur else TEAL)[::-1], -1, cv2.LINE_AA)
             put_text(f, str(i + 1), 141 if i else 143, y + 14, a, k='ib', size=34, color=WHITE if i == cur else NAVY, shadow=False)
-            put_text(f, lab, 196, y + 12, a, k='isb', size=36, max_w=480, color=NAVY if i == cur else WHITE, shadow=False)
+            put_text(f, lab, 196, y + 14, a, k='isb', size=34, max_w=560, color=NAVY if i == cur else WHITE, shadow=False)
         if cur >= 0:
             t0, lab, im, m = s.fr[cur]; k = ease((t - t0) / 0.4)
-            g = f.copy(); y = s.fy + (0 if cur < 4 else -40)
-            put_card(g, im, s.fx, y, m, 1.0)
+            g = f.copy(); put_card(g, im, *s.pos[cur], m, 1.0)
             if cur > 0 and k < 1:
-                pt, _, pim, pm = s.fr[cur - 1]; put_card(f, pim, s.fx, s.fy + (0 if cur - 1 < 4 else -40), pm, 1.0)
+                pt, _, pim, pm = s.fr[cur - 1]; put_card(f, pim, *s.pos[cur - 1], pm, 1.0)
             f = g if (k >= 1 or cur == 0 and k >= 1) else cv2.addWeighted(f, 1 - k, g, k, 0)
         return f
 
@@ -269,7 +275,7 @@ class Thanks(Scene):                                  # m13
         a = appear(t, s.tm)
         if a > 0:
             blend(f, panel(1060, 220, 26, (247, 179, 43, 240)), 120, 770 + (1 - a) * 20, a)
-            put_text(f, 'Build something that solves a real problem.', 160, 800 + (1 - a) * 20, a, k='b', size=46, color=NAVY, shadow=False)
+            put_text(f, 'Build something that solves a real problem.', 160, 802 + (1 - a) * 20, a, k='b', size=42, color=NAVY, shadow=False)
             put_text(f, 'It can take you from your classroom to a national stage.', 162, 880 + (1 - a) * 20, appear(t, s.w('It') - 0.2), k='isb', size=34, color=NAVY, shadow=False)
         return f
 
@@ -282,7 +288,7 @@ class End(Scene):                                     # m14 + tail
         f = s.bg.copy(); a = appear(t, 0.0, 0.6); put_card(f, s.ph, s.px, int(s.py + (1 - a) * 40), s.pm, a)
         put_text(f, 'Try Story Teacher', 120, 150, appear(t, 0.1), 24, k='b', size=96)
         chip(f, 'story-teacher.vercel.app', 120, 300, appear(t, 0.5), size=50, k='b', fill=(16, 22, 64, 235), outline=GOLD, color=GOLD, padx=34, pady=16)
-        put_text(f, 'Link in the description', 124, 420, appear(t, s.w('link') - 0.2), k='im', size=36, color=SOFT)
+        put_text(f, 'Link in the description', 124, 445, appear(t, s.w('link') - 0.2), k='im', size=36, color=SOFT)
         chip(f, 'Subscribe to TechVibe24', 120, 540, appear(t, s.ts), size=48, k='b', fill=(204, 0, 0, 245), outline=None, padx=36, pady=16)
         put_text(f, 'Like  |  Share  |  Subscribe', 124, 660, appear(t, s.ts + 0.5), k='isb', size=34, color=SOFT)
         put_text(f, 'Made by P Om Shiva, M.Tech CSE (2nd year), Pondicherry University. Voiceover is AI-generated.', 122, 900, appear(t, 0.8), k='im', size=26, color=SOFT, max_w=1050)
