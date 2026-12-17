@@ -938,7 +938,9 @@ jobs:
         with: { python-version: '3.12' }
       - run: pip install edge-tts
       - run: python ficv/tts.py ficv/script.json fictts
+        timeout-minutes: 20
       - name: publish
+        if: always()
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           tar czf fic_voice.tgz fictts
