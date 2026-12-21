@@ -10508,7 +10508,7 @@
    "ch": 9,
    "beats": [
     {
-     "say": "Topic nine. Number systems, data representation, computer arithmetic and memory. Six digital questions in 2025, plus a C R C calculation in 2026. I E E E 754 floating point was asked twice, so do not skip it.",
+     "say": "Topic nine. Number systems, data representation, computer arithmetic and memory. Six digital questions in 2025, plus a C R C calculation in 2026. I triple E 754 floating point was asked twice, so do not skip it.",
      "els": []
     }
    ],
@@ -10690,7 +10690,7 @@
    "ch": 9,
    "beats": [
     {
-     "say": "I E E E 754 stores a real number like scientific notation in binary. Single precision has thirty-two bits: one sign bit, eight exponent bits with a bias of one twenty-seven, and twenty-three fraction bits. The value is minus one to the s, times one point F, times two to the E minus one twenty-seven. Double precision uses one, eleven and fifty-two bits, with bias one thousand and twenty-three.",
+     "say": "I triple E 754 stores a real number like scientific notation in binary. Single precision has thirty-two bits: one sign bit, eight exponent bits with a bias of one twenty-seven, and twenty-three fraction bits. The value is minus one to the s, times one point F, times two to the E minus one twenty-seven. Double precision uses one, eleven and fifty-two bits, with bias one thousand and twenty-three.",
      "els": [
       {
        "t": "rect",
@@ -10740,7 +10740,7 @@
      ]
     },
     {
-     "say": "Special patterns. Exponent all zeros and fraction zero means plus or minus zero. Exponent all ones and fraction zero means infinity. Exponent all ones and fraction not zero means not a number, not a number, the result of zero by zero.",
+     "say": "Special patterns. Exponent all zeros and fraction zero means plus or minus zero. Exponent all ones and fraction zero means infinity. Exponent all ones and fraction not zero means nan, which stands for not a number. It's the result of zero by zero.",
      "els": [
       {
        "t": "table",
@@ -11116,7 +11116,7 @@
      ]
     },
     {
-     "say": "Question seventy: in I E E E 754, what is the result of not a number equals equals not a number? False, true, error, or one? False. not a number is not equal to anything, not even itself. Programs actually use this to test for not a number.",
+     "say": "Question seventy: in I triple E 754, what is the result of nan equals equals nan? False, true, error, or one? False. nan is not equal to anything, not even itself. Programs actually use this to test for nan.",
      "els": [
       {
        "t": "text",
@@ -12612,7 +12612,7 @@
      ]
     },
     {
-     "say": "Weeks one and two: operating systems, topics five and six. Solve every numerical type: scheduling, Banker's, paging, L R U, and disk. Weeks three and four: data structures, topics seven and eight. Memorise the sorting table and the tree formulas. Weeks five and six: digital, topics nine and ten. Practise two's complement, I E E E 754, K maps and flip-flops. Weeks seven and eight: maths, topics two, three and four, twenty questions a day.",
+     "say": "Weeks one and two: operating systems, topics five and six. Solve every numerical type: scheduling, Banker's, paging, L R U, and disk. Weeks three and four: data structures, topics seven and eight. Memorise the sorting table and the tree formulas. Weeks five and six: digital, topics nine and ten. Practise two's complement, I triple E 754, K maps and flip-flops. Weeks seven and eight: maths, topics two, three and four, twenty questions a day.",
      "els": [
       {
        "t": "table",

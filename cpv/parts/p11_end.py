@@ -2,7 +2,7 @@
 p = page('Your Study Plan to March 2027', 10)
 beat(p, '''That's all ten topics. Now, how do you prepare in the time left? With the exam expected in March 2027, you have about ten weeks. Spend two weeks on each pair of topics, and keep the last two weeks only for full mock tests.''',
      T(0, 'About 10 weeks left. Two weeks per unit pair, then two weeks of mocks.', size=34, font='bold', color='black'))
-beat(p, '''Weeks one and two: operating systems, topics five and six. Solve every numerical type: scheduling, Banker's, paging, L R U, and disk. Weeks three and four: data structures, topics seven and eight. Memorise the sorting table and the tree formulas. Weeks five and six: digital, topics nine and ten. Practise two's complement, I E E E 754, K maps and flip-flops. Weeks seven and eight: maths, topics two, three and four, twenty questions a day.''',
+beat(p, '''Weeks one and two: operating systems, topics five and six. Solve every numerical type: scheduling, Banker's, paging, L R U, and disk. Weeks three and four: data structures, topics seven and eight. Memorise the sorting table and the tree formulas. Weeks five and six: digital, topics nine and ten. Practise two's complement, I triple E 754, K maps and flip-flops. Weeks seven and eight: maths, topics two, three and four, twenty questions a day.''',
      Tab(180, L(1) + 10, [240, 520, 880], 56, [['Weeks', 'Topics', 'Focus'], ['1-2', '5, 6  Operating systems', 'scheduling, Banker\'s, paging, LRU, disk numericals'],
                                              ['3-4', '7, 8  Data structures', 'sorting table, tree formulas, traversals, hashing'],
                                              ['5-6', '9, 10  Digital', "2's complement, IEEE 754, K-maps, flip-flops"],

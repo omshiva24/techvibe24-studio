@@ -10,7 +10,7 @@ PAGES = []
 SPEAK = {'CUET': 'C U E T', 'PG': 'P G', 'SCQP09': 'S C Q P zero nine', 'MTQP04': 'M T Q P zero four', 'NTA': 'N T A', 'MCA': 'M C A', 'PYQ': 'P Y Q',
          'PYQs': 'P Y Qs', 'OS': 'O S', 'CPU': 'C P U', 'FCFS': 'F C F S', 'SJF': 'S J F', 'SRTF': 'S R T F', 'LRU': 'L R U', 'FIFO': 'fifo', 'LIFO': 'lifo',
          'SSTF': 'S S T F', 'TLB': 'T L B', 'MMU': 'M M U', 'PCB': 'P C B', 'BST': 'B S T', 'AVL': 'A V L', 'BFS': 'B F S', 'DFS': 'D F S', 'MUX': 'mux',
-         'MUXes': 'muxes', 'CRC': 'C R C', 'IEEE': 'I triple E', 'NaN': 'not a number', 'BCD': 'B C D', 'ASCII': 'askee', 'XOR': 'X OR', 'XNOR': 'X NOR',
+         'MUXes': 'muxes', 'CRC': 'C R C', 'IEEE': 'I triple E', 'NaN': 'nan', 'BCD': 'B C D', 'ASCII': 'askee', 'XOR': 'X OR', 'XNOR': 'X NOR',
          'NAND': 'nand', 'NOR': 'nor', 'RAM': 'ram', 'ROM': 'rom', 'SRAM': 'S ram', 'DRAM': 'D ram', 'EAT': 'E A T', 'AP': 'A P', 'GP': 'G P', 'HP': 'H P',
          'MS-DOS': 'M S doss', 'DOS': 'doss', 'NTFS': 'N T F S', 'M.Tech': 'M tech', 'CSE': 'C S E', 'AI': 'A I', 'MSc': 'M Sc', 'M.Sc.': 'M Sc', 'JK': 'J K',
          'SR': 'S R', 'HDD': 'hard disk', 'GUI': 'G U I', 'UNIX': 'unix', 'SCAN': 'scan', 'LOOK': 'look', 'PDF': 'P D F'}

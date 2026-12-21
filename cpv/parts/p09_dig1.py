@@ -1,5 +1,5 @@
 # ===================================================================================== TOPIC 9: NUMBER SYSTEMS, DATA REPRESENTATION, MEMORY
-chapter(9, 'Topic nine. Number systems, data representation, computer arithmetic and memory. Six digital questions in 2025, plus a C R C calculation in 2026. I E E E 754 floating point was asked twice, so do not skip it.')
+chapter(9, 'Topic nine. Number systems, data representation, computer arithmetic and memory. Six digital questions in 2025, plus a C R C calculation in 2026. I triple E 754 floating point was asked twice, so do not skip it.')
 
 p = page("Number Systems, 2's Complement and Codes", 9)
 beat(p, '''Computers use binary, base two. We also use octal, base eight, and hexadecimal, base sixteen. To convert binary to octal, group the bits in threes. For hex, group them in fours, starting from the binary point.''',
@@ -18,11 +18,11 @@ beat(p, '''Overflow happens when you add two numbers of the same sign and get th
      Stamp(1500, 120, "2's COMP", rot=-6))
 
 p = page('IEEE 754, Error Codes and Memory', 9)
-beat(p, '''I E E E 754 stores a real number like scientific notation in binary. Single precision has thirty-two bits: one sign bit, eight exponent bits with a bias of one twenty-seven, and twenty-three fraction bits. The value is minus one to the s, times one point F, times two to the E minus one twenty-seven. Double precision uses one, eleven and fifty-two bits, with bias one thousand and twenty-three.''',
+beat(p, '''I triple E 754 stores a real number like scientific notation in binary. Single precision has thirty-two bits: one sign bit, eight exponent bits with a bias of one twenty-seven, and twenty-three fraction bits. The value is minus one to the s, times one point F, times two to the E minus one twenty-seven. Double precision uses one, eleven and fifty-two bits, with bias one thousand and twenty-three.''',
      Box(180, L(0) - 30, 90, 66, 'S', 'red', size=32, fill='pink'), Box(270, L(0) - 30, 400, 66, 'exponent E (8 bits)', 'blue', size=30, fill='sky'),
      Box(670, L(0) - 30, 1000, 66, 'fraction F (23 bits)', 'green', size=30, fill='green'),
      T(2, 'value = (−1)ˢ × 1.F × 2^(E − 127)          double: 1 + 11 + 52 bits, bias 1023', size=33, color='black'))
-beat(p, '''Special patterns. Exponent all zeros and fraction zero means plus or minus zero. Exponent all ones and fraction zero means infinity. Exponent all ones and fraction not zero means NaN, not a number, the result of zero by zero.''',
+beat(p, '''Special patterns. Exponent all zeros and fraction zero means plus or minus zero. Exponent all ones and fraction zero means infinity. Exponent all ones and fraction not zero means NaN, which stands for not a number. It's the result of zero by zero.''',
      Tab(180, L(3) + 10, [420, 360, 620], 50, [['Exponent', 'Fraction', 'Meaning'], ['all 0s', '0', '+0 or −0'], ['all 0s', 'not 0', 'very small (denormal)'],
                                              ['all 1s', '0', '+∞ or −∞'], ['all 1s', 'not 0', 'NaN (e.g. 0/0)']], color='blue', size=30,
          fills={(0, c): 'sky' for c in range(3)}, colors={(4, 2): 'red'}))
@@ -49,7 +49,7 @@ p = page('PYQs 2025 Q67, Q70 and Q71', 9)
 beat(p, '''Question sixty-seven: what minimum Hamming distance is needed to correct p errors? Two p, two p plus one, two p minus one, or two to the p? Two p plus one. Each valid codeword needs a bubble of radius p around it, and two bubbles must not touch. To only detect p errors, p plus one is enough.''',
      T(0, '[2025 Q67]  Minimum Hamming distance to CORRECT p errors?  (2p, 2p + 1, 2p − 1, 2ᵖ)', size=31, font='bold', color='red'),
      T(1, 'correct p → 2p + 1        detect p → p + 1', size=34, color='blue'), *Ans(2, 'Answer: (2) 2p + 1'))
-beat(p, '''Question seventy: in I E E E 754, what is the result of NaN equals equals NaN? False, true, error, or one? False. NaN is not equal to anything, not even itself. Programs actually use this to test for NaN.''',
+beat(p, '''Question seventy: in I triple E 754, what is the result of NaN equals equals NaN? False, true, error, or one? False. NaN is not equal to anything, not even itself. Programs actually use this to test for NaN.''',
      T(4, '[2025 Q70]  IEEE 754: NaN == NaN ?  (false, true, error, 1)', size=31, font='bold', color='red'),
      T(5, 'NaN is not equal to anything, not even itself.', size=34, color='blue'), *Ans(6, 'Answer: (1) false'))
 beat(p, '''Question seventy-one: what is true about plus zero and minus zero? They have different bit patterns, only the sign bit differs, but they compare as equal. So plus zero equals equals minus zero is true. Yet one divided by plus zero is plus infinity, and one divided by minus zero is minus infinity.''',
