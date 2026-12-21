@@ -961,6 +961,7 @@ jobs:
         if: always()
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
+          for t in $(gh api repos/${{ github.repository }}/releases --paginate --jq '.[].tag_name' | grep '^soltts-' || true); do gh release delete "$t" --cleanup-tag -y -R "${{ github.repository }}"; done
           tar czf sol_voice.tgz soltts
           gh release create "soltts-${{ github.run_number }}" sol_voice.tgz --title "SOLETE award video voiceover ${{ github.run_number }}" --notes "Segment voiceovers with word timings" -R "${{ github.repository }}"
 

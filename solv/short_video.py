@@ -11,7 +11,7 @@ VD = sys.argv[1]; OUT = sys.argv[2]
 W, H, FPS = 1080, 1920, 30
 WORK = '/home/claude/sol_work'; CLIPF = f'{WORK}/clipf'; CLIPA = f'{WORK}/clip_audio.wav'
 NCLIP = len(os.listdir(CLIPF)); CLIPDUR = NCLIP / 30.0
-CERT = '/mnt/user-data/uploads/93aa6c84-image.jpg'; MEDIA = f'{WORK}/pptx/ppt/media/'
+CERT = f'{WORK}/cert_safe.jpg'          # paper title blurred (patent pending)
 WD = Words(f'{VD}/words.json', VD)
 SHOW = json.load(open(os.path.join(os.path.dirname(__file__), 'script.json')))['show']
 GAP, TAIL, XF = 0.35, 1.2, 0.35
@@ -90,14 +90,14 @@ class Clip(Scene):                     # the full award clip with its own sound
         pill(f, 'Wait for it...', 1330, appear(t, 1.0) * (1 - appear(t, 20.8, 0.3)), fill=(16, 22, 64, 230), color=WHITE, size=52)
         pill(f, "That's me receiving the award!", 1330, appear(t, 21.6) * (1 - appear(t, s.dur - 0.5, 0.3)), size=52)
         return f
-class Research(Scene):                 # t02
+class Award(Scene):                    # t02: the award photo and the stage
     def setup(s):
         s.bg = solid_bg(W, H)
         s.a = KB(photo(CERT), 980, 735, 1.0, 1.1, (0.5, 0.5), (0.55, 0.5), s.dur); s.ma = rr_mask(980, 735, 24); shadow_into(s.bg, 50, 330, 980, 735)
-        s.b = KB(photo(MEDIA + 'image-9-2.jpg'), 980, 500, 1.05, 1.15, (0.5, 0.5), dur=s.dur); s.mb = rr_mask(980, 500, 24); shadow_into(s.bg, 50, 1110, 980, 500)
+        s.b = KB(clip_frame(28.0), 980, 551, 1.05, 1.15, (0.55, 0.45), dur=s.dur); s.mb = rr_mask(980, 551, 24); shadow_into(s.bg, 50, 1110, 980, 551)
     def frame(s, t):
         f = s.bg.copy(); put_card(f, s.a.frame(t), 50, 330, s.ma); put_card(f, s.b.frame(t), 50, 1110, s.mb, appear(t, 1.8))
-        headline(f, t, [('Research for the', 64, WHITE), ('visually impaired', 76, GOLD)], 110); return f
+        headline(f, t, [('National level', 64, WHITE), ('paper contest', 76, GOLD)], 110); return f
 class Outro(Scene):                    # t03
     def setup(s):
         im = photo(CERT); h_, w_ = im.shape[:2]; s.kb = KB(im[:, :int(w_ * 0.5)], W, H, 1.0, 1.1, (0.5, 0.55), (0.5, 0.5), s.dur)
@@ -111,7 +111,7 @@ class Outro(Scene):                    # t03
         if fo > 0: f = (f.astype(np.float32) * (1 - ease(fo))).astype(np.uint8)
         return f
 
-PLAN = [('t01', Hook), (None, Clip), ('t02', Research), ('t03', Outro)]
+PLAN = [('t01', Hook), (None, Clip), ('t02', Award), ('t03', Outro)]
 scenes, t = [], 0.0
 for sid, C in PLAN:
     if sid is None: sc = C('clip', CLIPDUR + 0.2); sc.off = 0

@@ -20,7 +20,7 @@ for _ in range(70):
     x, y, r = rng.uniform(0, W), rng.uniform(0, H * 0.8), rng.uniform(1.2, 3.2); ds.ellipse([x - r, y - r, x + r, y + r], fill=(255, 220, 120, int(rng.uniform(80, 190))))
 bg = Image.alpha_composite(bg, sp)
 # the SOLETE trophy and certificate as a tilted photo card
-cert = Image.open('/mnt/user-data/uploads/93aa6c84-image.jpg').convert('RGB')
+cert = Image.open('/home/claude/sol_work/cert_safe.jpg').convert('RGB')   # paper title blurred
 cw = 470; ch = int(cw * cert.height / cert.width)
 c = ImageEnhance.Contrast(cert.resize((cw, ch), Image.LANCZOS)).enhance(1.08)
 frame = Image.new('RGBA', (cw + 20, ch + 20), (255, 255, 255, 255)); frame.paste(c, (10, 10))

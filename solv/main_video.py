@@ -10,8 +10,7 @@ VD = sys.argv[1]; OUT = sys.argv[2]
 W, H, FPS = 1920, 1080, 30
 WORK = '/home/claude/sol_work'; CLIPF = f'{WORK}/clipf'; CLIPA = f'{WORK}/clip_audio.wav'
 NCLIP = len(os.listdir(CLIPF)); CLIPDUR = NCLIP / 30.0
-CERT = '/mnt/user-data/uploads/93aa6c84-image.jpg'
-MEDIA = f'{WORK}/pptx/ppt/media/'
+CERT = f'{WORK}/cert_safe.jpg'          # paper title blurred (patent pending)
 WD = Words(f'{VD}/words.json', VD)
 LEAD, GAP, TAIL, XF = 0.3, 0.5, 3.2, 0.45
 
@@ -86,46 +85,26 @@ class Clip(Scene):                     # the full award video, with its own soun
             put_text(f, 'Best Paper Presentation Award  |  SOLETE 2026', 82, 975, a, 16, k='isb', size=34, color=GOLD)
         return f
 
-class Paper(Scene):                    # v03: the paper and where the award was given
+class Paper(Scene):                    # v03: the contest and where the award was given
     def setup(s):
-        s.kb = KB(photo(CERT), W, H, 1.0, 1.75, (0.5, 0.5), (0.74, 0.5), min(s.dur, 7.0))
+        s.kb = KB(photo(CERT), W, H, 1.0, 1.6, (0.5, 0.5), (0.76, 0.32), min(s.dur, 7.0))
     def frame(s, t):
         f = s.kb.frame(t); bottom_shade(f, 380, 0.9, 1.0)
-        put_text(f, 'THE PAPER', 110, 760, appear(t, 0.2), k='ib', size=30, color=TEAL)
-        steps = [(0.4, 'Depth-Adaptive Predictive Obstacle Detection for Collision Risk Assessment in Monocular Assistive Navigation', 'b', 40, WHITE),
-                 (s.w('national') - 0.2, 'National Level Online Paper Presentation Contest by SOLETE', 'isb', 34, GOLD),
-                 (s.w('Industry') - 0.2, 'Industry\u2013Academia\u2013Institution Networking Summit 2026', 'isb', 34, GOLD),
-                 (s.w('20th') - 0.2, '20 December 2026  |  Hotel Minerva Grand, Vijayawada', 'isb', 34, GOLD)]
-        cur = max([i for i, x in enumerate(steps) if t >= x[0]] or [0])
-        t0, txt, k, size, col = steps[0]; put_text(f, txt, 110, 805, appear(t, t0), 16, k=k, size=size, color=col, max_w=1700)
-        if cur > 0:
-            t1, txt, k, size, col = steps[cur]; put_text(f, txt, 112, 960, appear(t, t1), 14, k=k, size=size, color=col)
-        return f
-
-class Research(Scene):                 # v04: the research in simple words
-    STEPS = [('camera', 'Just one phone camera'), ('spots', 'Spots people, vehicles, obstacles, crosswalks and traffic signals'),
-             ('guesses', 'Estimates how far away they are'), ('predicts', 'Predicts if a collision is coming'), ('warns', 'Warns early with sound')]
-    def setup(s):
-        s.bg = solid_bg(W, H)
-        s.c = card(s, photo(MEDIA + 'image-9-2.jpg'), 100, 200, 880, 670, 1.0, 1.12, (0.5, 0.5), (0.42, 0.45))
-    def frame(s, t):
-        f = s.bg.copy(); kb, x, y, m = s.c; put_card(f, kb.frame(t), x, y, m)
-        put_text(f, 'My research in simple words', 100, 80, appear(t, 0.05), 20, k='b', size=62)
-        put_text(f, 'Safe walking for visually impaired people', 104, 900, appear(t, 0.5), 14, k='isb', size=34, color=GOLD)
-        y0 = 230
-        for i, (word, lab) in enumerate(s.STEPS):
-            a = appear(t, s.w(word) - 0.2)
-            if a <= 0: continue
-            cv2.circle(f, (1070, y0 + 36), 30, GOLD[::-1], -1, cv2.LINE_AA)
-            put_text(f, str(i + 1), 1059, y0 + 10, a, k='ib', size=36, color=NAVY, shadow=False)
-            put_text(f, lab, 1125, y0 + 8, a, 14, k='isb', size=36, max_w=700); y0 += 135 if len(lab) < 38 else 165
+        put_text(f, 'THE AWARD', 110, 760, appear(t, 0.2), k='ib', size=30, color=TEAL)
+        put_text(f, 'Best Paper Presentation Award', 110, 805, appear(t, 0.4), 16, k='b', size=56)
+        steps = [(s.w('national') - 0.2, 'National Level Online Paper Presentation Contest by SOLETE'),
+                 (s.w('Industry') - 0.2, 'Industry\u2013Academia\u2013Institution Networking Summit 2026'),
+                 (s.w('20th') - 0.2, '20 December 2026  |  Hotel Minerva Grand, Vijayawada')]
+        cur = max([i for i, x in enumerate(steps) if t >= x[0]] or [-1])
+        if cur >= 0:
+            t1, txt = steps[cur]; put_text(f, txt, 112, 960, appear(t, t1), 14, k='isb', size=34, color=GOLD)
         return f
 
 class Lesson(Scene):                   # v05..v08: what you can learn
-    DATA = {'v05': ('1', 'Start with a real problem', 'How can a person who cannot see know what is in front of them?', 'img', MEDIA + 'image-9-1.jpg'),
-            'v06': ('2', 'Don\u2019t wait to be perfect', 'Build a small version, test it and keep improving it.', 'img', MEDIA + 'image-14-1.png'),
+    DATA = {'v05': ('1', 'Start with a real problem', 'One that matters to real people.', 'clip', 27.0),
+            'v06': ('2', 'Don\u2019t wait to be perfect', 'Build a small version, test it and keep improving it.', 'img', CERT),
             'v07': ('3', 'Say yes to every opportunity', 'An online contest from my laptop brought me to this stage.', 'clip', 30.0),
-            'v08': ('4', 'Learn to present your work', 'A great idea wins only when people understand it.', 'img', CERT)}
+            'v08': ('4', 'Learn to present your work', 'A great idea wins only when people understand it.', 'clip', 25.0)}
     def setup(s):
         num, s.title, s.sub, kind, src = s.DATA[s.sid]; s.num = num
         img = clip_frame(src) if kind == 'clip' else photo(src)
@@ -140,7 +119,7 @@ class Lesson(Scene):                   # v05..v08: what you can learn
             cv2.circle(f, (200, 420), int(90 * a), GOLD[::-1], -1, cv2.LINE_AA)
             nw, _ = text_size(s.num, k='b', size=110, shadow=False); put_text(f, s.num, 200 - nw // 2, 340, a, k='b', size=110, color=NAVY, shadow=False)
             put_text(f, s.title, 110, 560, a, 24, k='b', size=66, max_w=820)
-            put_text(f, s.sub, 112, 740, appear(t, (s.w('Mine') if s.sid == 'v05' else 1.2) - 0.2), 16, k='isb', size=38, color=SOFT, max_w=800)
+            put_text(f, s.sub, 112, 740, appear(t, (s.w('matters') - 0.4 if s.sid == 'v05' else 1.2) - 0.2), 16, k='isb', size=38, color=SOFT, max_w=800)
         return f
 
 class TwoAwards(Scene):                # v09: FICCI + SOLETE in one week
@@ -182,7 +161,7 @@ class End(Scene):                      # v10 + tail
         if fo > 0: f = (f.astype(np.float32) * (1 - ease(fo))).astype(np.uint8)
         return f
 
-PLAN = [('v01', Hook), ('v02', Intro), (None, Clip), ('v03', Paper), ('v04', Research), ('v05', Lesson), ('v06', Lesson),
+PLAN = [('v01', Hook), ('v02', Intro), (None, Clip), ('v03', Paper), ('v05', Lesson), ('v06', Lesson),
         ('v07', Lesson), ('v08', Lesson), ('v09', TwoAwards), ('v10', End)]
 scenes, t = [], 0.0
 for i, (sid, C) in enumerate(PLAN):
