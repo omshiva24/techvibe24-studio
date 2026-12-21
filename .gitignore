@@ -48,3 +48,4 @@ nmv/__pycache__/
 nmv/parts/__pycache__/
 vcv/build/
 vcv/__pycache__/
+!cpv/parts/
