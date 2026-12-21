@@ -1,0 +1,20 @@
+{
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "+0%",
+  "show": {"Fikki": "FICCI", "Tech Vibe 24": "TechVibe24", "M Tech": "M.Tech", "Solete": "SOLETE"},
+  "segments": [
+    {"id": "v01", "say": "This is the moment I received the Best Paper Presentation Award, at a national summit in Vijayawada. And it came just four days after another national award. Here is how it happened, and how you can do it too."},
+    {"id": "v02", "say": "I'm P Om Shiva, an M Tech Computer Science student at Pondicherry University. Solete, the Society for Learning Technologies, gave me this award for my research paper. Watch the moment on stage."},
+    {"id": "v03", "say": "The paper is called Depth-Adaptive Predictive Obstacle Detection for Collision Risk Assessment in Monocular Assistive Navigation. It won at Solete's national level online paper presentation contest, and the award was presented at the Industry, Academia, Institution Networking Summit 2026, on the 20th of December, at Hotel Minerva Grand, Vijayawada."},
+    {"id": "v04", "say": "In simple words, it helps visually impaired people walk safely. Using just one phone camera, it spots people, vehicles, obstacles, crosswalks and traffic signals, guesses how far away they are, predicts if a collision is coming, and warns early with sound."},
+    {"id": "v05", "say": "So what can you learn from this? One. Start with a real problem. Mine was simple: how can a person who cannot see know what is in front of them?"},
+    {"id": "v06", "say": "Two. Don't wait to be perfect. Build a small version, test it, and keep improving it."},
+    {"id": "v07", "say": "Three. Say yes to every opportunity. This started as an online contest, from my laptop. A few months later, it brought me to this stage."},
+    {"id": "v08", "say": "Four. Learn to present your work. A great idea wins only when people understand it."},
+    {"id": "v09", "say": "Just four days earlier, my AI app Story Teacher won 2nd Runner-Up at the Fikki Bharat Innovation Summit in New Delhi. Two national awards in one week, from two different projects."},
+    {"id": "v10", "say": "Thank you to Solete, to my guide Doctor K. S. Kuppusamy, and to the Department of Computer Science, Pondicherry University. If a student like me can do this, so can you. Comment the problem you want to solve, and subscribe to Tech Vibe 24."},
+    {"id": "t01", "say": "Best Paper Presentation Award! My second national award in just one week."},
+    {"id": "t02", "say": "My research helps visually impaired people walk safely, using just one phone camera."},
+    {"id": "t03", "say": "Start with a real problem. Build small. And say yes to every opportunity. If I can do it, you can too. Full story on Tech Vibe 24."}
+  ]
+}
