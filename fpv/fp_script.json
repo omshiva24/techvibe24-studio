@@ -1,0 +1,7218 @@
+{
+ "pages": [
+  {
+   "kind": "cover",
+   "title": "HTML Mini Project: Front Page Maker",
+   "ch": 0,
+   "beats": [
+    {
+     "say": "Today we're building a real H T M L mini project, one that you will actually use. It's called Front Page Maker. You fill a small form, and it makes a neat front page for your assignment, lab record, or project report. Then you print it, or save it as a P D F.",
+     "els": []
+    },
+    {
+     "say": "We'll build it from scratch with just H T M L, C S S and JavaScript. No frameworks. Then we'll put it on GitHub, and make it live on the internet for free, with Vercel. By the end, you'll have a real project for your resume, and a link you can share with your whole class. Let's start.",
+     "els": []
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "The Project and the Plan",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "Step one. The project, and the plan.",
+     "els": []
+    }
+   ],
+   "num": 1,
+   "subs": [
+    "The problem every student has",
+    "A demo of the finished app",
+    "Three files and how they work together"
+   ],
+   "stars": 1
+  },
+  {
+   "kind": "page",
+   "title": "The Problem Every Student Has",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "Here's the problem. Every semester, for every subject, you make a front page. You open Word, fight with the borders, centre the text, line up your details, and then you do it all again for the next subject. It wastes hours, and every student in your class has the same problem.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Every semester, for every subject:",
+       "size": 42,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 286,
+       "w": 290,
+       "h": 76,
+       "label": "open Word",
+       "color": "red",
+       "size": 30,
+       "fill": null,
+       "lc": "red"
+      },
+      {
+       "t": "rect",
+       "x": 520,
+       "y": 286,
+       "w": 290,
+       "h": 76,
+       "label": "fix borders",
+       "color": "red",
+       "size": 30,
+       "fill": null,
+       "lc": "red"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        476,
+        324
+       ],
+       "p2": [
+        514,
+        324
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 860,
+       "y": 286,
+       "w": 290,
+       "h": 76,
+       "label": "centre text",
+       "color": "red",
+       "size": 30,
+       "fill": null,
+       "lc": "red"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        816,
+        324
+       ],
+       "p2": [
+        854,
+        324
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 1200,
+       "y": 286,
+       "w": 290,
+       "h": 76,
+       "label": "line up details",
+       "color": "red",
+       "size": 30,
+       "fill": null,
+       "lc": "red"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1156,
+        324
+       ],
+       "p2": [
+        1194,
+        324
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 1540,
+       "y": 286,
+       "w": 290,
+       "h": 76,
+       "label": "repeat!",
+       "color": "red",
+       "size": 30,
+       "fill": null,
+       "lc": "red"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1496,
+        324
+       ],
+       "p2": [
+        1534,
+        324
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "HOURS WASTED",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    },
+    {
+     "say": "Our app does it in one minute. You type your details once. The page updates while you type. And one button prints it, or saves it as a P D F. Your details are also remembered, so next time, you only change the subject and the topic.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "Front Page Maker:",
+       "size": 42,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 556,
+       "w": 420,
+       "h": 80,
+       "label": "type details once",
+       "color": "green",
+       "size": 32,
+       "fill": "green",
+       "lc": "green"
+      },
+      {
+       "t": "rect",
+       "x": 690,
+       "y": 556,
+       "w": 420,
+       "h": 80,
+       "label": "live A4 preview",
+       "color": "green",
+       "size": 32,
+       "fill": "green",
+       "lc": "green"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        606,
+        596
+       ],
+       "p2": [
+        684,
+        596
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 1200,
+       "y": 556,
+       "w": 420,
+       "h": 80,
+       "label": "print / save PDF",
+       "color": "green",
+       "size": 32,
+       "fill": "green",
+       "lc": "green"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1116,
+        596
+       ],
+       "p2": [
+        1194,
+        596
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "Details are remembered, so next time you only change the subject and topic.",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "And it's a great mini project. It's useful, so people will really open your link. And in one small project, you learn forms, page layout, printing, saving data in the browser, GitHub, and deployment.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 816,
+       "s": "You will learn:  forms · layout · A4 printing · saving data · GitHub · deployment",
+       "size": 32,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "The Finished App",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "This is the finished app. On the left is the form. On the right is a real A 4 page. Everything you type appears on the page instantly, and you can even add your college logo.",
+     "els": [
+      {
+       "t": "img",
+       "x": 180,
+       "y": 250,
+       "w": 1080,
+       "h": 718,
+       "src": "shots/app_logo.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1340,
+       "y": 276,
+       "s": "form on the left",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1340,
+       "y": 330,
+       "s": "A4 page on the right",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1340,
+       "y": 384,
+       "s": "updates as you type",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 1340,
+       "y": 438,
+       "s": "optional college logo",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "There are three page styles: classic, with a double border. Modern, with a colour band at the top. And minimal, clean and simple.",
+     "els": [
+      {
+       "t": "img",
+       "x": 1330,
+       "y": 536,
+       "w": 212,
+       "h": 300,
+       "src": "shots/page_classic.png",
+       "frame": "card"
+      },
+      {
+       "t": "img",
+       "x": 1580,
+       "y": 536,
+       "w": 212,
+       "h": 300,
+       "src": "shots/page_modern.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1350,
+       "y": 870,
+       "s": "classic         modern",
+       "size": 28,
+       "font": "body",
+       "color": "red"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "On Phones and on Paper",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "It works on phones too. On a small screen, the form comes first, and the A 4 page shrinks to fit the screen.",
+     "els": [
+      {
+       "t": "img",
+       "x": 220,
+       "y": 250,
+       "w": 323,
+       "h": 700,
+       "src": "shots/mobile_page.png",
+       "frame": "phone"
+      },
+      {
+       "t": "text",
+       "x": 700,
+       "y": 276,
+       "s": "On a phone:",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 700,
+       "y": 330,
+       "s": "one column, and the page",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 700,
+       "y": 384,
+       "s": "shrinks to fit the screen",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "And when you print, or choose save as P D F, you get exactly one clean A 4 page. No form, no buttons, no grey hints. Just your front page.",
+     "els": [
+      {
+       "t": "img",
+       "x": 1300,
+       "y": 250,
+       "w": 494,
+       "h": 700,
+       "src": "shots/print_page.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 700,
+       "y": 546,
+       "s": "Printed / saved as PDF:",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 700,
+       "y": 600,
+       "s": "exactly one A4 page,",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 700,
+       "y": 654,
+       "s": "no form, no buttons, no hints",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "stamp",
+       "x": 1480,
+       "y": 120,
+       "text": "A4 = 210 × 297 mm",
+       "color": "red",
+       "rot": -6,
+       "size": 28
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Three Files and How They Work Together",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "The whole project is just three files. index dot html is the structure: the form and the page. style dot css is the look: the layout, the A 4 size, and the print rules. And script dot js is the behaviour: the live preview, saving, the logo, and printing.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 192,
+       "w": 480,
+       "h": 170,
+       "label": null,
+       "color": "red",
+       "size": 32,
+       "fill": "pink",
+       "lc": "red"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 222,
+       "s": "index.html",
+       "size": 36,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 276,
+       "s": "STRUCTURE",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 330,
+       "s": "the form + the A4 page",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "rect",
+       "x": 720,
+       "y": 192,
+       "w": 480,
+       "h": 170,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 750,
+       "y": 222,
+       "s": "style.css",
+       "size": 36,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 750,
+       "y": 276,
+       "s": "LOOK",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 750,
+       "y": 330,
+       "s": "layout · A4 size · print",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "rect",
+       "x": 1260,
+       "y": 192,
+       "w": 480,
+       "h": 170,
+       "label": null,
+       "color": "green",
+       "size": 32,
+       "fill": "green",
+       "lc": "green"
+      },
+      {
+       "t": "text",
+       "x": 1290,
+       "y": 222,
+       "s": "script.js",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 1290,
+       "y": 276,
+       "s": "BEHAVIOUR",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1290,
+       "y": 330,
+       "s": "preview · save · logo · print",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "Here's how they work together. You type in the form. Every key press fires an input event. JavaScript reads the whole form, and copies each value into the matching place on the page. And the trick that connects a form field to its place on the page is one simple attribute, called data bind.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 492,
+       "w": 330,
+       "h": 80,
+       "label": "you type",
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 580,
+       "y": 492,
+       "w": 330,
+       "h": 80,
+       "label": "input event",
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        516,
+        532
+       ],
+       "p2": [
+        574,
+        532
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 980,
+       "y": 492,
+       "w": 330,
+       "h": 80,
+       "label": "render()",
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        916,
+        532
+       ],
+       "p2": [
+        974,
+        532
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 1380,
+       "y": 492,
+       "w": 330,
+       "h": 80,
+       "label": "page updates",
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1316,
+        532
+       ],
+       "p2": [
+        1374,
+        532
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "<input name=\"college\">   ⟶   <p data-bind=\"college\">",
+       "size": 34,
+       "font": "mono",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 560,
+       "y": 708,
+       "s": "same name = connected",
+       "size": 30,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "So, create a folder called front page maker, and put these files in it. All you need is a browser, and a code editor like VS Code. Let's start with the H T M L.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 816,
+       "s": "front-page-maker/",
+       "size": 32,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 870,
+       "s": "├── index.html   ├── style.css   ├── script.js   ├── README.md   └── LICENSE",
+       "size": 28,
+       "font": "mono",
+       "color": "blue"
+      },
+      {
+       "t": "stamp",
+       "x": 1480,
+       "y": 120,
+       "text": "3 FILES",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "HTML: The Form",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "Step two. The H T M L form.",
+     "els": []
+    }
+   ],
+   "num": 2,
+   "subs": [
+    "fieldset, legend and label",
+    "Inputs, select, radio and file",
+    "Buttons and the privacy note"
+   ],
+   "stars": 2
+  },
+  {
+   "kind": "page",
+   "title": "The Skeleton of index.html",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "Open index dot html. Every H T M L page starts the same way. The doctype says this is modern H T M L. lang equals en tells screen readers and search engines the language. Inside the head, charset U T F 8 makes every character show correctly.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "index.html  (lines 1-19)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1540,
+       "h": 626,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 244,
+       "s": "<!DOCTYPE html>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 274,
+       "s": "<html lang=\"en\">",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 304,
+       "s": "<head>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 334,
+       "s": "  <meta charset=\"UTF-8\">",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 364,
+       "s": "  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 394,
+       "s": "  <title>Front Page Maker | Assignment and Record Front Pages</title>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 424,
+       "s": "  <meta name=\"description\" content=\"Make a neat assignment, lab record or project front page in one ",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 454,
+       "s": "        minute. Print it or save it as a PDF.\">",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 484,
+       "s": "  <meta name=\"author\" content=\"P Om Shiva\">",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 514,
+       "s": "  <link rel=\"stylesheet\" href=\"style.css\">",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 544,
+       "s": "</head>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 574,
+       "s": "<body>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 604,
+       "s": "  <header class=\"topbar no-print\">",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 634,
+       "s": "    <h1>Front Page Maker</h1>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 664,
+       "s": "    <p>Fill the form. The page updates as you type. Then print it or save it as a PDF.</p>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 694,
+       "s": "  </header>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 724,
+       "s": "",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 754,
+       "s": "  <main class=\"app\">",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 784,
+       "s": "    <!-- LEFT: the form -->",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 814,
+       "s": "    <form id=\"form\" class=\"panel no-print\">",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "Now the most important line for phones: the viewport meta tag. Without it, a phone shows a tiny, zoomed-out desktop page. Then the title for the browser tab, a description for Google, the author, which is you, and the link to our stylesheet.",
+     "els": [
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 344,
+       "w": 1540,
+       "h": 30,
+       "color": "yellow"
+      },
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 494,
+       "w": 1540,
+       "h": 30,
+       "color": "pink"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 924,
+       "s": "viewport = phone-friendly   ·   <link> = connect style.css",
+       "size": 32,
+       "font": "body",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "In the body, a header with the app name. Notice its class: no print. We'll use that class to hide things when printing. Then main, with the class app, which will hold our two columns. And the form, with the I D form. JavaScript will find it by that I D.",
+     "els": [
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 584,
+       "w": 1540,
+       "h": 30,
+       "color": "green"
+      },
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 794,
+       "w": 1540,
+       "h": 30,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 978,
+       "s": "class=\"no-print\" = hide when printing   ·   id=\"form\" = JavaScript finds it",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "SKELETON",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "fieldset, legend and label",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "Inside the form, we group related fields with a fieldset. The legend is the title of the group, here, Document. It draws a neat box with the title on its border, for free.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "index.html  (lines 20-35)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1180,
+       "h": 538,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 246,
+       "s": "      <fieldset>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 278,
+       "s": "        <legend>Document</legend>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 310,
+       "s": "        <label>Type",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 342,
+       "s": "          <select name=\"docType\">",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 374,
+       "s": "            <option>Assignment</option>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 406,
+       "s": "            <option>Lab Record</option>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 438,
+       "s": "            <option>Project Report</option>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 470,
+       "s": "            <option>Seminar Report</option>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 502,
+       "s": "          </select>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 534,
+       "s": "        </label>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 566,
+       "s": "        <label>Number <input name=\"docNo\" placeholder=\"1\"></label>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 598,
+       "s": "        <label class=\"wide\">Topic / title",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 630,
+       "s": "          <input name=\"topic\" placeholder=\"CPU Scheduling Algorithms\"></label>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 662,
+       "s": "        <label>Subject <input name=\"subject\" placeholder=\"Operating Systems\"></label>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 694,
+       "s": "        <label>Subject code <input name=\"code\" placeholder=\"CSCE 501\"></label>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 726,
+       "s": "      </fieldset>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 224,
+       "w": 1180,
+       "h": 64,
+       "color": "yellow"
+      },
+      {
+       "t": "img",
+       "x": 1430,
+       "y": 260,
+       "w": 420,
+       "h": 240,
+       "src": "shots/form_document.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "Each field is wrapped in a label. That way, clicking the text focuses the input, which also helps screen readers. The name attribute is the most important part. name equals topic is the key that JavaScript will use to find this value. And placeholder shows grey example text.",
+     "els": [
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 576,
+       "w": 1180,
+       "h": 64,
+       "color": "pink"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 870,
+       "s": "name=\"topic\"  →  the KEY JavaScript uses",
+       "size": 32,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 924,
+       "s": "placeholder  →  grey example text",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "A select gives a drop-down with our four document types. And class wide will make a field take the full row. We'll write that rule in C S S.",
+     "els": [
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 320,
+       "w": 1180,
+       "h": 192,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 978,
+       "s": "<select> = drop-down   ·   class=\"wide\" = full row (CSS later)",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "File and Date Inputs",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "The next fieldsets are the same pattern: student details, college details, and who you submit to. Two inputs here are special. The first is type equals file, for the college logo. accept equals image slash star means the file picker shows only images.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "index.html  (lines 46-61)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1320,
+       "h": 538,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 246,
+       "s": "      <fieldset>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 278,
+       "s": "        <legend>College</legend>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 310,
+       "s": "        <label class=\"wide\">College / university",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 342,
+       "s": "          <input name=\"college\" placeholder=\"Your college name\"></label>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 374,
+       "s": "        <label class=\"wide\">Department",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 406,
+       "s": "          <input name=\"dept\" placeholder=\"Department of Computer Science\"></label>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 438,
+       "s": "        <label class=\"wide\">Logo (optional)",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 470,
+       "s": "          <input type=\"file\" id=\"logoInput\" accept=\"image/*\"></label>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 502,
+       "s": "      </fieldset>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 534,
+       "s": "",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 566,
+       "s": "      <fieldset>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 598,
+       "s": "        <legend>Submitted to</legend>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 630,
+       "s": "        <label>Faculty name <input name=\"faculty\" placeholder=\"Dr. A. Kumar\"></label>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 662,
+       "s": "        <label>Designation <input name=\"designation\" placeholder=\"Assistant Professor\"></label>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 694,
+       "s": "        <label>Date <input type=\"date\" name=\"date\"></label>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 726,
+       "s": "      </fieldset>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 448,
+       "w": 1320,
+       "h": 32,
+       "color": "yellow"
+      }
+     ]
+    },
+    {
+     "say": "Notice it has an I D, but no name. That's on purpose. We'll read the image ourselves in JavaScript, and we don't want it mixed with the text fields.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 816,
+       "s": "type=\"file\" has an id but NO name: JavaScript reads it separately",
+       "size": 32,
+       "font": "body",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "The second is type equals date. On phones and laptops it shows a calendar picker. Its value is always year, month, day, like 2026 dash 12 dash 22. We'll turn it into the Indian format, day, month, year, in JavaScript.",
+     "els": [
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 672,
+       "w": 1320,
+       "h": 32,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 870,
+       "s": "type=\"date\" → calendar picker; value is always 2026-12-22 (YYYY-MM-DD)",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "SPECIAL",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Radio Buttons and Buttons",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "For the page style, we use radio buttons. All three share the same name, theme, so you can pick only one. Each has its own value: classic, modern or minimal. And checked makes classic the default.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "index.html  (lines 63-77)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1540,
+       "h": 506,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 246,
+       "s": "      <fieldset>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 278,
+       "s": "        <legend>Style</legend>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 310,
+       "s": "        <div class=\"themes wide\">",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 342,
+       "s": "          <label><input type=\"radio\" name=\"theme\" value=\"classic\" checked> Classic</label>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 374,
+       "s": "          <label><input type=\"radio\" name=\"theme\" value=\"modern\"> Modern</label>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 406,
+       "s": "          <label><input type=\"radio\" name=\"theme\" value=\"minimal\"> Minimal</label>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 438,
+       "s": "        </div>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 470,
+       "s": "      </fieldset>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 502,
+       "s": "",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 534,
+       "s": "      <div class=\"actions\">",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 566,
+       "s": "        <button type=\"button\" id=\"printBtn\">Print / Save as PDF</button>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 598,
+       "s": "        <button type=\"button\" id=\"clearBtn\" class=\"ghost\">Clear</button>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 630,
+       "s": "      </div>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 662,
+       "s": "      <p class=\"note\">Your details are saved only in this browser. Nothing is uploaded.</p>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 694,
+       "s": "    </form>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 320,
+       "w": 1540,
+       "h": 96,
+       "color": "yellow"
+      }
+     ]
+    },
+    {
+     "say": "Now a trap that catches many beginners. Inside a form, a button's default type is submit. Clicking it would reload the page, and everything you typed would vanish. So we write type equals button on both buttons.",
+     "els": [
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 544,
+       "w": 1540,
+       "h": 64,
+       "color": "pink"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 816,
+       "s": "[r:Trap:] a <button> inside a form submits it by default → page reloads!",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 870,
+       "s": "Fix: type=\"button\"",
+       "size": 32,
+       "font": "bold",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "And below the buttons, a small note that tells users their details stay in their own browser. That builds trust, and it's true, as you'll see in the JavaScript part.",
+     "els": [
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 640,
+       "w": 1540,
+       "h": 32,
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "TRAP!",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "HTML: The A4 Page",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "Step three. The H T M L for the A 4 page.",
+     "els": []
+    }
+   ],
+   "num": 3,
+   "subs": [
+    "article and data-bind",
+    "The details table",
+    "Hints that turn grey"
+   ],
+   "stars": 2
+  },
+  {
+   "kind": "page",
+   "title": "The Page and data-bind",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "Now the right side. A section with the I D wrap holds the page. Inside it, an article with the I D page. It has two classes: page, and classic, the default style. The image for the logo starts hidden, so an empty box never shows.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "index.html  (lines 79-94)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1320,
+       "h": 538,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 246,
+       "s": "    <!-- RIGHT: the A4 front page -->",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 278,
+       "s": "    <section id=\"wrap\" class=\"preview-wrap\" aria-label=\"Preview\">",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 310,
+       "s": "      <article id=\"page\" class=\"page classic\">",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 342,
+       "s": "        <img id=\"logo\" class=\"logo\" alt=\"College logo\" hidden>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 374,
+       "s": "        <p class=\"college\" data-bind=\"college\">YOUR COLLEGE NAME</p>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 406,
+       "s": "        <p class=\"dept\" data-bind=\"dept\">Department of ...</p>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 438,
+       "s": "",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 470,
+       "s": "        <p class=\"doc-type\">",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 502,
+       "s": "          <span data-bind=\"docType\">Assignment</span>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 534,
+       "s": "          <span data-bind=\"docNo\">1</span>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 566,
+       "s": "        </p>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 598,
+       "s": "        <h2 class=\"topic\" data-bind=\"topic\">Topic of the assignment</h2>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 630,
+       "s": "        <p class=\"subject\">",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 662,
+       "s": "          <span data-bind=\"subject\">Subject name</span>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 694,
+       "s": "          (<span data-bind=\"code\">Code</span>)",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 726,
+       "s": "        </p>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 256,
+       "w": 1320,
+       "h": 96,
+       "color": "yellow"
+      }
+     ]
+    },
+    {
+     "say": "And here's the trick that connects everything: data bind. Any attribute that starts with data dash is yours to invent. We give each place on the page a data bind with the same name as its form field. So data bind equals college, matches the input with name equals college.",
+     "els": [
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 352,
+       "w": 1320,
+       "h": 64,
+       "color": "pink"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 870,
+       "s": "<input name=\"college\">  ⟷  <p data-bind=\"college\">",
+       "size": 32,
+       "font": "mono",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 924,
+       "s": "same word = JavaScript will copy the value here",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "The text inside each element, like YOUR COLLEGE NAME, is a hint. It shows in grey while the field is empty. And when two values sit on one line, like the document type and its number, we wrap each one in a span.",
+     "els": [
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 448,
+       "w": 1320,
+       "h": 96,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 978,
+       "s": "text inside = grey hint while empty   ·   <span> = two values on one line",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "data-bind",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "The Details Table and Signatures",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "For the student details, we use a table. Each row has a th, the label, like Name, and a td, the value. And every td has its data bind. Tables are perfect for label and value pairs like this.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "index.html  (lines 96-115)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1180,
+       "h": 626,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 244,
+       "s": "        <table class=\"details\">",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 274,
+       "s": "          <tr><th>Name</th><td data-bind=\"name\">Your name</td></tr>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 304,
+       "s": "          <tr><th>Register No.</th><td data-bind=\"regNo\">Register number</td></tr>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 334,
+       "s": "          <tr><th>Course</th><td data-bind=\"course\">Course</td></tr>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 364,
+       "s": "          <tr><th>Semester</th><td data-bind=\"semester\">Semester</td></tr>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 394,
+       "s": "          <tr><th>Academic Year</th><td data-bind=\"year\">Year</td></tr>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 424,
+       "s": "        </table>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 454,
+       "s": "",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 484,
+       "s": "        <div class=\"submit\">",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 514,
+       "s": "          <p><b>Submitted to</b><br>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 544,
+       "s": "            <span data-bind=\"faculty\">Faculty name</span><br>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 574,
+       "s": "            <span data-bind=\"designation\">Designation</span></p>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 604,
+       "s": "          <p><b>Date of submission</b><br>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 634,
+       "s": "            <span data-bind=\"date\">DD-MM-YYYY</span></p>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 664,
+       "s": "        </div>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 694,
+       "s": "",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 724,
+       "s": "        <div class=\"signs\">",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 754,
+       "s": "          <span>Signature of the Student</span>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 784,
+       "s": "          <span>Signature of the Faculty</span>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 814,
+       "s": "        </div>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 254,
+       "w": 1180,
+       "h": 150,
+       "color": "yellow"
+      },
+      {
+       "t": "img",
+       "x": 1440,
+       "y": 250,
+       "w": 396,
+       "h": 560,
+       "src": "shots/page_empty.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "Then the submit section, with two paragraphs: who you submit to, and the date. And the signature area: just two spans. C S S will draw a line above each one, so you can sign there after printing.",
+     "els": [
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 464,
+       "w": 1180,
+       "h": 180,
+       "color": "pink"
+      },
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 674,
+       "w": 1180,
+       "h": 120,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 1380,
+       "y": 978,
+       "s": "empty page = all grey hints (right)",
+       "size": 28,
+       "font": "body",
+       "color": "grey"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "The Footer and the Script Tag",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "At the bottom, a footer. details and summary give us a section you can open and close, with no JavaScript at all. The open attribute shows it open at first. Inside, a strong why I made this message, and your credit line with the copyright.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "index.html  (lines 120-133)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1540,
+       "h": 474,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 246,
+       "s": "  <footer class=\"no-print\">",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 278,
+       "s": "    <details open>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 310,
+       "s": "      <summary>Why I made this</summary>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 342,
+       "s": "      <p>Every semester, students lose hours making front pages: fixing borders,",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 374,
+       "s": "        centring text and redoing it for every subject. I made Front Page Maker so",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 406,
+       "s": "        that any student can make a clean, correctly formatted front page in one",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 438,
+       "s": "        minute, for free, on any phone or laptop, without installing anything.</p>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 470,
+       "s": "    </details>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 502,
+       "s": "    <p class=\"credit\">Made by <b>P Om Shiva</b>, M.Tech CSE (2nd year), Pondicherry University",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 534,
+       "s": "      &middot; &copy; 2026 All rights reserved</p>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 566,
+       "s": "  </footer>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 598,
+       "s": "",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 630,
+       "s": "  <script src=\"script.js\"></script>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 662,
+       "s": "</body>",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 256,
+       "w": 1540,
+       "h": 64,
+       "color": "yellow"
+      },
+      {
+       "t": "img",
+       "x": 200,
+       "y": 708,
+       "w": 900,
+       "h": 183,
+       "src": "shots/footer.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "And the very last line in the body loads script dot js. Why at the end? Because by then, all the H T M L above it already exists. If we loaded it in the head, the script would run before the form exists, and get element by I D would find nothing.",
+     "els": [
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 608,
+       "w": 1540,
+       "h": 32,
+       "color": "pink"
+      },
+      {
+       "t": "text",
+       "x": 1160,
+       "y": 816,
+       "s": "<script> at the END of <body>:",
+       "size": 28,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 1160,
+       "y": 870,
+       "s": "the HTML exists before the JS runs",
+       "size": 28,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 1160,
+       "y": 924,
+       "s": "(or use <script defer> in the head)",
+       "size": 28,
+       "font": "body",
+       "color": "grey"
+      }
+     ]
+    },
+    {
+     "say": "That's all the H T M L. If you open it in the browser now, it works, but it looks plain. Let's fix that with C S S.",
+     "els": [
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "HTML DONE",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "CSS: Layout and the A4 Page",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "Step four. C S S: the layout, and the A 4 page.",
+     "els": []
+    }
+   ],
+   "num": 4,
+   "subs": [
+    "Variables and the grid layout",
+    "Styling the form",
+    "An A4 page in millimetres"
+   ],
+   "stars": 3
+  },
+  {
+   "kind": "page",
+   "title": "CSS Variables and the Grid Layout",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "Open style dot css. At the top, C S S variables. They start with two dashes, and they store our colours in one place. Change dash dash accent once, and every button, heading and border in the app changes with it.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "style.css  (lines 4-18)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 880,
+       "h": 446,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 242,
+       "s": ":root {",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 270,
+       "s": "  --ink: #1d2433;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 298,
+       "s": "  --accent: #2557d6;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 326,
+       "s": "  --soft: #eef2fb;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 354,
+       "s": "  --line: #d6dbe6;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 382,
+       "s": "}",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 410,
+       "s": "",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 438,
+       "s": "* { box-sizing: border-box; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 466,
+       "s": "",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 494,
+       "s": "body {",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 522,
+       "s": "  margin: 0;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 550,
+       "s": "  font-family: system-ui, \"Segoe UI\", Roboto, sans-serif;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 578,
+       "s": "  color: var(--ink);",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 606,
+       "s": "  background: var(--soft);",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 634,
+       "s": "}",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 224,
+       "w": 880,
+       "h": 168,
+       "color": "yellow"
+      }
+     ]
+    },
+    {
+     "say": "Then box sizing, border box, on every element. It means the width you set includes the padding. Without it, adding padding makes boxes bigger than you planned. Almost every professional stylesheet starts with this line.",
+     "els": [
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 420,
+       "w": 880,
+       "h": 28,
+       "color": "pink"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 870,
+       "s": "box-sizing: border-box → width INCLUDES padding",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "Now the layout. display grid, with two columns. The first column, for the form, is between three hundred and four thirty pixels wide. The second is one f r: one fraction of whatever space is left. That's the page.",
+     "els": [
+      {
+       "t": "text",
+       "x": 1090,
+       "y": 206,
+       "s": "style.css  (lines 25-32)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 1090,
+       "y": 218,
+       "w": 780,
+       "h": 278,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 1116,
+       "y": 242,
+       "s": "/* ---------- two-column layout ---------- */",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1116,
+       "y": 270,
+       "s": ".app {",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1116,
+       "y": 298,
+       "s": "  display: grid;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1116,
+       "y": 326,
+       "s": "  grid-template-columns: minmax(300px, 430px) 1fr;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1116,
+       "y": 354,
+       "s": "  gap: 24px;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1116,
+       "y": 382,
+       "s": "  padding: 16px 24px;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1116,
+       "y": 410,
+       "s": "}",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1116,
+       "y": 438,
+       "s": ".app > * { min-width: 0; }   /* let grid columns ",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1116,
+       "y": 466,
+       "s": "      shrink below the page width */",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "hl",
+       "x": 1090,
+       "y": 252,
+       "w": 780,
+       "h": 168,
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "And this last line fixed a real bug I hit while building this. A grid column refuses to become narrower than its content, and our A 4 page is about eight hundred pixels wide. So on phones, the column pushed past the screen. min width zero lets the columns shrink.",
+     "els": [
+      {
+       "t": "hl",
+       "x": 1090,
+       "y": 448,
+       "w": 780,
+       "h": 56,
+       "color": "pink"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 924,
+       "s": "Real bug: the 794 px page pushed the grid column wider than the phone. Fix: min-width: 0",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "REAL BUG",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Styling the Form",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "For the form, each fieldset is itself a small grid with two equal columns, so the fields sit in pairs. And the class wide uses grid column one slash minus one. That means: start at the first grid line, and end at the last one. So it takes the full row.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "style.css  (lines 41-63)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1000,
+       "h": 670,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 242,
+       "s": "fieldset {",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 270,
+       "s": "  display: grid;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 298,
+       "s": "  grid-template-columns: 1fr 1fr;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 326,
+       "s": "  gap: 10px;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 354,
+       "s": "  border: 1px solid var(--line);",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 382,
+       "s": "  border-radius: 10px;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 410,
+       "s": "  margin: 0 0 14px;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 438,
+       "s": "}",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 466,
+       "s": "legend { font-weight: 700; color: var(--accent); padding: 0 6px; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 494,
+       "s": "label { display: grid; gap: 4px; font-size: 14px; min-width: 0; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 522,
+       "s": ".wide { grid-column: 1 / -1; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 550,
+       "s": "input, select {",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 578,
+       "s": "  width: 100%;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 606,
+       "s": "  min-width: 0;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 634,
+       "s": "  font: inherit;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 662,
+       "s": "  padding: 8px 10px;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 690,
+       "s": "  border: 1px solid var(--line);",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 718,
+       "s": "  border-radius: 8px;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 746,
+       "s": "}",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 774,
+       "s": "input:focus, select:focus { outline: 2px solid var(--accent); }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 802,
+       "s": ".themes { display: flex; gap: 16px; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 830,
+       "s": ".themes label { display: flex; align-items: center; gap: 6px; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 858,
+       "s": ".themes input { width: auto; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 224,
+       "w": 1000,
+       "h": 84,
+       "color": "yellow"
+      },
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 504,
+       "w": 1000,
+       "h": 28,
+       "color": "yellow"
+      },
+      {
+       "t": "img",
+       "x": 1340,
+       "y": 250,
+       "w": 268,
+       "h": 700,
+       "src": "shots/form_filled.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "Inputs get width one hundred percent, so they fill their column. font inherit is needed, because inputs don't use the page font by default. And the focus outline shows a blue ring on the field you're typing in. Keyboard users depend on that.",
+     "els": [
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 532,
+       "w": 1000,
+       "h": 252,
+       "color": "pink"
+      }
+     ]
+    },
+    {
+     "say": "Finally, the style choices sit in one row with flex. And the radio buttons get width auto, otherwise our hundred percent rule would stretch them across the row.",
+     "els": [
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 784,
+       "w": 1000,
+       "h": 84,
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "FORM",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "An A4 Page in Millimetres",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "Now the best part. C S S understands real units. width two ten millimetres, and height two ninety-seven millimetres. That's exactly A 4. And padding in millimetres too, just like page margins in Word.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "style.css  (lines 84-105)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1120,
+       "h": 698,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 242,
+       "s": "/* ---------- the A4 page ---------- */",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 270,
+       "s": ".preview-wrap { overflow: hidden; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 298,
+       "s": ".page {",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 326,
+       "s": "  width: 210mm;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 354,
+       "s": "  height: 297mm;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 382,
+       "s": "  padding: 22mm 20mm;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 410,
+       "s": "  background: #fff;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 438,
+       "s": "  box-shadow: 0 6px 24px rgba(0, 0, 0, .15);",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 466,
+       "s": "  transform-origin: top left;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 494,
+       "s": "  font-family: \"Times New Roman\", Times, serif;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 522,
+       "s": "  text-align: center;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 550,
+       "s": "  display: flex;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 578,
+       "s": "  flex-direction: column;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 606,
+       "s": "  align-items: center;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 634,
+       "s": "  position: relative;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 662,
+       "s": "}",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 690,
+       "s": ".logo { max-height: 30mm; max-width: 60mm; margin-bottom: 4mm; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 718,
+       "s": ".college { font-size: 20pt; font-weight: 700; text-transform: uppercase; ",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 746,
+       "s": "      margin: 0; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 774,
+       "s": ".dept { font-size: 14pt; margin: 2mm 0 14mm; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 802,
+       "s": ".doc-type { font-size: 16pt; letter-spacing: 2px; text-transform: uppercase; ",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 830,
+       "s": "      margin: 0; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 858,
+       "s": ".topic { font-size: 22pt; margin: 6mm 0; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 886,
+       "s": ".subject { font-size: 14pt; margin: 0 0 14mm; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 308,
+       "w": 1120,
+       "h": 84,
+       "color": "yellow"
+      },
+      {
+       "t": "img",
+       "x": 1410,
+       "y": 250,
+       "w": 438,
+       "h": 620,
+       "src": "shots/page_classic.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "transform origin top left prepares the page for scaling on phones, later. Times New Roman gives the formal look teachers expect. And display flex, with flex direction column and align items centre, stacks everything down the middle of the page. position relative is needed for the border, in the next step.",
+     "els": [
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 448,
+       "w": 1120,
+       "h": 196,
+       "color": "pink"
+      }
+     ]
+    },
+    {
+     "say": "Font sizes use points, the same unit as Word: twenty points for the college name. And text transform uppercase means users can type in any case, and it still prints in capitals.",
+     "els": [
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 700,
+       "w": 1120,
+       "h": 196,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 978,
+       "s": "mm and pt = real print units  ·  text-transform: uppercase = capitals automatically",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "210 × 297 mm",
+       "color": "red",
+       "rot": -6,
+       "size": 30
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Pushing the Bottom Down with margin auto",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "Here's a neat trick. The details table has margin bottom auto. In a flex column, an auto margin eats all the free space. So everything after the table, the submit section and the signatures, gets pushed to the bottom of the page, however long your topic is.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "style.css  (lines 107-116)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1540,
+       "h": 346,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 246,
+       "s": ".details { border-collapse: collapse; font-size: 13pt; margin-bottom: auto; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 278,
+       "s": ".details th, .details td { padding: 2.5mm 4mm; text-align: left; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 310,
+       "s": ".details th::after { content: \" :\"; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 342,
+       "s": "",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 374,
+       "s": ".submit { width: 100%; display: flex; justify-content: space-between; text-align: left; font-size: 13pt; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 406,
+       "s": ".signs { width: 100%; display: flex; justify-content: space-between; margin-top: 22mm; font-size: 12pt; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 438,
+       "s": ".signs span { border-top: 1px solid #000; padding-top: 2mm; width: 60mm; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 470,
+       "s": "",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 502,
+       "s": "/* empty fields show a grey hint on screen */",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 534,
+       "s": ".empty { color: #b3b8c2; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 224,
+       "w": 1540,
+       "h": 32,
+       "color": "yellow"
+      },
+      {
+       "t": "rect",
+       "x": 1420,
+       "y": 594,
+       "w": 300,
+       "h": 400,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": null,
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 1440,
+       "y": 614,
+       "w": 260,
+       "h": 110,
+       "label": "title, topic",
+       "color": "blue",
+       "size": 24,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 1440,
+       "y": 734,
+       "w": 260,
+       "h": 70,
+       "label": "details table",
+       "color": "blue",
+       "size": 24,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "hl",
+       "x": 1440,
+       "y": 814,
+       "w": 260,
+       "h": 90,
+       "color": "yellow"
+      },
+      {
+       "t": "text",
+       "x": 1510,
+       "y": 870,
+       "s": "free space",
+       "size": 24,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "rect",
+       "x": 1440,
+       "y": 914,
+       "w": 260,
+       "h": 60,
+       "label": "submit + signs",
+       "color": "red",
+       "size": 24,
+       "fill": null,
+       "lc": "red"
+      }
+     ]
+    },
+    {
+     "say": "th double colon after adds a colon after every label, generated by C S S, so you never type it. The submit and signature rows use flex with space between: one item at the left edge, one at the right. And a border top on each span draws the signature line.",
+     "els": [
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 288,
+       "w": 1540,
+       "h": 32,
+       "color": "pink"
+      },
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 352,
+       "w": 1540,
+       "h": 96,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "::after = text added by CSS",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "space-between = one left, one right",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 816,
+       "s": "border-top on a span = a signature line",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "And the empty class makes hints grey. JavaScript will add this class to any field you haven't filled yet.",
+     "els": [
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 512,
+       "w": 1540,
+       "h": 32,
+       "color": "yellow"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 924,
+       "s": "margin-bottom: auto in a flex column = push everything after it down",
+       "size": 32,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "TRICK",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "CSS: Styles, Phones and Printing",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "Step five. C S S: three page styles, phones, and printing.",
+     "els": []
+    }
+   ],
+   "num": 5,
+   "subs": [
+    "Three page styles",
+    "A media query for phones",
+    "@page and @media print"
+   ],
+   "stars": 3
+  },
+  {
+   "kind": "page",
+   "title": "Three Page Styles",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "The classic style uses a pseudo element: double colon before. It's an extra box that C S S creates for us. content empty string is required, or it won't appear. position absolute with inset ten millimetres places it ten millimetres inside every edge of the page. That's why the page had position relative.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "style.css  (lines 118-128)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1100,
+       "h": 378,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 246,
+       "s": "/* ---------- three styles ---------- */",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 278,
+       "s": ".classic::before {                 /* double border, 10 mm in */",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 310,
+       "s": "  content: \"\";",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 342,
+       "s": "  position: absolute;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 374,
+       "s": "  inset: 10mm;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 406,
+       "s": "  border: 4px double #000;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 438,
+       "s": "  pointer-events: none;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 470,
+       "s": "}",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 502,
+       "s": ".modern { border-top: 14mm solid var(--accent); padding-top: 14mm; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 534,
+       "s": ".modern .college, .modern .topic { color: var(--accent); }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 566,
+       "s": ".minimal .doc-type { letter-spacing: 0; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 256,
+       "w": 1100,
+       "h": 224,
+       "color": "yellow"
+      },
+      {
+       "t": "text",
+       "x": 1340,
+       "y": 276,
+       "s": "::before = an extra box",
+       "size": 30,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1340,
+       "y": 330,
+       "s": "inset: 10mm = 10 mm in",
+       "size": 30,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1340,
+       "y": 384,
+       "s": "from every edge",
+       "size": 30,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Then a four pixel double border, and pointer events none, so this box never blocks a click. The modern style is a thick, fourteen millimetre top border in our accent colour, and blue headings. Minimal adds nothing at all.",
+     "els": [
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 480,
+       "w": 1100,
+       "h": 96,
+       "color": "pink"
+      },
+      {
+       "t": "img",
+       "x": 180,
+       "y": 624,
+       "w": 233,
+       "h": 330,
+       "src": "shots/page_classic.png",
+       "frame": "card"
+      },
+      {
+       "t": "img",
+       "x": 470,
+       "y": 624,
+       "w": 233,
+       "h": 330,
+       "src": "shots/page_modern.png",
+       "frame": "card"
+      },
+      {
+       "t": "img",
+       "x": 760,
+       "y": 624,
+       "w": 233,
+       "h": 330,
+       "src": "shots/page_minimal.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "Notice: one class on the page decides the whole style. So switching styles is just changing that class, which JavaScript will do when you pick a radio button.",
+     "els": [
+      {
+       "t": "text",
+       "x": 1120,
+       "y": 708,
+       "s": "class=\"page classic\"",
+       "size": 32,
+       "font": "mono",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 1120,
+       "y": 762,
+       "s": "class=\"page modern\"",
+       "size": 32,
+       "font": "mono",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 1120,
+       "y": 816,
+       "s": "one class = whole style",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "::before",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Phones: One Media Query",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "For phones, one media query is enough. When the screen is nine hundred pixels wide or less, the app becomes one column: form first, then the page.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "style.css  (lines 130-133)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 860,
+       "h": 170,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 250,
+       "s": "/* ---------- phones and tablets ---------- */",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 286,
+       "s": "@media (max-width: 900px) {",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 322,
+       "s": "  .app { grid-template-columns: 1fr; padding: 12px; }",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 358,
+       "s": "}",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "img",
+       "x": 1150,
+       "y": 240,
+       "w": 323,
+       "h": 700,
+       "src": "shots/mobile_form.png",
+       "frame": "phone"
+      },
+      {
+       "t": "img",
+       "x": 1530,
+       "y": 240,
+       "w": 323,
+       "h": 700,
+       "src": "shots/mobile_page.png",
+       "frame": "phone"
+      }
+     ]
+    },
+    {
+     "say": "But the A 4 page is still two ten millimetres wide, wider than any phone. C S S alone can't shrink it nicely, so in step seven, JavaScript will measure the screen and scale the page down to fit. You can see the result on the right.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "@media (max-width: 900px) → one column",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "The page is still 210 mm wide:",
+       "size": 32,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "JavaScript scales it to fit (step 7)",
+       "size": 32,
+       "font": "body",
+       "color": "red"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Printing: @page and @media print",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "Now printing. at page tells the printer the paper size, A 4, with zero margin. Zero, because our page already has its own padding and border.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "style.css  (lines 135-145)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1180,
+       "h": 378,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 246,
+       "s": "/* ---------- printing ---------- */",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 278,
+       "s": "@page { size: A4; margin: 0; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 310,
+       "s": "@media print {",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 342,
+       "s": "  body { background: #fff; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 374,
+       "s": "  .no-print { display: none; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 406,
+       "s": "  .app { display: block; padding: 0; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 438,
+       "s": "  .preview-wrap { height: auto !important; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 470,
+       "s": "  .page { box-shadow: none; transform: none !important; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 502,
+       "s": "  .empty { visibility: hidden; }   /* never print the grey hints */",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 534,
+       "s": "  .modern { -webkit-print-color-adjust: exact; print-color-adjust: exact; }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 566,
+       "s": "}",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 256,
+       "w": 1180,
+       "h": 32,
+       "color": "yellow"
+      },
+      {
+       "t": "img",
+       "x": 1440,
+       "y": 250,
+       "w": 424,
+       "h": 600,
+       "src": "shots/print_page.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "at media print holds rules that apply only when printing. Everything with the class no print disappears: the header, the form, and the footer. The grid becomes a normal block, and we remove the shadow and any phone scaling. Only the page is left.",
+     "els": [
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 320,
+       "w": 1180,
+       "h": 160,
+       "color": "pink"
+      }
+     ]
+    },
+    {
+     "say": "Two clever lines. visibility hidden on empty fields: grey hints never print, but they keep their space, so the layout doesn't jump. And print colour adjust exact: browsers skip background colours when printing to save ink. This forces the blue band of the modern style to print.",
+     "els": [
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 480,
+       "w": 1180,
+       "h": 64,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 870,
+       "s": "visibility: hidden = invisible but keeps its space",
+       "size": 31,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 924,
+       "s": "print-color-adjust: exact = print the background colour too",
+       "size": 31,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "PRINT",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "JavaScript: Live Preview",
+   "ch": 6,
+   "beats": [
+    {
+     "say": "Step six. JavaScript: the live preview.",
+     "els": []
+    }
+   ],
+   "num": 6,
+   "subs": [
+    "FormData and data-bind",
+    "The render function",
+    "The input event"
+   ],
+   "stars": 4
+  },
+  {
+   "kind": "page",
+   "title": "Grabbing Elements and Remembering Hints",
+   "ch": 6,
+   "beats": [
+    {
+     "say": "Open script dot js. First, we grab the elements we need by their I Ds: the form, the page, the wrap around it, and the logo image. And a constant, SAVE KEY, the name we'll save our data under.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "script.js  (lines 4-20)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1300,
+       "h": 604,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 248,
+       "s": "const form = document.getElementById('form');",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 282,
+       "s": "const page = document.getElementById('page');",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 316,
+       "s": "const wrap = document.getElementById('wrap');",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 350,
+       "s": "const logo = document.getElementById('logo');",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 384,
+       "s": "const SAVE_KEY = 'front-page-maker';",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 418,
+       "s": "",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 452,
+       "s": "// Remember each preview hint (\"Your name\", ...) before we change it",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 486,
+       "s": "document.querySelectorAll('[data-bind]').forEach(el => {",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 520,
+       "s": "  el.dataset.hint = el.textContent;",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 554,
+       "s": "});",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 588,
+       "s": "",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 622,
+       "s": "// 2026-12-22  ->  22-12-2026",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 656,
+       "s": "function formatDate(value) {",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 690,
+       "s": "  if (!value) return '';",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 724,
+       "s": "  const [y, m, d] = value.split('-');",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 758,
+       "s": "  return `${d}-${m}-${y}`;",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 792,
+       "s": "}",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 224,
+       "w": 1300,
+       "h": 170,
+       "color": "yellow"
+      }
+     ]
+    },
+    {
+     "say": "Next, query selector all, with data bind in square brackets, finds every element that has a data bind attribute. For each one, we save its starting text, the hint, into dataset dot hint. dataset is how JavaScript reads and writes data dash attributes.",
+     "els": [
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 428,
+       "w": 1300,
+       "h": 136,
+       "color": "pink"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 870,
+       "s": "querySelectorAll(\"[data-bind]\") = every element with that attribute",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 924,
+       "s": "el.dataset.hint  ⟷  the attribute data-hint",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "And a small helper, format date. The date input gives year, month, day. We split it at the dashes, unpack the three parts, and join them back in the order day, month, year, using a template string with backticks.",
+     "els": [
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 598,
+       "w": 1300,
+       "h": 204,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 978,
+       "s": "'2026-12-22'.split('-')  →  ['2026', '12', '22']  →  `22-12-2026`",
+       "size": 30,
+       "font": "mono",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "SETUP",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "The render Function",
+   "ch": 6,
+   "beats": [
+    {
+     "say": "Now the heart of the app: render. new form data of form reads every field that has a name, in one line. Then data dot get with a name gives that field's value. This is why the name attributes mattered so much.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "script.js  (lines 22-33)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1300,
+       "h": 506,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 254,
+       "s": "// 1. LIVE PREVIEW: copy every form value into its [data-bind] element",
+       "size": 26,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 294,
+       "s": "function render() {",
+       "size": 26,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 334,
+       "s": "  const data = new FormData(form);",
+       "size": 26,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 374,
+       "s": "  document.querySelectorAll('[data-bind]').forEach(el => {",
+       "size": 26,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 414,
+       "s": "    const key = el.dataset.bind;",
+       "size": 26,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 454,
+       "s": "    let value = (data.get(key) || '').trim();",
+       "size": 26,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 494,
+       "s": "    if (key === 'date') value = formatDate(value);",
+       "size": 26,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 534,
+       "s": "    el.textContent = value || el.dataset.hint;",
+       "size": 26,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 574,
+       "s": "    el.classList.toggle('empty', !value);",
+       "size": 26,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 614,
+       "s": "  });",
+       "size": 26,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 654,
+       "s": "  page.className = 'page ' + data.get('theme');",
+       "size": 26,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 694,
+       "s": "}",
+       "size": 26,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 264,
+       "w": 1300,
+       "h": 80,
+       "color": "yellow"
+      },
+      {
+       "t": "rect",
+       "x": 1520,
+       "y": 250,
+       "w": 330,
+       "h": 250,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1545,
+       "y": 290,
+       "s": "FormData",
+       "size": 30,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1545,
+       "y": 335,
+       "s": "college → \"Your…\"",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1545,
+       "y": 375,
+       "s": "topic → \"CPU…\"",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1545,
+       "y": 415,
+       "s": "theme → \"classic\"",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1545,
+       "y": 460,
+       "s": "… every named field",
+       "size": 24,
+       "font": "body",
+       "color": "grey"
+      }
+     ]
+    },
+    {
+     "say": "Then, for each data bind element, we read its key, get the value with the same name, and trim extra spaces. If the key is date, we format it. Then text content becomes the value, or, if it's empty, the hint.",
+     "els": [
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 344,
+       "w": 1300,
+       "h": 200,
+       "color": "pink"
+      }
+     ]
+    },
+    {
+     "say": "class list toggle adds the class empty when there is no value, and removes it when there is one. That's the grey hint from the C S S. And the last line sets the page's class to page, plus the chosen theme. That's all it takes to switch styles.",
+     "els": [
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 544,
+       "w": 1300,
+       "h": 40,
+       "color": "green"
+      },
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 624,
+       "w": 1300,
+       "h": 40,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 870,
+       "s": "classList.toggle(\"empty\", !value)  →  grey only while empty",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 924,
+       "s": "page.className = \"page \" + theme  →  switch the whole style",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "THE HEART",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Making It Live: the input Event",
+   "ch": 6,
+   "beats": [
+    {
+     "say": "But who calls render? This line. form dot add event listener input. The input event fires on every key press, every drop-down change, and every radio click inside the form.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "script.js  (lines 86-92)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1300,
+       "h": 334,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 258,
+       "s": "// Run render + save whenever anything in the form changes",
+       "size": 28,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 302,
+       "s": "form.addEventListener('input', () => { render(); save(); });",
+       "size": 28,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 346,
+       "s": "window.addEventListener('resize', fit);",
+       "size": 28,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 390,
+       "s": "",
+       "size": 28,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 434,
+       "s": "load();",
+       "size": 28,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 478,
+       "s": "render();",
+       "size": 28,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 522,
+       "s": "fit();",
+       "size": 28,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 268,
+       "w": 1300,
+       "h": 44,
+       "color": "yellow"
+      }
+     ]
+    },
+    {
+     "say": "And here's a smart detail. We don't add fifteen listeners, one for each field. Events bubble up: an input event in any field travels up to the form. So one listener on the form handles all of them. Each time, we render, and we save.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 610,
+       "w": 330,
+       "h": 80,
+       "label": "type in any field",
+       "color": "blue",
+       "size": 30,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 580,
+       "y": 610,
+       "w": 330,
+       "h": 80,
+       "label": "event bubbles up",
+       "color": "blue",
+       "size": 30,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        516,
+        650
+       ],
+       "p2": [
+        574,
+        650
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 980,
+       "y": 610,
+       "w": 330,
+       "h": 80,
+       "label": "form listener",
+       "color": "blue",
+       "size": 30,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        916,
+        650
+       ],
+       "p2": [
+        974,
+        650
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 1380,
+       "y": 610,
+       "w": 330,
+       "h": 80,
+       "label": "render() + save()",
+       "color": "blue",
+       "size": 30,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1316,
+        650
+       ],
+       "p2": [
+        1374,
+        650
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "one listener on the form instead of 15 on the fields",
+       "size": 32,
+       "font": "body",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "When the window is resized, we fit the page again. And at the very end, when the page first opens, we run load, render and fit once, so saved details show up straight away. Now let's write those three.",
+     "els": [
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 312,
+       "w": 1300,
+       "h": 220,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 870,
+       "s": "start-up: load() → render() → fit()",
+       "size": 32,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "BUBBLING",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "JavaScript: Save, Logo, Fit, Print",
+   "ch": 7,
+   "beats": [
+    {
+     "say": "Step seven. JavaScript: saving, the logo, fitting the page, and printing.",
+     "els": []
+    }
+   ],
+   "num": 7,
+   "subs": [
+    "localStorage",
+    "FileReader for the logo",
+    "Scaling and printing"
+   ],
+   "stars": 4
+  },
+  {
+   "kind": "page",
+   "title": "Saving with localStorage",
+   "ch": 7,
+   "beats": [
+    {
+     "say": "To remember your details, we use local storage: a small storage box inside your browser. In save, object from entries turns the form data into a plain object. jason dot stringify turns that object into text, and local storage set item stores the text under our key.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "script.js  (lines 35-52)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1440,
+       "h": 602,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 246,
+       "s": "// 2. SAVE in this browser (localStorage), so the form is filled next time",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 278,
+       "s": "function save() {",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 310,
+       "s": "  const data = Object.fromEntries(new FormData(form));",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 342,
+       "s": "  if (logo.src.startsWith('data:')) data.logo = logo.src;",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 374,
+       "s": "  try { localStorage.setItem(SAVE_KEY, JSON.stringify(data)); }",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 406,
+       "s": "  catch (e) { /* storage full or blocked: the app still works */ }",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 438,
+       "s": "}",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 470,
+       "s": "",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 502,
+       "s": "function load() {",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 534,
+       "s": "  let data = {};",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 566,
+       "s": "  try { data = JSON.parse(localStorage.getItem(SAVE_KEY)) || {}; }",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 598,
+       "s": "  catch (e) { data = {}; }",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 630,
+       "s": "  for (const [key, value] of Object.entries(data)) {",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 662,
+       "s": "    const field = form.elements[key];   // works for inputs, selects and radio groups",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 694,
+       "s": "    if (field) field.value = value;",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 726,
+       "s": "  }",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 758,
+       "s": "  if (data.logo) showLogo(data.logo);",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 790,
+       "s": "}",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 256,
+       "w": 1440,
+       "h": 160,
+       "color": "yellow"
+      }
+     ]
+    },
+    {
+     "say": "If there's a logo, we save it too. And the try and catch? If storage is full, or the browser blocks it, the app simply carries on without saving, instead of crashing.",
+     "els": [
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 320,
+       "w": 1440,
+       "h": 32,
+       "color": "pink"
+      },
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 352,
+       "w": 1440,
+       "h": 64,
+       "color": "pink"
+      }
+     ]
+    },
+    {
+     "say": "load does the reverse. get item gives back the text, and jason dot parse turns it into an object again. Then, for each key, form dot elements with that key finds the matching field, and we set its value. This one line works for text inputs, drop-downs, and even radio groups.",
+     "els": [
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 480,
+       "w": 1440,
+       "h": 320,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 924,
+       "s": "save: object → JSON.stringify → setItem        load: getItem → JSON.parse → fields",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 978,
+       "s": "Stays in YOUR browser only. Nothing is uploaded.",
+       "size": 30,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "localStorage",
+       "color": "red",
+       "rot": -6,
+       "size": 30
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Reading the Logo with FileReader",
+   "ch": 7,
+   "beats": [
+    {
+     "say": "For the logo, we listen for the change event on the file input. e dot target dot files, zero, is the chosen file. If you cancel the picker, there's no file, so we simply return.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "script.js  (lines 54-65)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1400,
+       "h": 506,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 254,
+       "s": "// 3. LOGO: read the chosen image as a data URL and show it",
+       "size": 26,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 294,
+       "s": "function showLogo(src) {",
+       "size": 26,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 334,
+       "s": "  logo.src = src;",
+       "size": 26,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 374,
+       "s": "  logo.hidden = false;",
+       "size": 26,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 414,
+       "s": "}",
+       "size": 26,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 454,
+       "s": "document.getElementById('logoInput').addEventListener('change', e => {",
+       "size": 26,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 494,
+       "s": "  const file = e.target.files[0];",
+       "size": 26,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 534,
+       "s": "  if (!file) return;",
+       "size": 26,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 574,
+       "s": "  const reader = new FileReader();",
+       "size": 26,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 614,
+       "s": "  reader.onload = () => { showLogo(reader.result); save(); };",
+       "size": 26,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 654,
+       "s": "  reader.readAsDataURL(file);",
+       "size": 26,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 694,
+       "s": "});",
+       "size": 26,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 464,
+       "w": 1400,
+       "h": 80,
+       "color": "yellow"
+      }
+     ]
+    },
+    {
+     "say": "A file reader reads the image. read as data U R L turns the whole picture into one long text string, starting with data colon image. That text works directly as an image source. When reading finishes, onload runs: we show the logo, and save it.",
+     "els": [
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 544,
+       "w": 1400,
+       "h": 120,
+       "color": "pink"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 870,
+       "s": "readAsDataURL → \"data:image/png;base64,iVBORw0K…\" → works as <img src>",
+       "size": 30,
+       "font": "mono",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "Show logo just sets the image source, and removes hidden. Because the picture is text now, it can also be saved in local storage with everything else.",
+     "els": [
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 264,
+       "w": 1400,
+       "h": 160,
+       "color": "green"
+      },
+      {
+       "t": "img",
+       "x": 1600,
+       "y": 600,
+       "w": 212,
+       "h": 300,
+       "src": "shots/page_classic.png",
+       "frame": "card"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "FileReader",
+       "color": "red",
+       "rot": -6,
+       "size": 30
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Fitting the Page and the Buttons",
+   "ch": 7,
+   "beats": [
+    {
+     "say": "Remember the phone problem? fit solves it. We remove any old scaling, then divide the space we have, the wrap's width, by the page's width. If the screen is wide enough, math dot min keeps the scale at one. Otherwise, it shrinks.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "script.js  (lines 67-84)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1440,
+       "h": 602,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 246,
+       "s": "// 4. FIT the 210 mm page inside the screen (shrink it on phones)",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 278,
+       "s": "function fit() {",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 310,
+       "s": "  page.style.transform = 'none';",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 342,
+       "s": "  const scale = Math.min(1, wrap.clientWidth / page.offsetWidth);",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 374,
+       "s": "  page.style.transform = `scale(${scale})`;",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 406,
+       "s": "  wrap.style.height = page.offsetHeight * scale + 'px';",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 438,
+       "s": "}",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 470,
+       "s": "",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 502,
+       "s": "// 5. BUTTONS",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 534,
+       "s": "document.getElementById('printBtn').addEventListener('click', () => window.print());",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 566,
+       "s": "document.getElementById('clearBtn').addEventListener('click', () => {",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 598,
+       "s": "  if (!confirm('Clear all details?')) return;",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 630,
+       "s": "  form.reset();",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 662,
+       "s": "  logo.hidden = true;",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 694,
+       "s": "  logo.removeAttribute('src');",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 726,
+       "s": "  localStorage.removeItem(SAVE_KEY);",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 758,
+       "s": "  render();",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 790,
+       "s": "});",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 256,
+       "w": 1440,
+       "h": 160,
+       "color": "yellow"
+      }
+     ]
+    },
+    {
+     "say": "One catch: transform scale only changes how the page looks, not the space it takes. So we set the wrap's height ourselves, to the page height times the scale. Otherwise there'd be a huge empty gap below the page on phones.",
+     "els": [
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 384,
+       "w": 1440,
+       "h": 32,
+       "color": "pink"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 924,
+       "s": "transform: scale() does NOT change layout size → set the wrapper height ourselves",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "And the buttons. Print just calls window dot print. The browser's print dialog opens, and you can choose a printer, or save as P D F. Clear asks for confirmation, resets the form, hides the logo, deletes the saved data, and renders the empty page again.",
+     "els": [
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 512,
+       "w": 1440,
+       "h": 288,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 978,
+       "s": "window.print() → choose a printer, or \"Save as PDF\"",
+       "size": 30,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "APP DONE",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Test It Before You Publish",
+   "ch": 7,
+   "beats": [
+    {
+     "say": "The app is complete. Before publishing, test it like a user. Open index dot html in Chrome. Fill every field. Switch all three styles. Add a logo. Reload the page, and check your details come back.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 200,
+       "y": 242,
+       "w": 40,
+       "h": 40,
+       "label": null,
+       "color": "green",
+       "size": 32,
+       "fill": null,
+       "lc": "green"
+      },
+      {
+       "t": "text",
+       "x": 270,
+       "y": 276,
+       "s": "Fill every field: does the page update as you type?",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "rect",
+       "x": 200,
+       "y": 296,
+       "w": 40,
+       "h": 40,
+       "label": null,
+       "color": "green",
+       "size": 32,
+       "fill": null,
+       "lc": "green"
+      },
+      {
+       "t": "text",
+       "x": 270,
+       "y": 330,
+       "s": "Switch Classic, Modern, Minimal",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "rect",
+       "x": 200,
+       "y": 350,
+       "w": 40,
+       "h": 40,
+       "label": null,
+       "color": "green",
+       "size": 32,
+       "fill": null,
+       "lc": "green"
+      },
+      {
+       "t": "text",
+       "x": 270,
+       "y": 384,
+       "s": "Add a logo image",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "rect",
+       "x": 200,
+       "y": 404,
+       "w": 40,
+       "h": 40,
+       "label": null,
+       "color": "green",
+       "size": 32,
+       "fill": null,
+       "lc": "green"
+      },
+      {
+       "t": "text",
+       "x": 270,
+       "y": 438,
+       "s": "Reload: do your details come back?",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "Then press control P, and check the print preview: exactly one page, and no grey hints. And finally, press F twelve, turn on the phone view in developer tools, and check the page shrinks to fit. If all of this works, you're ready to publish.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 200,
+       "y": 458,
+       "w": 40,
+       "h": 40,
+       "label": null,
+       "color": "green",
+       "size": 32,
+       "fill": null,
+       "lc": "green"
+      },
+      {
+       "t": "text",
+       "x": 270,
+       "y": 492,
+       "s": "Ctrl + P: exactly ONE page, no grey hints?",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "rect",
+       "x": 200,
+       "y": 512,
+       "w": 40,
+       "h": 40,
+       "label": null,
+       "color": "green",
+       "size": 32,
+       "fill": null,
+       "lc": "green"
+      },
+      {
+       "t": "text",
+       "x": 270,
+       "y": 546,
+       "s": "F12 → phone view: does the page shrink to fit?",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "rect",
+       "x": 200,
+       "y": 566,
+       "w": 40,
+       "h": 40,
+       "label": null,
+       "color": "green",
+       "size": 32,
+       "fill": null,
+       "lc": "green"
+      },
+      {
+       "t": "text",
+       "x": 270,
+       "y": 600,
+       "s": "F12 → Console: no red errors?",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "img",
+       "x": 1290,
+       "y": 250,
+       "w": 323,
+       "h": 700,
+       "src": "shots/mobile_page.png",
+       "frame": "phone"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "TEST IT",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "GitHub and Going Live",
+   "ch": 8,
+   "beats": [
+    {
+     "say": "Step eight. GitHub, and going live.",
+     "els": []
+    }
+   ],
+   "num": 8,
+   "subs": [
+    "README and LICENSE",
+    "git push",
+    "Deploy on Vercel"
+   ],
+   "stars": 2
+  },
+  {
+   "kind": "page",
+   "title": "README and LICENSE",
+   "ch": 8,
+   "beats": [
+    {
+     "say": "Before uploading, add two small files. The read me is the front door of your GitHub project. Recruiters read it first. Ours says what the app does, gives the live link, explains why I made it, lists the features, and explains how the three files work.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "README.md",
+       "size": 26,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1000,
+       "h": 350,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 250,
+       "s": "# Front Page Maker",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 286,
+       "s": "Make a neat front page in one minute.",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 322,
+       "s": "**Live app:** https://front-page-maker-omshiva.vercel.app",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 358,
+       "s": "![screenshot](screenshot.png)",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 394,
+       "s": "## Why I made this",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 430,
+       "s": "## Features",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 466,
+       "s": "## How it works",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 502,
+       "s": "## Author",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 538,
+       "s": "## Licence",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "Add a screenshot too. A picture sells your project in one second, so people actually click your link.",
+     "els": [
+      {
+       "t": "img",
+       "x": 1260,
+       "y": 250,
+       "w": 580,
+       "h": 386,
+       "src": "shots/app_logo.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "The LICENSE file decides what other people may do with your code. I chose all rights reserved: people can view the code and use the app, but copying it needs my permission. If you want others to reuse your code freely, choose the M I T licence instead. GitHub can add it for you.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 652,
+       "s": "LICENSE",
+       "size": 26,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 664,
+       "w": 1000,
+       "h": 170,
+       "label": null,
+       "color": "red",
+       "size": 32,
+       "fill": "pink",
+       "lc": "red"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 696,
+       "s": "Copyright (c) 2026 P Om Shiva.",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 732,
+       "s": "All rights reserved.",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 768,
+       "s": "You may view the code and use the app.",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 804,
+       "s": "Copying or reusing it needs my written permission.",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1260,
+       "y": 708,
+       "s": "All rights reserved = ask me first",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 1260,
+       "y": 762,
+       "s": "MIT = anyone may reuse it",
+       "size": 30,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "README",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Pushing the Code to GitHub",
+   "ch": 8,
+   "beats": [
+    {
+     "say": "Now GitHub. Go to github dot com slash new, and create a repository called front page maker. Make it public, and leave add a read me unticked, because we already have one.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 212,
+       "w": 380,
+       "h": 76,
+       "label": "github.com/new",
+       "color": "blue",
+       "size": 28,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 610,
+       "y": 212,
+       "w": 380,
+       "h": 76,
+       "label": "name: front-page-maker",
+       "color": "blue",
+       "size": 28,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        566,
+        250
+       ],
+       "p2": [
+        604,
+        250
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 1040,
+       "y": 212,
+       "w": 380,
+       "h": 76,
+       "label": "Public",
+       "color": "blue",
+       "size": 28,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        996,
+        250
+       ],
+       "p2": [
+        1034,
+        250
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 1470,
+       "y": 212,
+       "w": 380,
+       "h": 76,
+       "label": "no README",
+       "color": "blue",
+       "size": 28,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1426,
+        250
+       ],
+       "p2": [
+        1464,
+        250
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      }
+     ]
+    },
+    {
+     "say": "Then open a terminal in your project folder, and run these commands. git init starts tracking the folder. git add dot picks every file. git commit saves a snapshot with a message. git branch dash M main names the branch main.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 328,
+       "s": "terminal (inside the front-page-maker folder)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 340,
+       "w": 1240,
+       "h": 266,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 376,
+       "s": "git init",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 416,
+       "s": "git add .",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 456,
+       "s": "git commit -m \"Front Page Maker: first version\"",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 496,
+       "s": "git branch -M main",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 536,
+       "s": "git remote add origin https://github.com/YOUR-NAME/front-page-maker.git",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 576,
+       "s": "git push -u origin main",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 346,
+       "w": 1240,
+       "h": 160,
+       "color": "yellow"
+      }
+     ]
+    },
+    {
+     "say": "git remote add origin tells git where your GitHub repository is. Use your own username here. And git push sends everything up. Refresh GitHub, and your code is there.",
+     "els": [
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 506,
+       "w": 1240,
+       "h": 80,
+       "color": "pink"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "init = start · add = pick files · commit = snapshot · push = upload",
+       "size": 30,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "One tip before your first commit. Set your name and email with git config. That name appears on every commit, and recruiters see it on your profile. So use your real name.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 760,
+       "s": "once per computer",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 772,
+       "w": 1240,
+       "h": 106,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 808,
+       "s": "git config --global user.name \"Your Name\"",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 848,
+       "s": "git config --global user.email \"you@example.com\"",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "git push",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Deploying on Vercel",
+   "ch": 8,
+   "beats": [
+    {
+     "say": "Now let's put it on the internet, for free. Go to vercel dot com, and sign in with GitHub. Click add new, then project. Find front page maker in the list, and click import.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 212,
+       "w": 300,
+       "h": 76,
+       "label": "vercel.com",
+       "color": "blue",
+       "size": 26,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 520,
+       "y": 212,
+       "w": 300,
+       "h": 76,
+       "label": "sign in with GitHub",
+       "color": "blue",
+       "size": 26,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        486,
+        250
+       ],
+       "p2": [
+        514,
+        250
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 860,
+       "y": 212,
+       "w": 300,
+       "h": 76,
+       "label": "Add New → Project",
+       "color": "blue",
+       "size": 26,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        826,
+        250
+       ],
+       "p2": [
+        854,
+        250
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 1200,
+       "y": 212,
+       "w": 300,
+       "h": 76,
+       "label": "Import repo",
+       "color": "blue",
+       "size": 26,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1166,
+        250
+       ],
+       "p2": [
+        1194,
+        250
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 1540,
+       "y": 212,
+       "w": 300,
+       "h": 76,
+       "label": "Deploy",
+       "color": "blue",
+       "size": 26,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1506,
+        250
+       ],
+       "p2": [
+        1534,
+        250
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      }
+     ]
+    },
+    {
+     "say": "For framework, choose other. There's no build command, because this is plain H T M L, C S S and JavaScript. Vercel serves the files exactly as they are. Click deploy, and in about twenty seconds, it's live, with its own link.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "Framework preset: Other  ·  Build command: none (plain HTML, CSS, JS)",
+       "size": 31,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "img",
+       "x": 180,
+       "y": 394,
+       "w": 900,
+       "h": 598,
+       "src": "shots/app_logo.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "Here's ours: front page maker dash omshiva dot vercel dot app. In the project's domain settings, you can pick any free name ending in vercel dot app, if no one else has it.",
+     "els": [
+      {
+       "t": "text",
+       "x": 1150,
+       "y": 438,
+       "s": "front-page-maker-omshiva.vercel.app",
+       "size": 32,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 1150,
+       "y": 492,
+       "s": "Settings → Domains: pick any free",
+       "size": 28,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1150,
+       "y": 546,
+       "s": "name.vercel.app",
+       "size": 28,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "And the best part: from now on, every git push to main updates the live site automatically. Fix a typo, push, and a few seconds later, the whole world sees the new version.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 1150,
+       "y": 654,
+       "w": 200,
+       "h": 70,
+       "label": "edit code",
+       "color": "green",
+       "size": 28,
+       "fill": "green",
+       "lc": "green"
+      },
+      {
+       "t": "rect",
+       "x": 1390,
+       "y": 654,
+       "w": 200,
+       "h": 70,
+       "label": "git push",
+       "color": "green",
+       "size": 28,
+       "fill": "green",
+       "lc": "green"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1356,
+        689
+       ],
+       "p2": [
+        1384,
+        689
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 1630,
+       "y": 654,
+       "w": 200,
+       "h": 70,
+       "label": "live!",
+       "color": "green",
+       "size": 28,
+       "fill": "green",
+       "lc": "green"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1596,
+        689
+       ],
+       "p2": [
+        1624,
+        689
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 1150,
+       "y": 816,
+       "s": "Every push to main",
+       "size": 30,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 1150,
+       "y": 870,
+       "s": "redeploys automatically",
+       "size": 30,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "LIVE!",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Make It Your Own",
+   "ch": 8,
+   "beats": [
+    {
+     "say": "You've built a real project. Now make it yours. Here are some ideas. Add fields like roll number and section. Add more page styles. Add an index page for lab records, with experiment names and dates. Or add a dark mode for the form.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Ideas to upgrade it:",
+       "size": 42,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 276,
+       "s": "•",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 276,
+       "s": "more fields: roll number, section, batch",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 330,
+       "s": "•",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 330,
+       "s": "more page styles: your college colours",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 384,
+       "s": "•",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 384,
+       "s": "a lab-record INDEX page: experiment names and dates",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 438,
+       "s": "•",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 438,
+       "s": "dark mode for the form",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Then put it on your resume like this: Front Page Maker, a web app that makes printable A 4 front pages, built with H T M L, C S S and JavaScript, live on Vercel, with your GitHub link. That's much stronger than another to-do list.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 506,
+       "w": 1560,
+       "h": 130,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 546,
+       "s": "Front Page Maker | HTML, CSS, JavaScript | live on Vercel",
+       "size": 32,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 600,
+       "s": "Web app that makes printable A4 front pages; live preview, PDF export, saved details.",
+       "size": 29,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Try the live app, and see the full code on GitHub. Both links are in the description. If this helped, like the video, subscribe to TechVibe twenty-four, and comment which mini project you want next. See you in the next one.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "Live app: front-page-maker-omshiva.vercel.app",
+       "size": 32,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "Code: github.com/omshiva24/front-page-maker",
+       "size": 32,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 870,
+       "s": "Like · Subscribe to @TECHVIBE24 · Comment your next mini project idea",
+       "size": 30,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 978,
+       "s": "Made by P Om Shiva, M.Tech CSE (2nd year), Pondicherry University · Voiceover is AI-generated",
+       "size": 24,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "stamp",
+       "x": 1480,
+       "y": 110,
+       "text": "YOUR TURN",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "outro",
+   "title": "Now build yours!",
+   "ch": 8,
+   "beats": [
+    {
+     "say": "Now go and build yours. See you in the next video.",
+     "els": []
+    }
+   ]
+  }
+ ],
+ "chapters": [
+  [
+   1,
+   "The Project and the Plan",
+   [
+    "The problem every student has",
+    "A demo of the finished app",
+    "Three files and how they work together"
+   ],
+   1
+  ],
+  [
+   2,
+   "HTML: The Form",
+   [
+    "fieldset, legend and label",
+    "Inputs, select, radio and file",
+    "Buttons and the privacy note"
+   ],
+   2
+  ],
+  [
+   3,
+   "HTML: The A4 Page",
+   [
+    "article and data-bind",
+    "The details table",
+    "Hints that turn grey"
+   ],
+   2
+  ],
+  [
+   4,
+   "CSS: Layout and the A4 Page",
+   [
+    "Variables and the grid layout",
+    "Styling the form",
+    "An A4 page in millimetres"
+   ],
+   3
+  ],
+  [
+   5,
+   "CSS: Styles, Phones and Printing",
+   [
+    "Three page styles",
+    "A media query for phones",
+    "@page and @media print"
+   ],
+   3
+  ],
+  [
+   6,
+   "JavaScript: Live Preview",
+   [
+    "FormData and data-bind",
+    "The render function",
+    "The input event"
+   ],
+   4
+  ],
+  [
+   7,
+   "JavaScript: Save, Logo, Fit, Print",
+   [
+    "localStorage",
+    "FileReader for the logo",
+    "Scaling and printing"
+   ],
+   4
+  ],
+  [
+   8,
+   "GitHub and Going Live",
+   [
+    "README and LICENSE",
+    "git push",
+    "Deploy on Vercel"
+   ],
+   2
+  ]
+ ]
+}

@@ -49,3 +49,4 @@ nmv/parts/__pycache__/
 vcv/build/
 vcv/__pycache__/
 !cpv/parts/
+!fpv/parts/

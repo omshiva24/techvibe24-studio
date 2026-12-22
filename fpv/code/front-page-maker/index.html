@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Front Page Maker | Assignment and Record Front Pages</title>
+  <meta name="description" content="Make a neat assignment, lab record or project front page in one minute. Print it or save it as a PDF.">
+  <meta name="author" content="P Om Shiva">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar no-print">
+    <h1>Front Page Maker</h1>
+    <p>Fill the form. The page updates as you type. Then print it or save it as a PDF.</p>
+  </header>
+
+  <main class="app">
+    <!-- LEFT: the form -->
+    <form id="form" class="panel no-print">
+      <fieldset>
+        <legend>Document</legend>
+        <label>Type
+          <select name="docType">
+            <option>Assignment</option>
+            <option>Lab Record</option>
+            <option>Project Report</option>
+            <option>Seminar Report</option>
+          </select>
+        </label>
+        <label>Number <input name="docNo" placeholder="1"></label>
+        <label class="wide">Topic / title
+          <input name="topic" placeholder="CPU Scheduling Algorithms"></label>
+        <label>Subject <input name="subject" placeholder="Operating Systems"></label>
+        <label>Subject code <input name="code" placeholder="CSCE 501"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Student</legend>
+        <label class="wide">Name <input name="name" placeholder="Your full name"></label>
+        <label>Register no. <input name="regNo" placeholder="25MTCSE0001"></label>
+        <label>Course <input name="course" placeholder="M.Tech CSE"></label>
+        <label>Semester <input name="semester" placeholder="III"></label>
+        <label>Academic year <input name="year" placeholder="2026-2027"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>College</legend>
+        <label class="wide">College / university
+          <input name="college" placeholder="Your college name"></label>
+        <label class="wide">Department
+          <input name="dept" placeholder="Department of Computer Science"></label>
+        <label class="wide">Logo (optional)
+          <input type="file" id="logoInput" accept="image/*"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Submitted to</legend>
+        <label>Faculty name <input name="faculty" placeholder="Dr. A. Kumar"></label>
+        <label>Designation <input name="designation" placeholder="Assistant Professor"></label>
+        <label>Date <input type="date" name="date"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Style</legend>
+        <div class="themes wide">
+          <label><input type="radio" name="theme" value="classic" checked> Classic</label>
+          <label><input type="radio" name="theme" value="modern"> Modern</label>
+          <label><input type="radio" name="theme" value="minimal"> Minimal</label>
+        </div>
+      </fieldset>
+
+      <div class="actions">
+        <button type="button" id="printBtn">Print / Save as PDF</button>
+        <button type="button" id="clearBtn" class="ghost">Clear</button>
+      </div>
+      <p class="note">Your details are saved only in this browser. Nothing is uploaded.</p>
+    </form>
+
+    <!-- RIGHT: the A4 front page -->
+    <section id="wrap" class="preview-wrap" aria-label="Preview">
+      <article id="page" class="page classic">
+        <img id="logo" class="logo" alt="College logo" hidden>
+        <p class="college" data-bind="college">YOUR COLLEGE NAME</p>
+        <p class="dept" data-bind="dept">Department of ...</p>
+
+        <p class="doc-type">
+          <span data-bind="docType">Assignment</span>
+          <span data-bind="docNo">1</span>
+        </p>
+        <h2 class="topic" data-bind="topic">Topic of the assignment</h2>
+        <p class="subject">
+          <span data-bind="subject">Subject name</span>
+          (<span data-bind="code">Code</span>)
+        </p>
+
+        <table class="details">
+          <tr><th>Name</th><td data-bind="name">Your name</td></tr>
+          <tr><th>Register No.</th><td data-bind="regNo">Register number</td></tr>
+          <tr><th>Course</th><td data-bind="course">Course</td></tr>
+          <tr><th>Semester</th><td data-bind="semester">Semester</td></tr>
+          <tr><th>Academic Year</th><td data-bind="year">Year</td></tr>
+        </table>
+
+        <div class="submit">
+          <p><b>Submitted to</b><br>
+            <span data-bind="faculty">Faculty name</span><br>
+            <span data-bind="designation">Designation</span></p>
+          <p><b>Date of submission</b><br>
+            <span data-bind="date">DD-MM-YYYY</span></p>
+        </div>
+
+        <div class="signs">
+          <span>Signature of the Student</span>
+          <span>Signature of the Faculty</span>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="no-print">
+    <details open>
+      <summary>Why I made this</summary>
+      <p>Every semester, students lose hours making front pages: fixing borders,
+        centring text and redoing it for every subject. I made Front Page Maker so
+        that any student can make a clean, correctly formatted front page in one
+        minute, for free, on any phone or laptop, without installing anything.</p>
+    </details>
+    <p class="credit">Made by <b>P Om Shiva</b>, M.Tech CSE (2nd year), Pondicherry University
+      &middot; &copy; 2026 All rights reserved</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
