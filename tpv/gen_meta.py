@@ -3,10 +3,12 @@ import json, os, re, sys, textwrap
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True)
 tl = json.load(open(f'{HERE}/build/tl.json'))
 def ts(t): return '%d:%02d:%02d' % (t // 3600, t % 3600 // 60, t % 60) if t >= 3600 else '%d:%02d' % (t // 60, t % 60)
-chap = ['0:00 What we are building']
+chap = ['0:00 Why most student projects fail']
+EXTRA = {'The App I Built With This Method': 'The real app built with this method', 'The 8-Step Method': 'The 8-step method',
+         '5 Mistakes to Avoid': '5 mistakes to avoid', '10 Project Ideas to Start Today': '10 project ideas to start today'}
 for pg in tl['pages']:
     if pg['kind'] == 'chapter': chap.append(f"{ts(int(pg['t0']))} Step {pg['num']}: {pg['title']}")
-    if pg['kind'] == 'page' and pg['title'] == 'Make It Your Own': chap.append(f"{ts(int(pg['t0']))} Ideas to upgrade it")
+    if pg['kind'] == 'page' and pg['title'] in EXTRA: chap.append(f"{ts(int(pg['t0']))} {EXTRA[pg['title']]}")
 open(f'{OUT}/chapters.txt', 'w').write('\n'.join(chap) + '\n')
 def srt_t(t): ms = int(round(t * 1000)); return '%02d:%02d:%02d,%03d' % (ms // 3600000, ms % 3600000 // 60000, ms % 60000 // 1000, ms % 1000)
 import ast
