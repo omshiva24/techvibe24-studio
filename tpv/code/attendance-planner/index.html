@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attendance Planner | Stay above 75% in every subject</title>
+  <meta name="description" content="Know exactly how many classes you can miss, or must attend, to stay above 75% in every subject.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Attendance Planner</h1>
+    <p>Tap <b>Present</b> or <b>Absent</b> after every class. It tells you how many classes you can miss, or must attend, to stay safe.</p>
+    <label class="target">My college needs
+      <input id="target" type="number" min="1" max="100" value="75" inputmode="numeric"> %
+    </label>
+  </header>
+
+  <main>
+    <section id="overall" class="overall" aria-live="polite"></section>
+
+    <section id="list" class="list"></section>
+
+    <form id="addForm" class="add" autocomplete="off">
+      <h2>Add a subject</h2>
+      <label class="wide">Subject name
+        <input name="name" placeholder="e.g. Operating Systems" required maxlength="40">
+      </label>
+      <label>Classes attended
+        <input name="attended" type="number" min="0" value="0" inputmode="numeric" required>
+      </label>
+      <label>Classes held
+        <input name="total" type="number" min="0" value="0" inputmode="numeric" required>
+      </label>
+      <p id="addError" class="error" aria-live="polite"></p>
+      <button type="submit">Add subject</button>
+      <button type="button" id="sample" class="ghost">Try with sample subjects</button>
+    </form>
+  </main>
+
+  <footer>
+    <details open>
+      <summary>Why I made this</summary>
+      <p>Most colleges in India need 75% attendance to sit for the exam. Students keep guessing: "Can I miss tomorrow's class?" A wrong guess can cost a whole semester. I made Attendance Planner so that every student knows the exact answer for every subject in one tap, for free, on any phone, without installing anything.</p>
+    </details>
+    <p class="credit">Made by <b>P Om Shiva</b>, M.Tech CSE (2nd year), Pondicherry University · © 2026 All rights reserved</p>
+    <p class="note">Your subjects are saved only in this browser. Nothing is uploaded.</p>
+  </footer>
+
+  <template id="card">
+    <article class="card">
+      <div class="row">
+        <h3 class="name"></h3>
+        <button type="button" class="remove" aria-label="Remove subject">Remove</button>
+      </div>
+      <p class="big"><span class="pct"></span><small class="count"></small></p>
+      <div class="bar"><span class="fill"></span><i class="mark"></i></div>
+      <p class="status"></p>
+      <div class="row">
+        <button type="button" class="present">Present</button>
+        <button type="button" class="absent">Absent</button>
+        <button type="button" class="undo ghost">Undo</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>

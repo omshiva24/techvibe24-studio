@@ -1,0 +1,3581 @@
+{
+ "pages": [
+  {
+   "kind": "cover",
+   "title": "How to Make Tech Projects",
+   "ch": 0,
+   "beats": [
+    {
+     "say": "Most student projects are a to-do list, or a weather app, copied from a YouTube video. Recruiters have seen thousands of them, and they skip them in seconds. In this video, I'll give you a simple eight-step method to make tech projects that people actually use, and that make your resume stand out.",
+     "els": []
+    },
+    {
+     "say": "And I won't just talk. To prove that this method works, I used it to build a brand-new app, from the first idea to a live website. You'll see every step on that real project. Let's go.",
+     "els": []
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "The App I Built With This Method",
+   "ch": 0,
+   "beats": [
+    {
+     "say": "Here's the app. It's called Attendance Planner. Most colleges in India need seventy-five percent attendance, and every student keeps asking the same question: can I miss tomorrow's class? This app gives the exact answer, for every subject.",
+     "els": [
+      {
+       "t": "img",
+       "x": 180,
+       "y": 250,
+       "w": 1000,
+       "h": 711,
+       "src": "shots/app_sample.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1250,
+       "y": 222,
+       "s": "Attendance Planner",
+       "size": 40,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1250,
+       "y": 276,
+       "s": "\"Can I miss tomorrow's class?\"",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1250,
+       "y": 330,
+       "s": "The exact answer, for every subject.",
+       "size": 30,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "You tap present or absent after each class. Green means safe, and it tells you how many classes you can miss. Amber means you're right on the line. And red means danger: it tells you how many classes you must attend in a row, to get back to seventy-five.",
+     "els": [
+      {
+       "t": "text",
+       "x": 1250,
+       "y": 438,
+       "s": "green = safe: \"you can miss 4\"",
+       "size": 30,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 1250,
+       "y": 492,
+       "s": "amber = right on the line",
+       "size": 30,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1250,
+       "y": 546,
+       "s": "red = danger: \"attend the next 6\"",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "It's free, it works on any phone, there's nothing to install, and it's live on the internet right now. The link is in the description.",
+     "els": [
+      {
+       "t": "text",
+       "x": 1250,
+       "y": 654,
+       "s": "free · any phone · no install",
+       "size": 30,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1250,
+       "y": 762,
+       "s": "attendance-planner-omshiva.vercel.app",
+       "size": 27,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "LIVE NOW",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "The 8-Step Method",
+   "ch": 0,
+   "beats": [
+    {
+     "say": "Here's the whole method. One: find a real problem. Two: shrink it to version one. Three: pick the simplest tech. Four: plan before you code.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 236,
+       "w": 740,
+       "h": 110,
+       "label": "1. Find a real problem",
+       "color": "blue",
+       "size": 36,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 406,
+       "w": 740,
+       "h": 110,
+       "label": "2. Shrink it to version 1",
+       "color": "blue",
+       "size": 36,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 576,
+       "w": 740,
+       "h": 110,
+       "label": "3. Pick the simplest tech",
+       "color": "blue",
+       "size": 36,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 746,
+       "w": 740,
+       "h": 110,
+       "label": "4. Plan before you code",
+       "color": "blue",
+       "size": 36,
+       "fill": "sky",
+       "lc": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Five: build in small pieces. Six: test like a user. Seven: put it online. And eight: show it to the world. Let's go through them one by one, on our real app.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 1000,
+       "y": 236,
+       "w": 740,
+       "h": 110,
+       "label": "5. Build in small pieces",
+       "color": "green",
+       "size": 36,
+       "fill": "green",
+       "lc": "green"
+      },
+      {
+       "t": "rect",
+       "x": 1000,
+       "y": 406,
+       "w": 740,
+       "h": 110,
+       "label": "6. Test like a user",
+       "color": "green",
+       "size": 36,
+       "fill": "green",
+       "lc": "green"
+      },
+      {
+       "t": "rect",
+       "x": 1000,
+       "y": 576,
+       "w": 740,
+       "h": 110,
+       "label": "7. Put it online",
+       "color": "green",
+       "size": 36,
+       "fill": "green",
+       "lc": "green"
+      },
+      {
+       "t": "rect",
+       "x": 1000,
+       "y": 746,
+       "w": 740,
+       "h": 110,
+       "label": "8. Show it to the world",
+       "color": "green",
+       "size": 36,
+       "fill": "green",
+       "lc": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 110,
+       "text": "8 STEPS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "Find a Real Problem",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "Step one. Find a real problem.",
+     "els": []
+    }
+   ],
+   "num": 1,
+   "subs": [
+    "Where good ideas come from",
+    "The 3-question test",
+    "Our example: the 75% rule"
+   ],
+   "stars": 5
+  },
+  {
+   "kind": "page",
+   "title": "Where Good Project Ideas Come From",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "Most students start by searching \"project ideas\" on Google. That's exactly why everyone builds the same projects. Good ideas don't come from a list. They come from problems you can see around you.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Don't Google \"project ideas\". Look around you:",
+       "size": 42,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "stamp",
+       "x": 1480,
+       "y": 110,
+       "text": "REAL > COOL",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    },
+    {
+     "say": "Look in four places. Your own daily pain: what annoys you every week? Your college: notices, timetables, attendance, the canteen queue. Your friends and family: what do they still do on paper? And any boring manual work, like a sheet that someone updates by hand every day. Each one is a project waiting to be built.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 296,
+       "w": 360,
+       "h": 96,
+       "label": "Your own daily pain",
+       "color": "blue",
+       "size": 30,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 438,
+       "s": "What annoys you",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 492,
+       "s": "every week?",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "rect",
+       "x": 580,
+       "y": 296,
+       "w": 360,
+       "h": 96,
+       "label": "Your college",
+       "color": "blue",
+       "size": 30,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 600,
+       "y": 438,
+       "s": "notices, timetable,",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 600,
+       "y": 492,
+       "s": "attendance, canteen",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "rect",
+       "x": 980,
+       "y": 296,
+       "w": 360,
+       "h": 96,
+       "label": "Friends and family",
+       "color": "blue",
+       "size": 30,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1000,
+       "y": 438,
+       "s": "What do they still",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1000,
+       "y": 492,
+       "s": "do on paper?",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "rect",
+       "x": 1380,
+       "y": 296,
+       "w": 360,
+       "h": 96,
+       "label": "Boring manual work",
+       "color": "blue",
+       "size": 30,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1400,
+       "y": 438,
+       "s": "A sheet someone",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1400,
+       "y": 492,
+       "s": "updates by hand",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "Here's a simple habit. For one week, write down every small problem you notice. By the end of the week, you'll have more ideas than you can build.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "Habit: for 1 week, write down every small problem you notice.",
+       "size": 34,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "By Sunday you will have more ideas than you can build.",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "The 3-Question Test",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "Before you pick an idea, ask three questions. One: who will use it? If the honest answer is nobody, drop it. Two: what pain does it remove? You should say it in one sentence. Three: can I build version one in a week? If not, it's too big for now.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 188,
+       "cw": [
+        560,
+        1000
+       ],
+       "rh": 70,
+       "rows": [
+        [
+         "Question",
+         "Drop the idea if..."
+        ],
+        [
+         "1. Who will use it?",
+         "the honest answer is \"nobody\""
+        ],
+        [
+         "2. What pain does it remove?",
+         "you can't say it in one sentence"
+        ],
+        [
+         "3. Can I build v1 in a week?",
+         "no: it is too big for now"
+        ]
+       ],
+       "color": "blue",
+       "size": 30,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      }
+     ]
+    },
+    {
+     "say": "Our example passes all three. Who? Every college student in India. What pain? Guessing whether you can miss a class, and getting detained for a wrong guess. Can I build it in a week? Yes: the first version took one weekend.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "Our idea: \"Can I miss tomorrow's class?\"",
+       "size": 42,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "1. Who?  Every college student with a 75% attendance rule",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "2. Pain?  Guessing, and getting detained for a wrong guess",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "3. A week?  Yes: version 1 took one weekend",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1480,
+       "y": 110,
+       "text": "PASSED",
+       "color": "green",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    },
+    {
+     "say": "Notice something: a useful small idea beats a fancy idea that nobody needs. When people actually use your project, you have something real to talk about in every interview.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 816,
+       "s": "Useful + small  >  fancy + useless",
+       "size": 38,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 870,
+       "s": "Real users = real things to talk about in interviews.",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "Shrink It to Version 1",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "Step two. Shrink it to version one.",
+     "els": []
+    }
+   ],
+   "num": 2,
+   "subs": [
+    "Must-have vs later",
+    "One job, done well",
+    "Finished beats big"
+   ],
+   "stars": 4
+  },
+  {
+   "kind": "page",
+   "title": "Must-Have Now vs Later",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "Here's the most common reason student projects fail: they're too big. You plan login, chat, A I and ten screens, and you never finish. So take a page, and make two lists: must-have for version one, and later.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 182,
+       "w": 760,
+       "h": 80,
+       "label": "MUST-HAVE (version 1)",
+       "color": "green",
+       "size": 34,
+       "fill": "green",
+       "lc": "green"
+      },
+      {
+       "t": "rect",
+       "x": 1000,
+       "y": 182,
+       "w": 740,
+       "h": 80,
+       "label": "LATER (version 2+)",
+       "color": "red",
+       "size": 34,
+       "fill": "pink",
+       "lc": "red"
+      }
+     ]
+    },
+    {
+     "say": "For our app, the must-have list is short. A list of subjects. Classes attended and classes held. The percentage. A clear answer: how many classes you can miss, or must attend. And the data saved on the phone, so it's still there tomorrow.",
+     "els": [
+      {
+       "t": "text",
+       "x": 200,
+       "y": 330,
+       "s": "•",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 330,
+       "s": "list of subjects",
+       "size": 34,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 384,
+       "s": "•",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 384,
+       "s": "classes attended + classes held",
+       "size": 34,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 438,
+       "s": "•",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 438,
+       "s": "the percentage",
+       "size": 34,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 492,
+       "s": "•",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 492,
+       "s": "\"can miss X\" or \"must attend Y\"",
+       "size": 34,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 546,
+       "s": "•",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 546,
+       "s": "saved on the phone",
+       "size": 34,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "Everything else goes to later. Login and cloud sync. Importing the timetable. Reminders before each class. And A I that reads a photo of your timetable. All good ideas, but not for version one.",
+     "els": [
+      {
+       "t": "text",
+       "x": 1020,
+       "y": 330,
+       "s": "•",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1054,
+       "y": 330,
+       "s": "login and cloud sync",
+       "size": 34,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 1020,
+       "y": 384,
+       "s": "•",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1054,
+       "y": 384,
+       "s": "import the timetable",
+       "size": 34,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 1020,
+       "y": 438,
+       "s": "•",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1054,
+       "y": 438,
+       "s": "reminders before each class",
+       "size": 34,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 1020,
+       "y": 492,
+       "s": "•",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1054,
+       "y": 492,
+       "s": "AI reads a photo of the timetable",
+       "size": 34,
+       "font": "body",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "This first small version has a name: an M V P, a minimum viable product. It does one job, and does it well. And remember: a finished small project beats an unfinished big one, every single time.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "MVP = Minimum Viable Product: one job, done well.",
+       "size": 36,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 816,
+       "s": "A finished small project  >  an unfinished big one.",
+       "size": 38,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 110,
+       "text": "MVP",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "Pick the Simplest Tech",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "Step three. Pick the simplest tech.",
+     "els": []
+    }
+   ],
+   "num": 3,
+   "subs": [
+    "Web, data, mobile or AI?",
+    "Free hosting for each",
+    "Why HTML, CSS and JavaScript here"
+   ],
+   "stars": 3
+  },
+  {
+   "kind": "page",
+   "title": "Choose the Tech by the Job",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "Don't pick the tech first because it sounds cool. Pick the simplest tech that does the job. Here's a cheat sheet. A web tool or calculator: H T M L, C S S and JavaScript, hosted free on Vercel, Netlify or GitHub Pages. A data or machine learning demo: Python with Streamlit or Gradio, hosted free on Streamlit Cloud or Hugging Face.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 188,
+       "cw": [
+        470,
+        540,
+        560
+       ],
+       "rh": 66,
+       "rows": [
+        [
+         "Your project is a...",
+         "Simplest tech",
+         "Free hosting"
+        ],
+        [
+         "web tool / calculator",
+         "HTML, CSS, JavaScript",
+         "Vercel, Netlify, GitHub Pages"
+        ],
+        [
+         "data or ML demo",
+         "Python + Streamlit or Gradio",
+         "Streamlit Cloud, Hugging Face"
+        ],
+        [
+         "mobile app",
+         "Flutter",
+         "APK on GitHub, Play Store"
+        ],
+        [
+         "app with login / database",
+         "Firebase or Supabase",
+         "their free plan"
+        ],
+        [
+         "AI app",
+         "AI API + a small server function",
+         "Vercel (key in env variables)"
+        ]
+       ],
+       "color": "blue",
+       "size": 28,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      }
+     ]
+    },
+    {
+     "say": "A mobile app: Flutter. An app that needs login or a database: Firebase or Supabase, both have free plans. And an A I app: call an A I A P I from a small server function.",
+     "els": [
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 386,
+       "w": 1570,
+       "h": 132,
+       "color": "yellow"
+      }
+     ]
+    },
+    {
+     "say": "One warning for A I apps. Never put your A P I key inside your code. Keep it in an environment variable on the server. If the key reaches GitHub, anyone can copy it, and use it on your bill.",
+     "els": [
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 518,
+       "w": 1570,
+       "h": 66,
+       "color": "pink"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "AI apps: the API key lives in an environment variable, never in your code or on GitHub!",
+       "size": 32,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "For our app, a web page is enough. No login, no server, no database. Each student's data stays in their own browser, using local storage. So: H T M L, C S S and JavaScript, hosted free on Vercel. Simple, fast, and private.",
+     "els": [
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 254,
+       "w": 1570,
+       "h": 66,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "Our pick: HTML + CSS + JavaScript, data in localStorage, free on Vercel.",
+       "size": 34,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 816,
+       "s": "No login · no server · no database · the data never leaves the phone",
+       "size": 30,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 110,
+       "text": "KEEP IT SIMPLE",
+       "color": "red",
+       "rot": -6,
+       "size": 30
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "Plan Before You Code",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "Step four. Plan before you code.",
+     "els": []
+    }
+   ],
+   "num": 4,
+   "subs": [
+    "Sketch the screen",
+    "List the data",
+    "Solve the logic on paper"
+   ],
+   "stars": 4
+  },
+  {
+   "kind": "page",
+   "title": "Sketch the Screen, List the Data",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "Before you write any code, spend thirty minutes with a pen. First, sketch the screen. What does the user see? For us, one card per subject: the subject name, a big percentage, a bar, the answer in words, and two buttons: present, and absent.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 192,
+       "w": 660,
+       "h": 560,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": null,
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 252,
+       "s": "DBMS",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 342,
+       "s": "70.6%",
+       "size": 64,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 440,
+       "y": 338,
+       "s": "24 of 34 classes",
+       "size": 28,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "rect",
+       "x": 210,
+       "y": 382,
+       "w": 600,
+       "h": 34,
+       "label": null,
+       "color": "red",
+       "size": 32,
+       "fill": "pink",
+       "lc": "red"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 482,
+       "s": "Attend the next 6 classes",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 522,
+       "s": "in a row to get back to 75%.",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "rect",
+       "x": 210,
+       "y": 592,
+       "w": 280,
+       "h": 80,
+       "label": "Present",
+       "color": "green",
+       "size": 32,
+       "fill": "green",
+       "lc": "green"
+      },
+      {
+       "t": "rect",
+       "x": 530,
+       "y": 592,
+       "w": 280,
+       "h": 80,
+       "label": "Absent",
+       "color": "red",
+       "size": 32,
+       "fill": "pink",
+       "lc": "red"
+      },
+      {
+       "t": "text",
+       "x": 330,
+       "y": 816,
+       "s": "paper sketch of one card",
+       "size": 28,
+       "font": "body",
+       "color": "grey"
+      }
+     ]
+    },
+    {
+     "say": "Second, list the data. Each subject needs only three things: a name, classes attended, and classes held. That's it. The percentage and the answer are calculated, so we never store them.",
+     "els": [
+      {
+       "t": "text",
+       "x": 960,
+       "y": 222,
+       "s": "Data for one subject:",
+       "size": 36,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "rect",
+       "x": 960,
+       "y": 286,
+       "w": 600,
+       "h": 256,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 986,
+       "y": 328,
+       "s": "{",
+       "size": 28,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 986,
+       "y": 374,
+       "s": "  name: \"DBMS\",",
+       "size": 28,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 986,
+       "y": 420,
+       "s": "  attended: 24,",
+       "size": 28,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 986,
+       "y": 466,
+       "s": "  total: 34",
+       "size": 28,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 986,
+       "y": 512,
+       "s": "}",
+       "size": 28,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 960,
+       "y": 600,
+       "s": "Only 3 things are stored.",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 960,
+       "y": 654,
+       "s": "% and the answer are calculated.",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 110,
+       "text": "PEN FIRST",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Solve the Logic on Paper",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "Third, and most important: solve the logic on paper. Let A be classes attended, and T be classes held. The target is seventy-five percent, which is zero point seven five.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "A = classes attended     T = classes held     target = 75% = 0.75",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "If you're above the target, how many classes can you miss? Divide A by zero point seven five, and subtract T. Example: thirty out of thirty-six. Thirty divided by zero point seven five is forty. Forty minus thirty-six is four. So you can miss four classes.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "Above 75%: how many can I miss?",
+       "size": 38,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "can miss = floor( A / 0.75 - T )",
+       "size": 34,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "30 of 36:   30 / 0.75 = 40,   40 - 36 = 4   ->  miss up to 4 classes",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "If you're below, how many must you attend in a row? Example: twenty-four out of thirty-four. Seventy-five percent of thirty-four is twenty-five point five, so you're short by one point five. Each class you attend closes zero point two five of that gap. One point five divided by zero point two five is six. So attend six classes. Check it: thirty out of forty is exactly seventy-five percent.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "Below 75%: how many must I attend?",
+       "size": 38,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "must attend = ceil( (0.75 x T - A) / (1 - 0.75) )",
+       "size": 34,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "24 of 34:   0.75 x 34 = 25.5,   short by 1.5,   1.5 / 0.25 = 6",
+       "size": 32,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "check:  (24 + 6) / (34 + 6) = 30 / 40 = 75%",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "When the logic is clear on paper, the code becomes easy. Most beginners skip this step, and then fight bugs for days.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 816,
+       "s": "Clear logic on paper  =  easy code.",
+       "size": 38,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 110,
+       "text": "PAPER FIRST",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "Build in Small Pieces",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "Step five. Build in small pieces.",
+     "els": []
+    }
+   ],
+   "num": 5,
+   "subs": [
+    "One piece at a time",
+    "Commit after each piece",
+    "Use AI as a teacher"
+   ],
+   "stars": 4
+  },
+  {
+   "kind": "page",
+   "title": "One Small Piece at a Time",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "Now build. But never all at once. Build one small piece, run it, see it work, and only then start the next piece. Here's the order I used for our app.",
+     "els": [
+      {
+       "t": "text",
+       "x": 200,
+       "y": 222,
+       "s": "1.",
+       "size": 32,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 244,
+       "y": 222,
+       "s": "HTML skeleton: header, subject list, add form",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 276,
+       "s": "2.",
+       "size": 32,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 244,
+       "y": 276,
+       "s": "plan(): the maths from paper, tested in the browser console",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 330,
+       "s": "3.",
+       "size": 32,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 244,
+       "y": 330,
+       "s": "render(): draw one card for every subject",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 384,
+       "s": "4.",
+       "size": 32,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 244,
+       "y": 384,
+       "s": "Present, Absent and Undo buttons",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 438,
+       "s": "5.",
+       "size": 32,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 244,
+       "y": 438,
+       "s": "save() and load() with localStorage",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 492,
+       "s": "6.",
+       "size": 32,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 244,
+       "y": 492,
+       "s": "colours, the progress bar and the phone layout",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "And after every piece that works, save a snapshot with git commit. If the next piece breaks everything, you can always go back to the last good version.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 598,
+       "s": "after every working piece",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 610,
+       "w": 1100,
+       "h": 110,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 648,
+       "s": "git add .",
+       "size": 26,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 690,
+       "s": "git commit -m \"plan(): attendance maths works\"",
+       "size": 26,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 816,
+       "s": "Small piece -> run it -> it works -> commit -> next piece",
+       "size": 34,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 110,
+       "text": "COMMIT OFTEN",
+       "color": "red",
+       "rot": -6,
+       "size": 30
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "The Heart of the App: plan()",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "Here's the heart of our app: the plan function. It's just the formulas from paper, written in JavaScript. It takes A, T and the target percent.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 206,
+       "s": "script.js  (lines 19-31)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 218,
+       "w": 1540,
+       "h": 602,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 246,
+       "s": "function plan(A, T, targetPercent) {",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 278,
+       "s": "  const t = targetPercent / 100;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 310,
+       "s": "  if (T === 0) return { state: 'new', text: 'No classes yet. Tap Present or Absent after your ",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 342,
+       "s": "        first class.' };",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 374,
+       "s": "",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 406,
+       "s": "  const pct = (A / T) * 100;",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 438,
+       "s": "  if (A / T >= t) {",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 470,
+       "s": "    const canMiss = Math.floor(A / t - T + 1e-9);",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 502,
+       "s": "    if (canMiss === 0) return { pct, state: 'edge', text: `Careful! You are right on ",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 534,
+       "s": "          ${targetPercent}%. Don't miss the next class.` };",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 566,
+       "s": "    return { pct, state: 'safe', text: `Safe. You can miss the next ${canMiss} class${canMiss > ",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 598,
+       "s": "          1 ? 'es' : ''} and still stay at ${targetPercent}% or above.` };",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 630,
+       "s": "  }",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 662,
+       "s": "  if (t >= 1) return { pct, state: 'danger', text: `You can't reach 100% any more. Attend every ",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 694,
+       "s": "        class from now.` };",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 726,
+       "s": "  const mustAttend = Math.ceil((t * T - A) / (1 - t) - 1e-9);",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 758,
+       "s": "  return { pct, state: 'danger', text: `Attend the next ${mustAttend} class${mustAttend > 1 ? ",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 790,
+       "s": "        'es' : ''} in a row to get back to ${targetPercent}%.` };",
+       "size": 22,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 224,
+       "w": 1540,
+       "h": 64,
+       "color": "yellow"
+      }
+     ]
+    },
+    {
+     "say": "If attended divided by held is at least the target, it calculates how many classes you can miss. If that number is zero, you're right on the line. Otherwise, you're safe.",
+     "els": [
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 416,
+       "w": 1540,
+       "h": 192,
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "Otherwise, it calculates how many classes you must attend in a row. Every case returns a state: safe, edge, or danger, which picks the card's colour, and the sentence that the card shows.",
+     "els": [
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 704,
+       "w": 1540,
+       "h": 96,
+       "color": "pink"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 924,
+       "s": "state -> colour of the card   ·   text -> the sentence on the card",
+       "size": 30,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 110,
+       "text": "THE BRAIN",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Use AI as a Teacher, Not a Copier",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "Should you use A I tools like Chat G P T or Claude? Yes, but as a teacher, not a copier. Good uses: explain this error in simple words. Why does this line work? Give me edge cases to test. Review my code for bugs.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 182,
+       "w": 760,
+       "h": 80,
+       "label": "GOOD: AI as a teacher",
+       "color": "green",
+       "size": 34,
+       "fill": "green",
+       "lc": "green"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 330,
+       "s": "•",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 330,
+       "s": "\"Explain this error in simple words\"",
+       "size": 34,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 384,
+       "s": "•",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 384,
+       "s": "\"Why does this line work?\"",
+       "size": 34,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 438,
+       "s": "•",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 438,
+       "s": "\"Give me edge cases to test\"",
+       "size": 34,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 492,
+       "s": "•",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 492,
+       "s": "\"Review my code for bugs\"",
+       "size": 34,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "Bad uses: build my whole project. Pasting code that you don't understand. And pushing secret keys that it put in your code.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 1000,
+       "y": 182,
+       "w": 740,
+       "h": 80,
+       "label": "BAD: AI as a copier",
+       "color": "red",
+       "size": 34,
+       "fill": "pink",
+       "lc": "red"
+      },
+      {
+       "t": "text",
+       "x": 1020,
+       "y": 330,
+       "s": "•",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1054,
+       "y": 330,
+       "s": "\"Build my whole project\"",
+       "size": 34,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 1020,
+       "y": 384,
+       "s": "•",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1054,
+       "y": 384,
+       "s": "pasting code you don't understand",
+       "size": 34,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 1020,
+       "y": 438,
+       "s": "•",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1054,
+       "y": 438,
+       "s": "pushing secret keys to GitHub",
+       "size": 34,
+       "font": "body",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "The rule is simple: you must be able to explain every line you push. In an interview, they will ask you why. If you can't answer, the project hurts you, instead of helping you.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "Rule: you must be able to explain every line you push.",
+       "size": 38,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "Interviewers will ask \"why?\" for any line.",
+       "size": 32,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 110,
+       "text": "EXPLAIN IT",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "Test Like a User",
+   "ch": 6,
+   "beats": [
+    {
+     "say": "Step six. Test like a user.",
+     "els": []
+    }
+   ],
+   "num": 6,
+   "subs": [
+    "Try to break it",
+    "Edge cases",
+    "Test the maths automatically"
+   ],
+   "stars": 4
+  },
+  {
+   "kind": "page",
+   "title": "Try to Break Your Own App",
+   "ch": 6,
+   "beats": [
+    {
+     "say": "An app that only works when you use it carefully, is not finished. Real users tap the wrong button, type strange numbers, and use tiny phones. So test it like a user, and then try hard to break it. Here's my list for this app.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Try to break it:",
+       "size": 42,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 276,
+       "s": "•",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 276,
+       "s": "Zero classes held: no divide-by-zero, no \"NaN%\"",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 330,
+       "s": "•",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 330,
+       "s": "Attended more than held: show a clear error",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 384,
+       "s": "•",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 384,
+       "s": "Target 100%: one absence and it can never be reached",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 438,
+       "s": "•",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 438,
+       "s": "Reload the page: are my subjects still there?",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 492,
+       "s": "•",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 492,
+       "s": "A small phone: do the buttons still fit?",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 110,
+       "text": "BREAK IT",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    },
+    {
+     "say": "Here's one problem this list caught. If someone types nine classes attended out of five held, the app must not show a crazy percentage. It must say clearly what's wrong, and the message disappears as soon as they fix it.",
+     "els": [
+      {
+       "t": "img",
+       "x": 180,
+       "y": 580,
+       "w": 860,
+       "h": 362,
+       "src": "shots/form_error.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1110,
+       "y": 654,
+       "s": "9 attended out of 5 held?",
+       "size": 32,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1110,
+       "y": 708,
+       "s": "A clear error, not a crazy %.",
+       "size": 32,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 1110,
+       "y": 762,
+       "s": "It disappears when you fix it.",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Test the Maths Automatically",
+   "ch": 6,
+   "beats": [
+    {
+     "say": "For the maths, I didn't test by hand. I wrote a tiny test that tries every case: every number of classes up to seventy-nine, every possible attended count, and eight different targets. For each answer, it checks that the number is exact: missing one more class, or attending one fewer, really breaks the rule.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 216,
+       "s": "the test (pseudocode)",
+       "size": 26,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 228,
+       "w": 1100,
+       "h": 302,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 270,
+       "s": "for target in 60, 65, 70, 75, 80, 85, 90, 95:",
+       "size": 28,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 316,
+       "s": "  for T (held) in 1 ... 79:",
+       "size": 28,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 362,
+       "s": "    for A (attended) in 0 ... T:",
+       "size": 28,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 408,
+       "s": "      answer = plan(A, T, target)",
+       "size": 28,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 454,
+       "s": "      check: the answer is enough",
+       "size": 28,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 500,
+       "s": "      check: one less is NOT enough",
+       "size": 28,
+       "font": "mono",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "The result: zero mistakes, across more than twenty-five thousand cases. Now I trust the numbers. And whenever I change the code, I run this test again, and it takes one second.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 598,
+       "s": "output",
+       "size": 26,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 610,
+       "w": 700,
+       "h": 164,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 652,
+       "s": "cases checked: 25,912",
+       "size": 28,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 698,
+       "s": "formula mismatches: 0",
+       "size": 28,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 744,
+       "s": "JS errors: []",
+       "size": 28,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1000,
+       "y": 654,
+       "s": "25,912 cases, 0 mistakes.",
+       "size": 38,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 1000,
+       "y": 708,
+       "s": "Change the code? Run it again: 1 second.",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 110,
+       "text": "0 BUGS",
+       "color": "green",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "Put It Online",
+   "ch": 7,
+   "beats": [
+    {
+     "say": "Step seven. Put it online.",
+     "els": []
+    }
+   ],
+   "num": 7,
+   "subs": [
+    "A README that sells",
+    "Push to GitHub",
+    "Deploy for free"
+   ],
+   "stars": 5
+  },
+  {
+   "kind": "page",
+   "title": "A README That Sells Your Project",
+   "ch": 7,
+   "beats": [
+    {
+     "say": "A project that lives only on your laptop doesn't exist for anyone else. So put it on GitHub, with a good read me. The read me is the first thing a recruiter reads, so make it answer five questions.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 216,
+       "s": "README.md",
+       "size": 26,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 228,
+       "w": 980,
+       "h": 386,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 264,
+       "s": "# Attendance Planner",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 304,
+       "s": "Know how many classes you can miss...",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 344,
+       "s": "**Live app:** https://attendance-planner-omshiva.vercel.app",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 384,
+       "s": "![screenshot](screenshot.png)",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 424,
+       "s": "## Why I made this",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 464,
+       "s": "## Features",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 504,
+       "s": "## The maths",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 544,
+       "s": "## How it works",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 584,
+       "s": "## Licence",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "What is it? Can I try it right now? That's the live link. What does it look like? Add a screenshot. Why did you make it? And how does it work? Five answers, and your project looks professional.",
+     "els": [
+      {
+       "t": "text",
+       "x": 1230,
+       "y": 222,
+       "s": "A README answers:",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1230,
+       "y": 276,
+       "s": "1. What is it?",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1230,
+       "y": 330,
+       "s": "2. Can I try it? (live link)",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1230,
+       "y": 384,
+       "s": "3. What does it look like?",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1230,
+       "y": 438,
+       "s": "4. Why did you make it?",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1230,
+       "y": 492,
+       "s": "5. How does it work?",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "And choose a licence. All rights reserved means people can look, but they must ask you before copying. M I T means anyone can reuse your code. Pick what you want, but always pick one.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "LICENSE:",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "All rights reserved = look, but ask me before copying",
+       "size": 32,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 816,
+       "s": "MIT = anyone may reuse it",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 110,
+       "text": "README",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "GitHub, Then a Free Live Link",
+   "ch": 7,
+   "beats": [
+    {
+     "say": "Then push your code. Create an empty repository on GitHub, and run these commands inside your project folder. Init starts tracking the folder. Add and commit save a snapshot. And push uploads it.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 216,
+       "s": "terminal (inside your project folder)",
+       "size": 26,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 228,
+       "w": 1300,
+       "h": 266,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": "grey",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 264,
+       "s": "git init",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 304,
+       "s": "git add .",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 344,
+       "s": "git commit -m \"Attendance Planner: first version\"",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 384,
+       "s": "git branch -M main",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 424,
+       "s": "git remote add origin https://github.com/YOUR-NAME/attendance-planner.git",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 206,
+       "y": 464,
+       "s": "git push -u origin main",
+       "size": 24,
+       "font": "mono",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "Now get a live link. For a web project, sign in to Vercel with GitHub, import the repository, and click deploy. In under a minute, it's on the internet. Ours is attendance planner dash omshiva dot vercel dot app. And every new push updates the site automatically.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 536,
+       "w": 330,
+       "h": 72,
+       "label": "vercel.com",
+       "color": "blue",
+       "size": 28,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 560,
+       "y": 536,
+       "w": 330,
+       "h": 72,
+       "label": "sign in with GitHub",
+       "color": "blue",
+       "size": 28,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        516,
+        572
+       ],
+       "p2": [
+        554,
+        572
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 940,
+       "y": 536,
+       "w": 330,
+       "h": 72,
+       "label": "import repo",
+       "color": "blue",
+       "size": 28,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        896,
+        572
+       ],
+       "p2": [
+        934,
+        572
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 1320,
+       "y": 536,
+       "w": 330,
+       "h": 72,
+       "label": "Deploy",
+       "color": "blue",
+       "size": 28,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1276,
+        572
+       ],
+       "p2": [
+        1314,
+        572
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "attendance-planner-omshiva.vercel.app",
+       "size": 36,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "Every git push to main -> the live site updates by itself.",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "Python projects can go live on Streamlit Cloud or Hugging Face Spaces, in the same way. So there's no excuse: every project you make should have a link that anyone can open.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 816,
+       "s": "Python / ML demos: Streamlit Cloud or Hugging Face Spaces.",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 870,
+       "s": "Every project should have a link anyone can open.",
+       "size": 36,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 110,
+       "text": "LIVE!",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "Show It to the World",
+   "ch": 8,
+   "beats": [
+    {
+     "say": "Step eight. Show it to the world.",
+     "els": []
+    }
+   ],
+   "num": 8,
+   "subs": [
+    "A strong resume line",
+    "Real users and feedback",
+    "Plan version 2"
+   ],
+   "stars": 5
+  },
+  {
+   "kind": "page",
+   "title": "Turn It Into a Strong Resume Line",
+   "ch": 8,
+   "beats": [
+    {
+     "say": "A great project that nobody sees, doesn't help your career. So first, write a strong resume line. Use this formula: what you built, who it's for, which tech you used, and one real result. Then add the live link.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 182,
+       "w": 1560,
+       "h": 90,
+       "label": null,
+       "color": "red",
+       "size": 32,
+       "fill": "pink",
+       "lc": "red"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 222,
+       "s": "Built [WHAT] for [WHO] using [TECH]; [ONE REAL RESULT]  +  live link",
+       "size": 34,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "Like this. Attendance Planner. A web app that tells students exactly how many classes they can miss, or must attend, to stay above seventy-five percent. Maths verified on more than twenty-five thousand test cases. Plus the live link, and the GitHub link. That's a line an interviewer wants to ask you about.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 344,
+       "w": 1560,
+       "h": 200,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 384,
+       "s": "Attendance Planner | HTML, CSS, JavaScript | live on Vercel",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 438,
+       "s": "Web app that tells students how many classes they can miss or must attend to stay",
+       "size": 29,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 492,
+       "s": "above 75%; maths verified on 25,000+ test cases.   attendance-planner-omshiva.vercel.app",
+       "size": 29,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Compare that with: made a to-do list using H T M L. Which one would you call for an interview?",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "vs.  \"Made a to-do list using HTML.\"",
+       "size": 34,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "Which one gets the interview call?",
+       "size": 36,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 110,
+       "text": "RESUME",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Real Users, Then Version 2",
+   "ch": 8,
+   "beats": [
+    {
+     "say": "Next, get real users. Share the link in your class WhatsApp group. Post a short demo on LinkedIn: the problem, a screen recording, and the link. And ask people one question: what's missing?",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 202,
+       "w": 480,
+       "h": 80,
+       "label": "share in class group",
+       "color": "green",
+       "size": 28,
+       "fill": "green",
+       "lc": "green"
+      },
+      {
+       "t": "rect",
+       "x": 720,
+       "y": 202,
+       "w": 480,
+       "h": 80,
+       "label": "LinkedIn: problem + demo + link",
+       "color": "green",
+       "size": 28,
+       "fill": "green",
+       "lc": "green"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        666,
+        242
+       ],
+       "p2": [
+        714,
+        242
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 1260,
+       "y": 202,
+       "w": 480,
+       "h": 80,
+       "label": "ask: \"what's missing?\"",
+       "color": "green",
+       "size": 28,
+       "fill": "green",
+       "lc": "green"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1206,
+        242
+       ],
+       "p2": [
+        1254,
+        242
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      }
+     ]
+    },
+    {
+     "say": "Their answers become version two. For our app, version two could add holidays to the plan, a reminder before each class, or even A I: take a photo of your timetable, and it fills in your subjects for you. That's how a small project grows into a strong one.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "Version 2 ideas from real users:",
+       "size": 42,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 438,
+       "s": "•",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 438,
+       "s": "holidays and exam days in the plan",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 492,
+       "s": "•",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 492,
+       "s": "a reminder before each class",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 546,
+       "s": "•",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 546,
+       "s": "AI: photo of your timetable -> subjects filled in",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "Small project + real users + updates = a strong project.",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 110,
+       "text": "VERSION 2",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "5 Mistakes to Avoid",
+   "ch": 0,
+   "beats": [
+    {
+     "say": "Before we finish, five mistakes to avoid. One: copying a full YouTube project, and calling it yours. Instead, solve your own problem, and use tutorials only to learn one skill at a time. Two: starting too big, like an Instagram clone. Instead: one job, done well, version one in a week.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "1. Copying a full YouTube project and calling it yours",
+       "size": 34,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 230,
+       "y": 276,
+       "s": "-> instead: build your own problem; use tutorials only to learn one skill",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "2. Starting too big (\"an Instagram clone\")",
+       "size": 34,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 230,
+       "y": 384,
+       "s": "-> instead: one job, done well: version 1 in a week",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 110,
+       "text": "AVOID",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    },
+    {
+     "say": "Three: no read me, and no live link. Always add both. Four: never finishing, jumping from tutorial to tutorial. Ship version one, then improve it. And five: pushing secret A P I keys to GitHub. Keys belong in environment variables, never in your code.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "3. No README, no live link",
+       "size": 34,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 230,
+       "y": 492,
+       "s": "-> instead: README with a screenshot + a link anyone can open",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "4. Never finishing: tutorial after tutorial",
+       "size": 34,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 230,
+       "y": 600,
+       "s": "-> instead: ship version 1, then improve it",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "5. Pushing secret API keys to GitHub",
+       "size": 34,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 230,
+       "y": 708,
+       "s": "-> instead: keys live in environment variables only",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "10 Project Ideas to Start Today",
+   "ch": 0,
+   "beats": [
+    {
+     "say": "And here are ten ideas to start today. Easy ones: a C G P A calculator with credits, an exam countdown with a revision plan, a hostel mess menu with feedback, and a bill splitter for roommates.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Easy",
+       "size": 38,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 276,
+       "s": "•",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 276,
+       "s": "CGPA calculator with credits",
+       "size": 34,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 330,
+       "s": "•",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 330,
+       "s": "exam countdown + revision plan",
+       "size": 34,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 384,
+       "s": "•",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 384,
+       "s": "hostel mess menu + feedback",
+       "size": 34,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 438,
+       "s": "•",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 438,
+       "s": "bill splitter for roommates",
+       "size": 34,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "Medium ones: a lost and found board for your campus, a placement preparation tracker, and a college events finder.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "Medium",
+       "size": 38,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 600,
+       "s": "•",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 600,
+       "s": "campus lost & found board",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 654,
+       "s": "•",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 654,
+       "s": "placement preparation tracker",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 708,
+       "s": "•",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 708,
+       "s": "college events finder",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "And with A I: turn your notes into a quiz, a resume checker, and a question paper analyser that finds the topics asked again and again.",
+     "els": [
+      {
+       "t": "text",
+       "x": 1000,
+       "y": 222,
+       "s": "With AI",
+       "size": 38,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 1020,
+       "y": 276,
+       "s": "•",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1054,
+       "y": 276,
+       "s": "notes -> quiz generator",
+       "size": 34,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 1020,
+       "y": 330,
+       "s": "•",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1054,
+       "y": 330,
+       "s": "AI resume checker",
+       "size": 34,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 1020,
+       "y": 384,
+       "s": "•",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1054,
+       "y": 384,
+       "s": "question paper analyser:",
+       "size": 34,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 1054,
+       "y": 438,
+       "s": "finds topics asked again and again",
+       "size": 34,
+       "font": "body",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "Pick one problem today. Build version one this week. And put your live link in the comments. I'd love to see what you build. If this helped, like the video, and subscribe to TechVibe twenty-four.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 816,
+       "s": "Pick 1 problem today  ->  build version 1 this week  ->  post your live link!",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 870,
+       "s": "Like · Subscribe to @TECHVIBE24 · App + code links in the description",
+       "size": 30,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 978,
+       "s": "Made by P Om Shiva, M.Tech CSE (2nd year), Pondicherry University · Voiceover is AI-generated",
+       "size": 24,
+       "font": "body",
+       "color": "grey"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "outro",
+   "title": "Now build yours!",
+   "ch": 0,
+   "beats": [
+    {
+     "say": "Now go and build yours. See you in the next video.",
+     "els": []
+    }
+   ]
+  }
+ ],
+ "chapters": [
+  [
+   1,
+   "Find a Real Problem",
+   [
+    "Where good ideas come from",
+    "The 3-question test",
+    "Our example: the 75% rule"
+   ],
+   5
+  ],
+  [
+   2,
+   "Shrink It to Version 1",
+   [
+    "Must-have vs later",
+    "One job, done well",
+    "Finished beats big"
+   ],
+   4
+  ],
+  [
+   3,
+   "Pick the Simplest Tech",
+   [
+    "Web, data, mobile or AI?",
+    "Free hosting for each",
+    "Why HTML, CSS and JavaScript here"
+   ],
+   3
+  ],
+  [
+   4,
+   "Plan Before You Code",
+   [
+    "Sketch the screen",
+    "List the data",
+    "Solve the logic on paper"
+   ],
+   4
+  ],
+  [
+   5,
+   "Build in Small Pieces",
+   [
+    "One piece at a time",
+    "Commit after each piece",
+    "Use AI as a teacher"
+   ],
+   4
+  ],
+  [
+   6,
+   "Test Like a User",
+   [
+    "Try to break it",
+    "Edge cases",
+    "Test the maths automatically"
+   ],
+   4
+  ],
+  [
+   7,
+   "Put It Online",
+   [
+    "A README that sells",
+    "Push to GitHub",
+    "Deploy for free"
+   ],
+   5
+  ],
+  [
+   8,
+   "Show It to the World",
+   [
+    "A strong resume line",
+    "Real users and feedback",
+    "Plan version 2"
+   ],
+   5
+  ]
+ ]
+}

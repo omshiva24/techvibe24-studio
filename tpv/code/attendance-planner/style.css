@@ -1,0 +1,112 @@
+/* Attendance Planner · © 2026 P Om Shiva. All rights reserved. */
+
+/* ---------- colours ---------- */
+:root {
+  --ink: #14213d;
+  --muted: #5b6478;
+  --bg: #eef1f6;
+  --card: #ffffff;
+  --line: #d7dce6;
+  --accent: #2f4bc7;
+  --safe: #1b7f4c;
+  --edge: #b26a00;
+  --danger: #c62f3a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.5;
+}
+
+/* ---------- header ---------- */
+.top { max-width: 760px; margin: 0 auto; padding: 28px 20px 8px; }
+.top h1 { margin: 0; font-size: 30px; }
+.top p { margin: 6px 0 14px; color: var(--muted); }
+.target { font-weight: 600; }
+.target input { width: 72px; margin: 0 4px; text-align: center; }
+
+main { max-width: 760px; margin: 0 auto; padding: 8px 20px; }
+
+/* ---------- overall box ---------- */
+.overall {
+  background: var(--ink); color: #fff;
+  border-radius: 14px; padding: 16px 20px; margin-bottom: 16px;
+}
+.overall:empty { display: none; }
+.overall b { font-size: 28px; }
+
+/* ---------- subject cards ---------- */
+.list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: 16px; border-top: 6px solid var(--muted);
+}
+.card.safe   { border-top-color: var(--safe); }
+.card.edge   { border-top-color: var(--edge); }
+.card.danger { border-top-color: var(--danger); }
+
+.row { display: flex; gap: 8px; align-items: center; }
+.name { margin: 0; font-size: 18px; flex: 1; overflow-wrap: anywhere; }
+.big { margin: 6px 0; }
+.pct { font-size: 40px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.count { margin-left: 8px; color: var(--muted); font-size: 15px; }
+
+/* progress bar with a line at the target % */
+.bar { position: relative; height: 10px; background: #e6e9f0; border-radius: 99px; overflow: hidden; }
+.fill { display: block; height: 100%; width: 0; background: var(--muted); }
+.safe .fill   { background: var(--safe); }
+.edge .fill   { background: var(--edge); }
+.danger .fill { background: var(--danger); }
+.mark { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--ink); }
+
+.status { font-weight: 600; min-height: 3em; margin: 10px 0; }
+.safe .status   { color: var(--safe); }
+.edge .status   { color: var(--edge); }
+.danger .status { color: var(--danger); }
+
+/* ---------- buttons and inputs ---------- */
+button {
+  font: inherit; font-weight: 600; cursor: pointer;
+  border: 0; border-radius: 10px; padding: 10px 14px;
+  background: var(--accent); color: #fff;
+}
+button.present { background: var(--safe); flex: 1; }
+button.absent  { background: var(--danger); flex: 1; }
+button.ghost, button.remove { background: transparent; color: var(--accent); border: 1px solid var(--line); }
+button.remove { padding: 4px 10px; font-size: 13px; }
+button:disabled { opacity: .45; cursor: default; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+input {
+  font: inherit; width: 100%; min-width: 0;
+  padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff;
+}
+
+/* ---------- add form ---------- */
+.add {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  background: var(--card); border: 1px dashed var(--line); border-radius: 14px;
+  padding: 16px; margin: 16px 0;
+}
+.add h2 { grid-column: 1 / -1; margin: 0; font-size: 18px; }
+.add label { display: grid; gap: 4px; font-size: 14px; color: var(--muted); }
+.add .wide, .error { grid-column: 1 / -1; }
+.error { color: var(--danger); margin: 0; min-height: 1.2em; font-weight: 600; }
+
+/* ---------- footer ---------- */
+footer { max-width: 760px; margin: 0 auto; padding: 8px 20px 40px; }
+summary { font-weight: 700; cursor: pointer; }
+.credit { font-size: 14px; }
+.note { font-size: 13px; color: var(--muted); }
+
+/* ---------- small phones ---------- */
+@media (max-width: 420px) {
+  .list { grid-template-columns: 1fr; }
+  .add { grid-template-columns: 1fr; }
+  .pct { font-size: 34px; }
+}
