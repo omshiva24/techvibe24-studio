@@ -1016,6 +1016,50 @@ jobs:
           n=$(ls fptts/en-US-AndrewMultilingualNeural/*.mp3 2>/dev/null | wc -l); echo "mp3 files: $n"; if [ "$n" -lt 10 ]; then echo 'too few files, not publishing'; exit 1; fi
           tar czf fp_voice.tgz fptts
           gh release create "fptts-${{ github.run_number }}" fp_voice.tgz --title "HTML mini project voiceover ${{ github.run_number }}" --notes "Beat voiceovers" -R "${{ github.repository }}"
+  sptts:
+    if: contains(github.event.head_commit.message, '[sptts]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: { shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install edge-tts
+      - name: reuse earlier voiceover
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          prev=$(gh api "repos/${{ github.repository }}/releases?per_page=50" --jq '[.[] | select(.tag_name|startswith("sptts")) | select((.assets[0].size // 0) > 100000)][0].tag_name // empty' || true)
+          if [ -n "$prev" ]; then gh release download "$prev" -p sp_voice.tgz -R "${{ github.repository }}" && tar xzf sp_voice.tgz && rm sp_voice.tgz; fi
+      - run: python spv/tts.py spv/sp_script.json sptts en-US-AndrewMultilingualNeural
+        env: { SHARD: '${{ matrix.shard }}/12', TTS_MINUTES: '40' }
+      - uses: actions/upload-artifact@v4
+        with: { name: 'spvo-${{ matrix.shard }}', path: sptts, retention-days: 3 }
+
+  sptts-publish:
+    needs: sptts
+    if: always() && contains(github.event.head_commit.message, '[sptts]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'spvo-*', path: parts }
+      - name: merge and publish
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          V=en-US-AndrewMultilingualNeural; mkdir -p sptts/$V
+          for d in parts/spvo-*; do cp -n "$d/$V"/*.mp3 sptts/$V/ 2>/dev/null || true; done
+          python3 - <<'PY'
+          import glob, json, os
+          V = 'en-US-AndrewMultilingualNeural'; m = {}
+          for f in sorted(glob.glob(f'parts/spvo-*/{V}/texts_*.json')): m.update(json.load(open(f)))
+          m = {k: v for k, v in m.items() if os.path.exists(f'sptts/{V}/{k}.mp3')}
+          json.dump(m, open(f'sptts/{V}/texts.json', 'w'), indent=0, ensure_ascii=False); print('beats with voice:', len(m))
+          PY
+          n=$(ls sptts/en-US-AndrewMultilingualNeural/*.mp3 2>/dev/null | wc -l); echo "mp3 files: $n"; if [ "$n" -lt 10 ]; then echo 'too few files, not publishing'; exit 1; fi
+          tar czf sp_voice.tgz sptts
+          gh release create "sptts-${{ github.run_number }}" sp_voice.tgz --title "Exam Seating Planner voiceover ${{ github.run_number }}" --notes "Beat voiceovers" -R "${{ github.repository }}"
   tptts:
     if: contains(github.event.head_commit.message, '[tptts]')
     runs-on: ubuntu-latest

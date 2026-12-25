@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exam Seating Planner · seat students so no two from one branch sit together</title>
+  <meta name="description" content="Free exam seating plan maker: enter branches, roll numbers and halls, get printable hall charts where no two students of the same branch sit side by side.">
+  <meta name="author" content="P Om Shiva">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314213d'/%3E%3Crect x='6' y='7' width='8' height='7' rx='2' fill='%23ffb703'/%3E%3Crect x='18' y='7' width='8' height='7' rx='2' fill='%238ecae6'/%3E%3Crect x='6' y='18' width='8' height='7' rx='2' fill='%238ecae6'/%3E%3Crect x='18' y='18' width='8' height='7' rx='2' fill='%23ffb703'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#14213d"/><rect x="6" y="7" width="8" height="7" rx="2" fill="#ffb703"/><rect x="18" y="7" width="8" height="7" rx="2" fill="#8ecae6"/><rect x="6" y="18" width="8" height="7" rx="2" fill="#8ecae6"/><rect x="18" y="18" width="8" height="7" rx="2" fill="#ffb703"/></svg>
+      <div>
+        <h1>Exam Seating Planner</h1>
+        <p>Seat every student so that no two from the same branch sit side by side.</p>
+      </div>
+    </div>
+    <a class="about-link" href="#about">Why I made this</a>
+  </header>
+
+  <main class="layout">
+    <!-- ============ INPUTS ============ -->
+    <aside class="inputs">
+      <section class="step">
+        <h2><span class="n">1</span> Exam</h2>
+        <label class="field">Exam name <input id="examName" placeholder="End Semester Exam"></label>
+        <div class="two">
+          <label class="field">Date <input id="examDate" type="date"></label>
+          <label class="field">Session
+            <select id="examSession"><option>FN</option><option>AN</option></select>
+          </label>
+        </div>
+      </section>
+
+      <section class="step">
+        <h2><span class="n">2</span> Branches and roll numbers</h2>
+        <p class="hint">Roll numbers are made from a prefix and a range: <b>23CS</b> + <b>001</b> to <b>060</b> gives 23CS001 … 23CS060.</p>
+        <div id="branchList"></div>
+        <button class="add" id="addBranch" type="button">+ Add branch</button>
+      </section>
+
+      <section class="step">
+        <h2><span class="n">3</span> Halls</h2>
+        <p class="hint">Rows go from the front to the back. A bench usually seats 2 students.</p>
+        <div id="hallList"></div>
+        <button class="add" id="addHall" type="button">+ Add hall</button>
+      </section>
+
+      <section class="step go">
+        <label class="rule">
+          <input type="checkbox" id="strict" checked>
+          <span><b>Strict rule:</b> leave a seat empty rather than put two students of the same branch next to each other</span>
+        </label>
+        <button class="primary" id="planBtn" type="button">Plan seating</button>
+        <p class="msg" id="msg" role="alert"></p>
+        <div class="small-actions">
+          <button type="button" id="sampleBtn">Load sample</button>
+          <button type="button" id="clearBtn">Clear all</button>
+        </div>
+      </section>
+    </aside>
+
+    <!-- ============ RESULTS ============ -->
+    <section class="output" id="output">
+      <div class="empty" id="emptyState">
+        <svg viewBox="0 0 220 140" aria-hidden="true">
+          <rect x="10" y="8" width="200" height="16" rx="4" fill="#14213d"/>
+          <g id="emptySeats"></g>
+        </svg>
+        <h2>Your seating plan appears here</h2>
+        <p>Add branches and halls on the left, then press <b>Plan seating</b>. New here? Press <b>Load sample</b>.</p>
+      </div>
+      <div id="result" hidden>
+        <div class="print-head" id="printHead"></div>
+        <div class="stats" id="stats"></div>
+        <div class="toolbar">
+          <form class="finder" id="finder">
+            <label for="findRoll">Find my seat</label>
+            <input id="findRoll" placeholder="Type a roll number, e.g. 23CS014" autocomplete="off">
+            <button type="submit">Find</button>
+          </form>
+          <div class="toolbar-actions">
+            <button type="button" id="printBtn">Print hall charts</button>
+            <button type="button" id="csvBtn">Download CSV</button>
+          </div>
+        </div>
+        <p class="found" id="found" aria-live="polite"></p>
+        <h2 class="section-title">Door notices</h2>
+        <div class="notices" id="notices"></div>
+        <h2 class="section-title">Hall charts</h2>
+        <div id="halls"></div>
+      </div>
+    </section>
+  </main>
+
+  <section class="about" id="about">
+    <h2>Why I made this</h2>
+    <p>Before every exam, someone in the department spends hours on a spreadsheet, moving roll numbers around so that friends from the same class do not sit together. One small mistake and the whole chart is printed again. I made <b>Exam Seating Planner</b> so that this job takes one minute: type the branches and the halls, press one button, and print the charts, the door notices and a seat list for every student. It is free, it runs in your browser, and nothing you type leaves your computer.</p>
+    <p class="by">Made by <b>P Om Shiva</b>, M.Tech CSE (2nd year), Pondicherry University · <a href="https://youtube.com/@techvibe24" target="_blank" rel="noopener">TechVibe24 on YouTube</a></p>
+    <p class="rights">© 2026 P Om Shiva. All rights reserved. This code is public to read, not to copy.</p>
+  </section>
+
+  <template id="branchRow">
+    <div class="row branch">
+      <span class="dot"></span>
+      <label class="field">Branch <input data-k="name" placeholder="CSE"></label>
+      <label class="field">Prefix <input data-k="prefix" placeholder="23CS"></label>
+      <label class="field">From <input data-k="from" inputmode="numeric" placeholder="001"></label>
+      <label class="field">To <input data-k="to" inputmode="numeric" placeholder="060"></label>
+      <label class="field wide">Absent or skip (optional) <input data-k="skip" placeholder="e.g. 007, 015"></label>
+      <span class="count"></span>
+      <button class="remove" type="button" aria-label="Remove branch">×</button>
+    </div>
+  </template>
+
+  <template id="hallRow">
+    <div class="row hall">
+      <label class="field wide">Hall name <input data-k="name" placeholder="Hall A"></label>
+      <label class="field">Rows <input data-k="rows" type="number" min="1" max="30" placeholder="8"></label>
+      <label class="field">Benches <input data-k="benches" type="number" min="1" max="12" placeholder="4"></label>
+      <label class="field">Per bench <input data-k="perBench" type="number" min="1" max="3" placeholder="2"></label>
+      <span class="count"></span>
+      <button class="remove" type="button" aria-label="Remove hall">×</button>
+    </div>
+  </template>
+
+  <script src="seating.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
