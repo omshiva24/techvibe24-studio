@@ -13,8 +13,21 @@ import ast
 _src = open(f'{HERE}/content.py').read(); _i = _src.index('SPEAK = {'); _j = _src.index('}', _i)
 SPEAK = ast.literal_eval(_src[_i + 8:_j + 1])
 REV = {v: k for k, v in SPEAK.items() if k not in ('mm', 'px', 'pt', 'id', 'ids')}
+CAPTION_FIX = [('seating dot test dot js', 'seating.test.js'), ('index dot html', 'index.html'), ('style dot css', 'style.css'), ('tests slash seating.test.js', 'tests/seating.test.js'), ('seating dot js', 'seating.js'), ('index dot HTML', 'index.html'), ('style dot CSS', 'style.css'),
+               ('app dot js', 'app.js'), ('main dot JSX', 'main.jsx'), ('package dot json', 'package.json'), ('JSON dot stringify', 'JSON.stringify'),
+               ('JSON dot parse', 'JSON.parse'), ('document dot get element by ID', 'document.getElementById'), ('window dot print', 'window.print'),
+               ('dataset dot i', 'dataset.i'), ('found dot roll', 'found.roll'), ('github dot com slash new', 'github.com/new'), ('git add dot', 'git add .'),
+               ('base dot slash', "base './'"), ('dot gitignore', '.gitignore'), ('dash dash c', '--c'), ('data dash k', 'data-k'), ('data roll', 'data-roll'),
+               ('make rolls', 'makeRolls'), ('plan seating takes', 'planSeating takes'), ('call plan seating', 'call planSeating'), ('calls plan seating', 'calls planSeating'),
+               ('find seat', 'findSeat'), ('door notice in', 'doorNotice in'), ('render inputs', 'renderInputs'), ('render result', 'renderResult'),
+               ('show branch count', 'showBranchCount'), ('hall card', 'hallCard'), ('notice line', 'noticeLine'), ('to C S V', 'toCSV'), ('to CSV makes', 'toCSV makes'),
+               ('create object URL', 'createObjectURL'), ('prevent default', 'preventDefault'), ('filter Boolean', 'filter(Boolean)'), ('run plan', 'runPlan'),
+               ('load saved', 'loadSaved'), ('set state', 'setState'), ('array from', 'Array.from'), ('left of q', 'left(q)'), ('clash of i', 'clash(i)'),
+               ('beside me', 'besideMe'), ('in front is', 'inFront is'), ('next plus plus', 'next++'), ('the react source folder', 'the react/src folder'),
+               ('veet', 'Vite'), ('TechVibe twenty-four', 'TechVibe24'), ('vite config', 'vite.config'), ('N P M', 'npm')]
 def unspeak(t):
     for v in sorted(REV, key=len, reverse=True): t = re.sub(r'\b' + re.escape(v) + r'\b', REV[v], t)
+    for a, b in CAPTION_FIX: t = t.replace(a, b)
     return t
 subs = []
 for pg in tl['pages']:
