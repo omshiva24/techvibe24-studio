@@ -1,0 +1,78 @@
+YOUTUBE TITLE (pick one)
+------------------------
+1) C Programming Viva One Shot | All Topics + 80 Viva Questions with Answers | Lab & Semester Viva
+2) C Programming in One Video for Viva: Every Topic, Every Doubt Cleared (with Tricky Outputs)
+3) Crack Your C Programming Viva: Complete One Shot with 40 Tested Programs and 80 Q&A
+
+
+YOUTUBE DESCRIPTION
+-------------------
+Viva tomorrow? This one video covers the whole C programming syllabus in simple words, so you can walk into your lab viva or semester viva ready for any question.
+
+Every topic follows the same pattern: a simple explanation first, then a real program with its real output, then the viva questions examiners usually ask, with short answers you can say out loud. All 40 programs in this video were compiled and run with GCC, so every output on screen is the true output.
+
+▶ What you get
+• All 16 topics, from "What is C?" to command-line arguments
+• 40 tested programs with their real outputs
+• 80+ viva questions with answers
+• Rapid-fire viva rounds, must-know differences and "guess the output" tricky programs
+• How to answer in a viva, and a last-minute revision page
+
+▶ Topics
+1. Introduction to C
+2. Tokens, Variables & Data Types
+3. Input and Output (printf, scanf, why & in scanf)
+4. Operators & Expressions (a++ vs ++a, / and % traps)
+5. Decision Making (if, else-if, switch, fall-through)
+6. Loops (prime, factorial, Fibonacci, palindrome, Armstrong, patterns)
+7. Arrays (linear search, bubble sort, binary search, matrix multiplication)
+8. Strings (null character, string.h functions)
+9. Functions & Recursion (call by value vs call by reference)
+10. Storage Classes & Scope (auto, register, static, extern)
+11. Pointers (& and *, pointer arithmetic, NULL, wild, dangling, void)
+12. Dynamic Memory Allocation (malloc, calloc, realloc, free)
+13. Structures, Unions & Enums (padding, typedef, self-referential structures)
+14. File Handling (fopen modes, EOF, text vs binary)
+15. Preprocessor & Command-Line Arguments (macros, argc, argv)
+16. Rapid-Fire Viva & Tricky Outputs
+
+▶ Chapters
+{CHAPTERS}
+
+Good for B.Tech, BCA, B.Sc, Diploma and MCA students, and for placement interviews too.
+
+Pause at the "guess the output" questions and try them yourself first!
+Comment the next one-shot you want.
+Subscribe: https://youtube.com/@techvibe24
+
+Made by P Om Shiva, M.Tech CSE (2nd year), Pondicherry University. Voiceover is AI-generated.
+
+#cprogramming #cviva #clanguage #oneshot #vivaquestions #programming #techvibe24
+
+
+YOUTUBE TAGS (paste into the tags box)
+--------------------------------------
+c programming viva, c programming one shot, c language viva questions, c viva questions and answers, c programming lab viva, c programming full course, pointers in c, structures in c, file handling in c, dynamic memory allocation in c, c programming for beginners, c interview questions, tricky c output questions, btech c programming, bca c programming, techvibe24
+
+
+PINNED COMMENT
+--------------
+Quick test before your viva: what does printf("%d", 7 / 2); print? Answer in the comments, then check the "Guess the Output" chapter.
+
+
+LINKEDIN POST
+-------------
+New on my YouTube channel TechVibe24: a complete C Programming Viva one shot.
+
+Students often know how to write a C program but freeze when the examiner asks "why?". So I made one video that explains every topic in simple words and then answers the questions examiners usually ask.
+
+What's inside:
+• All 16 topics of the C syllabus, from basics to file handling and command-line arguments
+• 40 programs, each compiled and run, so every output shown is real
+• 80+ viva questions with short answers, rapid-fire rounds and tricky "guess the output" programs
+
+If you have a lab viva or semester viva coming up, or you're preparing for interviews, I hope it helps.
+
+Video: [paste your YouTube link]
+
+#CProgramming #Programming #Viva #StudentLearning #ComputerScience #PondicherryUniversity
