@@ -1,0 +1,6 @@
+x  = 10
+*p = 10
+x  = 25
+10 20 30
+q+1 is 4 bytes after q
+sizeof(p) = 8

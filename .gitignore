@@ -52,3 +52,5 @@ vcv/__pycache__/
 !fpv/parts/
 !tpv/parts/
 !mcv/parts/
+!cvv/parts/
+!cvv/code/out/

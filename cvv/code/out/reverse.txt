@@ -1,0 +1,2 @@
+Reverse = 4321
+1234 is not a palindrome

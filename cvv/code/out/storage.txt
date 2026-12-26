@@ -1,0 +1,4 @@
+auto = 1, static = 1
+auto = 1, static = 2
+auto = 1, static = 3
+total = 3

@@ -1,0 +1,2 @@
+WED = 3, FRI = 5
+marks = 95

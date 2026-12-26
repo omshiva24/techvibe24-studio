@@ -1,0 +1,3 @@
+Sum = 115, Max = 45
+30 found at index 3
+Size of array = 20 bytes

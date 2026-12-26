@@ -1,0 +1,4 @@
+Area = 12.56
+SQUARE(2+3) = 11
+SQ(2+3)     = 25
+Debug mode is on

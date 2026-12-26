@@ -1,0 +1,4 @@
+strlen(s1) = 5, sizeof(s1) = 20
+s1 = HelloWorld, s3 = Hello
+strcmp = 0
+strcmp < 0 ? 1

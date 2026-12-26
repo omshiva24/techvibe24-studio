@@ -1,0 +1,4 @@
+argc = 3
+argv[0] = ./cmdargs
+argv[1] = hello
+argv[2] = 42

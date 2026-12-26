@@ -1,0 +1,2 @@
+x = 7, *p = 7, **pp = 7
+n is NULL, do not use *n
