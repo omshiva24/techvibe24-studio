@@ -1,0 +1,26 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face { font-family: 'Anton'; src: url(fonts/Anton.ttf); }
+@font-face { font-family: 'Montserrat'; src: url(fonts/Montserrat.ttf); font-weight: 100 900; }
+html, body { margin: 0; }
+#t { position: relative; width: 1280px; height: 720px; overflow: hidden; background: #0B1029; font-family: 'Montserrat'; color: #F5F7FF; }
+#grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(140,160,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(140,160,255,.08) 1px, transparent 1px); background-size: 44px 44px; }
+#glow { position: absolute; left: -260px; top: -300px; width: 1100px; height: 1100px; border-radius: 50%; background: radial-gradient(circle, rgba(72,92,255,.38), transparent 60%); }
+#wm { position: absolute; left: 44px; top: 36px; display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 26px; letter-spacing: .04em; }
+#wm::before { content: ''; width: 7px; height: 32px; border-radius: 3px; background: #E53935; }
+#a { position: absolute; left: 40px; top: 96px; font-family: 'Anton'; font-size: 196px; line-height: 1; white-space: nowrap; text-shadow: 0 10px 40px rgba(0,0,0,.5); }
+#b { position: absolute; left: 44px; top: 318px; font-family: 'Anton'; font-size: 150px; line-height: 1; background: #E53935; padding: 10px 34px 16px; border-radius: 22px; box-shadow: 0 20px 60px rgba(229,57,53,.5); white-space: nowrap; }
+#c { position: absolute; left: 48px; top: 546px; font-weight: 900; font-size: 38px; color: #FFD23F; letter-spacing: .02em; }
+#d { position: absolute; left: 48px; top: 606px; font-weight: 800; font-size: 30px; color: #C9D2FF; letter-spacing: .03em; }
+#tiles { position: absolute; left: 742px; top: 168px; transform: rotate(-6deg); display: grid; grid-template-columns: repeat(8, 47px); gap: 8px; padding: 22px; border-radius: 28px; background: rgba(20,28,66,.7); border: 2px solid rgba(160,175,255,.2); box-shadow: 0 30px 70px rgba(0,0,0,.45); }
+.tl { height: 47px; border-radius: 10px; font-weight: 900; font-size: 14px; color: #0B1029; padding: 5px 7px; box-sizing: border-box; box-shadow: 0 8px 20px rgba(0,0,0,.35); }
+#chip { position: absolute; right: 46px; bottom: 40px; background: #FFD23F; color: #0B1029; font-weight: 900; font-size: 30px; padding: 12px 24px; border-radius: 999px; letter-spacing: .04em; }
+</style></head><body><div id="t"><div id="grid"></div><div id="glow"></div><div id="wm">@TECHVIBE24</div>
+<div id="a">GATE CSE</div><div id="b">IN 40 DAYS</div>
+<div id="c">1 VIDEO / DAY · CONCEPTS + PYQs</div><div id="d">Revised GATE 2027 syllabus</div>
+<div id="tiles"></div><div id="tl2" style="position:absolute;left:790px;top:500px;font-weight:800;font-size:26px;color:#C9D2FF;transform:rotate(-6deg)">40-day plan · 28 Dec → 5 Feb</div><div id="chip">STARTS 28 DEC</div></div>
+<script>
+fetch('../timeline.json').catch(() => null);
+const cols = ['#7C8CFF','#7C8CFF','#7C8CFF','#7C8CFF','#7C8CFF','#7C8CFF','#7C8CFF','#3FC1C9','#3FC1C9','#2EC4B6','#2EC4B6','#2EC4B6','#2EC4B6','#8BD450','#8BD450','#8BD450','#8BD450','#C6E04A','#C6E04A','#C6E04A','#C6E04A','#C6E04A','#FFD23F','#FFD23F','#FFD23F','#FFB140','#FFB140','#FF8A4C','#FF8A4C','#FF8A4C','#FF8A4C','#FF6B6B','#FF6B6B','#FF6B6B','#F06292','#F06292','#F06292','#B388FF','#B388FF','#FFFFFF'];
+const tb = document.getElementById('tiles');
+cols.forEach((c, i) => { const d = document.createElement('div'); d.className = 'tl'; d.style.background = c; d.textContent = i + 1; if (i === 39) { d.style.outline = '4px solid #E53935'; } tb.appendChild(d); });
+</script></body></html>

@@ -1,0 +1,1405 @@
+{
+ "T": 99.532,
+ "beat": 0.5,
+ "scenes": {
+  "s1": {
+   "t0": 0.0,
+   "t1": 9.5,
+   "v0": 1.4,
+   "v1": 8.504
+  },
+  "s2": {
+   "t0": 9.5,
+   "t1": 17.0,
+   "v0": 9.95,
+   "v1": 15.926
+  },
+  "s3": {
+   "t0": 17.0,
+   "t1": 28.5,
+   "v0": 18.1,
+   "v1": 27.724
+  },
+  "s4": {
+   "t0": 28.5,
+   "t1": 41.5,
+   "v0": 29.05,
+   "v1": 40.954
+  },
+  "s5": {
+   "t0": 41.5,
+   "t1": 68.0,
+   "v0": 42.1,
+   "v1": 66.82
+  },
+  "s6": {
+   "t0": 68.0,
+   "t1": 84.0,
+   "v0": 68.55,
+   "v1": 83.142
+  },
+  "s7": {
+   "t0": 84.0,
+   "t1": 99.532,
+   "v0": 84.7,
+   "v1": 95.332
+  }
+ },
+ "words": {
+  "s1": [
+   [
+    "GATE",
+    1.496,
+    1.688
+   ],
+   [
+    "2027",
+    1.688,
+    2.53
+   ],
+   [
+    "begins",
+    2.542,
+    3.059
+   ],
+   [
+    "on",
+    3.071,
+    3.227
+   ],
+   [
+    "February",
+    3.239,
+    3.756
+   ],
+   [
+    "sixth",
+    3.756,
+    4.333
+   ],
+   [
+    "From",
+    4.729,
+    4.849
+   ],
+   [
+    "December",
+    4.85,
+    5.222
+   ],
+   [
+    "twenty-eighth",
+    5.222,
+    5.811
+   ],
+   [
+    "that",
+    6.027,
+    6.172
+   ],
+   [
+    "gives",
+    6.172,
+    6.376
+   ],
+   [
+    "you",
+    6.376,
+    6.592
+   ],
+   [
+    "exactly",
+    6.604,
+    7.301
+   ],
+   [
+    "forty",
+    7.301,
+    7.614
+   ],
+   [
+    "days",
+    7.626,
+    8.155
+   ]
+  ],
+  "s2": [
+   [
+    "Ten",
+    10.046,
+    10.238
+   ],
+   [
+    "subjects",
+    10.238,
+    10.936
+   ],
+   [
+    "Hundreds",
+    11.332,
+    11.597
+   ],
+   [
+    "of",
+    11.597,
+    11.657
+   ],
+   [
+    "topics",
+    11.669,
+    12.306
+   ],
+   [
+    "Years",
+    12.69,
+    13.051
+   ],
+   [
+    "of",
+    13.051,
+    13.171
+   ],
+   [
+    "previous",
+    13.171,
+    13.628
+   ],
+   [
+    "papers",
+    13.628,
+    14.205
+   ],
+   [
+    "So",
+    14.601,
+    14.734
+   ],
+   [
+    "where",
+    14.734,
+    14.842
+   ],
+   [
+    "do",
+    14.842,
+    14.878
+   ],
+   [
+    "you",
+    14.878,
+    14.974
+   ],
+   [
+    "even",
+    14.974,
+    15.154
+   ],
+   [
+    "start",
+    15.154,
+    15.563
+   ]
+  ],
+  "s3": [
+   [
+    "Start",
+    18.196,
+    18.437
+   ],
+   [
+    "here",
+    18.437,
+    18.761
+   ],
+   [
+    "GATE",
+    19.146,
+    19.362
+   ],
+   [
+    "C",
+    19.362,
+    19.723
+   ],
+   [
+    "S",
+    19.795,
+    20.251
+   ],
+   [
+    "E",
+    20.384,
+    20.696
+   ],
+   [
+    "in",
+    20.768,
+    20.888
+   ],
+   [
+    "forty",
+    20.888,
+    21.249
+   ],
+   [
+    "days",
+    21.261,
+    21.778
+   ],
+   [
+    "One",
+    22.174,
+    22.367
+   ],
+   [
+    "focused",
+    22.367,
+    22.775
+   ],
+   [
+    "video",
+    22.776,
+    23.22
+   ],
+   [
+    "every",
+    23.352,
+    23.701
+   ],
+   [
+    "single",
+    23.701,
+    23.989
+   ],
+   [
+    "day",
+    24.001,
+    24.398
+   ],
+   [
+    "thirty",
+    24.831,
+    25.167
+   ],
+   [
+    "to",
+    25.179,
+    25.3
+   ],
+   [
+    "forty",
+    25.312,
+    25.708
+   ],
+   [
+    "minutes",
+    25.708,
+    26.141
+   ],
+   [
+    "subject",
+    26.249,
+    26.67
+   ],
+   [
+    "by",
+    26.67,
+    26.778
+   ],
+   [
+    "subject",
+    26.79,
+    27.391
+   ]
+  ],
+  "s4": [
+   [
+    "Every",
+    29.134,
+    29.35
+   ],
+   [
+    "video",
+    29.35,
+    29.759
+   ],
+   [
+    "covers",
+    29.759,
+    30.096
+   ],
+   [
+    "the",
+    30.096,
+    30.168
+   ],
+   [
+    "concepts",
+    30.168,
+    30.841
+   ],
+   [
+    "GATE",
+    30.853,
+    31.189
+   ],
+   [
+    "keeps",
+    31.322,
+    31.67
+   ],
+   [
+    "asking",
+    31.766,
+    32.283
+   ],
+   [
+    "explained",
+    32.692,
+    33.209
+   ],
+   [
+    "in",
+    33.221,
+    33.317
+   ],
+   [
+    "simple",
+    33.317,
+    33.701
+   ],
+   [
+    "words",
+    33.713,
+    34.206
+   ],
+   [
+    "Then",
+    34.591,
+    34.699
+   ],
+   [
+    "we",
+    34.699,
+    34.783
+   ],
+   [
+    "solve",
+    34.783,
+    35.12
+   ],
+   [
+    "the",
+    35.132,
+    35.216
+   ],
+   [
+    "previous",
+    35.216,
+    35.709
+   ],
+   [
+    "year",
+    35.709,
+    35.925
+   ],
+   [
+    "questions",
+    35.925,
+    36.406
+   ],
+   [
+    "on",
+    36.406,
+    36.514
+   ],
+   [
+    "those",
+    36.514,
+    36.694
+   ],
+   [
+    "concepts",
+    36.706,
+    37.403
+   ],
+   [
+    "step",
+    37.644,
+    37.932
+   ],
+   [
+    "by",
+    37.932,
+    38.088
+   ],
+   [
+    "step",
+    38.088,
+    38.521
+   ],
+   [
+    "so",
+    38.738,
+    38.93
+   ],
+   [
+    "no",
+    38.942,
+    39.242
+   ],
+   [
+    "doubt",
+    39.254,
+    39.627
+   ],
+   [
+    "is",
+    39.699,
+    39.843
+   ],
+   [
+    "left",
+    39.843,
+    40.048
+   ],
+   [
+    "behind",
+    40.06,
+    40.6
+   ]
+  ],
+  "s5": [
+   [
+    "Here",
+    42.208,
+    42.34
+   ],
+   [
+    "is",
+    42.737,
+    42.821
+   ],
+   [
+    "the",
+    42.821,
+    42.893
+   ],
+   [
+    "plan",
+    42.893,
+    43.266
+   ],
+   [
+    "Engineering",
+    43.65,
+    44.143
+   ],
+   [
+    "Mathematics",
+    44.143,
+    44.696
+   ],
+   [
+    "first",
+    44.708,
+    45.213
+   ],
+   [
+    "Then",
+    45.598,
+    45.826
+   ],
+   [
+    "Digital",
+    45.838,
+    46.247
+   ],
+   [
+    "Logic",
+    46.247,
+    46.655
+   ],
+   [
+    "Computer",
+    46.715,
+    47.124
+   ],
+   [
+    "Organization",
+    47.136,
+    47.905
+   ],
+   [
+    "Programming",
+    48.098,
+    48.771
+   ],
+   [
+    "and",
+    48.771,
+    48.855
+   ],
+   [
+    "Data",
+    48.867,
+    49.131
+   ],
+   [
+    "Structures",
+    49.131,
+    49.732
+   ],
+   [
+    "Algorithms",
+    49.973,
+    50.766
+   ],
+   [
+    "Theory",
+    51.006,
+    51.319
+   ],
+   [
+    "of",
+    51.319,
+    51.391
+   ],
+   [
+    "Computation",
+    51.403,
+    52.124
+   ],
+   [
+    "Compiler",
+    52.328,
+    52.785
+   ],
+   [
+    "Design",
+    52.797,
+    53.266
+   ],
+   [
+    "Operating",
+    53.506,
+    53.939
+   ],
+   [
+    "Systems",
+    53.951,
+    54.48
+   ],
+   [
+    "Databases",
+    54.708,
+    55.525
+   ],
+   [
+    "and",
+    55.622,
+    55.754
+   ],
+   [
+    "Computer",
+    55.754,
+    56.066
+   ],
+   [
+    "Networks",
+    56.066,
+    56.619
+   ],
+   [
+    "Then",
+    56.98,
+    57.256
+   ],
+   [
+    "General",
+    57.256,
+    57.593
+   ],
+   [
+    "Aptitude",
+    57.593,
+    58.194
+   ],
+   [
+    "and",
+    58.47,
+    58.638
+   ],
+   [
+    "on",
+    58.65,
+    58.783
+   ],
+   [
+    "day",
+    58.783,
+    59.035
+   ],
+   [
+    "forty",
+    59.035,
+    59.612
+   ],
+   [
+    "one",
+    60.045,
+    60.285
+   ],
+   [
+    "complete",
+    60.285,
+    60.706
+   ],
+   [
+    "revision",
+    60.718,
+    61.138
+   ],
+   [
+    "before",
+    61.138,
+    61.451
+   ],
+   [
+    "the",
+    61.451,
+    61.499
+   ],
+   [
+    "exam",
+    61.499,
+    61.956
+   ],
+   [
+    "Every",
+    62.328,
+    62.545
+   ],
+   [
+    "topic",
+    62.545,
+    62.917
+   ],
+   [
+    "follows",
+    62.917,
+    63.362
+   ],
+   [
+    "the",
+    63.362,
+    63.434
+   ],
+   [
+    "revised",
+    63.446,
+    64.179
+   ],
+   [
+    "GATE",
+    64.444,
+    64.768
+   ],
+   [
+    "2027",
+    64.852,
+    65.778
+   ],
+   [
+    "syllabus",
+    65.79,
+    66.487
+   ]
+  ],
+  "s6": [
+   [
+    "Want",
+    68.646,
+    68.79
+   ],
+   [
+    "to",
+    68.79,
+    68.826
+   ],
+   [
+    "practise",
+    68.838,
+    69.463
+   ],
+   [
+    "Use",
+    69.848,
+    70.028
+   ],
+   [
+    "Crack",
+    70.04,
+    70.281
+   ],
+   [
+    "Gate",
+    70.281,
+    70.473
+   ],
+   [
+    "C",
+    70.485,
+    70.93
+   ],
+   [
+    "S",
+    70.942,
+    71.266
+   ],
+   [
+    "E",
+    71.387,
+    71.747
+   ],
+   [
+    "our",
+    72.012,
+    72.168
+   ],
+   [
+    "practice",
+    72.168,
+    72.6
+   ],
+   [
+    "app.",
+    72.612,
+    72.901
+   ],
+   [
+    "Unlock",
+    73.298,
+    73.718
+   ],
+   [
+    "any",
+    73.851,
+    74.031
+   ],
+   [
+    "subject's",
+    74.031,
+    74.548
+   ],
+   [
+    "previous",
+    74.56,
+    75.101
+   ],
+   [
+    "year",
+    75.101,
+    75.305
+   ],
+   [
+    "questions",
+    75.305,
+    75.798
+   ],
+   [
+    "for",
+    75.942,
+    76.086
+   ],
+   [
+    "just",
+    76.086,
+    76.435
+   ],
+   [
+    "ten",
+    76.447,
+    76.759
+   ],
+   [
+    "rupees",
+    76.759,
+    77.48
+   ],
+   [
+    "valid",
+    77.889,
+    78.31
+   ],
+   [
+    "for",
+    78.322,
+    78.466
+   ],
+   [
+    "four",
+    78.466,
+    78.73
+   ],
+   [
+    "days",
+    78.73,
+    79.199
+   ],
+   [
+    "Pay",
+    79.572,
+    79.704
+   ],
+   [
+    "with",
+    79.704,
+    79.836
+   ],
+   [
+    "any",
+    79.98,
+    80.112
+   ],
+   [
+    "U",
+    80.125,
+    80.233
+   ],
+   [
+    "P",
+    80.245,
+    80.485
+   ],
+   [
+    "I",
+    80.497,
+    80.689
+   ],
+   [
+    "app.",
+    80.701,
+    81.014
+   ],
+   [
+    "The",
+    81.411,
+    81.507
+   ],
+   [
+    "link",
+    81.519,
+    81.807
+   ],
+   [
+    "is",
+    81.988,
+    82.12
+   ],
+   [
+    "in",
+    82.12,
+    82.18
+   ],
+   [
+    "the",
+    82.18,
+    82.24
+   ],
+   [
+    "description",
+    82.24,
+    82.817
+   ]
+  ],
+  "s7": [
+   [
+    "Day",
+    84.796,
+    84.988
+   ],
+   [
+    "one",
+    84.988,
+    85.217
+   ],
+   [
+    "is",
+    85.217,
+    85.337
+   ],
+   [
+    "December",
+    85.349,
+    85.866
+   ],
+   [
+    "twenty-eighth",
+    85.866,
+    86.455
+   ],
+   [
+    "Discrete",
+    86.671,
+    87.068
+   ],
+   [
+    "Mathematics",
+    87.08,
+    87.849
+   ],
+   [
+    "Subscribe",
+    88.234,
+    88.726
+   ],
+   [
+    "to",
+    88.726,
+    88.811
+   ],
+   [
+    "TechVibe",
+    88.811,
+    89.387
+   ],
+   [
+    "twenty-four",
+    89.388,
+    89.988
+   ],
+   [
+    "and",
+    90.133,
+    90.205
+   ],
+   [
+    "turn",
+    90.205,
+    90.409
+   ],
+   [
+    "on",
+    90.409,
+    90.493
+   ],
+   [
+    "the",
+    90.505,
+    90.553
+   ],
+   [
+    "bell",
+    90.553,
+    90.902
+   ],
+   [
+    "so",
+    91.299,
+    91.395
+   ],
+   [
+    "you",
+    91.395,
+    91.503
+   ],
+   [
+    "never",
+    91.503,
+    91.707
+   ],
+   [
+    "miss",
+    91.707,
+    91.863
+   ],
+   [
+    "a",
+    91.876,
+    91.924
+   ],
+   [
+    "day",
+    91.936,
+    92.248
+   ],
+   [
+    "Forty",
+    92.681,
+    92.873
+   ],
+   [
+    "days",
+    92.873,
+    93.33
+   ],
+   [
+    "Let's",
+    93.714,
+    93.835
+   ],
+   [
+    "crack",
+    93.835,
+    94.231
+   ],
+   [
+    "GATE",
+    94.243,
+    94.46
+   ],
+   [
+    "together",
+    94.46,
+    94.988
+   ]
+  ]
+ },
+ "plan": {
+  "subjects": {
+   "em": {
+    "name": "Engineering Mathematics",
+    "short": "Eng. Maths",
+    "color": "#7C8CFF"
+   },
+   "dl": {
+    "name": "Digital Logic",
+    "short": "Digital Logic",
+    "color": "#3FC1C9"
+   },
+   "coa": {
+    "name": "Computer Organization & Architecture",
+    "short": "COA",
+    "color": "#2EC4B6"
+   },
+   "pds": {
+    "name": "Programming & Data Structures",
+    "short": "Prog & DS",
+    "color": "#8BD450"
+   },
+   "algo": {
+    "name": "Algorithms",
+    "short": "Algorithms",
+    "color": "#C6E04A"
+   },
+   "toc": {
+    "name": "Theory of Computation",
+    "short": "TOC",
+    "color": "#FFD23F"
+   },
+   "cd": {
+    "name": "Compiler Design",
+    "short": "Compiler",
+    "color": "#FFB140"
+   },
+   "os": {
+    "name": "Operating Systems",
+    "short": "OS",
+    "color": "#FF8A4C"
+   },
+   "db": {
+    "name": "Databases",
+    "short": "DBMS",
+    "color": "#FF6B6B"
+   },
+   "cn": {
+    "name": "Computer Networks",
+    "short": "CN",
+    "color": "#F06292"
+   },
+   "ga": {
+    "name": "General Aptitude",
+    "short": "Aptitude",
+    "color": "#B388FF"
+   },
+   "rev": {
+    "name": "Final Revision",
+    "short": "Revision",
+    "color": "#FFFFFF"
+   }
+  },
+  "days": [
+   {
+    "day": 1,
+    "date": "2026-12-28",
+    "label": "Mon 28 Dec",
+    "subject": "em",
+    "topic": "Discrete Maths: Propositional & First-Order Logic"
+   },
+   {
+    "day": 2,
+    "date": "2026-12-29",
+    "label": "Tue 29 Dec",
+    "subject": "em",
+    "topic": "Discrete Maths: Sets, Relations, Functions, Partial Orders & Lattices"
+   },
+   {
+    "day": 3,
+    "date": "2026-12-30",
+    "label": "Wed 30 Dec",
+    "subject": "em",
+    "topic": "Discrete Maths: Groups & Combinatorics (Counting, Recurrences, Generating Functions)"
+   },
+   {
+    "day": 4,
+    "date": "2026-12-31",
+    "label": "Thu 31 Dec",
+    "subject": "em",
+    "topic": "Discrete Maths: Graph Theory"
+   },
+   {
+    "day": 5,
+    "date": "2027-01-01",
+    "label": "Fri 01 Jan",
+    "subject": "em",
+    "topic": "Linear Algebra"
+   },
+   {
+    "day": 6,
+    "date": "2027-01-02",
+    "label": "Sat 02 Jan",
+    "subject": "em",
+    "topic": "Calculus"
+   },
+   {
+    "day": 7,
+    "date": "2027-01-03",
+    "label": "Sun 03 Jan",
+    "subject": "em",
+    "topic": "Probability & Statistics"
+   },
+   {
+    "day": 8,
+    "date": "2027-01-04",
+    "label": "Mon 04 Jan",
+    "subject": "dl",
+    "topic": "Boolean Algebra, Minimization (Algebraic, K-map, Tabular) & Combinational Circuits"
+   },
+   {
+    "day": 9,
+    "date": "2027-01-05",
+    "label": "Tue 05 Jan",
+    "subject": "dl",
+    "topic": "Sequential Circuits, Number Representation & Computer Arithmetic"
+   },
+   {
+    "day": 10,
+    "date": "2027-01-06",
+    "label": "Wed 06 Jan",
+    "subject": "coa",
+    "topic": "Machine Instructions, Addressing Modes, ALU, Datapath & Control Unit"
+   },
+   {
+    "day": 11,
+    "date": "2027-01-07",
+    "label": "Thu 07 Jan",
+    "subject": "coa",
+    "topic": "Memory Hierarchy & Cache"
+   },
+   {
+    "day": 12,
+    "date": "2027-01-08",
+    "label": "Fri 08 Jan",
+    "subject": "coa",
+    "topic": "Pipelining & Hazards"
+   },
+   {
+    "day": 13,
+    "date": "2027-01-09",
+    "label": "Sat 09 Jan",
+    "subject": "coa",
+    "topic": "I/O: Interrupts & DMA + COA PYQ Marathon"
+   },
+   {
+    "day": 14,
+    "date": "2027-01-10",
+    "label": "Sun 10 Jan",
+    "subject": "pds",
+    "topic": "Programming in C: Pointers, Recursion, Scope, Parameter Passing"
+   },
+   {
+    "day": 15,
+    "date": "2027-01-11",
+    "label": "Mon 11 Jan",
+    "subject": "pds",
+    "topic": "Arrays, Stacks, Queues & Linked Lists"
+   },
+   {
+    "day": 16,
+    "date": "2027-01-12",
+    "label": "Tue 12 Jan",
+    "subject": "pds",
+    "topic": "Trees, BST, AVL & Binary Heaps"
+   },
+   {
+    "day": 17,
+    "date": "2027-01-13",
+    "label": "Wed 13 Jan",
+    "subject": "pds",
+    "topic": "Graphs & Hashing"
+   },
+   {
+    "day": 18,
+    "date": "2027-01-14",
+    "label": "Thu 14 Jan",
+    "subject": "algo",
+    "topic": "Asymptotic Analysis & Recurrences"
+   },
+   {
+    "day": 19,
+    "date": "2027-01-15",
+    "label": "Fri 15 Jan",
+    "subject": "algo",
+    "topic": "Searching, Sorting & Divide and Conquer"
+   },
+   {
+    "day": 20,
+    "date": "2027-01-16",
+    "label": "Sat 16 Jan",
+    "subject": "algo",
+    "topic": "Greedy Algorithms"
+   },
+   {
+    "day": 21,
+    "date": "2027-01-17",
+    "label": "Sun 17 Jan",
+    "subject": "algo",
+    "topic": "Dynamic Programming"
+   },
+   {
+    "day": 22,
+    "date": "2027-01-18",
+    "label": "Mon 18 Jan",
+    "subject": "algo",
+    "topic": "Graph Algorithms: Traversals, Topological Sort, Shortest Paths, MST"
+   },
+   {
+    "day": 23,
+    "date": "2027-01-19",
+    "label": "Tue 19 Jan",
+    "subject": "toc",
+    "topic": "Regular Languages, Finite Automata & Regular Expressions"
+   },
+   {
+    "day": 24,
+    "date": "2027-01-20",
+    "label": "Wed 20 Jan",
+    "subject": "toc",
+    "topic": "Context-Free Grammars, Pushdown Automata & Pumping Lemmas"
+   },
+   {
+    "day": 25,
+    "date": "2027-01-21",
+    "label": "Thu 21 Jan",
+    "subject": "toc",
+    "topic": "Turing Machines & Undecidability"
+   },
+   {
+    "day": 26,
+    "date": "2027-01-22",
+    "label": "Fri 22 Jan",
+    "subject": "cd",
+    "topic": "Lexical Analysis & Parsing"
+   },
+   {
+    "day": 27,
+    "date": "2027-01-23",
+    "label": "Sat 23 Jan",
+    "subject": "cd",
+    "topic": "SDT, Runtime Environments, Intermediate Code & Optimization"
+   },
+   {
+    "day": 28,
+    "date": "2027-01-24",
+    "label": "Sun 24 Jan",
+    "subject": "os",
+    "topic": "System Calls, Processes, Threads & CPU Scheduling"
+   },
+   {
+    "day": 29,
+    "date": "2027-01-25",
+    "label": "Mon 25 Jan",
+    "subject": "os",
+    "topic": "Synchronization & Deadlock"
+   },
+   {
+    "day": 30,
+    "date": "2027-01-26",
+    "label": "Tue 26 Jan",
+    "subject": "os",
+    "topic": "Memory Management & Virtual Memory"
+   },
+   {
+    "day": 31,
+    "date": "2027-01-27",
+    "label": "Wed 27 Jan",
+    "subject": "os",
+    "topic": "File Systems + OS PYQ Marathon"
+   },
+   {
+    "day": 32,
+    "date": "2027-01-28",
+    "label": "Thu 28 Jan",
+    "subject": "db",
+    "topic": "ER Model, Relational Model, Relational Algebra & Tuple Calculus"
+   },
+   {
+    "day": 33,
+    "date": "2027-01-29",
+    "label": "Fri 29 Jan",
+    "subject": "db",
+    "topic": "SQL & Normal Forms"
+   },
+   {
+    "day": 34,
+    "date": "2027-01-30",
+    "label": "Sat 30 Jan",
+    "subject": "db",
+    "topic": "Indexing (B/B+ Trees), Transactions & Concurrency Control"
+   },
+   {
+    "day": 35,
+    "date": "2027-01-31",
+    "label": "Sun 31 Jan",
+    "subject": "cn",
+    "topic": "Layering, Switching & Data Link Layer"
+   },
+   {
+    "day": 36,
+    "date": "2027-02-01",
+    "label": "Mon 01 Feb",
+    "subject": "cn",
+    "topic": "IPv4, Subnetting & Routing"
+   },
+   {
+    "day": 37,
+    "date": "2027-02-02",
+    "label": "Tue 02 Feb",
+    "subject": "cn",
+    "topic": "TCP, UDP, DNS & HTTP"
+   },
+   {
+    "day": 38,
+    "date": "2027-02-03",
+    "label": "Wed 03 Feb",
+    "subject": "ga",
+    "topic": "Verbal & Quantitative Aptitude"
+   },
+   {
+    "day": 39,
+    "date": "2027-02-04",
+    "label": "Thu 04 Feb",
+    "subject": "ga",
+    "topic": "Analytical & Spatial Aptitude"
+   },
+   {
+    "day": 40,
+    "date": "2027-02-05",
+    "label": "Fri 05 Feb",
+    "subject": "rev",
+    "topic": "Full Revision: Most-Repeated PYQ Patterns + Exam-Day Strategy"
+   }
+  ]
+ }
+}

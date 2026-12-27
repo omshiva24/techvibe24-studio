@@ -54,3 +54,4 @@ vcv/__pycache__/
 !mcv/parts/
 !cvv/parts/
 !cvv/code/out/
+gtv/node_modules

@@ -1,0 +1,16 @@
+{
+  "name": "xmas",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/cinzel-decorative": "^5.3.1",
+    "@fontsource/great-vibes": "^5.3.1"
+  }
+}
