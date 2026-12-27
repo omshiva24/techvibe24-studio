@@ -1292,3 +1292,22 @@ jobs:
           n=$(ls cvtts/en-US-AndrewMultilingualNeural/*.mp3 2>/dev/null | wc -l); echo "mp3 files: $n"; if [ "$n" -lt 10 ]; then echo 'too few files, not publishing'; exit 1; fi
           tar czf cv_voice.tgz cvtts
           gh release create "cvtts-${{ github.run_number }}" cv_voice.tgz --title "C Programming Viva voiceover ${{ github.run_number }}" --notes "Beat voiceovers" -R "${{ github.repository }}"
+
+  gttts:
+    if: contains(github.event.head_commit.message, '[gttts]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install edge-tts
+      - run: python ficv/tts.py gtv/script.json gttts
+        timeout-minutes: 20
+      - name: publish
+        if: always()
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          for t in $(gh api repos/${{ github.repository }}/releases --paginate --jq '.[].tag_name' | grep '^gttts-' || true); do gh release delete "$t" --cleanup-tag -y -R "${{ github.repository }}"; done
+          tar czf gt_voice.tgz gttts
+          gh release create "gttts-${{ github.run_number }}" gt_voice.tgz --title "GATE 40 days trailer voiceover ${{ github.run_number }}" --notes "Segment voiceovers with word timings" -R "${{ github.repository }}"
