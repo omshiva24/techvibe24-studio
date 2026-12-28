@@ -1,0 +1,5296 @@
+{
+ "pages": [
+  {
+   "kind": "cover",
+   "title": "GATE CSE in 40 Days: Day 2",
+   "ch": 0,
+   "beats": [
+    {
+     "say": "नमस्ते दोस्तों! गेट सी एस ई in 40 days के Day 2 में आपका स्वागत है। आज का topic है sets, relations, functions, partial orders और lattices. और इस बार video Hinglish में है, ताकि हर concept और आसानी से समझ आए।",
+     "els": []
+    },
+    {
+     "say": "पहले हर concept simple words में समझेंगे, और हर topic के तुरंत बाद उसी के गेट पी वाई क्यूज़ solve करेंगे। 2016 से 2026 तक के सारे 16 questions. चलिए, शुरू करते हैं।",
+     "els": []
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Why This Topic Matters",
+   "ch": 0,
+   "beats": [
+    {
+     "say": "पहले देखते हैं यह topic कितना important है। 2016 से 2026 तक के 17 गेट CS papers में, इस topic से 16 questions आए, 17 में से 14 papers में, total 23 marks. मतलब आपके exam में भी एक या दो questions पक्के हैं।",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 208,
+       "cw": [
+        520,
+        1030
+       ],
+       "rh": 60,
+       "rows": [
+        [
+         "What I checked",
+         "Result"
+        ],
+        [
+         "GATE CS papers",
+         "2016 to 2026: 17 papers"
+        ],
+        [
+         "Questions on today's topic",
+         "16, in 14 of the 17 papers"
+        ],
+        [
+         "Total marks",
+         "23   (9 one-mark + 7 two-mark)"
+        ],
+        [
+         "Split",
+         "Sets 3 · Relations 5 · Functions 5 · Posets & lattices 3"
+        ]
+       ],
+       "color": "blue",
+       "size": 30,
+       "hdr": true,
+       "order": "row",
+       "colors": {
+        "2,1": "red"
+       },
+       "fills": {
+        "0,0": "sky",
+        "0,1": "sky"
+       }
+      }
+     ]
+    },
+    {
+     "say": "आज का plan simple है। चार topics: sets, relations, functions, और partial orders के साथ lattices. हर topic में पहले concept, फिर उसी के पी वाई क्यूज़. और आखिर में एक page की revision sheet.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "Plan:",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 708,
+       "s": "1 Sets → 3 PYQs      2 Relations → 5 PYQs      3 Functions → 5 PYQs",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 762,
+       "s": "4 Partial orders & lattices → 3 PYQs      5 One-page revision sheet",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "हर question बिल्कुल वैसा ही दिखेगा जैसा official paper में आया था। Question आते ही video pause कीजिए, और पहले खुद try कीजिए। फिर solution देखिए। ऐसे ही concept पक्का होता है।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 870,
+       "s": "Pause → try it yourself → then watch the solution",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "DAY 2",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "Sets",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "Part one: sets. सबसे basic topic, लेकिन relations और functions इसी पर बनते हैं।",
+     "els": []
+    }
+   ],
+   "num": 1,
+   "subs": [
+    "Subsets, power set, operations",
+    "Counting with sets: the 3-choices trick",
+    "Countable vs uncountable"
+   ],
+   "stars": 4
+  },
+  {
+   "kind": "page",
+   "title": "Sets: The Basics",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "Set, distinct objects का एक well-defined collection है। Order matter नहीं करता, और repetition count नहीं होता। जैसे one, two, three, और three, two, one, one, दोनों एक ही set हैं। Set में कितने elements हैं, उसे cardinality कहते हैं, और लिखते हैं mod A.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Set = a well-defined collection of DISTINCT objects",
+       "size": 36,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "{1, 2, 3}  =  {3, 2, 1, 1}       (order and repeats do not matter)",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "|A| = number of elements  (cardinality)",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "A, B का subset है, अगर A का हर element B में भी हो। Empty set हर set का subset होता है, और हर set खुद अपना subset होता है। और A के सारे subsets का set, A का power set कहलाता है।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "A ⊆ B :  every element of A is also in B",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "∅ ⊆ A   and   A ⊆ A      (always)",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "Power set  P(A) = the set of ALL subsets of A",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "अगर A में n elements हैं, तो power set में 2 to the power n elements होते हैं, क्योंकि हर element के पास दो choices हैं: subset में है, या नहीं है। जैसे one, two का power set: empty, one, two, और one two. चार, यानी 2 square.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "|A| = n   ⇒   |P(A)| = 2ⁿ        (each element: IN or OUT)",
+       "size": 36,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "e.g.  A = {1, 2}:   P(A) = { ∅, {1}, {2}, {1, 2} }   →  4 = 2²",
+       "size": 33,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "BASICS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Set Operations",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "अब operations. A union B: जो A में हो, या B में, या दोनों में। A intersection B: जो दोनों में हो। A minus B: जो A में है, लेकिन B में नहीं। और complement: universal set में जो A में नहीं है।",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 208,
+       "cw": [
+        380,
+        260,
+        640
+       ],
+       "rh": 56,
+       "rows": [
+        [
+         "Operation",
+         "Symbol",
+         "Meaning"
+        ],
+        [
+         "Union",
+         "A ∪ B",
+         "in A or B (or both)"
+        ],
+        [
+         "Intersection",
+         "A ∩ B",
+         "in both"
+        ],
+        [
+         "Difference",
+         "A − B",
+         "in A, but not in B"
+        ],
+        [
+         "Complement",
+         "A′",
+         "in U, but not in A"
+        ]
+       ],
+       "color": "blue",
+       "size": 31,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {
+        "0,0": "sky",
+        "0,1": "sky",
+        "0,2": "sky"
+       }
+      }
+     ]
+    },
+    {
+     "say": "Symmetric difference, A delta B, मतलब जो exactly एक set में हो, दोनों में नहीं। और De Morgan के laws sets पर भी वैसे ही चलते हैं जैसे logic में: union का complement, complements का intersection होता है।",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 488,
+       "cw": [
+        380,
+        260,
+        640
+       ],
+       "rh": 56,
+       "rows": [
+        [
+         "Symmetric difference",
+         "A Δ B",
+         "in EXACTLY one of them"
+        ]
+       ],
+       "color": "blue",
+       "size": 31,
+       "hdr": false,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "(A ∪ B)′ = A′ ∩ B′          (A ∩ B)′ = A′ ∪ B′          (De Morgan)",
+       "size": 33,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "दो counting formulas याद रखिए। Cartesian product A cross B, यानी सारे ordered pairs, उसका size mod A गुणा mod B. और union के लिए: mod A plus mod B minus intersection, ताकि common elements दो बार count न हों।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "|A × B| = |A| · |B|          (A × B = all ordered pairs (a, b))",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "|A ∪ B| = |A| + |B| − |A ∩ B|",
+       "size": 34,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "OPERATIONS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "The 3-Choices Trick",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "गेट में एक trick बार बार आती है। मान लीजिए हमें subsets के pairs A, B गिनने हैं, जहाँ A, B के अंदर है। हर element को अलग से देखिए। वह या तो दोनों में है, या सिर्फ B में, या किसी में नहीं। सिर्फ A में नहीं हो सकता, क्योंकि A, B के अंदर है। तो हर element के तीन choices.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Count pairs (A, B) with  A ⊆ B ⊆ S,   |S| = n",
+       "size": 36,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "Look at ONE element of S. It can be:",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 330,
+       "s": "•",
+       "size": 33,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 330,
+       "s": "in A (and so in B)",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 384,
+       "s": "•",
+       "size": 33,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 384,
+       "s": "in B only",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 438,
+       "s": "•",
+       "size": 33,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 438,
+       "s": "in neither",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "(\"in A only\" is impossible, because A ⊆ B)",
+       "size": 29,
+       "font": "body",
+       "color": "grey"
+      }
+     ]
+    },
+    {
+     "say": "इसलिए total pairs होंगे 3 to the power n. यही idea हर जगह काम आता है: element by element सोचिए, हर element के choices गिनिए, और multiply कर दीजिए।",
+     "els": [
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 556,
+       "w": 259,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 600,
+       "s": "Answer:  3ⁿ",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "Think element by element  →  count its choices  →  multiply",
+       "size": 34,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "TRICK",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Countable and Uncountable Sets",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "Set countable होता है, अगर उसके elements को first, second, third, ऐसे list कर सकें। Finite sets countable हैं। Natural numbers, integers और rational numbers भी countable हैं, भले ही infinite हैं।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Countable = can be listed as 1st, 2nd, 3rd, ...   (finite, or the size of ℕ)",
+       "size": 33,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 276,
+       "s": "•",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 276,
+       "s": "ℕ,  ℤ,  ℚ (rationals)   →  countable",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 330,
+       "s": "•",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 330,
+       "s": "finite subsets of ℕ,  finite strings   →  countable",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 384,
+       "s": "•",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 384,
+       "s": "ℕ × ℕ,  functions {0, 1} → ℕ  (= pairs of numbers)   →  countable",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Rationals को list कैसे करें? हर fraction p by q को, p plus q के हिसाब से line में लगाइए: पहले sum दो वाले, फिर तीन वाले, ऐसे आगे। हर rational कभी न कभी list में आ जाएगा।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "ℚ: list the fractions p/q by  p + q = 2, 3, 4, ...   → every rational appears",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "लेकिन कुछ sets uncountable होते हैं: real numbers, natural numbers का power set, और N से zero one तक के सारे functions. Cantor का diagonal argument साबित करता है कि इनकी पूरी list कभी नहीं बन सकती।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "Uncountable:   ℝ,    P(ℕ),    all functions ℕ → {0, 1}  (infinite 0/1 strings)",
+       "size": 33,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "Cantor's diagonal: every list misses at least one  →  never complete",
+       "size": 32,
+       "font": "body",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "Shortcut याद रखिए: finite चीज़ों का collection, जैसे finite subsets या finite strings, countable होता है। Infinite zero one sequences uncountable होते हैं।",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 716,
+       "w": 1540,
+       "h": 140,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 762,
+       "s": "Finite objects (finite subsets, finite strings)  →  countable",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 816,
+       "s": "Infinite 0/1 sequences  →  uncountable",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "CANTOR",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 1 · GATE 2021 Set 2, Q60 · 2 marks",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "पहला पी वाई क्यू, गेट 2021 set 2, दो marks. S में दस elements हैं। ऐसे कितने pairs A, B हैं, जहाँ A और B, S के subsets हैं, और A, B के अंदर है? Pause करके try कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 241,
+       "y": 212,
+       "w": 1438,
+       "h": 200,
+       "src": "shots/CS-2021-S2-Q60.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "यह बिल्कुल वही 3-choices trick है। हर element या तो A में है, या सिर्फ B में, या किसी में नहीं। दस elements, हर एक के तीन choices: 3 to the power 10, यानी 59049.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "each of the 10 elements:  in A,  in B only,  or in neither   →  3 choices",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "3¹⁰  =  59049",
+       "size": 40,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 610,
+       "w": 291,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 654,
+       "s": "Answer: 59049",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "2 MARKS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2021 Set 2, Q60"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 2 · GATE 2019, Q15 · 1 mark",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "गेट 2019. U में one से n तक numbers हैं। A उन सारे pairs x, X का set है, जहाँ X, U का subset है और x, X का एक element है। Statement one: mod A बराबर n into 2 to the power n minus one. Statement two: mod A बराबर summation k into n choose k. Paper में equals की जगह minus छप गया है। कौन सा सही है? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 260,
+       "y": 212,
+       "w": 1400,
+       "h": 330,
+       "src": "shots/CS-2019-Q15.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "दो तरीकों से गिनिए। पहला तरीका: पहले element x चुनो, n तरीके। फिर बाकी n minus one elements, हर एक X में हो या न हो: 2 to the power n minus one. Total n into 2 to the power n minus one. Statement one सही।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "Way 1: pick x first (n ways); every other element: in X or not  →  2ⁿ⁻¹",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "|A| = n · 2ⁿ⁻¹      ✓ I",
+       "size": 33,
+       "font": "bold",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "दूसरा तरीका: पहले subset X चुनो। k size के subsets, n choose k हैं, और हर एक में x के k choices. सब k पर जोड़ो: summation k into n choose k. Statement two भी सही। दोनों एक ही चीज़ गिनते हैं, तो answer C: both.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "Way 2: pick X of size k  (C(n, k) ways),  then x inside it  (k ways)  →  Σ k · C(n, k)   ✓ II",
+       "size": 29,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 772,
+       "w": 477,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 816,
+       "s": "Answer (C): both I and II",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 870,
+       "s": "(II has a print error: \"|A| − Σ\" should read \"|A| = Σ\")",
+       "size": 26,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "COUNT TWICE",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2019, Q15"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 3 · GATE 2018, Q37 · 2 marks",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "गेट 2018, दो marks. चार sets: P, rational numbers. Q, zero one से N तक के functions. R, N से zero one तक के functions. और S, N के finite subsets. कौन से countable हैं? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 384,
+       "y": 212,
+       "w": 1152,
+       "h": 380,
+       "src": "shots/CS-2018-Q37.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "P, rationals: countable, जैसा अभी देखा। Q: zero one से N का function, बस दो numbers का pair है, f of zero और f of one. यानी N cross N, जो countable है।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "P = ℚ :  countable  ✓",
+       "size": 33,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "Q :  f is just the pair (f(0), f(1))  →  ℕ × ℕ  →  countable  ✓",
+       "size": 33,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "R: N से zero one तक का function, यानी एक infinite zero one sequence. यह uncountable है, Cantor diagonal. और S, finite subsets: हर finite subset को एक binary number की तरह लिख सकते हैं, तो countable. Answer D: P, Q और S.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "R :  infinite 0/1 sequences  →  UNCOUNTABLE  ✗   (Cantor)",
+       "size": 33,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 816,
+       "s": "S :  finite subset  →  a finite binary number  →  countable  ✓",
+       "size": 33,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 880,
+       "w": 444,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 924,
+       "s": "Answer (D): P, Q and S",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "2 MARKS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2018, Q37"
+  },
+  {
+   "kind": "chapter",
+   "title": "Relations",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "Part two: relations. गेट का favourite topic, यहाँ से पाँच पी वाई क्यूज़ आए हैं।",
+     "els": []
+    }
+   ],
+   "num": 2,
+   "subs": [
+    "Reflexive, symmetric, antisymmetric, transitive",
+    "Counting relations",
+    "Equivalence relations and classes"
+   ],
+   "stars": 5
+  },
+  {
+   "kind": "page",
+   "title": "What Is a Relation?",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "Set A पर relation, बस A cross A का एक subset है, यानी ordered pairs का collection. अगर pair a, b relation में है, तो लिखते हैं a R b. जैसे one, two, three पर less than relation: one two, one three, और two three.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Relation R on A  =  any subset of  A × A",
+       "size": 38,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "(a, b) ∈ R   is written   a R b",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "e.g.  \"<\" on {1, 2, 3}:   R = { (1, 2), (1, 3), (2, 3) }",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "n elements के set पर कितने relations हो सकते हैं? A cross A में n square pairs हैं, और हर pair relation में हो या न हो, दो choices. तो total relations: 2 to the power n square.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "|A| = n   ⇒   |A × A| = n²  pairs",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "each pair: in R or not   ⇒   2^(n²)  relations",
+       "size": 38,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "Relation को arrows की तरह देखना सबसे आसान है: हर pair a, b, a से b तक एक arrow. Properties समझने के लिए यही picture use करेंगे।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "Picture R as arrows:   a → b   when  a R b",
+       "size": 34,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "ellipse",
+       "x": 1218,
+       "y": 708,
+       "w": 64,
+       "h": 64,
+       "label": "1",
+       "color": "blue",
+       "size": 26,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 1418,
+       "y": 568,
+       "w": 64,
+       "h": 64,
+       "label": "2",
+       "color": "blue",
+       "size": 26,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 1618,
+       "y": 708,
+       "w": 64,
+       "h": 64,
+       "label": "3",
+       "color": "blue",
+       "size": 26,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1276,
+        722
+       ],
+       "p2": [
+        1424,
+        618
+       ],
+       "color": "blue",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1476,
+        618
+       ],
+       "p2": [
+        1624,
+        722
+       ],
+       "color": "blue",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1282,
+        740
+       ],
+       "p2": [
+        1618,
+        740
+       ],
+       "color": "blue",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 760,
+       "y": 762,
+       "s": "\"<\" on {1, 2, 3} as arrows →",
+       "size": 30,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "BASICS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "The Four Properties",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "अब चार properties, जो लगभग हर question में आती हैं। Reflexive: हर element अपने आप से related हो, a R a, हर a के लिए। Picture में, हर node पर एक loop.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 208,
+       "cw": [
+        330,
+        560,
+        620
+       ],
+       "rh": 62,
+       "rows": [
+        [
+         "Property",
+         "Rule",
+         "In the arrow picture"
+        ],
+        [
+         "Reflexive",
+         "a R a  for EVERY a",
+         "a loop on every node"
+        ]
+       ],
+       "color": "blue",
+       "size": 31,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {
+        "0,0": "sky",
+        "0,1": "sky",
+        "0,2": "sky"
+       }
+      }
+     ]
+    },
+    {
+     "say": "Symmetric: अगर a R b है, तो b R a भी होना चाहिए, यानी हर arrow का उल्टा arrow भी हो। Antisymmetric: अगर a R b और b R a दोनों हैं, तो a और b equal होने चाहिए। मतलब दो अलग elements के बीच दोनों तरफ arrows नहीं हो सकते।",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 332,
+       "cw": [
+        330,
+        560,
+        620
+       ],
+       "rh": 62,
+       "rows": [
+        [
+         "Symmetric",
+         "a R b  ⇒  b R a",
+         "every arrow has its reverse"
+        ],
+        [
+         "Antisymmetric",
+         "a R b and b R a  ⇒  a = b",
+         "no two-way arrows (a ≠ b)"
+        ]
+       ],
+       "color": "blue",
+       "size": 31,
+       "hdr": false,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      }
+     ]
+    },
+    {
+     "say": "Transitive: अगर a R b और b R c, तो a R c भी. यानी दो steps में पहुँच सकते हो, तो एक direct arrow भी होना चाहिए।",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 456,
+       "cw": [
+        330,
+        560,
+        620
+       ],
+       "rh": 62,
+       "rows": [
+        [
+         "Transitive",
+         "a R b and b R c  ⇒  a R c",
+         "every 2-step path has a shortcut"
+        ]
+       ],
+       "color": "blue",
+       "size": 31,
+       "hdr": false,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      }
+     ]
+    },
+    {
+     "say": "एक बड़ा trap: symmetric और antisymmetric, opposite नहीं हैं। Equality relation दोनों है। और empty relation symmetric भी है, antisymmetric भी, transitive भी, क्योंकि कोई pair ही नहीं जो rule तोड़े। लेकिन non-empty set पर वह reflexive नहीं है।",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 608,
+       "w": 1540,
+       "h": 140,
+       "label": null,
+       "color": "red",
+       "size": 32,
+       "fill": "pink",
+       "lc": "red"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 654,
+       "s": "Trap: symmetric and antisymmetric are NOT opposites  (\"=\" is both)",
+       "size": 33,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 708,
+       "s": "Empty relation ∅: symmetric ✓  antisymmetric ✓  transitive ✓ (nothing breaks them),  NOT reflexive",
+       "size": 29,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "MEMORISE",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Counting Relations",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "Counting वाले questions के लिए एक grid सोचिए: n by n. Diagonal पर n cells हैं, यानी a a वाले pairs, और बाकी n square minus n cells. Reflexive relation में पूरा diagonal भरा होना चाहिए, बाकी cells free हैं। तो reflexive relations: 2 to the power n square minus n.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 214,
+       "cw": [
+        66,
+        66,
+        66,
+        66
+       ],
+       "rh": 66,
+       "rows": [
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         ""
+        ]
+       ],
+       "color": "black",
+       "size": 26,
+       "hdr": false,
+       "order": "row",
+       "colors": {},
+       "fills": {
+        "0,0": "green",
+        "1,1": "green",
+        "2,2": "green",
+        "3,3": "green"
+       }
+      },
+      {
+       "t": "text",
+       "x": 520,
+       "y": 222,
+       "s": "n × n grid:  n diagonal cells (a, a),   n² − n off-diagonal cells",
+       "size": 31,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 520,
+       "y": 276,
+       "s": "Reflexive: diagonal ALL in, the rest free",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 520,
+       "y": 330,
+       "s": "→  2^(n² − n)",
+       "size": 36,
+       "font": "bold",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Symmetric में diagonal free है, और off-diagonal cells जोड़ियों में आते हैं: a b और b a, दोनों साथ में हों, या दोनों नहीं। ऐसी n into n minus one by 2 जोड़ियाँ हैं। तो symmetric relations: 2 to the power n, गुणा 2 to the power n into n minus one by 2.",
+     "els": [
+      {
+       "t": "text",
+       "x": 520,
+       "y": 384,
+       "s": "Symmetric: diagonal free (2ⁿ) × each pair {(a,b), (b,a)}: both or none",
+       "size": 29,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 520,
+       "y": 438,
+       "s": "→  2ⁿ · 2^(n(n−1)/2)  =  2^(n(n+1)/2)",
+       "size": 34,
+       "font": "bold",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Antisymmetric में हर जोड़ी के तीन options हैं: सिर्फ a b, सिर्फ b a, या कोई नहीं. दोनों नहीं हो सकते। Diagonal free है। तो antisymmetric relations: 2 to the power n, गुणा 3 to the power n into n minus one by 2.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "Antisymmetric: diagonal free (2ⁿ) × each pair: only (a, b), only (b, a), or neither  →  3 ways",
+       "size": 29,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "→  2ⁿ · 3^(n(n−1)/2)",
+       "size": 36,
+       "font": "bold",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Formula रटने की ज़रूरत नहीं। हर बार grid बनाइए, देखिए कौन से cells fixed हैं और कौन से free, और 3-choices वाली trick की तरह multiply कर दीजिए।",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 662,
+       "w": 1540,
+       "h": 76,
+       "label": null,
+       "color": "green",
+       "size": 32,
+       "fill": "green",
+       "lc": "green"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 708,
+       "s": "Do not memorise: draw the grid, mark fixed vs free cells, multiply the choices.",
+       "size": 32,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "COUNTING",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Equivalence Relations",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "जो relation reflexive, symmetric और transitive तीनों हो, वह equivalence relation है। जैसे same remainder when divided by 3, या same birthday month. यह elements को groups में बाँट देता है।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Equivalence relation  =  Reflexive + Symmetric + Transitive",
+       "size": 38,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "e.g.   a ~ b   if   a mod 3 = b mod 3          (\"same remainder\")",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "हर group को equivalence class कहते हैं। एक class के सारे elements आपस में related होते हैं। ये classes कभी overlap नहीं करतीं, और मिलकर पूरा set cover करती हैं। ऐसे बँटवारे को partition कहते हैं।",
+     "els": [
+      {
+       "t": "ellipse",
+       "x": 180,
+       "y": 374,
+       "w": 440,
+       "h": 92,
+       "label": "[0] = {0, 3, 6, 9, ...}",
+       "color": "blue",
+       "size": 30,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 690,
+       "y": 374,
+       "w": 440,
+       "h": 92,
+       "label": "[1] = {1, 4, 7, 10, ...}",
+       "color": "green",
+       "size": 30,
+       "fill": "green",
+       "lc": "green"
+      },
+      {
+       "t": "ellipse",
+       "x": 1200,
+       "y": 374,
+       "w": 440,
+       "h": 92,
+       "label": "[2] = {2, 5, 8, 11, ...}",
+       "color": "red",
+       "size": 30,
+       "fill": "pink",
+       "lc": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "classes never overlap and together cover the whole set  →  a PARTITION",
+       "size": 33,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "उल्टा भी सच है: हर partition से एक equivalence relation बनता है, same block में हो तो related. इसलिए n elements पर equivalence relations की गिनती, partitions की गिनती के बराबर है। इसे Bell number कहते हैं: तीन elements पर पाँच, और चार पर पंद्रह।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "Equivalence relations on a set   ⟷   partitions of the set",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "how many?  Bell numbers:   B₁ = 1,   B₂ = 2,   B₃ = 5,   B₄ = 15",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "और ध्यान रहे: reflexive और symmetric से transitive अपने आप नहीं मिलता। हर property अलग से check कीजिए।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 816,
+       "s": "Reflexive + symmetric does NOT give transitive: check each one separately.",
+       "size": 32,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "R + S + T",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 4 · GATE 2026 Set 2, Q26 · 1 mark",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "गेट 2026 set 2. One से ten तक के set पर relation R: x और y related हैं, अगर x into y किसी integer का square हो। कौन सी properties हैं: reflexive, symmetric, transitive, या antisymmetric? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 346,
+       "y": 212,
+       "w": 1229,
+       "h": 680,
+       "src": "shots/CS-2026-S2-Q26.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2026 Set 2, Q26 · 1 mark"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 4 · Solution",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "Reflexive: x into x, यानी x square, हमेशा square है। Reflexive है। Symmetric: x into y और y into x एक ही number हैं। Symmetric भी है।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Reflexive:   x · x = x²  is always a square   ✓",
+       "size": 34,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "Symmetric:   x · y = y · x   ✓",
+       "size": 34,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "Transitive: मान लो x y बराबर a square, और y z बराबर b square. दोनों को multiply करो: x z into y square, बराबर a b का square. तो x z बराबर, a b by y, का square. x z एक integer है जो एक fraction का square है, और ऐसा integer हमेशा perfect square होता है। Transitive भी है।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "Transitive:   xy = a²,   yz = b²   ⇒   xz · y² = (ab)²   ⇒   xz = (ab / y)²",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "an integer that is the square of a fraction is a perfect square   ⇒   ✓",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "Antisymmetric? Two और eight लीजिए: two into eight, सोलह, square है। तो two R eight और eight R two दोनों हैं, लेकिन two और eight अलग हैं। Antisymmetric नहीं। Answer: A, B और C.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "Antisymmetric?   2 · 8 = 16 = 4²   ⇒   2 R 8 and 8 R 2,  but 2 ≠ 8    ✗",
+       "size": 32,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 610,
+       "w": 421,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 654,
+       "s": "Answer: (A), (B), (C)",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "MSQ",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 5 · GATE 2021 Set 1, Q53 · 2 marks",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "गेट 2021 set 1, दो marks. Relation को circular कहते हैं, अगर a R b और b R c से, c R a मिलता हो। कौन सा option सही है? Reflexive और symmetric से equivalence? Circular और symmetric से? Reflexive और circular से? या transitive और circular से? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 341,
+       "y": 212,
+       "w": 1238,
+       "h": 600,
+       "src": "shots/CS-2021-S1-Q53.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2021 Set 1, Q53 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 5 · Solution",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "Option C, reflexive और circular. Symmetric दिखाते हैं: a R b दिया है, और reflexive से b R b. अब circular rule में a R b और b R b डालो, तो b R a मिलता है। Symmetric मिल गया।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "(C)  reflexive + circular:",
+       "size": 36,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "symmetric:   a R b  and  b R b (reflexive)   ⇒ circular ⇒   b R a   ✓",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Transitive: a R b और b R c दिए हैं। Circular से c R a, और symmetric से a R c. Transitive भी मिल गया। तो C से equivalence relation बनता है।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "transitive:   a R b,  b R c   ⇒ circular ⇒   c R a   ⇒ symmetric ⇒   a R c   ✓",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "reflexive + symmetric + transitive   ⇒   equivalence   ✓",
+       "size": 34,
+       "font": "bold",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "बाकी options गलत हैं। A के लिए: one, two, three पर सारे loops, और one two, two three दोनों directions में। Reflexive और symmetric है, लेकिन one three नहीं है, तो transitive नहीं। B और D के लिए empty relation: circular, symmetric, transitive सब है, लेकिन reflexive नहीं। Answer सिर्फ C.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "(A) ✗  loops + {1–2, 2–3} both ways: reflexive, symmetric, but (1, 3) missing  →  not transitive",
+       "size": 28,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "(B), (D) ✗  empty relation ∅: circular, symmetric, transitive, but NOT reflexive",
+       "size": 28,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 610,
+       "w": 335,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 654,
+       "s": "Answer: (C) only",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "2 MARKS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 6 · GATE 2020, Q27 · 1 mark",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "गेट 2020. One, two, three पर सारे binary relations में से एक relation random चुना। Probability क्या है कि वह reflexive हो? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 242,
+       "y": 212,
+       "w": 1435,
+       "h": 200,
+       "src": "shots/CS-2020-Q27.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "Total relations: 2 to the power 9, क्योंकि नौ pairs हैं। Reflexive में तीन diagonal pairs fixed हैं, बाकी छह free: 2 to the power 6. Probability: 2 to the 6 by 2 to the 9, यानी one by eight, zero point one two five.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "total:  3 × 3 = 9 pairs   →   2⁹ relations",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "reflexive:  3 diagonal pairs fixed,  6 free   →   2⁶",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "P  =  2⁶ / 2⁹  =  1/8  =  0.125",
+       "size": 40,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 664,
+       "w": 275,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 708,
+       "s": "Answer: 0.125",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "NAT",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2020, Q27"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 7 · GATE 2019, Q20 · 1 mark",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "गेट 2019. G एक group है। Group का पूरा concept Day 3 में आएगा, अभी बस इतना काफी है कि group में identity e होती है, और हर element का inverse होता है। R1: a और b related हैं अगर कोई g हो, जिससे a बराबर g inverse b g. R2: a related b, अगर a बराबर b inverse. कौन equivalence relation है? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 296,
+       "y": 212,
+       "w": 1329,
+       "h": 345,
+       "src": "shots/CS-2019-Q20.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "R1, इसे conjugacy कहते हैं। Reflexive: g को identity लो, तो a बराबर e inverse a e. Symmetric: g की जगह g inverse use करो। Transitive: दो conjugations मिलाओ, फिर से एक conjugation बनता है। R1 equivalence है।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "R1 (a = g⁻¹bg):   reflexive (g = e) ✓    symmetric (use g⁻¹) ✓    transitive (combine) ✓",
+       "size": 29,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "R2: a बराबर b inverse. Reflexive के लिए हर a को, a inverse के बराबर होना पड़ेगा, जो generally सच नहीं है। जैसे integers under addition में, two का inverse minus two है। तो R2 equivalence नहीं। Answer B: सिर्फ R1.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "R2 (a = b⁻¹):  reflexive needs a = a⁻¹ for ALL a   ✗     (in (ℤ, +):  2 ≠ −2)",
+       "size": 29,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 772,
+       "w": 382,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 816,
+       "s": "Answer (B): R1 only",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "1 MARK",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2019, Q20"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 8 · GATE 2016 Set 2, Q36 · 2 marks",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "गेट 2016 set 2, दो marks. N cross N पर relation: a, b related c, d, अगर a, c से छोटा या बराबर हो, या b, d से छोटा या बराबर हो। P: R reflexive है। Q: R transitive है। कौन सा सही है? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 402,
+       "y": 212,
+       "w": 1117,
+       "h": 410,
+       "src": "shots/CS-2016-S2-Q36.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "Reflexive: a, b related a, b, क्योंकि a, a से छोटा या बराबर है। P सही। Transitive के लिए counterexample ढूंढिए। Two three, three one से related है, क्योंकि two, three से छोटा है। Three one, one two से related है, क्योंकि one, two से छोटा है।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "P:   (a, b) R (a, b)   since a ≤ a    ✓",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "(2, 3) R (3, 1)   [2 ≤ 3]          (3, 1) R (1, 2)   [1 ≤ 2]",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "लेकिन two three, one two से related नहीं: two, one से बड़ा है, और three, two से बड़ा। तो transitive नहीं। Answer B: P सही, Q गलत.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 816,
+       "s": "but  (2, 3) R (1, 2)?    2 ≤ 1 ✗,   3 ≤ 2 ✗    ⇒   not transitive",
+       "size": 32,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 880,
+       "w": 508,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 924,
+       "s": "Answer (B): P true, Q false",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "COUNTEREXAMPLE",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2016 Set 2, Q36"
+  },
+  {
+   "kind": "chapter",
+   "title": "Functions",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "Part three: functions. यहाँ से भी पाँच पी वाई क्यूज़ आए हैं, और counting वाले questions सबसे ज़्यादा।",
+     "els": []
+    }
+   ],
+   "num": 3,
+   "subs": [
+    "One-to-one, onto, bijection",
+    "Counting functions",
+    "Composition rules"
+   ],
+   "stars": 5
+  },
+  {
+   "kind": "page",
+   "title": "What Is a Function?",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "Function f, A से B तक, A के हर element को B का exactly एक element देता है। हर input का एक ही output. A को domain कहते हैं, और B को codomain.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "f : A → B   gives EVERY a in A",
+       "size": 36,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "exactly ONE output f(a) in B",
+       "size": 36,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "A = domain,   B = codomain",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 1090,
+       "y": 330,
+       "w": 200,
+       "h": 380,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 1450,
+       "y": 330,
+       "w": 200,
+       "h": 380,
+       "label": null,
+       "color": "green",
+       "size": 32,
+       "fill": null,
+       "lc": "green"
+      },
+      {
+       "t": "text",
+       "x": 1178,
+       "y": 310,
+       "s": "A",
+       "size": 34,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1538,
+       "y": 310,
+       "s": "B",
+       "size": 34,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "ellipse",
+       "x": 1164,
+       "y": 374,
+       "w": 52,
+       "h": 52,
+       "label": "1",
+       "color": "blue",
+       "size": 26,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 1164,
+       "y": 494,
+       "w": 52,
+       "h": 52,
+       "label": "2",
+       "color": "blue",
+       "size": 26,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 1164,
+       "y": 614,
+       "w": 52,
+       "h": 52,
+       "label": "3",
+       "color": "blue",
+       "size": 26,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 1524,
+       "y": 374,
+       "w": 52,
+       "h": 52,
+       "label": "x",
+       "color": "green",
+       "size": 26,
+       "fill": null,
+       "lc": "green"
+      },
+      {
+       "t": "ellipse",
+       "x": 1524,
+       "y": 494,
+       "w": 52,
+       "h": 52,
+       "label": "y",
+       "color": "green",
+       "size": 26,
+       "fill": null,
+       "lc": "green"
+      },
+      {
+       "t": "ellipse",
+       "x": 1524,
+       "y": 614,
+       "w": 52,
+       "h": 52,
+       "label": "z",
+       "color": "green",
+       "size": 26,
+       "fill": null,
+       "lc": "green"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1218,
+        400
+       ],
+       "p2": [
+        1520,
+        400
+       ],
+       "color": "blue",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1218,
+        520
+       ],
+       "p2": [
+        1522,
+        410
+       ],
+       "color": "blue",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1218,
+        640
+       ],
+       "p2": [
+        1520,
+        526
+       ],
+       "color": "blue",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Output के सारे values का set, range कहलाता है। Range, codomain का subset है, पूरा codomain होना ज़रूरी नहीं। जैसे picture में z को कोई arrow नहीं मिला। लेकिन domain का हर element arrow भेजेगा, कोई element छूट नहीं सकता।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "range = set of outputs actually hit  ⊆  codomain",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "here: range = {x, y}   (z is never hit)",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "every element of A sends exactly ONE arrow",
+       "size": 32,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "(no arrow, or two arrows from one a  →  NOT a function)",
+       "size": 29,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "BASICS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "One-to-One, Onto, Bijection",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "One-to-one, यानी injective: अलग inputs के output भी अलग. दो inputs एक ही output पर नहीं जा सकते। Onto, यानी surjective: codomain का हर element hit होता है, मतलब range बराबर codomain.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 208,
+       "cw": [
+        330,
+        600,
+        600
+       ],
+       "rh": 62,
+       "rows": [
+        [
+         "Type",
+         "Rule",
+         "In the arrow picture"
+        ],
+        [
+         "One-to-one",
+         "f(a₁) = f(a₂)  ⇒  a₁ = a₂",
+         "no two arrows meet in B"
+        ],
+        [
+         "Onto",
+         "every b in B is hit",
+         "every b gets an arrow"
+        ]
+       ],
+       "color": "blue",
+       "size": 31,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {
+        "0,0": "sky",
+        "0,1": "sky",
+        "0,2": "sky"
+       }
+      }
+     ]
+    },
+    {
+     "say": "Bijection: one-to-one भी और onto भी. हर element का एक perfect partner. और inverse function तभी exist करता है, जब function bijection हो।",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 394,
+       "cw": [
+        330,
+        600,
+        600
+       ],
+       "rh": 62,
+       "rows": [
+        [
+         "Bijection",
+         "one-to-one AND onto",
+         "perfect pairs"
+        ]
+       ],
+       "color": "blue",
+       "size": 31,
+       "hdr": false,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "f⁻¹ exists   ⟺   f is a bijection",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "Finite sets के लिए size वाले rules याद रखिए। One-to-one के लिए mod A, mod B से छोटा या बराबर होना चाहिए। Onto के लिए mod A बड़ा या बराबर। और bijection के लिए दोनों बराबर। यह pigeonhole principle है: ज़्यादा कबूतर, कम घर, तो किसी घर में दो।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "Finite sets:",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "one-to-one  ⇒  |A| ≤ |B|        onto  ⇒  |A| ≥ |B|        bijection  ⇒  |A| = |B|",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "(pigeonhole: more pigeons than holes  ⇒  some hole gets two)",
+       "size": 29,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 870,
+       "s": "Equal finite sizes  ⇒  a bijection exists  (just pair them up)",
+       "size": 33,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "MEMORISE",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Counting Functions",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "Counting. मान लो mod A बराबर m, और mod B बराबर n. Total functions: A के हर element के पास n choices हैं, और m elements हैं। तो n to the power m. ध्यान दीजिए: codomain का size base में, domain का size power में।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "|A| = m,   |B| = n",
+       "size": 36,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "All functions A → B:   n^m          (each of the m inputs picks 1 of n outputs)",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "base = size of B (codomain),   power = size of A (domain)",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "One-to-one functions, m छोटा या बराबर n हो तो: पहले input के n choices, दूसरे के n minus one, ऐसे ही आगे। यानी n factorial by n minus m factorial. और bijection, जब m बराबर n, तो n factorial.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "One-to-one (m ≤ n):   n · (n−1) · ... · (n−m+1)  =  n! / (n−m)!",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "Bijections (m = n):   n!",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Onto functions थोड़े tricky हैं। Two-element set पर onto: सारे 2 to the power m functions में से, वो दो हटा दो जो सब कुछ एक ही element पर भेजते हैं। यानी 2 to the power m minus 2. General case inclusion-exclusion से आता है, जो हम Day 3 में और detail में देखेंगे।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "Onto A → {x, y}:   2^m − 2        (remove \"all to x\" and \"all to y\")",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "General onto:   Σ (−1)ᵏ · C(n, k) · (n − k)^m      (inclusion-exclusion, Day 3)",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "एक छोटा example. Three elements से two elements तक: total functions 2 cube, आठ. One-to-one: zero, क्योंकि तीन, दो से बड़ा है। और onto: आठ minus दो, छह।",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 716,
+       "w": 1540,
+       "h": 140,
+       "label": null,
+       "color": "green",
+       "size": 32,
+       "fill": "green",
+       "lc": "green"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 762,
+       "s": "m = 3, n = 2:   all = 2³ = 8      one-to-one = 0  (3 > 2)      onto = 8 − 2 = 6",
+       "size": 32,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 816,
+       "s": "check: 6 onto + 2 constant functions = 8  ✓",
+       "size": 30,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "COUNTING",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Composition Rules",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "Composition: g of f of x. पहले f लगता है, फिर g. f को inner function कहेंगे, और g को outer. A से B तक f, B से C तक g, तो g of f, A से C तक।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "(g ∘ f)(x) = g( f(x) )        f first (inner),  then g (outer)",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "rect",
+       "x": 400,
+       "y": 272,
+       "w": 220,
+       "h": 70,
+       "label": "A",
+       "color": "blue",
+       "size": 34,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 820,
+       "y": 272,
+       "w": 220,
+       "h": 70,
+       "label": "B",
+       "color": "blue",
+       "size": 34,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        626,
+        307
+       ],
+       "p2": [
+        814,
+        307
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 1240,
+       "y": 272,
+       "w": 220,
+       "h": 70,
+       "label": "C",
+       "color": "blue",
+       "size": 34,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1046,
+        307
+       ],
+       "p2": [
+        1234,
+        307
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 718,
+       "y": 290,
+       "s": "f",
+       "size": 32,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 1138,
+       "y": 290,
+       "s": "g",
+       "size": 32,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "Forward rules आसान हैं: दोनों one-to-one हों तो composition one-to-one, दोनों onto हों तो composition onto.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "f, g one-to-one  ⇒  g ∘ f one-to-one          f, g onto  ⇒  g ∘ f onto",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "गेट उल्टा पूछता है। अगर g of f onto है, तो outer g पक्का onto है। अगर g of f one-to-one है, तो inner f पक्का one-to-one है। याद रखने की trick: Onto गया Outer के पास, और Injective गया Inner के पास। O के साथ O, I के साथ I.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 500,
+       "w": 1540,
+       "h": 140,
+       "label": null,
+       "color": "red",
+       "size": 32,
+       "fill": "pink",
+       "lc": "red"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 546,
+       "s": "g ∘ f onto  ⇒  OUTER g is onto          g ∘ f one-to-one  ⇒  INNER f is one-to-one",
+       "size": 31,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 600,
+       "s": "Trick:  Onto → Outer,   Injective → Inner     (O with O,  I with I)",
+       "size": 31,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "इससे ज़्यादा कुछ नहीं कह सकते। Example: A में एक element, B में दो, C में एक. f, A का element B के पहले element पर भेजे, और g सब कुछ C पर भेजे। g of f bijection है, फिर भी f onto नहीं, और g one-to-one नहीं।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "Nothing more is forced. Example:  A = {1},  B = {1, 2},  C = {1}",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "f(1) = 1,   g(1) = g(2) = 1   ⇒   g ∘ f is a bijection,",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 816,
+       "s": "but f is NOT onto (2 is missed) and g is NOT one-to-one",
+       "size": 31,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "TRAP!",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 9 · GATE 2025 Set 1, Q17 · 1 mark",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "गेट 2025 set 1. g, A से B तक, f, B से C तक, और composition f of g, A से C तक। अगर f और f of g दोनों onto हैं, तो g के बारे में क्या सच है? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 472,
+       "y": 212,
+       "w": 976,
+       "h": 620,
+       "src": "shots/CS-2025-S1-Q17.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2025 Set 1, Q17 · 1 mark"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 9 · Solution",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "यहाँ inner function g है, और outer f. Rule कहता है, composition onto हो तो outer onto होता है, और f तो पहले से onto दिया है। Inner g के बारे में कुछ forced नहीं है।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Here g is INNER, f is OUTER.",
+       "size": 36,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "f ∘ g onto  ⇒  only the OUTER f must be onto  (already given)",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "nothing is forced about the inner g",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Counterexample: A में दो elements, B में तीन, C में एक. g दोनों को B के पहले element पर भेजे, तो g न one-to-one, न onto. f सब कुछ C पर भेजे, onto है। f of g भी onto है। तो answer D: g को one-to-one या onto होना ज़रूरी नहीं।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "A = {1, 2},  B = {1, 2, 3},  C = {1}",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "g(1) = g(2) = 1   →  g is neither one-to-one nor onto",
+       "size": 33,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "f(everything) = 1  →  f onto;   f ∘ g onto  ✓",
+       "size": 33,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 610,
+       "w": 815,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 654,
+       "s": "Answer (D): g need not be one-to-one or onto",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "1 MARK",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 10 · GATE 2024 Set 1, Q32 · 1 mark",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "गेट 2024 set 1. A और B finite sets हैं। A से B तक bijection है, और A cross A से A union B तक भी bijection है। mod A के कितने possible values हैं? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 248,
+       "y": 212,
+       "w": 1423,
+       "h": 160,
+       "src": "shots/CS-2024-S1-Q32.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "A से B तक bijection, तो दोनों का size m है। A cross A का size m square. A union B का size कम से कम m, और ज़्यादा से ज़्यादा 2m, जब दोनों disjoint हों। Bijection है, तो m square बराबर mod A union B, जो 2m से ज़्यादा नहीं।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "A → B bijection   ⇒   |A| = |B| = m",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "|A × A| = m²   and   m ≤ |A ∪ B| ≤ 2m",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "m² = |A ∪ B| ≤ 2m   ⇒   m ≤ 2",
+       "size": 36,
+       "font": "bold",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "m बराबर एक: A और B एक ही single element वाला set, union का size एक, और एक square भी एक. Works. m बराबर दो: A और B disjoint, union का size चार, और दो square भी चार. Works. तो दो values.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "m = 1:  A = B = {a},  |A ∪ B| = 1 = 1²  ✓        m = 2:  A, B disjoint,  |A ∪ B| = 4 = 2²  ✓",
+       "size": 28,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 664,
+       "w": 219,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 708,
+       "s": "Answer: 2",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "NAT",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2024 Set 1, Q32"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 11 · GATE 2023, Q49 · 2 marks",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "गेट 2023, दो marks. f, A से B तक onto है। A पर relation: a1 और a2 related, अगर f of a1 बराबर f of a2. सारे equivalence classes का set E, और नया function F: class x को f of x पर भेजे। F well-defined है या नहीं, onto है, one-to-one है, या bijection? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 482,
+       "y": 212,
+       "w": 957,
+       "h": 700,
+       "src": "shots/CS-2023-Q49.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2023, Q49 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 11 · Solution",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "Well-defined का मतलब: एक ही class के अलग representatives लें, तो answer नहीं बदलना चाहिए। अगर class x बराबर class y, तो x और y related हैं, यानी f of x बराबर f of y. तो F well-defined है, और A गलत है।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Well-defined?  If [x] = [y]  then  x ~ y  ⇒  f(x) = f(y)",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "⇒  F([x]) does not depend on which x we pick  ⇒  well-defined.   (A) ✗",
+       "size": 33,
+       "font": "body",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "Onto: B का कोई भी b लो। f onto है, तो कोई a है जिसका f of a बराबर b. तो F of class a बराबर b. F onto है, B सही।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "Onto:  any b ∈ B,  f onto  ⇒  some a with f(a) = b  ⇒  F([a]) = b    (B) ✓",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "One-to-one: अगर F of class x बराबर F of class y, तो f of x बराबर f of y, यानी x और y related, तो दोनों classes same. One-to-one भी है, C सही। और दोनों हैं, तो bijection, D भी सही। Answer: B, C, D.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "One-to-one:  F([x]) = F([y])  ⇒  f(x) = f(y)  ⇒  x ~ y  ⇒  [x] = [y]    (C) ✓",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "onto + one-to-one  ⇒  bijection    (D) ✓",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 610,
+       "w": 422,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 654,
+       "s": "Answer: (B), (C), (D)",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "2 MARKS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 12 · GATE 2021 Set 2, Q21 · 1 mark",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "गेट 2021 set 2. S1: n by n matrices, जिनकी entries a, b या c हों। S2: zero से n square minus one तक के set से, zero one two तक के सारे functions. S1 से S2 तक bijection, surjection, या injection exist करता है? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 428,
+       "y": 212,
+       "w": 1064,
+       "h": 650,
+       "src": "shots/CS-2021-S2-Q21.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2021 Set 2, Q21 · 1 mark"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 12 · Solution",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "दोनों के size गिनिए। S1: matrix में n square cells हैं, हर cell के तीन choices. तो 3 to the power n square. S2: n square inputs, हर input के तीन possible outputs. वही, 3 to the power n square.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "|S1|:  n² cells,  3 choices each   →   3^(n²)",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "|S2|:  n² inputs,  3 outputs each  →   3^(n²)",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "दोनों finite और equal size के हैं, तो bijection exist करता है। और bijection, surjection भी है और injection भी. तो B और C सही, A और D गलत।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "equal finite sizes  ⇒  a bijection exists   (C) ✓",
+       "size": 34,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "a bijection is also onto  ⇒  a surjection exists   (B) ✓",
+       "size": 34,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "(A) ✗ and (D) ✗   (a bijection is also an injection)",
+       "size": 34,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 556,
+       "w": 339,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 600,
+       "s": "Answer: (B), (C)",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "MSQ",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 13 · GATE 2016 Set 1, Q38 · 2 marks",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "गेट 2016 set 1, दो marks. f, positive integers पर: n even हो तो f of n बराबर f of n by 2, और n odd हो तो f of n बराबर f of n plus 5. f ज़्यादा से ज़्यादा कितनी अलग values ले सकता है? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 280,
+       "y": 212,
+       "w": 1359,
+       "h": 340,
+       "src": "shots/CS-2016-S1-Q38.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "एक observation: दोनों steps में, number 5 से divisible है या नहीं, यह नहीं बदलता। 2 से divide करने पर नहीं बदलता, क्योंकि 2 और 5 co-prime हैं। और 5 जोड़ने पर भी नहीं बदलता।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "Key: both rules keep \"divisible by 5\" unchanged   (n/2: gcd(2, 5) = 1;   n + 5)",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "अब chain बनाइए। One से: six, three, eight, four, two, फिर वापस one. 5 से divisible न होने वाला हर number, इसी cycle में पहुँच जाता है, तो सबकी एक ही value. और 5 के multiples: fifteen, twenty, ten, five, ten, five. सब five पर. तो सिर्फ दो groups, maximum दो values.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "not ÷5:   1 → 6 → 3 → 8 → 4 → 2 → 1    (e.g. 7 → 12 → 6 → 3 ...)   →  one value",
+       "size": 30,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "÷5:   15 → 20 → 10 → 5 → 10 → 5 ...   →  one value",
+       "size": 30,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 826,
+       "w": 219,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 870,
+       "s": "Answer: 2",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "2 MARKS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2016 Set 1, Q38"
+  },
+  {
+   "kind": "chapter",
+   "title": "Partial Orders & Lattices",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "Part four: partial orders और lattices. Diagrams वाला topic, देखने में मज़ा आएगा।",
+     "els": []
+    }
+   ],
+   "num": 4,
+   "subs": [
+    "Posets and Hasse diagrams",
+    "LUB, GLB and lattices",
+    "Total orders that extend a poset"
+   ],
+   "stars": 4
+  },
+  {
+   "kind": "page",
+   "title": "Partial Orders (Posets)",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "जो relation reflexive, antisymmetric और transitive हो, उसे partial order कहते हैं। Set और उसका partial order मिलाकर poset बनता है। याद कीजिए, equivalence में symmetric था, यहाँ उसकी जगह antisymmetric है।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Partial order  =  Reflexive + ANTIsymmetric + Transitive",
+       "size": 38,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "(set, partial order)  =  a POSET          compare: equivalence = R + SYMMETRIC + T",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Examples: numbers पर less than or equal, sets पर subset, और positive integers पर divides. Divides में, two, six को divide करता है, तो two, six से नीचे है।",
+     "els": [
+      {
+       "t": "text",
+       "x": 200,
+       "y": 384,
+       "s": "•",
+       "size": 33,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 384,
+       "s": "numbers with  ≤",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 438,
+       "s": "•",
+       "size": 33,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 438,
+       "s": "sets with  ⊆   (subset)",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 492,
+       "s": "•",
+       "size": 33,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 492,
+       "s": "positive integers with  |   (divides:  2 | 6)",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "दो elements comparable हैं, अगर एक, दूसरे से नीचे हो। Partial इसलिए कहते हैं, क्योंकि हर pair comparable होना ज़रूरी नहीं: divides में two और three incomparable हैं। अगर हर pair comparable हो, तो वह total order, या linear order कहलाता है, जैसे numbers पर less than or equal.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "a, b comparable:  a ≤ b  or  b ≤ a",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "\"Partial\": some pairs are not comparable  (2 and 3 under divides)",
+       "size": 33,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "Total (linear) order: EVERY pair is comparable  (≤ on numbers)",
+       "size": 33,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "R + A + T",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Hasse Diagrams",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "Poset को draw करने का तरीका है हासे diagram. तीन rules: loops मत बनाओ, क्योंकि reflexive तो हमेशा है। Shortcut edges मत बनाओ, क्योंकि transitive से वो अपने आप आते हैं। और बड़ा element ऊपर रखो, तो arrows की ज़रूरत नहीं।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Hasse diagram rules:",
+       "size": 36,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 276,
+       "s": "•",
+       "size": 31,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 276,
+       "s": "no loops   (reflexive is understood)",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 330,
+       "s": "•",
+       "size": 31,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 330,
+       "s": "no shortcut edges   (transitive is understood)",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 384,
+       "s": "•",
+       "size": 31,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 384,
+       "s": "bigger element drawn HIGHER   (no arrowheads)",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1200,
+       "y": 222,
+       "s": "divisors of 12, under |",
+       "size": 28,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1432,
+         882
+        ],
+        [
+         1338,
+         788
+        ]
+       ],
+       "color": "blue",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1469,
+         882
+        ],
+        [
+         1571,
+         788
+        ]
+       ],
+       "color": "blue",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1305,
+         749
+        ],
+        [
+         1235,
+         651
+        ]
+       ],
+       "color": "blue",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1338,
+         752
+        ],
+        [
+         1442,
+         648
+        ]
+       ],
+       "color": "blue",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1572,
+         751
+        ],
+        [
+         1478,
+         649
+        ]
+       ],
+       "color": "blue",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1237,
+         610
+        ],
+        [
+         1323,
+         510
+        ]
+       ],
+       "color": "blue",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1443,
+         610
+        ],
+        [
+         1357,
+         510
+        ]
+       ],
+       "color": "blue",
+       "w": 3
+      },
+      {
+       "t": "ellipse",
+       "x": 1424,
+       "y": 874,
+       "w": 52,
+       "h": 52,
+       "label": "1",
+       "color": "blue",
+       "size": 26,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 1294,
+       "y": 744,
+       "w": 52,
+       "h": 52,
+       "label": "2",
+       "color": "blue",
+       "size": 26,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 1564,
+       "y": 744,
+       "w": 52,
+       "h": 52,
+       "label": "3",
+       "color": "blue",
+       "size": 26,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 1194,
+       "y": 604,
+       "w": 52,
+       "h": 52,
+       "label": "4",
+       "color": "blue",
+       "size": 26,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 1434,
+       "y": 604,
+       "w": 52,
+       "h": 52,
+       "label": "6",
+       "color": "blue",
+       "size": 26,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 1314,
+       "y": 464,
+       "w": 52,
+       "h": 52,
+       "label": "12",
+       "color": "blue",
+       "size": 26,
+       "fill": null,
+       "lc": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Example: twelve के divisors, divides के साथ। One सबसे नीचे, फिर two और three, फिर four और six, और twelve सबसे ऊपर। One से four तक direct edge नहीं है, क्योंकि वह two से होकर जाता है।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "e.g. no edge 1 — 4:  it goes through 2",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Minimal element: जिसके नीचे कोई नहीं। Least element: जो सबके नीचे हो। ऐसे ही maximal और greatest. Minimal कई हो सकते हैं, लेकिन least ज़्यादा से ज़्यादा एक होता है। यहाँ one least है, twelve greatest.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "minimal: nothing below it      least: below EVERYTHING",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "maximal: nothing above it      greatest: above EVERYTHING",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "many minimal possible;  at most ONE least",
+       "size": 31,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "here: least = 1,  greatest = 12",
+       "size": 31,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "Trap: set two, three, four, six लीजिए। Two और three दोनों minimal हैं, लेकिन कोई least element नहीं, क्योंकि कोई एक element बाकी सबके नीचे नहीं।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 870,
+       "s": "{2, 3, 4, 6}:  minimal = 2 and 3,   but NO least element",
+       "size": 31,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "stamp",
+       "x": 860,
+       "y": 120,
+       "text": "DRAW IT",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "LUB, GLB and Lattices",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "दो elements a और b का upper bound: ऐसा element जो दोनों के ऊपर हो। Upper bounds में सबसे छोटा, एल यू बी कहलाता है, यानी least upper bound, या join. ऐसे ही lower bounds में सबसे बड़ा, जी एल बी, यानी greatest lower bound, या meet.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "upper bound of a, b:  above BOTH",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "LUB (join, a ∨ b):  the SMALLEST upper bound",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "GLB (meet, a ∧ b):  the LARGEST lower bound",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "Divides में एल यू बी होता है एल सी एम, और जी एल बी होता है जी सी डी. जैसे four और six: एल यू बी twelve, जी एल बी two. Subsets में एल यू बी union है, और जी एल बी intersection.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 394,
+       "cw": [
+        360,
+        420,
+        420
+       ],
+       "rh": 58,
+       "rows": [
+        [
+         "Poset",
+         "LUB (join)",
+         "GLB (meet)"
+        ],
+        [
+         "divisors, |",
+         "lcm   (4, 6 → 12)",
+         "gcd   (4, 6 → 2)"
+        ],
+        [
+         "subsets, ⊆",
+         "A ∪ B",
+         "A ∩ B"
+        ]
+       ],
+       "color": "blue",
+       "size": 30,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {
+        "0,0": "sky",
+        "0,1": "sky",
+        "0,2": "sky"
+       }
+      }
+     ]
+    },
+    {
+     "say": "अब lattice: ऐसा poset, जिसमें हर pair का एल यू बी भी हो और जी एल बी भी. Power set subset के साथ, n के divisors divides के साथ, और हर total order, ये सब lattices हैं।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "LATTICE = a poset where EVERY pair has a LUB and a GLB",
+       "size": 36,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "e.g.  (P(S), ⊆),   (divisors of n, |),   every total order",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "Lattice नहीं होने का classic example: a और b नीचे, c और d ऊपर, और नीचे वाले दोनों, ऊपर वाले दोनों से नीचे। a और b के upper bounds हैं c और d, लेकिन उनमें सबसे छोटा कोई नहीं, क्योंकि c और d comparable नहीं हैं। तो एल यू बी नहीं, lattice नहीं।",
+     "els": [
+      {
+       "t": "line",
+       "pts": [
+        [
+         1350,
+         874
+        ],
+        [
+         1350,
+         766
+        ]
+       ],
+       "color": "red",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1372,
+         886
+        ],
+        [
+         1568,
+         754
+        ]
+       ],
+       "color": "red",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1568,
+         886
+        ],
+        [
+         1372,
+         754
+        ]
+       ],
+       "color": "red",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1590,
+         874
+        ],
+        [
+         1590,
+         766
+        ]
+       ],
+       "color": "red",
+       "w": 3
+      },
+      {
+       "t": "ellipse",
+       "x": 1324,
+       "y": 874,
+       "w": 52,
+       "h": 52,
+       "label": "a",
+       "color": "red",
+       "size": 26,
+       "fill": null,
+       "lc": "red"
+      },
+      {
+       "t": "ellipse",
+       "x": 1564,
+       "y": 874,
+       "w": 52,
+       "h": 52,
+       "label": "b",
+       "color": "red",
+       "size": 26,
+       "fill": null,
+       "lc": "red"
+      },
+      {
+       "t": "ellipse",
+       "x": 1324,
+       "y": 714,
+       "w": 52,
+       "h": 52,
+       "label": "c",
+       "color": "red",
+       "size": 26,
+       "fill": null,
+       "lc": "red"
+      },
+      {
+       "t": "ellipse",
+       "x": 1564,
+       "y": 714,
+       "w": 52,
+       "h": 52,
+       "label": "d",
+       "color": "red",
+       "size": 26,
+       "fill": null,
+       "lc": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 816,
+       "s": "NOT a lattice:  a, b have upper bounds c and d,",
+       "size": 31,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 870,
+       "s": "but no smallest one  (c, d incomparable)  ⇒  no LUB",
+       "size": 31,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "LATTICE",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Total Orders That Extend a Poset",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "आखिरी concept: poset के सारे elements को एक line में लगाओ, ऐसे कि हर दिया हुआ order बना रहे। इसे linear extension कहते हैं, और यह बिल्कुल topological sort है, जो आप graphs में पढ़ेंगे।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Linear extension = put ALL elements in one line, keeping every given order",
+       "size": 33,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "= a topological sort of the Hasse diagram",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Count करने का तरीका: हर step पर, कोई minimal element चुनो, यानी जिसके नीचे बचा हुआ कोई न हो, उसे line में लगाओ, और हटा दो। सारे choices के branches गिनो।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "Method: at each step pick a MINIMAL element of what is left, write it, remove it.",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "Count all the branches.",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Example: a, b से नीचे और a, c से नीचे। a पहले आना चाहिए, फिर b और c किसी भी order में। तो दो linear extensions: a b c, और a c b.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "e.g.  a < b,  a < c:    a b c,   a c b    →   2",
+       "size": 34,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1434,
+         800
+        ],
+        [
+         1356,
+         700
+        ]
+       ],
+       "color": "green",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1466,
+         800
+        ],
+        [
+         1544,
+         700
+        ]
+       ],
+       "color": "green",
+       "w": 3
+      },
+      {
+       "t": "ellipse",
+       "x": 1424,
+       "y": 794,
+       "w": 52,
+       "h": 52,
+       "label": "a",
+       "color": "green",
+       "size": 26,
+       "fill": null,
+       "lc": "green"
+      },
+      {
+       "t": "ellipse",
+       "x": 1314,
+       "y": 654,
+       "w": 52,
+       "h": 52,
+       "label": "b",
+       "color": "green",
+       "size": 26,
+       "fill": null,
+       "lc": "green"
+      },
+      {
+       "t": "ellipse",
+       "x": 1534,
+       "y": 654,
+       "w": 52,
+       "h": 52,
+       "label": "c",
+       "color": "green",
+       "size": 26,
+       "fill": null,
+       "lc": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "TOPO SORT",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 14 · GATE 2024 Set 2, Q34 · 1 mark",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "गेट 2024 set 2. One से four पर partial order P: one, two से नीचे, three, two से नीचे, और three, four से नीचे। कितने total orders हैं जो P को contain करते हैं? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 428,
+       "y": 212,
+       "w": 1064,
+       "h": 200,
+       "src": "shots/CS-2024-S2-Q34.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "Minimal elements one और three हैं। Case one: one से शुरू करो। अब two को three चाहिए, और four को भी three. तो अगला three ही आएगा, फिर two और four किसी भी order में: one three two four, one three four two. दो orders.",
+     "els": [
+      {
+       "t": "line",
+       "pts": [
+        [
+         1350,
+         774
+        ],
+        [
+         1350,
+         676
+        ]
+       ],
+       "color": "blue",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1568,
+         786
+        ],
+        [
+         1372,
+         664
+        ]
+       ],
+       "color": "blue",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1590,
+         774
+        ],
+        [
+         1590,
+         676
+        ]
+       ],
+       "color": "blue",
+       "w": 3
+      },
+      {
+       "t": "ellipse",
+       "x": 1324,
+       "y": 774,
+       "w": 52,
+       "h": 52,
+       "label": "1",
+       "color": "blue",
+       "size": 26,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 1564,
+       "y": 774,
+       "w": 52,
+       "h": 52,
+       "label": "3",
+       "color": "blue",
+       "size": 26,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 1324,
+       "y": 624,
+       "w": 52,
+       "h": 52,
+       "label": "2",
+       "color": "blue",
+       "size": 26,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 1564,
+       "y": 624,
+       "w": 52,
+       "h": 52,
+       "label": "4",
+       "color": "blue",
+       "size": 26,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "Start with 1:  next must be 3  →  1 3 2 4,   1 3 4 2        (2)",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Case two: three से शुरू करो। बचे one, two, four, और सिर्फ one, two से पहले आना चाहिए। तीन orders: three one two four, three one four two, three four one two. Total दो plus तीन, पाँच।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "Start with 3:  1 must come before 2  →  3 1 2 4,   3 1 4 2,   3 4 1 2        (3)",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 610,
+       "w": 358,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 654,
+       "s": "Answer: 2 + 3 = 5",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "NAT",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2024 Set 2, Q34"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 15 · GATE 2025 Set 2, Q42 · 2 marks",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "गेट 2025 set 2, दो marks. F, one से n तक के set से, zero one तक के सारे functions. f, g से छोटा या बराबर, अगर हर x पर f of x, g of x से छोटा या बराबर हो। यह relation symmetric है? Partial order? Lattice? या equivalence relation? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 472,
+       "y": 212,
+       "w": 977,
+       "h": 640,
+       "src": "shots/CS-2025-S2-Q42.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2025 Set 2, Q42 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 15 · Solution",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "Symmetric नहीं: सब zero वाला function, सब one वाले से नीचे है, लेकिन उल्टा नहीं। तो A गलत, और equivalence भी नहीं, D गलत।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "f = all 0s,  g = all 1s:   f ≼ g  but not  g ≼ f   ⇒   not symmetric   (A) ✗  (D) ✗",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "Partial order है: हर function खुद से नीचे, reflexive. f, g से नीचे और g, f से नीचे, तो हर जगह बराबर, यानी antisymmetric. और transitive भी साफ़ है। B सही।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "reflexive ✓   antisymmetric (f ≤ g and g ≤ f everywhere ⇒ f = g) ✓   transitive ✓",
+       "size": 30,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "⇒  partial order   (B) ✓",
+       "size": 33,
+       "font": "bold",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "Lattice भी है: एल यू बी है हर x पर दोनों का maximum, यानी bitwise OR, और जी एल बी है minimum, यानी bitwise AND. असल में ये functions, n bits की strings हैं, यानी subsets, और यह order बस subset वाला order है। Power set lattice. Answer: B और C.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "LUB = pointwise max (bitwise OR),   GLB = pointwise min (bitwise AND)   (C) ✓",
+       "size": 30,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "a function {1..n} → {0, 1} is an n-bit string = a subset;   ≼ is just ⊆",
+       "size": 30,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 610,
+       "w": 339,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 654,
+       "s": "Answer: (B), (C)",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "2 MARKS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 16 · GATE 2017 Set 2, Q31 · 1 mark",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "Last पी वाई क्यू, गेट 2017 set 2. a, b, c, d, e पर partial order, और उसका हासे diagram: a नीचे, एक तरफ b फिर c, दूसरी तरफ d, और e सबसे ऊपर। Lattice बनाने के लिए minimum कितने ordered pairs जोड़ने होंगे? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 454,
+       "y": 212,
+       "w": 1012,
+       "h": 700,
+       "src": "shots/CS-2017-S2-Q31.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2017 Set 2, Q31 · 1 mark"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 16 · Solution",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "हर pair check कीजिए। Comparable pairs में कोई problem नहीं, बड़ा वाला एल यू बी और छोटा वाला जी एल बी. Incomparable pairs हैं: b, d और c, d.",
+     "els": [
+      {
+       "t": "line",
+       "pts": [
+        [
+         1431,
+         882
+        ],
+        [
+         1339,
+         798
+        ]
+       ],
+       "color": "blue",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1320,
+         754
+        ],
+        [
+         1320,
+         666
+        ]
+       ],
+       "color": "blue",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1340,
+         623
+        ],
+        [
+         1430,
+         547
+        ]
+       ],
+       "color": "blue",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1465,
+         879
+        ],
+        [
+         1575,
+         731
+        ]
+       ],
+       "color": "blue",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1574,
+         689
+        ],
+        [
+         1466,
+         551
+        ]
+       ],
+       "color": "blue",
+       "w": 3
+      },
+      {
+       "t": "ellipse",
+       "x": 1424,
+       "y": 874,
+       "w": 52,
+       "h": 52,
+       "label": "a",
+       "color": "blue",
+       "size": 26,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 1294,
+       "y": 754,
+       "w": 52,
+       "h": 52,
+       "label": "b",
+       "color": "blue",
+       "size": 26,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 1294,
+       "y": 614,
+       "w": 52,
+       "h": 52,
+       "label": "c",
+       "color": "blue",
+       "size": 26,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 1564,
+       "y": 684,
+       "w": 52,
+       "h": 52,
+       "label": "d",
+       "color": "blue",
+       "size": 26,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 1424,
+       "y": 504,
+       "w": 52,
+       "h": 52,
+       "label": "e",
+       "color": "blue",
+       "size": 26,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "comparable pairs: fine (bigger = LUB, smaller = GLB)",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "incomparable pairs: only {b, d} and {c, d}",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "b और d: upper bound सिर्फ e है, तो एल यू बी e. Lower bound सिर्फ a, तो जी एल बी a. c और d: एल यू बी e, जी एल बी a. हर pair का एल यू बी और जी एल बी है, तो यह पहले से lattice है।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "b, d:   LUB = e,   GLB = a",
+       "size": 33,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "c, d:   LUB = e,   GLB = a",
+       "size": 33,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "every pair has a LUB and a GLB  ⇒  already a lattice",
+       "size": 33,
+       "font": "bold",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "तो जोड़ने की ज़रूरत zero. यह shape pentagon lattice कहलाती है। यह lattice है, लेकिन distributive नहीं। तो ऐसी shape देखकर घबराइए मत, एल यू बी और जी एल बी check कीजिए।",
+     "els": [
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 556,
+       "w": 217,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 600,
+       "s": "Answer: 0",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "This shape is the \"pentagon\" lattice N5:",
+       "size": 30,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "a lattice, but not distributive",
+       "size": 30,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "stamp",
+       "x": 860,
+       "y": 120,
+       "text": "TRAP!",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "Revision & Practice",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "Part five: आपकी one-page revision sheet, और practice कैसे करनी है।",
+     "els": []
+    }
+   ],
+   "num": 5,
+   "subs": [
+    "One-page revision sheet",
+    "Practise on CrackGATE CSE",
+    "Day 3 preview"
+   ],
+   "stars": 0
+  },
+  {
+   "kind": "page",
+   "title": "One-Page Revision Sheet",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "Revision sheet, इसका screenshot ले लीजिए। Sets: power set का size 2 to the power n. Subsets वाले pairs गिनने हो, तो हर element के choices गिनो और multiply करो। Finite चीज़ें countable, infinite zero one sequences uncountable.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "[r:1.]  |P(A)| = 2ⁿ.    A ⊆ B ⊆ S  →  3ⁿ pairs   (count each element's choices, multiply)",
+       "size": 30,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "[r:2.]  Countable: ℕ, ℤ, ℚ, finite subsets, finite strings.   Uncountable: ℝ, P(ℕ), ℕ → {0, 1}",
+       "size": 30,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "Relations: total 2 to the power n square. Reflexive 2 to the power n square minus n. Symmetric 2 to the power n into n plus one by 2. Antisymmetric 2 to the power n, into 3 to the power n into n minus one by 2. Empty relation trap याद रखिए। और equivalence मतलब R, S, T, जो set को partition करता है।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "[r:3.]  relations 2^(n²);   reflexive 2^(n²−n);   symmetric 2^(n(n+1)/2);   antisym. 2ⁿ·3^(n(n−1)/2)",
+       "size": 29,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "[r:4.]  ∅: symmetric, antisymmetric, transitive, NOT reflexive.   Equivalence = R + S + T = partition",
+       "size": 29,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Functions: total n to the power m. One-to-one n factorial by n minus m factorial. Two-element set पर onto, 2 to the power m minus 2. Composition में: Onto, Outer के पास; Injective, Inner के पास.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "[r:5.]  |A| = m, |B| = n:   all nᵐ;   one-to-one n!/(n−m)!;   onto {x, y}: 2ᵐ − 2",
+       "size": 30,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "[r:6.]  g ∘ f onto ⇒ outer g onto;   g ∘ f one-to-one ⇒ inner f one-to-one.   Equal sizes ⇒ bijection",
+       "size": 29,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "Posets: reflexive, antisymmetric, transitive. Minimal कई, least सिर्फ एक. Lattice मतलब हर pair का एल यू बी और जी एल बी. Divisors में एल सी एम और जी सी डी, subsets में union और intersection. और total orders गिनने हो, तो हर step पर minimal element चुनो।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "[r:7.]  Poset = R + A + T.   many minimal, at most ONE least",
+       "size": 30,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "[r:8.]  Lattice: every pair has LUB & GLB.   divisors: lcm / gcd;   subsets: ∪ / ∩",
+       "size": 30,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 816,
+       "s": "[r:9.]  Linear extensions: pick a minimal element at each step, count the branches",
+       "size": 30,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "SCREENSHOT!",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Practise on CrackGATE CSE",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "अब practice. क्रैक गेट सी एस ई खोलिए, link description में है, और Discrete Mathematics में जाइए: 2016 से 2026 तक के सारे eighty-three पी वाई क्यूज़, official answers के साथ, और हर option का simple explanation.",
+     "els": [
+      {
+       "t": "img",
+       "x": 1340,
+       "y": 200,
+       "w": 351,
+       "h": 760,
+       "src": "shots/app_dm.png",
+       "frame": "phone"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "crackgate-cse.vercel.app",
+       "size": 40,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 330,
+       "s": "•",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 330,
+       "s": "Discrete Mathematics: all 83 PYQs (2016–2026)",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 384,
+       "s": "•",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 384,
+       "s": "official answers + a simple explanation for each option",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "हर subject में तीन questions free हैं। पूरा subject unlock करने के लिए, किसी भी यू पी आई app से दस रुपये, और वह चार दिन तक खुला रहता है। और नया tab भी है: पिछले पाँच साल के full papers, जिसमें गेट 2026 सी एस वन बिल्कुल free है।",
+     "els": [
+      {
+       "t": "text",
+       "x": 200,
+       "y": 492,
+       "s": "•",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 492,
+       "s": "3 free questions in every subject",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 546,
+       "s": "•",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 546,
+       "s": "₹10 unlocks a subject for 4 days (any UPI app)",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 600,
+       "s": "•",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 600,
+       "s": "New: Latest 5 Years Papers (2022–2026), 2026 CS1 free",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "आज का homework: आज के सोलह पी वाई क्यूज़, solutions देखे बिना फिर से solve कीजिए। कोई गलत हो, तो video का वो part दोबारा देखिए। Chapters description में हैं।",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 716,
+       "w": 1060,
+       "h": 140,
+       "label": null,
+       "color": "red",
+       "size": 32,
+       "fill": "pink",
+       "lc": "red"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 762,
+       "s": "Homework: re-solve all 16 PYQs of today",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 816,
+       "s": "without the solutions. Wrong? Rewatch that part.",
+       "size": 31,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "stamp",
+       "x": 1100,
+       "y": 120,
+       "text": "PRACTICE",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Day 2 Done! See You on Day 3",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "Day 2 complete! आज हमने sets, relations, functions, partial orders और lattices पढ़े, और 2016 से 2026 तक के सारे सोलह पी वाई क्यूज़ solve किए।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Day 2 done  ✓",
+       "size": 46,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "sets · relations · functions · posets & lattices · all 16 PYQs (2016–2026)",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "कल, Day 3: groups और combinatorics, यानी counting, recurrences और generating functions. Video helpful लगा तो like कीजिए, टेक वाइब ट्वेंटी फोर को subscribe कीजिए, bell icon दबाइए, और अपने गेट group में share कीजिए। और comment में बताइए: आज के सोलह में से सबसे मुश्किल question कौन सा लगा? कल मिलते हैं।",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 338,
+       "w": 1540,
+       "h": 76,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 384,
+       "s": "Day 3 (30 Dec):  Groups & Combinatorics  (counting, recurrences, generating functions)",
+       "size": 31,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "Like  ·  Subscribe to @TECHVIBE24  ·  Turn on the bell  ·  Share with your GATE group",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "Comment: which of the 16 PYQs was the hardest for you?",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "GATE 2027 starts 6 Feb: 38 more days of the series. Keep going!",
+       "size": 38,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 978,
+       "s": "Made by P Om Shiva, M.Tech CSE (2nd year), Pondicherry University  ·  Voiceover is AI-generated",
+       "size": 24,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "stamp",
+       "x": 1480,
+       "y": 110,
+       "text": "DAY 2 DONE",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "outro",
+   "title": "See you on Day 3",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "Day 3 में मिलते हैं।",
+     "els": []
+    }
+   ]
+  }
+ ],
+ "chapters": [
+  [
+   1,
+   "Sets",
+   [
+    "Subsets, power set, operations",
+    "Counting with sets: the 3-choices trick",
+    "Countable vs uncountable"
+   ],
+   4
+  ],
+  [
+   2,
+   "Relations",
+   [
+    "Reflexive, symmetric, antisymmetric, transitive",
+    "Counting relations",
+    "Equivalence relations and classes"
+   ],
+   5
+  ],
+  [
+   3,
+   "Functions",
+   [
+    "One-to-one, onto, bijection",
+    "Counting functions",
+    "Composition rules"
+   ],
+   5
+  ],
+  [
+   4,
+   "Partial Orders & Lattices",
+   [
+    "Posets and Hasse diagrams",
+    "LUB, GLB and lattices",
+    "Total orders that extend a poset"
+   ],
+   4
+  ],
+  [
+   5,
+   "Revision & Practice",
+   [
+    "One-page revision sheet",
+    "Practise on CrackGATE CSE",
+    "Day 3 preview"
+   ],
+   0
+  ]
+ ]
+}
