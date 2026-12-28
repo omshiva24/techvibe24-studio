@@ -1,0 +1,5654 @@
+{
+ "pages": [
+  {
+   "kind": "cover",
+   "title": "GATE CSE in 40 Days: Day 1",
+   "ch": 0,
+   "beats": [
+    {
+     "say": "Welcome to day one of GATE C S E in forty days. Today: propositional logic and first-order logic, the first chapter of discrete mathematics. Logic is the language of computer science, and GATE asks it almost every year.",
+     "els": []
+    },
+    {
+     "say": "First, I'll explain every concept GATE asks, in simple words. Then we'll solve all seventeen logic questions GATE asked from 2016 to 2026, step by step. By the end, logic will be your easiest marks.",
+     "els": []
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Why Logic Matters in GATE",
+   "ch": 0,
+   "beats": [
+    {
+     "say": "First, why logic? I went through every GATE computer science paper from 2016 to 2026. That's seventeen papers. Logic came up seventeen times, in fourteen of those seventeen papers, worth twenty-three marks in total. So expect one question, sometimes two, in your exam.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 208,
+       "cw": [
+        470,
+        1080
+       ],
+       "rh": 60,
+       "rows": [
+        [
+         "What I checked",
+         "Result"
+        ],
+        [
+         "GATE CS papers",
+         "2016 to 2026: 17 papers"
+        ],
+        [
+         "Logic questions",
+         "17, in 14 of the 17 papers"
+        ],
+        [
+         "Total marks",
+         "23   (11 one-mark + 6 two-mark: MCQ, MSQ, NAT)"
+        ],
+        [
+         "Syllabus line",
+         "Discrete Mathematics: propositional and first-order logic"
+        ]
+       ],
+       "color": "blue",
+       "size": 30,
+       "hdr": true,
+       "order": "row",
+       "colors": {
+        "2,1": "red"
+       },
+       "fills": {
+        "0,0": "sky",
+        "0,1": "sky"
+       }
+      }
+     ]
+    },
+    {
+     "say": "And they keep repeating the same few ideas: tautologies and equivalences, English sentences into logic, quantifier rules, and reading what a formula really says. Learn these patterns once, and you can solve every one of them.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "What GATE asked:",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 762,
+       "s": "6  tautology, equivalence, implication        4  English sentence → logic formula",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 816,
+       "s": "4  quantifier rules and validity               3  reading a formula: induction, primes, models",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "17 PYQs",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "How Today's Video Works",
+   "ch": 0,
+   "beats": [
+    {
+     "say": "Today's video has six parts: two parts of concepts, then their eight P Y Qs; then first-order logic, and its nine P Y Qs; and finally a one-page revision sheet.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 208,
+       "cw": [
+        160,
+        1100
+       ],
+       "rh": 56,
+       "rows": [
+        [
+         "Part",
+         "Topic"
+        ],
+        [
+         "1",
+         "Propositional logic: connectives, implication, English to logic"
+        ],
+        [
+         "2",
+         "Tautology, equivalence, the laws, rules of inference"
+        ],
+        [
+         "3",
+         "PYQs: 8 propositional logic questions (2016–2026)"
+        ],
+        [
+         "4",
+         "First-order logic: predicates, ∀, ∃, the quantifier rules"
+        ],
+        [
+         "5",
+         "PYQs: 9 first-order logic questions (2016–2026)"
+        ],
+        [
+         "6",
+         "One-page revision sheet + practice"
+        ]
+       ],
+       "color": "blue",
+       "size": 30,
+       "hdr": true,
+       "order": "row",
+       "colors": {
+        "3,1": "red",
+        "5,1": "red"
+       },
+       "fills": {
+        "0,0": "sky",
+        "0,1": "sky"
+       }
+      }
+     ]
+    },
+    {
+     "say": "Every question is shown exactly as it appeared in the official paper, with a tag like this one. When you see a question, pause the video and try it yourself first. Then watch the solution. That's how it sticks.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "PYQ 1 · GATE 2024 Set 2, Q12 · 1 mark · MCQ",
+       "size": 32,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 816,
+       "s": "Pause → try it yourself → then watch the solution",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "DAY 1",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "Propositional Logic",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "Part one. Propositional logic: the logic of simple statements that are either true or false.",
+     "els": []
+    }
+   ],
+   "num": 1,
+   "subs": [
+    "Propositions and connectives",
+    "Implication, converse, contrapositive",
+    "English to logic: the trap words"
+   ],
+   "stars": 5
+  },
+  {
+   "kind": "page",
+   "title": "What Is a Proposition?",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "A proposition is a sentence that is either true or false, but not both. Five is a prime number: a true proposition. Two plus two equals five: a false proposition, but still a proposition.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Proposition = a sentence that is either TRUE or FALSE (not both)",
+       "size": 36,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 276,
+       "s": "•",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 276,
+       "s": "\"5 is a prime number.\"   →  proposition (TRUE)",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 330,
+       "s": "•",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 330,
+       "s": "\"2 + 2 = 5.\"   →  proposition (FALSE, but still a proposition)",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Not propositions: close the door, a command. What time is it, a question. And x plus one equals three: it depends on x. We'll meet that kind of sentence in part four.",
+     "els": [
+      {
+       "t": "text",
+       "x": 200,
+       "y": 438,
+       "s": "•",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 438,
+       "s": "\"Close the door.\"   →  a command  ✗",
+       "size": 34,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 492,
+       "s": "•",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 492,
+       "s": "\"What time is it?\"   →  a question  ✗",
+       "size": 34,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 546,
+       "s": "•",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 546,
+       "s": "\"x + 1 = 3\"   →  depends on x  ✗   (a predicate: part 4)",
+       "size": 34,
+       "font": "body",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "We name propositions with letters like p, q and r, and join them with connectives. If p is: it is raining, and q is: it is cold, then 'it is raining and it is cold' is p and q.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "p: It is raining.        q: It is cold.",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "\"It is raining and it is cold\"  =  p ∧ q",
+       "size": 36,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "atomic: p, q, r        compound: built from them with connectives",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "BASICS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "The Five Connectives",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "There are five connectives. Not p, written with this hook symbol, flips the value. p and q is true only when both are true. p or q is true when at least one is true. This is the inclusive or: both true also counts.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 208,
+       "cw": [
+        110,
+        110,
+        140,
+        170,
+        170
+       ],
+       "rh": 58,
+       "rows": [
+        [
+         "p",
+         "q",
+         "¬p",
+         "p ∧ q",
+         "p ∨ q"
+        ],
+        [
+         "T",
+         "T",
+         "F",
+         "T",
+         "T"
+        ],
+        [
+         "T",
+         "F",
+         "F",
+         "F",
+         "T"
+        ],
+        [
+         "F",
+         "T",
+         "T",
+         "F",
+         "T"
+        ],
+        [
+         "F",
+         "F",
+         "T",
+         "F",
+         "F"
+        ]
+       ],
+       "color": "blue",
+       "size": 32,
+       "hdr": true,
+       "order": "col",
+       "colors": {
+        "1,3": "green",
+        "4,4": "red"
+       },
+       "fills": {
+        "0,0": "sky",
+        "0,1": "sky",
+        "0,2": "sky",
+        "0,3": "sky",
+        "0,4": "sky"
+       }
+      }
+     ]
+    },
+    {
+     "say": "p implies q, read as if p then q, is false in only one row: p true and q false. And p if and only if q, the biconditional, is true when both sides have the same value.",
+     "els": [
+      {
+       "t": "table",
+       "x": 880,
+       "y": 208,
+       "cw": [
+        200,
+        200
+       ],
+       "rh": 58,
+       "rows": [
+        [
+         "p → q",
+         "p ↔ q"
+        ],
+        [
+         "T",
+         "T"
+        ],
+        [
+         "F",
+         "F"
+        ],
+        [
+         "T",
+         "F"
+        ],
+        [
+         "T",
+         "T"
+        ]
+       ],
+       "color": "blue",
+       "size": 32,
+       "hdr": true,
+       "order": "col",
+       "colors": {
+        "2,0": "red"
+       },
+       "fills": {
+        "0,0": "sky",
+        "0,1": "sky",
+        "2,0": "pink"
+       }
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 365,
+       "s": "← only false row of p → q",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "Exclusive or, X OR, is true when exactly one side is true: the opposite of the biconditional. And the order of strength: not first, then and, then or, then implies, then if and only if.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "XOR:  p ⊕ q  =  ¬(p ↔ q)   → TRUE when exactly one is TRUE",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "Precedence:   ¬   >   ∧   >   ∨   >   →   >   ↔",
+       "size": 38,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "so   ¬p ∧ q → r   means   ((¬p) ∧ q) → r",
+       "size": 34,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "MEMORISE",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Implication: The Promise Rule",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "Implication confuses many students, so think of a promise. Your teacher says: if you score above ninety, I'll give you a laptop. When is the teacher lying? Only when you score above ninety and get no laptop. That's the only false row.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "p → q :  \"If you score above 90, I will give you a laptop.\"",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "table",
+       "x": 180,
+       "y": 262,
+       "cw": [
+        330,
+        260,
+        260,
+        560
+       ],
+       "rh": 54,
+       "rows": [
+        [
+         "p: score > 90",
+         "q: laptop",
+         "p → q",
+         "promise"
+        ],
+        [
+         "T",
+         "T",
+         "T",
+         "kept ✓"
+        ],
+        [
+         "T",
+         "F",
+         "F",
+         "BROKEN ✗"
+        ],
+        [
+         "F",
+         "T",
+         "T",
+         "not broken (a gift)"
+        ],
+        [
+         "F",
+         "F",
+         "T",
+         "not broken"
+        ]
+       ],
+       "color": "blue",
+       "size": 30,
+       "hdr": true,
+       "order": "row",
+       "colors": {
+        "2,2": "red",
+        "2,3": "red"
+       },
+       "fills": {
+        "0,0": "sky",
+        "0,1": "sky",
+        "0,2": "sky",
+        "0,3": "sky"
+       }
+      }
+     ]
+    },
+    {
+     "say": "And if you score below ninety? The teacher promised nothing about that case. Laptop or no laptop, the promise is not broken, so p implies q is true. This is called vacuous truth: when the if-part is false, the whole implication is true.",
+     "els": [
+      {
+       "t": "hl",
+       "x": 180,
+       "y": 428,
+       "w": 1410,
+       "h": 104,
+       "color": "yellow"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "p FALSE  ⇒  p → q is TRUE      (vacuous truth)",
+       "size": 36,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "Two formulas you'll use in almost every question: p implies q is the same as not p, or q. And, not of p implies q, is p and not q.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 662,
+       "w": 1000,
+       "h": 140,
+       "label": null,
+       "color": "green",
+       "size": 32,
+       "fill": "green",
+       "lc": "green"
+      },
+      {
+       "t": "text",
+       "x": 220,
+       "y": 708,
+       "s": "p → q   ≡   ¬p ∨ q",
+       "size": 40,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 220,
+       "y": 762,
+       "s": "¬(p → q)   ≡   p ∧ ¬q",
+       "size": 40,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "KEY RULE",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Converse, Inverse, Contrapositive",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "From one implication, p implies q, we can make three others. The converse swaps the two sides: q implies p. The inverse negates both sides: not p implies not q. And the contrapositive swaps and negates: not q implies not p.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 208,
+       "cw": [
+        380,
+        360
+       ],
+       "rh": 58,
+       "rows": [
+        [
+         "Name",
+         "Form"
+        ],
+        [
+         "Original",
+         "p → q"
+        ],
+        [
+         "Converse",
+         "q → p"
+        ],
+        [
+         "Inverse",
+         "¬p → ¬q"
+        ],
+        [
+         "Contrapositive",
+         "¬q → ¬p"
+        ]
+       ],
+       "color": "blue",
+       "size": 32,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {
+        "0,0": "sky",
+        "0,1": "sky"
+       }
+      }
+     ]
+    },
+    {
+     "say": "The rule GATE tests again and again: the contrapositive always means the same as the original. The converse and the inverse do not, but they are the same as each other.",
+     "els": [
+      {
+       "t": "text",
+       "x": 960,
+       "y": 481,
+       "s": "≡ original  ✓",
+       "size": 34,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 960,
+       "y": 365,
+       "s": "NOT the same as the original  ✗",
+       "size": 32,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 960,
+       "y": 423,
+       "s": "NOT the same as the original  ✗",
+       "size": 32,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "converse ≡ inverse   (each is the contrapositive of the other)",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Example: if it rains, the road is wet. The contrapositive, if the road is not wet, it did not rain, is just as true. But the converse, if the road is wet, it rained, can fail. Maybe a water tanker passed by.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "\"If it rains, the road is wet.\"",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "Contrapositive: \"If the road is not wet, it did not rain.\"   ✓ same meaning",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "Converse: \"If the road is wet, it rained.\"   ✗ (a water tanker!)",
+       "size": 32,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "GATE FAVOURITE",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "English to Logic: The Trap Words",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "Now where most marks are lost: English into logic. If p then q, and p only if q, both mean p implies q: whatever comes after 'only if' goes on the right. But 'if' alone is the opposite: p if q means q implies p.",
+     "els": [
+      {
+       "t": "text",
+       "x": 200,
+       "y": 222,
+       "s": "if p, then q",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 820,
+       "y": 222,
+       "s": "p → q",
+       "size": 36,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 276,
+       "s": "p only if q",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 820,
+       "y": 276,
+       "s": "p → q",
+       "size": 36,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1100,
+       "y": 276,
+       "s": "(after \"only if\" → RIGHT side)",
+       "size": 28,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 330,
+       "s": "p if q",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 820,
+       "y": 330,
+       "s": "q → p",
+       "size": 36,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 1100,
+       "y": 330,
+       "s": "(after \"if\" → LEFT side)",
+       "size": 28,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "The same goes for 'when' and 'whenever'. q when p means p implies q. And sufficient and necessary: p is sufficient for q means p implies q. q is necessary for p also means p implies q.",
+     "els": [
+      {
+       "t": "text",
+       "x": 200,
+       "y": 384,
+       "s": "q when p,   q whenever p",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 820,
+       "y": 384,
+       "s": "p → q",
+       "size": 36,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 438,
+       "s": "p is sufficient for q",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 820,
+       "y": 438,
+       "s": "p → q",
+       "size": 36,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 492,
+       "s": "q is necessary for p",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 820,
+       "y": 492,
+       "s": "p → q",
+       "size": 36,
+       "font": "bold",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Three more. p unless q means: if not q, then p, which is the same as p or q. p if and only if q is the biconditional. 'But' means 'and'. And neither p nor q means not p and not q.",
+     "els": [
+      {
+       "t": "text",
+       "x": 200,
+       "y": 546,
+       "s": "p unless q",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 820,
+       "y": 546,
+       "s": "¬q → p   ≡   p ∨ q",
+       "size": 36,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 600,
+       "s": "p if and only if q",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 820,
+       "y": 600,
+       "s": "p ↔ q",
+       "size": 36,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 654,
+       "s": "p but q",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 820,
+       "y": 654,
+       "s": "p ∧ q",
+       "size": 36,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 708,
+       "s": "neither p nor q",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 820,
+       "y": 708,
+       "s": "¬p ∧ ¬q",
+       "size": 36,
+       "font": "bold",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "A quick test: the part that is guaranteed goes on the right. You can board the train only if you have a ticket: boarding guarantees a ticket, so board implies ticket. A ticket alone doesn't put you on the train.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 770,
+       "w": 1560,
+       "h": 140,
+       "label": null,
+       "color": "red",
+       "size": 32,
+       "fill": "pink",
+       "lc": "red"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 816,
+       "s": "\"You can board the train only if you have a ticket.\"",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 870,
+       "s": "board → ticket     (NOT ticket → board: a ticket alone does not put you on the train)",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "TRAP WORDS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "Tautology, Equivalence & Inference",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "Part two. Tautologies, equivalences, the laws of logic, and the rules of inference.",
+     "els": []
+    }
+   ],
+   "num": 2,
+   "subs": [
+    "Tautology, contradiction, satisfiable",
+    "The laws and the 10-second test",
+    "Rules of inference"
+   ],
+   "stars": 4
+  },
+  {
+   "kind": "page",
+   "title": "Tautology, Contradiction, Contingency",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "A formula true in every row of its truth table is a tautology, like p or not p. False in every row is a contradiction, like p and not p. Anything in between is a contingency, like p implies q.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 208,
+       "cw": [
+        330,
+        680,
+        330
+       ],
+       "rh": 60,
+       "rows": [
+        [
+         "Type",
+         "Meaning",
+         "Example"
+        ],
+        [
+         "Tautology",
+         "TRUE in every row",
+         "p ∨ ¬p"
+        ],
+        [
+         "Contradiction",
+         "FALSE in every row",
+         "p ∧ ¬p"
+        ],
+        [
+         "Contingency",
+         "TRUE in some rows, FALSE in others",
+         "p → q"
+        ]
+       ],
+       "color": "blue",
+       "size": 32,
+       "hdr": true,
+       "order": "row",
+       "colors": {
+        "1,0": "green",
+        "2,0": "red"
+       },
+       "fills": {
+        "0,0": "sky",
+        "0,1": "sky",
+        "0,2": "sky"
+       }
+      }
+     ]
+    },
+    {
+     "say": "Two more words. Satisfiable means true in at least one row. So tautologies and contingencies are satisfiable, but a contradiction is not. Valid is just another name for tautology. And a formula is a tautology exactly when its negation is a contradiction.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "Satisfiable  = TRUE in at least one row   (tautology or contingency)",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "Unsatisfiable = contradiction             Valid = tautology",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 662,
+       "w": 1180,
+       "h": 76,
+       "label": null,
+       "color": "red",
+       "size": 32,
+       "fill": "pink",
+       "lc": "red"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 708,
+       "s": "A is a tautology   ⇔   ¬A is a contradiction",
+       "size": 36,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "DEFINITIONS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Equivalence and Implication",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "Two formulas are equivalent when they have the same value in every row: exactly when A if and only if B is a tautology.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "A ≡ B  (equivalent)   ⇔   same value in EVERY row   ⇔   A ↔ B is a tautology",
+       "size": 33,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "e.g.   p → q  ≡  ¬p ∨ q",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Logical implication is weaker. A logically implies B when, in every row where A is true, B is true too: that is, A implies B is a tautology. p and q implies p. But p does not imply p and q.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "A ⇒ B  (A logically implies B)   ⇔   A → B is a tautology",
+       "size": 33,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "whenever A is TRUE, B is TRUE too",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "e.g.   p ∧ q ⇒ p  ✓          p ⇒ p ∧ q  ✗",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "So equivalence is implication in both directions. And here's the trick for every 'implies' question: to check whether A implies B, look only at the rows where A is true. If B is true in all of them, A implies B.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 554,
+       "w": 1440,
+       "h": 140,
+       "label": null,
+       "color": "green",
+       "size": 32,
+       "fill": "green",
+       "lc": "green"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 600,
+       "s": "A ≡ B   means   A ⇒ B   and   B ⇒ A",
+       "size": 36,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 654,
+       "s": "To test A ⇒ B: look ONLY at the rows where A is TRUE.",
+       "size": 34,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "EQUIV vs IMPLIES",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "The Laws You Must Know",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "The laws you need. Double negation: not not p is p. De Morgan: the not flips and into or, and or into and.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 208,
+       "cw": [
+        430,
+        1100
+       ],
+       "rh": 52,
+       "rows": [
+        [
+         "Law",
+         "Formula"
+        ],
+        [
+         "Double negation",
+         "¬¬p  ≡  p"
+        ],
+        [
+         "De Morgan",
+         "¬(p ∧ q)  ≡  ¬p ∨ ¬q"
+        ],
+        [
+         "De Morgan",
+         "¬(p ∨ q)  ≡  ¬p ∧ ¬q"
+        ]
+       ],
+       "color": "blue",
+       "size": 30,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {
+        "0,0": "sky",
+        "0,1": "sky"
+       }
+      }
+     ]
+    },
+    {
+     "say": "Distribution works both ways. And absorption is a fast simplifier: p or, p and q, is just p.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 416,
+       "cw": [
+        430,
+        1100
+       ],
+       "rh": 52,
+       "rows": [
+        [
+         "Distributive",
+         "p ∧ (q ∨ r)  ≡  (p ∧ q) ∨ (p ∧ r)"
+        ],
+        [
+         "Distributive",
+         "p ∨ (q ∧ r)  ≡  (p ∨ q) ∧ (p ∨ r)"
+        ],
+        [
+         "Absorption",
+         "p ∨ (p ∧ q)  ≡  p"
+        ],
+        [
+         "Absorption",
+         "p ∧ (p ∨ q)  ≡  p"
+        ]
+       ],
+       "color": "blue",
+       "size": 30,
+       "hdr": false,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      }
+     ]
+    },
+    {
+     "say": "And the implication laws. Exportation: p and q, implies r, is the same as p implies, q implies r. The biconditional is implication both ways. And if p gives r, and q gives r, then p or q gives r.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 624,
+       "cw": [
+        430,
+        1100
+       ],
+       "rh": 52,
+       "rows": [
+        [
+         "Implication",
+         "p → q  ≡  ¬p ∨ q  ≡  ¬q → ¬p"
+        ],
+        [
+         "Exportation",
+         "(p ∧ q) → r  ≡  p → (q → r)"
+        ],
+        [
+         "Biconditional",
+         "p ↔ q  ≡  (p → q) ∧ (q → p)"
+        ],
+        [
+         "Same result",
+         "(p → r) ∧ (q → r)  ≡  (p ∨ q) → r"
+        ]
+       ],
+       "color": "blue",
+       "size": 30,
+       "hdr": false,
+       "order": "row",
+       "colors": {
+        "0,1": "red",
+        "1,1": "red"
+       },
+       "fills": {}
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "MEMORISE",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "The 10-Second Tautology Test",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "Truth tables are slow with three variables. Faster: for A implies B, try to make it false, with A true and B false. If you can't, it's a tautology.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Is  A → B  a tautology?   Try to make it FALSE:",
+       "size": 36,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 276,
+       "s": "1.",
+       "size": 33,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 244,
+       "y": 276,
+       "s": "Assume A = TRUE and B = FALSE.",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 330,
+       "s": "2.",
+       "size": 33,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 244,
+       "y": 330,
+       "s": "Work out what each variable must be.",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 384,
+       "s": "3.",
+       "size": 33,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 244,
+       "y": 384,
+       "s": "Contradiction? → tautology ✓ Got values? → NOT a tautology ✗",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Example: p implies q, and p, all implies q. Make it false: q is false, and the left side, p implies q and p, is true. So p is true, and p implies q is true. But with p true and q false, p implies q is false. That's a contradiction. We can't make it false, so it's a tautology.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "Example:   ((p → q) ∧ p) → q",
+       "size": 38,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "q = F   and   (p → q) ∧ p = T   ⇒   p = T  and  p → q = T",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "but p = T, q = F   ⇒   p → q = F.     Contradiction!",
+       "size": 33,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 664,
+       "w": 715,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 708,
+       "s": "Cannot be made false   ⇒   TAUTOLOGY",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "And to show something is not a tautology, just find one row that makes it false. One counterexample is enough.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 816,
+       "s": "NOT a tautology?   One row that makes it FALSE is enough.",
+       "size": 34,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "SHORTCUT",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Rules of Inference",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "Rules of inference say which conclusions follow. Modus ponens: from p, and p implies q, get q. Modus tollens: from not q, and p implies q, get not p. Hypothetical syllogism chains implications.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 208,
+       "cw": [
+        480,
+        560,
+        400
+       ],
+       "rh": 54,
+       "rows": [
+        [
+         "Rule",
+         "From",
+         "Conclude"
+        ],
+        [
+         "Modus ponens",
+         "p,   p → q",
+         "q"
+        ],
+        [
+         "Modus tollens",
+         "¬q,   p → q",
+         "¬p"
+        ],
+        [
+         "Hypothetical syllogism",
+         "p → q,   q → r",
+         "p → r"
+        ]
+       ],
+       "color": "blue",
+       "size": 30,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {
+        "0,0": "sky",
+        "0,1": "sky",
+        "0,2": "sky"
+       }
+      }
+     ]
+    },
+    {
+     "say": "Disjunctive syllogism: from p or q, and not p, get q. Resolution: from p or q, and not p or r, get q or r: the p cancels out.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 424,
+       "cw": [
+        480,
+        560,
+        400
+       ],
+       "rh": 54,
+       "rows": [
+        [
+         "Disjunctive syllogism",
+         "p ∨ q,   ¬p",
+         "q"
+        ],
+        [
+         "Resolution",
+         "p ∨ q,   ¬p ∨ r",
+         "q ∨ r"
+        ],
+        [
+         "Simplification / Addition",
+         "p ∧ q   /   p",
+         "p   /   p ∨ q"
+        ]
+       ],
+       "color": "blue",
+       "size": 30,
+       "hdr": false,
+       "order": "row",
+       "colors": {},
+       "fills": {}
+      }
+     ]
+    },
+    {
+     "say": "Now two famous mistakes. From q, and p implies q, you cannot conclude p. That's called affirming the consequent: a wet road doesn't prove it rained. And from not p, and p implies q, you cannot conclude not q. That's denying the antecedent.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 716,
+       "w": 1440,
+       "h": 140,
+       "label": null,
+       "color": "red",
+       "size": 32,
+       "fill": "pink",
+       "lc": "red"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 762,
+       "s": "✗ Affirming the consequent:   q,  p → q   does NOT give  p",
+       "size": 33,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 816,
+       "s": "✗ Denying the antecedent:   ¬p,  p → q   does NOT give  ¬q",
+       "size": 33,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "FALLACIES",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "Propositional Logic PYQs",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "Part three. The eight propositional logic questions GATE asked from 2016 to 2026. Remember: pause at each question and try it first.",
+     "els": []
+    }
+   ],
+   "num": 3,
+   "subs": [
+    "8 real GATE questions, 2016 to 2026",
+    "English to logic and tautologies",
+    "Counting questions (NAT)"
+   ],
+   "stars": 5
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 1 · GATE 2024 Set 2, Q12 · 1 mark",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "First question, GATE 2024, set 2. p: fail grade can be given. q: student scores more than fifty percent. Represent: fail grade cannot be given when student scores more than fifty percent marks. Pause and try it.",
+     "els": [
+      {
+       "t": "img",
+       "x": 514,
+       "y": 212,
+       "w": 893,
+       "h": 680,
+       "src": "shots/CS-2024-S2-Q12.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2024 Set 2, Q12 · 1 mark"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 1 · Solution",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "The trap word here is 'when'. A when B means: whenever B happens, A happens. So B is the condition, and it goes on the left of the arrow. Here, B is: the student scores more than fifty percent. That's q.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "\"Fail grade cannot be given  [r:when]  student scores more than 50%\"",
+       "size": 33,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "A when B   =   B → A        (the part after \"when\" goes on the LEFT)",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "B = \"student scores more than 50%\"  =  q",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "And A, fail grade cannot be given, is the negation of p: not p. Put together: q implies not p. The answer is A.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "A = \"fail grade cannot be given\"  =  ¬p",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 502,
+       "w": 497,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 546,
+       "s": "q → ¬p     ⇒   Answer (A)",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "Option B says a student above fifty can be failed: the opposite. C makes no sense. And D is the converse of A, a different statement.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "(B)  q → p  :  \"scores above 50% ⇒ can be failed\"   opposite meaning ✗",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "(C)  p → q  :  \"can be failed ⇒ scored above 50%\"   makes no sense ✗",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "(D)  ¬p → q  :  the converse of (A), a different statement ✗",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "WHEN",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 2 · GATE 2017 Set 2, Q21 · 1 mark",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "GATE 2017, set 2. p, q and r are: it is raining, it is cold, and it is pleasant. Translate: it is not raining and it is pleasant, and it is not pleasant only if it is raining and it is cold. Pause and try it.",
+     "els": [
+      {
+       "t": "img",
+       "x": 210,
+       "y": 212,
+       "w": 1500,
+       "h": 262,
+       "src": "shots/CS-2017-S2-Q21.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "Split the sentence at the middle 'and'. The first half: it is not raining and it is pleasant. That's not p, and r.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "Part 1:  \"it is not raining and it is pleasant\"   =   ¬p ∧ r",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "The second half has 'only if'. X only if Y means X implies Y. X is: it is not pleasant, which is not r. Y is: it is raining and it is cold, which is p and q. So: not r implies, p and q.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "Part 2:  \"it is not pleasant  [r:only if]  it is raining and it is cold\"",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "X only if Y  =  X → Y      ⇒      ¬r → (p ∧ q)",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Join the halves with and: option A. B reverses the 'only if', and C and D use or in the middle.",
+     "els": [
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 718,
+       "w": 834,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 762,
+       "s": "(¬p ∧ r) ∧ (¬r → (p ∧ q))     ⇒   Answer (A)",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 870,
+       "s": "(B) reverses the \"only if\"       (C), (D) join the halves with ∨ instead of ∧   ✗",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "ONLY IF",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2017 Set 2, Q21"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 3 · GATE 2017 Set 1, Q11 · 1 mark",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "GATE 2017, set 1. Not p implies not q is logically equivalent to which of these? One: p implies q. Two: q implies p. Three: not q, or p. Four: not p, or q. Pause and try it.",
+     "els": [
+      {
+       "t": "img",
+       "x": 415,
+       "y": 212,
+       "w": 1090,
+       "h": 410,
+       "src": "shots/CS-2017-S1-Q11.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "Use the contrapositive: swap the sides and negate both. Not not q implies not not p, which is q implies p. So statement two is equivalent.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "¬p → ¬q    contrapositive:   ¬(¬q) → ¬(¬p)   =   q → p     ✓ II",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "And by the implication law, q implies p is not q or p. Statement three is in too. Statements one and four are both p implies q, which is the converse here: not equivalent. So two and three. The answer is D.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "q → p   ≡   ¬q ∨ p     ✓ III          I and IV are both  p → q  (the converse) ✗",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 826,
+       "w": 492,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 870,
+       "s": "Answer (D): II and III only",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "CONTRAPOSITIVE",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2017 Set 1, Q11"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 4 · GATE 2021 Set 1, Q17 · 1 mark",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "GATE 2021, set 1. S1 is: not p and, p or q, implies q. S2 is: q implies, not p and, p or q. Which is correct: both are tautologies, only S1 is a tautology, only S2 is, or neither? Pause and try it.",
+     "els": [
+      {
+       "t": "img",
+       "x": 415,
+       "y": 212,
+       "w": 1090,
+       "h": 680,
+       "src": "shots/CS-2021-S1-Q17.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2021 Set 1, Q17 · 1 mark"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 4 · Solution",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "Use the ten-second test. Can S1 be false? Then q must be false, and the left side must be true. Not p is true, so p is false. And p or q must be true. But p and q are both false, so p or q is false. Contradiction. S1 can never be false, so it's a tautology.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "S1:   (¬p ∧ (p ∨ q)) → q",
+       "size": 36,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "make it FALSE:   q = F   and   ¬p ∧ (p ∨ q) = T   ⇒   p = F",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "then  p ∨ q = F ∨ F = F.    Contradiction!   ⇒   S1 is a tautology ✓",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "Can S2 be false? We need q true and the right side false. Try p true: then not p is false, so the right side is false. So p true and q true make S2 false. S2 is not a tautology. The answer is B.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "S2:   q → (¬p ∧ (p ∨ q))",
+       "size": 36,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "try q = T, p = T:   ¬p = F   ⇒   right side = F   ⇒   S2 = T → F = F",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "one row makes it false   ⇒   S2 is NOT a tautology ✗",
+       "size": 32,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 610,
+       "w": 705,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 654,
+       "s": "Answer (B): S1 is a tautology, S2 is not",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "And notice: S1 is just disjunctive syllogism. p or q, and not p, give q. Spot the inference rule and you have the answer in seconds.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "Spot the rule:  S1 = disjunctive syllogism  (p ∨ q, ¬p  give  q)  ⇒  tautology",
+       "size": 31,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "TAUTOLOGY",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 5 · GATE 2021 Set 2, Q25 · 1 mark",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "GATE 2021, set 2, multiple select. S is: P and Q implies R, implies, P and Q implies, Q implies R. Is S a tautology, a contradiction, neither? And is the antecedent equivalent to the consequent? Pause and try it.",
+     "els": [
+      {
+       "t": "img",
+       "x": 334,
+       "y": 212,
+       "w": 1253,
+       "h": 680,
+       "src": "shots/CS-2021-S2-Q25.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2021 Set 2, Q25 · 1 mark"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 5 · Solution",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "The antecedent is the part before the main arrow, and the consequent is the part after it. Rewrite both with the implication law. The antecedent, P and Q implies R, becomes not P, or not Q, or R.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Antecedent   A  =  (P ∧ Q) → R",
+       "size": 36,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "=  ¬(P ∧ Q) ∨ R   =   ¬P ∨ ¬Q ∨ R",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "The consequent: P and Q implies, Q implies R. Q implies R is not Q or R. So the whole thing is not P, or not Q, or not Q, or R. Two not Q's are the same as one: not P or not Q or R.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "Consequent   B  =  (P ∧ Q) → (Q → R)",
+       "size": 36,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "=  ¬P ∨ ¬Q ∨ (¬Q ∨ R)   =   ¬P ∨ ¬Q ∨ R",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "They are identical! So the antecedent is equivalent to the consequent: D is correct. And S has the form A implies A, which is always true. So S is a tautology: B is correct. A and C are wrong. The answer is B and D.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "A ≡ B   ⇒   (D) ✓",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "S = A → A  is always TRUE   ⇒   tautology   ⇒   (B) ✓",
+       "size": 34,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 664,
+       "w": 403,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 708,
+       "s": "Answer: (B) and (D)",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "In M S Q, check every option: no negative marks, but no partial marks either.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 816,
+       "s": "MSQ: tick ALL correct options. No negative marks, but no partial marks either.",
+       "size": 31,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "MSQ",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 6 · GATE 2016 Set 2, Q11 · 1 mark",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "GATE 2016, set 2, a numerical answer question. How many of these are logically implied by P and, P implies Q? False. Q. True. P or Q. And not Q, or P. Pause and try it.",
+     "els": [
+      {
+       "t": "img",
+       "x": 386,
+       "y": 212,
+       "w": 1149,
+       "h": 380,
+       "src": "shots/CS-2016-S2-Q11.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "First simplify. P and, P implies Q, means P is true, and because P implies Q, Q is true too. That's modus ponens. So this formula is true in only one row: P true and Q true.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "P ∧ (P → Q)  ≡  P ∧ Q    (modus ponens)   ⇒   only row:  P = T,  Q = T",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Now check each expression in that one row. False is false, so it's not implied. Q is true. True is true. P or Q is true. And not Q or P is true, because P is true. That's four expressions.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 672,
+       "cw": [
+        300,
+        300,
+        300,
+        300,
+        300
+       ],
+       "rh": 54,
+       "rows": [
+        [
+         "(i) false",
+         "(ii) Q",
+         "(iii) true",
+         "(iv) P ∨ Q",
+         "(v) ¬Q ∨ P"
+        ],
+        [
+         "F   ✗",
+         "T   ✓",
+         "T   ✓",
+         "T   ✓",
+         "T   ✓"
+        ]
+       ],
+       "color": "blue",
+       "size": 30,
+       "hdr": true,
+       "order": "row",
+       "colors": {
+        "1,0": "red",
+        "1,1": "green",
+        "1,2": "green",
+        "1,3": "green",
+        "1,4": "green"
+       },
+       "fills": {
+        "0,0": "sky",
+        "0,1": "sky",
+        "0,2": "sky",
+        "0,3": "sky",
+        "0,4": "sky"
+       }
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 826,
+       "w": 218,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 870,
+       "s": "Answer: 4",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "Lesson: check B only where A is true.",
+     "els": [
+      {
+       "t": "text",
+       "x": 560,
+       "y": 924,
+       "s": "A ⇒ B:  check B only in the rows where A is TRUE.",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "NAT",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2016 Set 2, Q11"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 7 · GATE 2017 Set 1, Q39 · 2 marks",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "GATE 2017, set 1, two marks. p implies q, implies r, is a contradiction. Then, r implies p, implies q, is: a tautology, a contradiction, always true when p is false, or always true when q is true. Pause and try it.",
+     "els": [
+      {
+       "t": "img",
+       "x": 210,
+       "y": 212,
+       "w": 1500,
+       "h": 213,
+       "src": "shots/CS-2017-S1-Q39.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "Read 'is a contradiction' as: this expression is false. An implication is false only when its left side is true and its right side is false. So r is false, and p implies q is true.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "Given:   (p → q) → r  =  FALSE",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "false only for  T → F    ⇒    p → q = T    and    r = F",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Now the second expression. r is false, so r implies p is true, whatever p is. Vacuous truth again. Then the whole thing is true implies q, and that has the same value as q.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "(r → p) → q :     r = F   ⇒   r → p = T     (vacuous truth)",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "so it becomes   T → q,   which has the same value as   q",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "So it's true exactly when q is true: option D. Not a tautology, not a contradiction, and p being false tells us nothing about q.",
+     "els": [
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 772,
+       "w": 742,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 816,
+       "s": "Answer (D): always TRUE when q is TRUE",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 924,
+       "s": "(A) ✗ q can be F      (B) ✗ q can be T      (C) ✗ p = F says nothing about q",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "2 MARKS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2017 Set 1, Q39"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 8 · GATE 2016 Set 1, Q11 · 1 mark",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "GATE 2016, set 1. p: x is in the set eight to twelve. q: x is composite. r: x is a perfect square. s: x is prime. Find the integer x, at least two, that satisfies: not of, p implies q, and, not r or not s. Pause and try it.",
+     "els": [
+      {
+       "t": "img",
+       "x": 378,
+       "y": 212,
+       "w": 1165,
+       "h": 380,
+       "src": "shots/CS-2016-S1-Q11.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "Push the not inside with De Morgan. Not of A and B is not A or not B. Not of p implies q is p and not q. And not of, not r or not s, is r and s. So we need: p and not q, or, r and s.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "¬((p → q) ∧ (¬r ∨ ¬s))  =  ¬(p → q) ∨ ¬(¬r ∨ ¬s)  =  (p ∧ ¬q) ∨ (r ∧ s)",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "r and s, a perfect square that is prime, is impossible. So we need p and not q: a number from eight to twelve that is not composite. Eight, nine, ten and twelve are composite. Only eleven is left.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "r ∧ s :  a perfect square AND prime   →   impossible ✗",
+       "size": 32,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "p ∧ ¬q :  x ∈ {8, 9, 10, 11, 12}  and NOT composite",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 816,
+       "s": "8, 9, 10, 12 are composite   ⇒   only 11",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 880,
+       "w": 303,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 924,
+       "s": "Answer:  x = 11",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "NAT",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2016 Set 1, Q11"
+  },
+  {
+   "kind": "chapter",
+   "title": "First-Order Logic",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "Part four. First-order logic, also called predicate logic: statements about all things, or some things.",
+     "els": []
+    }
+   ],
+   "num": 4,
+   "subs": [
+    "Predicates and quantifiers",
+    "Negation and nested quantifiers",
+    "Quantifier rules with and, or"
+   ],
+   "stars": 5
+  },
+  {
+   "kind": "page",
+   "title": "Predicates and Quantifiers",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "All students are smart. Ravi is a student. So Ravi is smart. Obviously correct, but plain p, q and r can't show why. First-order logic can, with predicates and quantifiers.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "\"All students are smart.  Ravi is a student.  So Ravi is smart.\"",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "p, q, r cannot show WHY this is correct   →   first-order logic",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "A predicate is a statement with a variable, like S of x: x is a student. It becomes true or false once x is chosen from a set called the domain.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "Predicate:   S(x) = \"x is a student\"    → TRUE or FALSE once x is given",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "Domain (universe): the set the values of x come from",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Then there are two quantifiers. For all x, P of x, written with an upside-down A, means P is true for every x in the domain. There exists x, P of x, written with a backwards E, means P is true for at least one x.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "∀x P(x) :   P is TRUE for EVERY x in the domain             \"for all\"",
+       "size": 33,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "∃x P(x) :   P is TRUE for AT LEAST ONE x                     \"there exists\"",
+       "size": 33,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "Easy way to remember: over the domain one, two, three, for all is a big and, and there exists is a big or. A variable controlled by a quantifier is bound; otherwise it's free.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 662,
+       "w": 1300,
+       "h": 140,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 708,
+       "s": "Domain {1, 2, 3}:     ∀x P(x)  =  P(1) ∧ P(2) ∧ P(3)",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 612,
+       "y": 762,
+       "s": "∃x P(x)  =  P(1) ∨ P(2) ∨ P(3)",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 870,
+       "s": "In  ∀x P(x, y):   x is bound,   y is free",
+       "size": 32,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "ALL = AND, SOME = OR",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "All and Some: The Golden Pattern",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "Now the most important pattern in this whole chapter. All A's are B's becomes: for all x, A of x implies B of x. Some A's are B's becomes: there exists x, A of x and B of x. For all goes with implies. There exists goes with and.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "\"All A are B\"      →    ∀x ( A(x) → B(x) )",
+       "size": 38,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "\"Some A are B\"    →    ∃x ( A(x) ∧ B(x) )",
+       "size": 38,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 286,
+       "w": 900,
+       "h": 60,
+       "color": "yellow"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "∀ goes with →          ∃ goes with ∧",
+       "size": 38,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "Mix them up and the meaning breaks. For all x, A and B, says everything is an A and a B: too strong. There exists x, A implies B, is true as soon as anything is not an A: too weak.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "✗  ∀x ( A(x) ∧ B(x) )  =  \"EVERYTHING is an A and a B\"        (too strong)",
+       "size": 31,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "✗  ∃x ( A(x) → B(x) )  =  TRUE if ANYTHING is not an A        (too weak)",
+       "size": 31,
+       "font": "body",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "And the two negative forms. No A is a B: for all x, A of x implies not B of x. That's the same as: there's no x that is both A and B. And not all A's are B's: there exists x, A of x and not B of x.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "\"No A is B\"           →   ∀x ( A(x) → ¬B(x) )   ≡   ¬∃x ( A(x) ∧ B(x) )",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "\"Not all A are B\"   →   ∃x ( A(x) ∧ ¬B(x) )",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "So: all students are smart is for all x, S implies M. Some students are smart is there exists x, S and M.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "S(x): x is a student,    M(x): x is smart",
+       "size": 30,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 816,
+       "s": "All students are smart:  ∀x (S(x) → M(x))          Some are:  ∃x (S(x) ∧ M(x))",
+       "size": 31,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "GOLDEN RULE",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Negating Quantifiers",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "To negate a quantifier, flip it and push the not inside. Not for all x, P of x, is there exists x, not P of x. 'Not everyone passed' means 'someone failed'. And not there exists x, P of x, is for all x, not P of x. 'Nobody passed' means 'everyone failed'.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "¬∀x P(x)  ≡  ∃x ¬P(x)          \"Not everyone passed\" = \"someone failed\"",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "¬∃x P(x)  ≡  ∀x ¬P(x)          \"Nobody passed\" = \"everyone failed\"",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "With several quantifiers, flip every one the not passes, then negate the inside. Not for all x, there exists y, P of x, y, becomes there exists x, for all y, not P of x, y. It's De Morgan's law, for quantifiers.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "¬∀x ∃y P(x, y)  ≡  ∃x ¬∃y P(x, y)  ≡  ∃x ∀y ¬P(x, y)",
+       "size": 36,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "flip EVERY quantifier the ¬ passes, then negate the inside",
+       "size": 33,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "So the negation of 'all A's are B's' is: there exists x, A of x and not B of x. Some A is not a B.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "¬∀x ( A(x) → B(x) )  ≡  ∃x ¬( A(x) → B(x) )  ≡  ∃x ( A(x) ∧ ¬B(x) )",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "\"Not all A are B\"  =  \"some A is not a B\"",
+       "size": 33,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "FLIP",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Nested Quantifiers: Order Matters",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "When quantifiers of the same kind sit together, you can swap them freely. For all x, for all y, is the same as for all y, for all x. And there exists x, there exists y, is the same as there exists y, there exists x.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Same kind: swap freely     ∀x∀y ≡ ∀y∀x         ∃x∃y ≡ ∃y∃x",
+       "size": 34,
+       "font": "bold",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "Mixed ones are different. L of x, y: x loves y. For all x, there exists y: everyone loves someone, maybe different people. There exists y, for all x: one single person whom everyone loves.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "L(x, y) = \"x loves y\"",
+       "size": 32,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 384,
+       "s": "∀x ∃y L(x, y)",
+       "size": 36,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1000,
+       "y": 384,
+       "s": "∃y ∀x L(x, y)",
+       "size": 36,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "ellipse",
+       "x": 220,
+       "y": 462,
+       "w": 170,
+       "h": 58,
+       "label": "Ravi",
+       "color": "blue",
+       "size": 28,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 220,
+       "y": 570,
+       "w": 170,
+       "h": 58,
+       "label": "Asha",
+       "color": "blue",
+       "size": 28,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 220,
+       "y": 678,
+       "w": 170,
+       "h": 58,
+       "label": "Meena",
+       "color": "blue",
+       "size": 28,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 560,
+       "y": 462,
+       "w": 170,
+       "h": 58,
+       "label": "Ravi",
+       "color": "blue",
+       "size": 28,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 560,
+       "y": 570,
+       "w": 170,
+       "h": 58,
+       "label": "Asha",
+       "color": "blue",
+       "size": 28,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 560,
+       "y": 678,
+       "w": 170,
+       "h": 58,
+       "label": "Meena",
+       "color": "blue",
+       "size": 28,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        392,
+        491
+       ],
+       "p2": [
+        558,
+        599
+       ],
+       "color": "blue",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        392,
+        599
+       ],
+       "p2": [
+        558,
+        707
+       ],
+       "color": "blue",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        392,
+        707
+       ],
+       "p2": [
+        558,
+        491
+       ],
+       "color": "blue",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 1000,
+       "y": 462,
+       "w": 170,
+       "h": 58,
+       "label": "Ravi",
+       "color": "red",
+       "size": 28,
+       "fill": null,
+       "lc": "red"
+      },
+      {
+       "t": "ellipse",
+       "x": 1000,
+       "y": 570,
+       "w": 170,
+       "h": 58,
+       "label": "Asha",
+       "color": "red",
+       "size": 28,
+       "fill": null,
+       "lc": "red"
+      },
+      {
+       "t": "ellipse",
+       "x": 1000,
+       "y": 678,
+       "w": 170,
+       "h": 58,
+       "label": "Meena",
+       "color": "red",
+       "size": 28,
+       "fill": null,
+       "lc": "red"
+      },
+      {
+       "t": "ellipse",
+       "x": 1380,
+       "y": 570,
+       "w": 170,
+       "h": 58,
+       "label": "Kiran",
+       "color": "red",
+       "size": 28,
+       "fill": "pink",
+       "lc": "red"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1172,
+        491
+       ],
+       "p2": [
+        1378,
+        599
+       ],
+       "color": "red",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "red"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1172,
+        599
+       ],
+       "p2": [
+        1378,
+        599
+       ],
+       "color": "red",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "red"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1172,
+        707
+       ],
+       "p2": [
+        1378,
+        599
+       ],
+       "color": "red",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "red"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 816,
+       "s": "everyone loves SOMEONE (may differ)",
+       "size": 30,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1000,
+       "y": 816,
+       "s": "ONE person loved by everyone",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "The second one is stronger. If there's one person everyone loves, then of course everyone loves someone. So there exists y, for all x, implies for all x, there exists y. But not the other way round. GATE tests this exact point.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 878,
+       "w": 1520,
+       "h": 76,
+       "label": null,
+       "color": "red",
+       "size": 32,
+       "fill": "pink",
+       "lc": "red"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 924,
+       "s": "∃y ∀x L(x, y)   ⇒   ∀x ∃y L(x, y)          but NOT the reverse ✗",
+       "size": 36,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "ORDER!",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Rules for ∀ and ∃ with ∧ and ∨",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "For all distributes over and: for all x, P and Q, is for all x P, and for all x Q. There exists distributes over or: there exists x, P or Q, is there exists x P, or there exists x Q. These two are full equivalences.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "∀x ( P(x) ∧ Q(x) )   ≡   ∀x P(x) ∧ ∀x Q(x)",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "∃x ( P(x) ∨ Q(x) )   ≡   ∃x P(x) ∨ ∃x Q(x)",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "The other two combinations work in one direction only. For all x P, or for all x Q, implies for all x, P or Q. But the reverse fails. Take the natural numbers: every number is even or odd. But it's not true that all numbers are even, or that all are odd.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "∀x P(x) ∨ ∀x Q(x)   ⇒   ∀x ( P(x) ∨ Q(x) )          reverse ✗",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "counterexample: every number is even or odd, but NOT (all even, or all odd)",
+       "size": 31,
+       "font": "body",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "Similarly, there exists x, P and Q, implies there exists x P, and there exists x Q. But not back: some number is even, and some number is odd, yet no number is both.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "∃x ( P(x) ∧ Q(x) )   ⇒   ∃x P(x) ∧ ∃x Q(x)          reverse ✗",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "counterexample: some number is even, some is odd, but none is both",
+       "size": 31,
+       "font": "body",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "Remember: for all likes and, there exists likes or. The other two are one-way only.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 662,
+       "w": 1520,
+       "h": 76,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 708,
+       "s": "∀ likes ∧ (≡)       ∃ likes ∨ (≡)       the other two: one-way only (⇒)",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "ONE-WAY",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "When One Part Has No x",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "Sometimes one part of a formula doesn't contain x at all. Call it W. Then the quantifier can move past it. For all x, P of x or W, is for all x P of x, or W. And there exists x, P of x and W, is there exists x P of x, and W.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "W = a formula with no free x",
+       "size": 32,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "∀x ( P(x) ∨ W )  ≡  ∀x P(x) ∨ W              ∃x ( P(x) ∧ W )  ≡  ∃x P(x) ∧ W",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "With implies, careful. If x is on the right of the arrow, nothing changes. But if x is on the left, the quantifier flips. For all x, P of x implies W, becomes there exists x P of x, implies W. And there exists becomes for all.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "∀x ( W → P(x) )  ≡  W → ∀x P(x)               x on the right: no change",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "∀x ( P(x) → W )  ≡  [r:∃x] P(x) → W               x on the LEFT: FLIP!",
+       "size": 32,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "∃x ( P(x) → W )  ≡  [r:∀x] P(x) → W",
+       "size": 32,
+       "font": "bold",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "Why? P of x implies W is not P of x, or W. And moving a quantifier past that not flips it.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "∀x (P(x) → W) ≡ ∀x (¬P(x) ∨ W) ≡ ∀x ¬P(x) ∨ W ≡ ¬∃x P(x) ∨ W ≡ ∃x P(x) → W",
+       "size": 28,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "In words: 'if anyone fails, the trip is cancelled' means 'for every student, if that student fails, the trip is cancelled'. This rule decides a two-mark question from GATE 2020.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "\"If anyone fails, the trip is cancelled\"   =   ∃x F(x) → C",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "=  \"for every student x: if x fails, the trip is cancelled\"   =   ∀x ( F(x) → C )",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "GATE 2020",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Exactly One, and Validity",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "GATE loves the words 'exactly one'. Exactly one x has property P means two things: some x has P, and no other element has P. In logic: there exists x, P of x and, for all y, P of y implies y equals x.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "\"Exactly one x has P\":",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "∃x ( P(x)  ∧  ∀y ( P(y) → y = x ) )",
+       "size": 40,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "someone has P     +     anyone with P is that same one",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "The second part can also be written with not equal: for all y, if y is not equal to x, then not P of y. Or: there's no y, different from x, with P of y. All three forms say the same thing.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "≡  ∃x ( P(x) ∧ ∀y ( y ≠ x → ¬P(y) ) )   ≡   ∃x ( P(x) ∧ ¬∃y ( y ≠ x ∧ P(y) ) )",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Last idea: a first-order formula is valid when it's true in every non-empty domain, for every meaning of its predicates. To show it's not valid, one counterexample is enough, usually a tiny domain with two elements.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "Valid formula:  TRUE in every non-empty domain, for every meaning of the predicates",
+       "size": 31,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "NOT valid?   Give ONE counterexample: a tiny domain like {1, 2}",
+       "size": 33,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "Valid?   Use the rules: ∀ with ∧, ∃ with ∨, the no-x rules, De Morgan",
+       "size": 33,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "EXACTLY ONE",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "First-Order Logic PYQs",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "Part five. The nine first-order logic questions from GATE, 2016 to 2026. Same drill: pause, try, then watch.",
+     "els": []
+    }
+   ],
+   "num": 5,
+   "subs": [
+    "9 real GATE questions, 2016 to 2026",
+    "Translations and validity",
+    "Induction and models"
+   ],
+   "stars": 5
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 9 · GATE 2026 Set 2, Q11 · 1 mark",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "GATE 2026, set 2. M of x, y means x knows y. Represent: there is a person who does not know anyone else, but is known by everyone else. All four options differ only in the quantifiers. Pause and try it.",
+     "els": [
+      {
+       "t": "img",
+       "x": 454,
+       "y": 212,
+       "w": 1011,
+       "h": 680,
+       "src": "shots/CS-2026-S2-Q11.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2026 Set 2, Q11 · 1 mark"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 9 · Solution",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "Call the special person y. 'There is a person' means there exists y, and it must come first, because it's one fixed person for everybody.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "\"[r:There is] a person (y) ...\"    →    ∃y  comes FIRST  (one fixed person)",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Then 'everyone else' means for all x, with x not equal to y. Everyone else knows y: that's M of x, y. And y doesn't know them: not M of y, x.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "\"... known by [r:everyone else]\"    →    ∀x ( x ≠ y → ... )",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "x knows y:  M(x, y)              y does not know x:  ¬M(y, x)",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Put it together: there exists y, for all x, x not equal to y implies, M of x, y and not M of y, x. That's option A.",
+     "els": [
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 448,
+       "w": 1140,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 492,
+       "s": "∃y ∀x ( (x ≠ y) → ( M(x, y) ∧ ¬M(y, x) ) )      ⇒   Answer (A)",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "Option B swaps the order to for all y, there exists x, so there's no single special person. Option C only needs one x, and even x equal to y makes it true. And option D says every person is special, which is impossible with two or more people.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "(B)  ∀y∃x :  no single special person  ✗",
+       "size": 31,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "(C)  ∃y∃x :  only one x needed (even x = y makes it true)  ✗",
+       "size": 31,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "(D)  ∀y∀x :  EVERY person is special: impossible with 2 or more people  ✗",
+       "size": 31,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "ORDER!",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 10 · GATE 2025 Set 1, Q48 · 2 marks",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "GATE 2025, set 1, two marks, multiple select. Which formulas correctly say: everyone has exactly one mother? Here, mother of y, x means y is the mother of x, and the second predicate means x and y are not equal. Pause, and check all four options.",
+     "els": [
+      {
+       "t": "img",
+       "x": 474,
+       "y": 212,
+       "w": 971,
+       "h": 680,
+       "src": "shots/CS-2025-S1-Q48.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2025 Set 1, Q48 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 10 · Solution",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "Use the exactly-one pattern. For every x, there exists y who is the mother of x, and nobody else is a mother of x.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Exactly one mother:   ∀x ∃y [ mother(y, x)  ∧  \"nobody else is x's mother\" ]",
+       "size": 31,
+       "font": "bold",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "Option B: for all z, if z is not equal to y, then z is not the mother of x. That's exactly 'nobody else'. Correct. Option D: there is no z, different from y, who is a mother of x. The same meaning, written with 'there is no'. Also correct. These are the two forms from the exactly-one page.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "(B)  ∀z ( noteq(z, y) → ¬mother(z, x) )   =  nobody else   ✓",
+       "size": 31,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "(D)  ¬∃z ( noteq(z, y) ∧ mother(z, x) )   =  nobody else   ✓",
+       "size": 31,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "Option A is still true if x has two mothers. Wrong. Option C is always true, just take z equal to y, so it says nothing. Wrong. The answer is B and D.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "(A)  ∃y∃z ( mother(y, x) ∧ ¬mother(z, x) ) :  allows two mothers  ✗",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "(C)  mother(y, x) → ∃z ( mother(z, x) ∧ z = y ) :  always true, says nothing  ✗",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 610,
+       "w": 403,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 654,
+       "s": "Answer: (B) and (D)",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "2 MARKS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 11 · GATE 2023, Q26 · 1 mark",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "GATE 2023. Geetha's conjecture: for all x, P of x implies, there exists y, Q of x, y. Which of the four options would imply it? Pause and try it.",
+     "els": [
+      {
+       "t": "img",
+       "x": 436,
+       "y": 212,
+       "w": 1049,
+       "h": 680,
+       "src": "shots/CS-2023-Q26.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2023, Q26 · 1 mark"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 11 · Solution",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "In words, Geetha says: every x with property P has at least one partner y with Q of x, y. An option implies this if, whenever the option is true, the claim is true for every x.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Claim:  EVERY x with P(x) has SOME y with Q(x, y)",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "Option B: Q is true for every pair. Then for any x, any y works, so the claim holds. B implies it. Option C: there's one y that works for every x with P. Then each such x has a partner: that same y. C implies it too. This is the order rule: there exists y, for all x, is stronger than for all x, there exists y.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "(B)  ∀x∀y Q(x, y) :  any y works for every x   ✓",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "(C)  ∃y∀x ( P(x) → Q(x, y) ) :  ONE y works for all x   ⇒  claim   ✓",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "(∃y∀x is stronger than ∀x∃y)",
+       "size": 29,
+       "font": "body",
+       "color": "grey"
+      }
+     ]
+    },
+    {
+     "say": "Options A and D both start with there exists x. They only talk about one x, so they can't guarantee the claim for every x. The answer is B and C.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "(A), (D)  ∃x ... :  only about ONE x, nothing about the others   ✗",
+       "size": 32,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 610,
+       "w": 401,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 654,
+       "s": "Answer: (B) and (C)",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "MSQ",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 12 · GATE 2017 Set 1, Q12 · 1 mark",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "GATE 2017, set 1. F is: for all x, there exists y, R of x, y. Which of the four sentences does F imply? Pause and try it.",
+     "els": [
+      {
+       "t": "img",
+       "x": 415,
+       "y": 212,
+       "w": 1090,
+       "h": 410,
+       "src": "shots/CS-2017-S1-Q12.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "F says every x has some partner y. Statement one: take any x. It has a partner, so some pair exists. Implied. Statement two swaps to there exists y, for all x: one y for everyone. That's stronger than F, so it's not implied.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "I:  some pair exists  ✓              II:  ∃y∀x is STRONGER than F  ✗",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Statement three says every y is a partner of someone. F says nothing about that. Not implied. Statement four: push the not inside. Not there exists x becomes for all x, not. And not for all y, not R, becomes there exists y, R. That's exactly F. Implied. The answer is one and four.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "III:  every y is somebody's partner: F does not say this  ✗",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 816,
+       "s": "IV:  ¬∃x∀y¬R(x, y)  ≡  ∀x¬∀y¬R(x, y)  ≡  ∀x∃y R(x, y)  =  F   ✓",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 880,
+       "w": 476,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 924,
+       "s": "Answer (B): I and IV only",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "1 MARK",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2017 Set 1, Q12"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 13 · GATE 2016 Set 2, Q37 · 2 marks",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "GATE 2016, set 2, two marks. Which of these four formulas is not valid? Pause and try it.",
+     "els": [
+      {
+       "t": "img",
+       "x": 262,
+       "y": 212,
+       "w": 1395,
+       "h": 300,
+       "src": "shots/CS-2016-S2-Q37.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "D should ring a bell: it's the reverse of a one-way rule. Counterexample: domain one and two, p true only for one, q true only for two. Every x has p or q, but not all have p, and not all have q. D is not valid.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "(D)  ∀x(p ∨ q)  ⇒  ∀x p ∨ ∀x q :  the REVERSE of a one-way rule!",
+       "size": 32,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "domain {1, 2}:   p(1) = T, p(2) = F;     q(1) = F, q(2) = T",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "every x has p or q ✓     but not all p, not all q   ⇒   T → F = F",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "The others are valid: A by the implication law, B by 'there exists likes or', and C is the safe direction. The answer is D.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 816,
+       "s": "(A)  ∀p → ∀q ≡ ¬∀p ∨ ∀q ≡ ∃¬p ∨ ∀q  ✓    (B)  ∃ likes ∨  ✓    (C)  safe direction  ✓",
+       "size": 28,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 880,
+       "w": 250,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 924,
+       "s": "Answer (D)",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "COUNTEREXAMPLE",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2016 Set 2, Q37"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 14 · GATE 2020, Q49 · 2 marks",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "GATE 2020, two marks. W has no free x. Which of these four is not logically valid? Pause and try it.",
+     "els": [
+      {
+       "t": "img",
+       "x": 434,
+       "y": 212,
+       "w": 1051,
+       "h": 340,
+       "src": "shots/CS-2020-Q49.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "A and B are the safe no-x rules. For C and D, remember the flip: when x is on the left of the arrow, the quantifier flips. For all x, p implies W, is really there exists x p, implies W. So C, which keeps for all, is wrong. And D, which flips there exists into for all, is correct.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "(A), (B):  the safe no-x rules  ✓",
+       "size": 31,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "∀x (p(x) → W)  ≡  [r:∃x] p(x) → W      so (C) is NOT valid  ✗",
+       "size": 31,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "∃x (p(x) → W)  ≡  ∀x p(x) → W      so (D) is valid  ✓",
+       "size": 31,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "Check C: W false, p true for one element only. The left side is false, but the right side is false implies false, which is true. The answer is C.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 816,
+       "s": "check: W = F, p(1) = T, p(2) = F :   left = F  (x = 1 gives T → F),   right = F → F = T",
+       "size": 28,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 880,
+       "w": 248,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 924,
+       "s": "Answer (C)",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "FLIP!",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2020, Q49"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 15 · GATE 2025 Set 2, Q15 · 1 mark",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "GATE 2025, set 2. P of x is any predicate over the natural numbers. Which one statement is true? Pause and try it.",
+     "els": [
+      {
+       "t": "img",
+       "x": 366,
+       "y": 212,
+       "w": 1188,
+       "h": 680,
+       "src": "shots/CS-2025-S2-Q15.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2025 Set 2, Q15 · 1 mark"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 15 · Solution",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "This is the principle of mathematical induction, written in logic. If P of zero is true, and each P of x passes the truth on to P of x plus one, then the truth flows like falling dominoes: zero, one, two, three, all the way up. So P is true for every natural number. Option A is exactly induction.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "(A)   P(0) ∧ ∀x [ P(x) → P(x + 1) ]   →   ∀x P(x)",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 286,
+       "w": 170,
+       "h": 64,
+       "label": "P(0)",
+       "color": "green",
+       "size": 32,
+       "fill": "green",
+       "lc": "green"
+      },
+      {
+       "t": "rect",
+       "x": 420,
+       "y": 286,
+       "w": 170,
+       "h": 64,
+       "label": "P(1)",
+       "color": "green",
+       "size": 32,
+       "fill": "green",
+       "lc": "green"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        356,
+        318
+       ],
+       "p2": [
+        414,
+        318
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 660,
+       "y": 286,
+       "w": 170,
+       "h": 64,
+       "label": "P(2)",
+       "color": "green",
+       "size": 32,
+       "fill": "green",
+       "lc": "green"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        596,
+        318
+       ],
+       "p2": [
+        654,
+        318
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 900,
+       "y": 286,
+       "w": 170,
+       "h": 64,
+       "label": "P(3)",
+       "color": "green",
+       "size": 32,
+       "fill": "green",
+       "lc": "green"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        836,
+        318
+       ],
+       "p2": [
+        894,
+        318
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 1140,
+       "y": 286,
+       "w": 170,
+       "h": 64,
+       "label": "P(4)",
+       "color": "green",
+       "size": 32,
+       "fill": "green",
+       "lc": "green"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1076,
+        318
+       ],
+       "p2": [
+        1134,
+        318
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 1380,
+       "y": 286,
+       "w": 170,
+       "h": 64,
+       "label": "...",
+       "color": "green",
+       "size": 32,
+       "fill": "green",
+       "lc": "green"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1316,
+        318
+       ],
+       "p2": [
+        1374,
+        318
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "start ✓   +   each step passes the truth forward   ⇒   TRUE for ALL x  ✓  (induction)",
+       "size": 31,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "Option B passes the truth backwards, from x to x minus one. Starting at zero, it can't go anywhere: zero is the bottom. Counterexample: P of x is 'x is at most five'. It's true at zero and it passes truth downward, but it's false at six.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "(B)  P(0)  and  P(x) → P(x − 1) :  truth flows DOWN from 0, nowhere to go  ✗",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "counterexample:  P(x) = \"x ≤ 5\"   →   both premises true, but P(6) is false",
+       "size": 29,
+       "font": "body",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "Options C and D start at one thousand. Going down, as in C, you get every number up to one thousand, but nothing above it. Going up, as in D, you get one thousand and everything above, but you miss zero to nine hundred ninety-nine. The answer is A.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "(C)  from 1000 going down: only 0 to 1000  ✗       (D)  from 1000 going up: misses 0 to 999  ✗",
+       "size": 28,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 772,
+       "w": 248,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 816,
+       "s": "Answer (A)",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "INDUCTION",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 16 · GATE 2019, Q45 · 2 marks",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "GATE 2019, two marks. The bar symbol means divides. Which of the three sets satisfy this formula phi? Pause and try it.",
+     "els": [
+      {
+       "t": "img",
+       "x": 325,
+       "y": 212,
+       "w": 1270,
+       "h": 400,
+       "src": "shots/CS-2019-Q45.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "First, read it in plain words. 'Every z that divides x is x or one' means x has no divisors other than itself and one. In other words, x is prime, or x is one. The same pattern for w. So phi says: for every prime x, there's a bigger prime w. There is no largest prime.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "\"every divisor z of x is x or 1\"   =   x is PRIME  (or x = 1)",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "φ  =  \"for every prime x, there is a BIGGER prime w\"   (no largest prime)",
+       "size": 33,
+       "font": "bold",
+       "color": "black"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2019, Q45"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 16 · Solution",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "Set one: the numbers one to a hundred. The largest prime here is ninety-seven. Is there a bigger prime in the set? Ninety-eight, ninety-nine and a hundred are all composite. No. So set one fails.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "S1 = {1, ..., 100}:   97 is prime;  98, 99, 100 are not   ⇒   no bigger prime  ✗",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Set two: all positive integers. There are infinitely many primes, as Euclid proved, so every prime has a bigger one. Set two satisfies phi.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "S2 = positive integers:  infinitely many primes (Euclid)   ⇒   always a bigger one  ✓",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Set three: all integers. Now minus one divides every integer, so the test 'only divisors are x and one' fails, the if-part is false, and the implication is true. The official key counts set three as satisfying phi. The answer is S2 and S3: option C. Strictly, x equal to minus one is an edge case, which the key ignores.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "S3 = all integers:   −1 divides EVERY integer   ⇒   \"only divisors are x and 1\" fails",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "if-part FALSE  ⇒  implication TRUE (vacuous)   ⇒   official key: S3 satisfies φ  ✓",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 556,
+       "w": 437,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 600,
+       "s": "Answer (C): S2 and S3",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "(x = −1 is an edge case; the official key ignores it)",
+       "size": 27,
+       "font": "body",
+       "color": "grey"
+      }
+     ]
+    },
+    {
+     "say": "The lesson: in a finite set, a statement like 'there's always a bigger one' must fail at the top. Look at the largest element first.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 816,
+       "s": "Finite set + \"always a bigger one\"   ⇒   fails at the largest element.",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "2 MARKS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 17 · GATE 2018, Q38 · 2 marks",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "The last one, GATE 2018, two marks, the toughest. Phi is: there exist s, t, u, for all v, w, x, y, psi, with no function symbols. Phi has a model with seven elements. Which statement is necessarily true? Pause and try it.",
+     "els": [
+      {
+       "t": "img",
+       "x": 310,
+       "y": 212,
+       "w": 1299,
+       "h": 560,
+       "src": "shots/CS-2018-Q38.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "A model is just a domain, plus a meaning for each predicate, that makes phi true. So the question is: what sizes of domain can make phi true?",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 870,
+       "s": "model  =  a domain + meanings of the predicates that make φ TRUE",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2018, Q38"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 17 · Solution",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "Take the seven-element model. Phi starts with there exist s, t, u, so three of its elements act as s, t and u. Now throw away everything else, and keep only those three elements. Or fewer, if some of them are the same.",
+     "els": [
+      {
+       "t": "ellipse",
+       "x": 220,
+       "y": 240,
+       "w": 660,
+       "h": 300,
+       "label": null,
+       "color": "black",
+       "size": 32,
+       "fill": null,
+       "lc": "black"
+      },
+      {
+       "t": "ellipse",
+       "x": 300,
+       "y": 300,
+       "w": 60,
+       "h": 60,
+       "label": "s",
+       "color": "red",
+       "size": 26,
+       "fill": "pink",
+       "lc": "red"
+      },
+      {
+       "t": "ellipse",
+       "x": 440,
+       "y": 270,
+       "w": 60,
+       "h": 60,
+       "label": "·",
+       "color": "grey",
+       "size": 26,
+       "fill": null,
+       "lc": "grey"
+      },
+      {
+       "t": "ellipse",
+       "x": 580,
+       "y": 310,
+       "w": 60,
+       "h": 60,
+       "label": "t",
+       "color": "red",
+       "size": 26,
+       "fill": "pink",
+       "lc": "red"
+      },
+      {
+       "t": "ellipse",
+       "x": 350,
+       "y": 420,
+       "w": 60,
+       "h": 60,
+       "label": "·",
+       "color": "grey",
+       "size": 26,
+       "fill": null,
+       "lc": "grey"
+      },
+      {
+       "t": "ellipse",
+       "x": 500,
+       "y": 440,
+       "w": 60,
+       "h": 60,
+       "label": "u",
+       "color": "red",
+       "size": 26,
+       "fill": "pink",
+       "lc": "red"
+      },
+      {
+       "t": "ellipse",
+       "x": 650,
+       "y": 410,
+       "w": 60,
+       "h": 60,
+       "label": "·",
+       "color": "grey",
+       "size": 26,
+       "fill": null,
+       "lc": "grey"
+      },
+      {
+       "t": "ellipse",
+       "x": 730,
+       "y": 300,
+       "w": 60,
+       "h": 60,
+       "label": "·",
+       "color": "grey",
+       "size": 26,
+       "fill": null,
+       "lc": "grey"
+      },
+      {
+       "t": "text",
+       "x": 440,
+       "y": 580,
+       "s": "7 elements",
+       "size": 30,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        900,
+        390
+       ],
+       "p2": [
+        1080,
+        390
+       ],
+       "color": "black",
+       "label": "keep s, t, u",
+       "lx": 0,
+       "ly": -20,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "ellipse",
+       "x": 1100,
+       "y": 290,
+       "w": 430,
+       "h": 200,
+       "label": null,
+       "color": "red",
+       "size": 32,
+       "fill": null,
+       "lc": "red"
+      },
+      {
+       "t": "ellipse",
+       "x": 1170,
+       "y": 360,
+       "w": 60,
+       "h": 60,
+       "label": "s",
+       "color": "red",
+       "size": 26,
+       "fill": "pink",
+       "lc": "red"
+      },
+      {
+       "t": "ellipse",
+       "x": 1285,
+       "y": 330,
+       "w": 60,
+       "h": 60,
+       "label": "t",
+       "color": "red",
+       "size": 26,
+       "fill": "pink",
+       "lc": "red"
+      },
+      {
+       "t": "ellipse",
+       "x": 1400,
+       "y": 370,
+       "w": 60,
+       "h": 60,
+       "label": "u",
+       "color": "red",
+       "size": 26,
+       "fill": "pink",
+       "lc": "red"
+      },
+      {
+       "t": "text",
+       "x": 1220,
+       "y": 540,
+       "s": "≤ 3 elements",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "Is phi still true here? The for-all part held for every choice from the seven elements, so it holds for choices from the smaller set. And with no function symbols, nothing points outside it.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "∀ part: ψ held for ALL choices from the 7 elements  ⇒  still holds for choices from {s, t, u}",
+       "size": 28,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "no function symbols   ⇒   nothing can point outside the small set",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "So phi always has a model with at most three elements. Option A is necessarily true, and option B is false. C and D aren't necessary: if psi is always true, phi has models of every size, including more than seven. The answer is A.",
+     "els": [
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 772,
+       "w": 810,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 816,
+       "s": "Answer (A): a model of size ≤ 3 always exists",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 924,
+       "s": "(C), (D)  ✗ :  if ψ is always true, φ has models of EVERY size",
+       "size": 31,
+       "font": "body",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "Remember the idea: for-all statements stay true when you shrink the domain, as long as you keep the witnesses of the there-exists part.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 978,
+       "s": "∀ statements survive shrinking the domain (keep the ∃ witnesses).",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "TOUGHEST",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "Revision & Practice",
+   "ch": 6,
+   "beats": [
+    {
+     "say": "Part six. Your one-page revision sheet, and how to practise.",
+     "els": []
+    }
+   ],
+   "num": 6,
+   "subs": [
+    "One-page revision sheet",
+    "Practise on CrackGATE CSE",
+    "Day 2 preview"
+   ],
+   "stars": 0
+  },
+  {
+   "kind": "page",
+   "title": "One-Page Revision Sheet",
+   "ch": 6,
+   "beats": [
+    {
+     "say": "Your one-page revision sheet. Take a screenshot. Implication is false only for true implies false. The contrapositive is equivalent, the converse is not. After 'only if' goes right; after 'if' or 'when' goes left.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "[r:1.]  p → q is false only for T → F;    p → q ≡ ¬p ∨ q;    ¬(p → q) ≡ p ∧ ¬q",
+       "size": 31,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "[r:2.]  contrapositive ≡ original;    converse ≡ inverse  (≢ original)",
+       "size": 31,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "[r:3.]  \"p only if q\" = p → q;    \"p if q\", \"p when q\" = q → p;    \"p unless q\" = p ∨ q",
+       "size": 31,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "Four: to test a tautology, assume it's false. If that leads to a contradiction, it's a tautology. Five: A implies B means you check B only in the rows where A is true. And know De Morgan, absorption and exportation by heart.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "[r:4.]  Tautology test: assume FALSE;  contradiction  ⇒  tautology",
+       "size": 31,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "[r:5.]  A ⇒ B: check B only where A is TRUE.    Laws: De Morgan, absorption, exportation",
+       "size": 31,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "For all goes with implies, there exists with and, and a not flips every quantifier. There exists for all implies for all there exists, not back. And x on the left of an arrow flips the quantifier.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "[r:6.]  ∀ with →,   ∃ with ∧.    ¬ flips every quantifier it passes",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "[r:7.]  ∃y∀x ⇒ ∀x∃y  (not back).    ∀/∧ and ∃/∨ are ≡;  the other two are one-way",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "[r:8.]  ∀x (P(x) → W)  ≡  ∃x P(x) → W        (x on the left of → flips)",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Nine: exactly one means someone has it, and anyone who has it is that same one. And ten: to prove a formula is not valid, one tiny counterexample is enough.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 816,
+       "s": "[r:9.]  Exactly one:  ∃x ( P(x) ∧ ∀y ( P(y) → y = x ) )",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 870,
+       "s": "[r:10.]  Not valid?  One tiny counterexample (domain {1, 2}) is enough",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "SCREENSHOT!",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Practise on CrackGATE CSE",
+   "ch": 6,
+   "beats": [
+    {
+     "say": "Now practise. Open Crack Gate C S E, link in the description, and go to Discrete Mathematics: all eighty-three P Y Qs from 2016 to 2026, with official answers and a simple explanation for every option.",
+     "els": [
+      {
+       "t": "img",
+       "x": 1340,
+       "y": 200,
+       "w": 351,
+       "h": 760,
+       "src": "shots/app_dm.png",
+       "frame": "phone"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "crackgate-cse.vercel.app",
+       "size": 40,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 330,
+       "s": "•",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 330,
+       "s": "Discrete Mathematics: all 83 PYQs (2016–2026)",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 384,
+       "s": "•",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 384,
+       "s": "official answers + a simple explanation for each option",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Three questions in every subject are free. To unlock a whole subject, pay ten rupees with any U P I app, and it stays open for four days. There's also a new tab: the latest five years of full papers, and GATE 2026 C S 1 is completely free.",
+     "els": [
+      {
+       "t": "text",
+       "x": 200,
+       "y": 492,
+       "s": "•",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 492,
+       "s": "3 free questions in every subject",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 546,
+       "s": "•",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 546,
+       "s": "₹10 unlocks a subject for 4 days (any UPI app)",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 600,
+       "s": "•",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 600,
+       "s": "New: Latest 5 Years Papers (2022–2026), 2026 CS1 free",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Your homework for today: solve all seventeen logic questions again, without looking at the solutions. If you get one wrong, rewatch that part of this video. The chapters are in the description.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 716,
+       "w": 1060,
+       "h": 140,
+       "label": null,
+       "color": "red",
+       "size": 32,
+       "fill": "pink",
+       "lc": "red"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 762,
+       "s": "Homework: re-solve all 17 logic PYQs",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 816,
+       "s": "without the solutions. Wrong? Rewatch that part.",
+       "size": 31,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "stamp",
+       "x": 1100,
+       "y": 120,
+       "text": "PRACTICE",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Day 1 Done! See You on Day 2",
+   "ch": 6,
+   "beats": [
+    {
+     "say": "That's day one done. You learned propositional logic, tautologies and inference, and first-order logic. And you solved all seventeen logic questions from the last eleven years of GATE.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Day 1 done  ✓",
+       "size": 46,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "propositional logic · tautology & inference · first-order logic · all 17 logic PYQs (2016–2026)",
+       "size": 29,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Tomorrow, day two: sets, relations, functions, partial orders and lattices. If this helped, like the video, subscribe to TechVibe twenty-four, turn on the bell, and share it with your GATE group. And comment below: which of today's seventeen questions was the hardest for you? See you tomorrow.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 338,
+       "w": 1540,
+       "h": 76,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 384,
+       "s": "Day 2 (29 Dec):  Sets, Relations, Functions, Partial Orders & Lattices",
+       "size": 33,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "Like  ·  Subscribe to @TECHVIBE24  ·  Turn on the bell  ·  Share with your GATE group",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "Comment: which of the 17 PYQs was the hardest for you?",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "GATE 2027 starts 6 Feb: 39 more days of the series. Keep going!",
+       "size": 38,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 978,
+       "s": "Made by P Om Shiva, M.Tech CSE (2nd year), Pondicherry University  ·  Voiceover is AI-generated",
+       "size": 24,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "stamp",
+       "x": 1480,
+       "y": 110,
+       "text": "DAY 1 DONE",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "outro",
+   "title": "See you on Day 2",
+   "ch": 6,
+   "beats": [
+    {
+     "say": "See you on day two.",
+     "els": []
+    }
+   ]
+  }
+ ],
+ "chapters": [
+  [
+   1,
+   "Propositional Logic",
+   [
+    "Propositions and connectives",
+    "Implication, converse, contrapositive",
+    "English to logic: the trap words"
+   ],
+   5
+  ],
+  [
+   2,
+   "Tautology, Equivalence & Inference",
+   [
+    "Tautology, contradiction, satisfiable",
+    "The laws and the 10-second test",
+    "Rules of inference"
+   ],
+   4
+  ],
+  [
+   3,
+   "Propositional Logic PYQs",
+   [
+    "8 real GATE questions, 2016 to 2026",
+    "English to logic and tautologies",
+    "Counting questions (NAT)"
+   ],
+   5
+  ],
+  [
+   4,
+   "First-Order Logic",
+   [
+    "Predicates and quantifiers",
+    "Negation and nested quantifiers",
+    "Quantifier rules with and, or"
+   ],
+   5
+  ],
+  [
+   5,
+   "First-Order Logic PYQs",
+   [
+    "9 real GATE questions, 2016 to 2026",
+    "Translations and validity",
+    "Induction and models"
+   ],
+   5
+  ],
+  [
+   6,
+   "Revision & Practice",
+   [
+    "One-page revision sheet",
+    "Practise on CrackGATE CSE",
+    "Day 2 preview"
+   ],
+   0
+  ]
+ ]
+}
