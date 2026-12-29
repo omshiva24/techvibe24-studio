@@ -160,7 +160,7 @@ def Steps(n, items, x=200, size=32, color='blue', gap=1):
         e, n = P(n, s, x=x + 44, size=size, color=color); els += e; n += gap - 1
     return els, n
 CHAPTERS = [
- (1, 'Groups', ['Semigroup, monoid, group, abelian group', 'Order of an element, Z_n under + mod n', "Lagrange's theorem and cyclic groups"], 4),
+ (1, 'Groups', ['Semigroup, monoid, group, abelian group', 'Order of an element, Zn under + mod n', "Lagrange's theorem and cyclic groups"], 4),
  (2, 'Powers mod n', ['Remainders repeat in a cycle', "Fermat's little theorem", 'The (-1) shortcut'], 3),
  (3, 'Counting', ['Sum rule, product rule, permutations, combinations', 'Stars and bars, identical bins', 'Complement, inclusion-exclusion, derangements'], 5),
  (4, 'Recurrences', ['Build a recurrence from the last step', 'Solve: unrolling and the characteristic equation', 'Mathematical induction'], 5),

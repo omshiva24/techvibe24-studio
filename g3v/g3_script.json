@@ -138,7 +138,7 @@
    "num": 1,
    "subs": [
     "Semigroup, monoid, group, abelian group",
-    "Order of an element, Z_n under + mod n",
+    "Order of an element, Zn under + mod n",
     "Lagrange's theorem and cyclic groups"
    ],
    "stars": 4
@@ -5355,7 +5355,7 @@
    "Groups",
    [
     "Semigroup, monoid, group, abelian group",
-    "Order of an element, Z_n under + mod n",
+    "Order of an element, Zn under + mod n",
     "Lagrange's theorem and cyclic groups"
    ],
    4
