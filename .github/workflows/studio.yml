@@ -1060,6 +1060,50 @@ jobs:
           n=$(ls g2tts/hi-IN-MadhurNeural/*.mp3 2>/dev/null | wc -l); echo "mp3 files: $n"; if [ "$n" -lt 10 ]; then echo 'too few files, not publishing'; exit 1; fi
           tar czf g2_voice.tgz g2tts
           gh release create "g2tts-${{ github.run_number }}" g2_voice.tgz --title "GATE 40 Days Day 2 voiceover ${{ github.run_number }}" --notes "Beat voiceovers" -R "${{ github.repository }}"
+  g3tts:
+    if: contains(github.event.head_commit.message, '[g3tts]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: { shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install edge-tts
+      - name: reuse earlier voiceover
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          prev=$(gh api "repos/${{ github.repository }}/releases?per_page=50" --jq '[.[] | select(.tag_name|startswith("g3tts")) | select((.assets[0].size // 0) > 100000)][0].tag_name // empty' || true)
+          if [ -n "$prev" ]; then gh release download "$prev" -p g3_voice.tgz -R "${{ github.repository }}" && tar xzf g3_voice.tgz && rm g3_voice.tgz; fi
+      - run: python g3v/tts.py g3v/g3_script.json g3tts hi-IN-MadhurNeural
+        env: { SHARD: '${{ matrix.shard }}/12', TTS_MINUTES: '40' }
+      - uses: actions/upload-artifact@v4
+        with: { name: 'g3vo-${{ matrix.shard }}', path: g3tts, retention-days: 3 }
+
+  g3tts-publish:
+    needs: g3tts
+    if: always() && contains(github.event.head_commit.message, '[g3tts]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'g3vo-*', path: parts }
+      - name: merge and publish
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          V=hi-IN-MadhurNeural; mkdir -p g3tts/$V
+          for d in parts/g3vo-*; do cp -n "$d/$V"/*.mp3 g3tts/$V/ 2>/dev/null || true; done
+          python3 - <<'PY'
+          import glob, json, os
+          V = 'hi-IN-MadhurNeural'; m = {}
+          for f in sorted(glob.glob(f'parts/g3vo-*/{V}/texts_*.json')): m.update(json.load(open(f)))
+          m = {k: v for k, v in m.items() if os.path.exists(f'g3tts/{V}/{k}.mp3')}
+          json.dump(m, open(f'g3tts/{V}/texts.json', 'w'), indent=0, ensure_ascii=False); print('beats with voice:', len(m))
+          PY
+          n=$(ls g3tts/hi-IN-MadhurNeural/*.mp3 2>/dev/null | wc -l); echo "mp3 files: $n"; if [ "$n" -lt 10 ]; then echo 'too few files, not publishing'; exit 1; fi
+          tar czf g3_voice.tgz g3tts
+          gh release create "g3tts-${{ github.run_number }}" g3_voice.tgz --title "GATE 40 Days Day 3 voiceover ${{ github.run_number }}" --notes "Beat voiceovers" -R "${{ github.repository }}"
   fptts:
     if: contains(github.event.head_commit.message, '[fptts]')
     runs-on: ubuntu-latest

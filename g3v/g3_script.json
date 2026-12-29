@@ -1,0 +1,5414 @@
+{
+ "pages": [
+  {
+   "kind": "cover",
+   "title": "GATE CSE in 40 Days: Day 3",
+   "ch": 0,
+   "beats": [
+    {
+     "say": "नमस्ते दोस्तों! गेट सी एस ई in 40 days के Day 3 में आपका स्वागत है। आज का topic है groups और combinatorics, यानी counting, recurrences और generating functions. आज भी video Hinglish में है।",
+     "els": []
+    },
+    {
+     "say": "Discrete maths में marks के हिसाब से यह सबसे बड़ा day है। हर concept simple words में, और हर topic के बाद उसके सारे गेट पी वाई क्यूज़. 2016 से 2026 तक के पूरे 27 questions. चलिए शुरू करते हैं।",
+     "els": []
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Why This Topic Matters",
+   "ch": 0,
+   "beats": [
+    {
+     "say": "पहले numbers देखिए। 2016 से 2026 तक के 17 गेट CS papers में, आज के topics से 27 questions आए, 17 में से 15 papers में, total 42 marks. Discrete maths में इससे ज़्यादा marks किसी और part से नहीं आए।",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 208,
+       "cw": [
+        520,
+        1030
+       ],
+       "rh": 60,
+       "rows": [
+        [
+         "What I checked",
+         "Result"
+        ],
+        [
+         "GATE CS papers",
+         "2016 to 2026: 17 papers"
+        ],
+        [
+         "Questions on today's topics",
+         "27, in 15 of the 17 papers"
+        ],
+        [
+         "Total marks",
+         "42   (12 one-mark + 15 two-mark)"
+        ],
+        [
+         "Split",
+         "Groups 8 · Powers mod n 2 · Counting 7 · Recurrences 6 · Gen. functions 4"
+        ]
+       ],
+       "color": "blue",
+       "size": 29,
+       "hdr": true,
+       "order": "row",
+       "colors": {
+        "3,1": "red"
+       },
+       "fills": {
+        "0,0": "sky",
+        "0,1": "sky"
+       }
+      }
+     ]
+    },
+    {
+     "say": "Plan: पाँच parts. Groups, फिर powers mod n, फिर counting, recurrences, और generating functions. हर part में पहले concept, फिर उसी के पी वाई क्यूज़. आखिर में एक page की revision sheet.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "Plan:",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 708,
+       "s": "1 Groups → 8 PYQs      2 Powers mod n → 2      3 Counting → 7",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 762,
+       "s": "4 Recurrences → 6      5 Generating functions → 4      6 Revision sheet",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Question आते ही video pause कीजिए, और पहले खुद try कीजिए। फिर solution देखिए।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 870,
+       "s": "Pause → try it yourself → then watch the solution",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "DAY 3",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "Groups",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "Part one: groups. आठ पी वाई क्यूज़, और ज़्यादातर बस definitions check करने से solve हो जाते हैं।",
+     "els": []
+    }
+   ],
+   "num": 1,
+   "subs": [
+    "Semigroup, monoid, group, abelian group",
+    "Order of an element, Z_n under + mod n",
+    "Lagrange's theorem and cyclic groups"
+   ],
+   "stars": 4
+  },
+  {
+   "kind": "page",
+   "title": "Algebraic Structures: The Ladder",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "Set S पर एक binary operation, दो elements लेकर एक element देता है, जैसे integers पर plus. Closure का मतलब है: result भी S के अंदर ही रहे।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Binary operation ∗ on a set S:  takes a, b  →  gives a ∗ b",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "Closure:  a ∗ b is again in S   (e.g. integer + integer = integer)",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "अब एक सीढ़ी सोचिए। हर step पर एक rule जुड़ता है। सिर्फ closure हो, तो algebraic structure. Associative भी हो, तो semigroup. Identity भी हो, तो monoid. हर element का inverse भी हो, तो group. और commutative भी हो, तो एबीलियन group.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 362,
+       "w": 272,
+       "h": 70,
+       "label": "Closure",
+       "color": "blue",
+       "size": 27,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 502,
+       "y": 362,
+       "w": 272,
+       "h": 70,
+       "label": "+ Associative",
+       "color": "blue",
+       "size": 27,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        458,
+        397
+       ],
+       "p2": [
+        496,
+        397
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 824,
+       "y": 362,
+       "w": 272,
+       "h": 70,
+       "label": "+ Identity",
+       "color": "blue",
+       "size": 27,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        780,
+        397
+       ],
+       "p2": [
+        818,
+        397
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 1146,
+       "y": 362,
+       "w": 272,
+       "h": 70,
+       "label": "+ Inverse",
+       "color": "blue",
+       "size": 27,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1102,
+        397
+       ],
+       "p2": [
+        1140,
+        397
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "rect",
+       "x": 1468,
+       "y": 362,
+       "w": 272,
+       "h": 70,
+       "label": "+ Commutative",
+       "color": "blue",
+       "size": 27,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1424,
+        397
+       ],
+       "p2": [
+        1462,
+        397
+       ],
+       "color": "black",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 218,
+       "y": 492,
+       "s": "algebraic str.",
+       "size": 29,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 575,
+       "y": 492,
+       "s": "semigroup",
+       "size": 29,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 918,
+       "y": 492,
+       "s": "monoid",
+       "size": 29,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 1247,
+       "y": 492,
+       "s": "group",
+       "size": 29,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 1513,
+       "y": 492,
+       "s": "abelian group",
+       "size": 29,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "Rules का मतलब: associative, यानी brackets कहीं भी लगाओ, answer same. Identity e, जो किसी के साथ जुड़कर उसे बदलता नहीं। और a का inverse, वो element जो a के साथ मिलकर identity देता है। Commutative, यानी order बदलने से फ़र्क नहीं पड़ता।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "Associative:   (a ∗ b) ∗ c  =  a ∗ (b ∗ c)",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "Identity e:   a ∗ e  =  e ∗ a  =  a",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "Inverse of a:   some b with   a ∗ b  =  b ∗ a  =  e",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "Commutative:   a ∗ b  =  b ∗ a",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 870,
+       "s": "Each rung = the one before + ONE more rule.",
+       "size": 34,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "LADDER",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Which Rung? Examples, and the Distributive Law",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "कुछ examples. Positive integers plus के साथ: semigroup, क्योंकि zero नहीं है, तो identity नहीं। Zero वाले natural numbers: monoid, identity zero, लेकिन one का inverse minus one, जो set में नहीं। Integers plus: एबीलियन group. Integers minus: associative भी नहीं। और matrices multiplication: monoid, लेकिन commutative नहीं।",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 208,
+       "cw": [
+        560,
+        560
+       ],
+       "rh": 54,
+       "rows": [
+        [
+         "Structure",
+         "Highest rung"
+        ],
+        [
+         "positive integers {1, 2, ...}, +",
+         "semigroup  (no 0, so no identity)"
+        ],
+        [
+         "ℕ = {0, 1, 2, ...}, +",
+         "monoid  (1 has no inverse −1)"
+        ],
+        [
+         "ℤ, +",
+         "abelian group"
+        ],
+        [
+         "ℤ, −",
+         "not even associative"
+        ],
+        [
+         "n × n matrices, ×",
+         "monoid, NOT commutative"
+        ]
+       ],
+       "color": "blue",
+       "size": 29,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {
+        "0,0": "sky",
+        "0,1": "sky"
+       }
+      }
+     ]
+    },
+    {
+     "say": "दो operations हों, तो distributive law. Times, plus के ऊपर distribute होता है: a into b plus c, बराबर a b plus a c. लेकिन plus, times के ऊपर नहीं: a plus b c, बराबर नहीं a plus b, into a plus c.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "Distributive (∘ over ∗):   a ∘ (b ∗ c)  =  (a ∘ b) ∗ (a ∘ c)",
+       "size": 32,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "× over + :   a(b + c) = ab + ac   ✓",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "+ over × :   a + bc  ≠  (a + b)(a + c)   ✗",
+       "size": 32,
+       "font": "body",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "Law check करने का तरीका: दोनों sides को expand करो। Same आए तो law holds. नहीं तो एक छोटा counterexample काफी है।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 870,
+       "s": "To test a law: expand both sides. Different? One small counterexample kills it.",
+       "size": 31,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "EXAMPLES",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 1 · GATE 2025 Set 1, Q49 · 2 marks",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "पहला पी वाई क्यू, गेट 2025 set 1, दो marks. A, non-negative integers. F, A से A तक के सारे functions. दो functions का operation: हर n पर उनकी values जोड़ दो। यह एबीलियन group है, एबीलियन monoid, non-एबीलियन group, या non-एबीलियन monoid? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 431,
+       "y": 212,
+       "w": 1058,
+       "h": 640,
+       "src": "shots/CS-2025-S1-Q49.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2025 Set 1, Q49 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 1 · Solution",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "सीढ़ी चढ़िए। Closure: दो non-negative numbers का sum भी non-negative. Associative: normal addition है, तो हाँ। Identity: zero function, जो हर n पर zero दे। तो monoid तक पहुँच गए।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Closure:  f₁(n) + f₂(n) ≥ 0   ✓        Associative: ordinary +   ✓",
+       "size": 31,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "Identity:  z(n) = 0 for all n,   since f(n) + 0 = f(n)   ✓    →  a MONOID",
+       "size": 31,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "Inverse? Function f लो, जो हर जगह one दे। उसका inverse हर जगह minus one देगा, लेकिन minus one, A में नहीं है। तो group नहीं।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "Inverse?  f(n) = 1 needs g(n) = −1,  but −1 is not in A   ✗   →  NOT a group",
+       "size": 31,
+       "font": "body",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "Commutative: f1 plus f2, बराबर f2 plus f1. हाँ। तो यह एबीलियन monoid है। Answer सिर्फ B.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "Commutative:  f₁ + f₂ = f₂ + f₁   ✓   →  ABELIAN monoid",
+       "size": 31,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 556,
+       "w": 336,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 600,
+       "s": "Answer: (B) only",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "2 MARKS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 2 · GATE 2024 Set 1, Q52 · 2 marks",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "गेट 2024 set 1, दो marks. Positive integers पर दो operators: diamond, a diamond b बराबर a plus 2 b, और box, a box b बराबर a b. Options: diamond associative है? Box associative है? Diamond, box के ऊपर distributive है? Box, diamond के ऊपर distributive है? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 377,
+       "y": 212,
+       "w": 1166,
+       "h": 600,
+       "src": "shots/CS-2024-S1-Q52.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2024 Set 1, Q52 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 2 · Solution",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "Diamond associative? Left side: a plus 2b, फिर उसमें plus 2c, यानी a plus 2b plus 2c. Right side: a plus 2 into b plus 2c, यानी a plus 2b plus 4c. अलग हैं। A गलत। Box सिर्फ multiplication है, associative है। B सही।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "(A)  (a ◇ b) ◇ c = a + 2b + 2c      a ◇ (b ◇ c) = a + 2b + 4c      ✗",
+       "size": 31,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "(B)  □ is ordinary ×, which is associative   ✓",
+       "size": 31,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "C: a diamond, b box c, बराबर a plus 2 b c. दूसरी side: a plus 2b, into a plus 2c. Expand करो तो a square वाले terms आते हैं, अलग है। C गलत।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "(C)  a ◇ (b □ c) = a + 2bc        (a ◇ b) □ (a ◇ c) = (a + 2b)(a + 2c)      ✗",
+       "size": 31,
+       "font": "body",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "D: a box, b diamond c, बराबर a into b plus 2c, यानी a b plus 2 a c. दूसरी side: a b diamond a c, बराबर a b plus 2 a c. Same! D सही। Answer: B और D.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "(D)  a □ (b ◇ c) = a(b + 2c) = ab + 2ac",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "      (a □ b) ◇ (a □ c) = ab + 2ac      same   ✓",
+       "size": 31,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 610,
+       "w": 341,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 654,
+       "s": "Answer: (B), (D)",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "EXPAND",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Useful Group Facts",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "Group के कुछ facts जो बहुत काम आते हैं। Identity सिर्फ एक होती है, और हर element का inverse भी सिर्फ एक। Cancellation चलता है: a b बराबर a c हो, तो b बराबर c.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "In a group:",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 276,
+       "s": "•",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 276,
+       "s": "the identity is unique;  each element has exactly ONE inverse",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 330,
+       "s": "•",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 330,
+       "s": "cancellation:   ab = ac  ⇒  b = c        ba = ca  ⇒  b = c",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "और a b का inverse, b inverse a inverse होता है, order उल्टा। जैसे पहले socks पहनते हो फिर shoes, और उतारते समय पहले shoes फिर socks.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "(ab)⁻¹  =  b⁻¹ a⁻¹        (socks then shoes;  off: shoes then socks)",
+       "size": 33,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "Sets पर एक important group: symmetric difference, A delta B, यानी जो exactly एक set में हो। इसकी identity empty set है, क्योंकि A delta empty बराबर A. और A delta A बराबर empty, तो हर set अपना खुद का inverse है।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "Symmetric difference:   A Δ B = (A − B) ∪ (B − A)   = in EXACTLY one of them",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "A Δ ∅ = A   →  identity is ∅          A Δ A = ∅   →  every A is its own inverse",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "FACTS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 3 · GATE 2023, Q51 · 2 marks",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "गेट 2023, दो marks. X का power set, और उस पर symmetric difference operation. H group है? हर element का inverse है लेकिन group नहीं? Inverse complement है? या inverse A खुद है? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 421,
+       "y": 212,
+       "w": 1078,
+       "h": 640,
+       "src": "shots/CS-2023-Q51.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2023, Q51 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 3 · Solution",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "Rules check कीजिए। Closure: A delta B भी X का subset है। Associative: कोई element result में तभी आता है, जब वह odd number of sets में हो, तो brackets से फ़र्क नहीं पड़ता।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Closure:  A Δ B ⊆ X   ✓",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "Associative:  x is in the result  ⟺  x is in an ODD number of the sets   ✓",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "Identity empty set, और हर A का inverse A खुद, क्योंकि A delta A बराबर empty. तो H group है, A सही, D सही। B गलत, क्योंकि group है। C गलत: A delta A complement, पूरा X देता है, empty नहीं। Answer: A और D.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "Identity ∅   ✓        inverse of A is A   (A Δ A = ∅)   ✓    →  a group   (A) ✓   (D) ✓",
+       "size": 30,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "(B) ✗  it IS a group        (C) ✗  A Δ A′ = X,  not ∅",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 502,
+       "w": 341,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 546,
+       "s": "Answer: (A), (D)",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "2 MARKS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Zₙ, Order of an Element, Self-Inverse Elements",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "Z n: zero से n minus one तक के numbers, plus mod n के साथ। Identity zero, और x का inverse, n minus x. जैसे Z 5 में, 2 का inverse 3, क्योंकि 2 plus 3 बराबर 5, यानी zero.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Zₙ = {0, 1, ..., n−1}  with  + mod n",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "identity 0;   inverse of x is  n − x        e.g. in Z₅:  2 + 3 = 5 ≡ 0",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Element a का order: वो सबसे छोटा k, जिससे a को k बार combine करने पर identity मिले। जैसे Z 6 में, 2 का order 3: 2, 4, 6 यानी zero.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "Order of a = smallest k ≥ 1 with  aᵏ = e    (in Zₙ:  k·a ≡ 0)",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "e.g. in Z₆:  2, 4, 6 ≡ 0   →   order of 2 is 3",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Self-inverse element: जो अपना inverse खुद हो, यानी a square बराबर identity. Z n में इसका मतलब 2x, mod n zero. n odd हो तो सिर्फ zero. n even हो तो zero और n by 2.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "Self-inverse:  a = a⁻¹   ⟺   a² = e       in Zₙ:   2x ≡ 0 (mod n)",
+       "size": 32,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "n odd → only 0          n even → 0 and n/2",
+       "size": 32,
+       "font": "body",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "और product group, G cross H: pairs, और operation हर position पर अलग से। Size, mod G गुणा mod H. कोई pair self-inverse तभी है, जब हर part self-inverse हो।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "G × H: pairs (g, h), operation done in each part separately;   |G × H| = |G|·|H|",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "(g, h) is self-inverse  ⟺  g and h both are   →  multiply the counts",
+       "size": 31,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "Z n",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 4 · GATE 2024 Set 2, Q63 · 2 marks",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "गेट 2024 set 2, दो marks. Z 2 cross Z 3 cross Z 4 में, कितने elements अपना खुद का inverse हैं? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 254,
+       "y": 212,
+       "w": 1412,
+       "h": 170,
+       "src": "shots/CS-2024-S2-Q63.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "हर part अलग से। Z 2, even है: zero और one, दो choices. Z 3, odd है: सिर्फ zero, एक choice. Z 4, even है: zero और two, दो choices. Multiply: 2 into 1 into 2, चार।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "Z₂:  2x ≡ 0 (mod 2)  →  x = 0, 1      (2)",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "Z₃:  2x ≡ 0 (mod 3)  →  x = 0         (1)",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "Z₄:  2x ≡ 0 (mod 4)  →  x = 0, 2      (2)",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "2 × 1 × 2 = 4:   (0,0,0)  (1,0,0)  (0,0,2)  (1,0,2)",
+       "size": 32,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 664,
+       "w": 218,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 708,
+       "s": "Answer: 4",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "NAT",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2024 Set 2, Q63 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "Abelian Shortcuts",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "Group एबीलियन है या नहीं, इसके shortcuts. पहला: अगर हर x का square identity है, तो group एबीलियन. क्योंकि हर element अपना inverse है, तो x y बराबर x y का inverse, बराबर y inverse x inverse, बराबर y x.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "1.  x² = e for every x   ⇒   abelian",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "     xy = (xy)⁻¹ = y⁻¹x⁻¹ = yx",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "दूसरा: अगर x y का square, बराबर x square y square, तो भी एबीलियन. x y x y बराबर x x y y. Left से x cancel, right से y cancel, बचता है y x बराबर x y.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "2.  (xy)² = x²y² for all x, y   ⇒   abelian",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "     xyxy = xxyy   →  cancel x on the left, y on the right   →   yx = xy",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "तीसरा: order 1 से 5 तक के सारे groups एबीलियन हैं। सबसे छोटा non-एबीलियन group order 6 का है: तीन चीज़ों की सारी arrangements, S 3. चौथा: एबीलियन group का हर subgroup भी एबीलियन, क्योंकि वही operation है।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "3.  every group of order 1, 2, 3, 4, 5 is abelian;  smallest non-abelian: S₃ (order 6)",
+       "size": 31,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "4.  a subgroup of an abelian group is abelian   (same operation)",
+       "size": 31,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "SHORTCUTS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 5 · GATE 2022, Q27 · 1 mark",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "गेट 2022. Group G के लिए कौन से statements सही हैं? A: x y का square, x square y square हो, तो commutative. B: हर x square, identity हो, तो commutative. C: order 2 हो, तो commutative. D: G commutative हो, तब भी subgroup commutative न हो। Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 273,
+       "y": 212,
+       "w": 1374,
+       "h": 620,
+       "src": "shots/CS-2022-Q27.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2022, Q27 · 1 mark"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 5 · Solution",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "A, shortcut नंबर दो: सही। B, shortcut नंबर एक: सही। C, order 2, यानी 5 से छोटा, तो एबीलियन: सही। D गलत, क्योंकि एबीलियन group का subgroup भी एबीलियन होता है। Answer: A, B, C.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "(A)  shortcut 2   ✓",
+       "size": 33,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "(B)  shortcut 1   ✓",
+       "size": 33,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "(C)  order 2 ≤ 5   ⇒   abelian   ✓",
+       "size": 33,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "(D)  a subgroup of a commutative group is commutative   ✗",
+       "size": 33,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 448,
+       "w": 421,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 492,
+       "s": "Answer: (A), (B), (C)",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "1 MARK",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Subgroups and Lagrange's Theorem",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "Subgroup: group का ऐसा subset, जो उसी operation के साथ खुद भी group हो। अब सबसे important theorem, लग्रांज: finite group में, हर subgroup का size, group के size को divide करता है।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Subgroup H of G:  a subset that is a group under the same operation",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 284,
+       "w": 1540,
+       "h": 140,
+       "label": null,
+       "color": "red",
+       "size": 32,
+       "fill": "pink",
+       "lc": "red"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 330,
+       "s": "Lagrange:   |H| divides |G|",
+       "size": 40,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 384,
+       "s": "and the order of every element divides |G|",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "तो possible subgroup sizes, बस |G| के divisors हैं। जैसे order 12: एक, दो, तीन, चार, छह, बारह। ध्यान रहे, यह सिर्फ possible sizes हैं। हर divisor का subgroup होना ज़रूरी नहीं।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "possible subgroup sizes = divisors of |G|     e.g. |G| = 12:  1, 2, 3, 4, 6, 12",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "Trap: a divisor need NOT give a subgroup in every group",
+       "size": 31,
+       "font": "body",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "Cyclic group: एक element g से पूरा group बनता है: e, g, g square, ऐसे। Z n cyclic है, one से generate होता है। और prime order का हर group cyclic है, क्योंकि कोई भी non-identity element का order prime को divide करेगा, तो वह p ही होगा।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "Cyclic:  G = {e, g, g², ...} for one g        Zₙ is cyclic (generated by 1)",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "|G| = p prime   ⇒   G is cyclic   (and so abelian)",
+       "size": 33,
+       "font": "bold",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "और कोशी का theorem: अगर कोई prime p, group के size को divide करता है, तो order p का element, यानी order p का subgroup, ज़रूर होता है। Cyclic group Z n में तो हर divisor का subgroup होता है।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 816,
+       "s": "Cauchy:  prime p divides |G|   ⇒   G has a subgroup of size p",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 870,
+       "s": "Zₙ has a subgroup for EVERY divisor of n",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "LAGRANGE",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 6 · GATE 2021 Set 1, Q44 · 2 marks",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "गेट 2021 set 1, दो marks. G order 6 का group है, और H उसका subgroup, जिसका size 1 से बड़ा और 6 से छोटा है। G और H cyclic हैं या नहीं? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 319,
+       "y": 212,
+       "w": 1282,
+       "h": 620,
+       "src": "shots/CS-2021-S1-Q44.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2021 Set 1, Q44 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 6 · Solution",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "लग्रांज से mod H, 6 को divide करेगा, और 1 और 6 के बीच है, तो 2 या 3. दोनों prime हैं, और prime order का group हमेशा cyclic. तो H हमेशा cyclic.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Lagrange:  |H| divides 6,   1 < |H| < 6   ⇒   |H| = 2 or 3",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "2 and 3 are prime   ⇒   H is ALWAYS cyclic",
+       "size": 33,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "G? Order 6 के दो groups हैं: Z 6, जो cyclic है, और S 3, जो एबीलियन भी नहीं, तो cyclic भी नहीं। तो G cyclic हो भी सकता है, नहीं भी। Answer B: G may not be cyclic, but H is always cyclic.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "Order 6:   Z₆ (cyclic)   or   S₃ (not even abelian)   ⇒   G may not be cyclic",
+       "size": 32,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 448,
+       "w": 803,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 492,
+       "s": "Answer (B): G may not be cyclic, H always is",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "2 MARKS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 7 · GATE 2020, Q28 · 1 mark",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "गेट 2020. 35 elements वाला group. G के अलावा, सबसे बड़ा subgroup कितना बड़ा हो सकता है? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 329,
+       "y": 212,
+       "w": 1262,
+       "h": 110,
+       "src": "shots/CS-2020-Q28.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "35 के divisors: 1, 5, 7, 35. G को छोड़ दें, तो सबसे बड़ा 7. और 7 prime है, जो 35 को divide करता है, तो कोशी से size 7 का subgroup सच में है। Answer 7.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "Divisors of 35:   1, 5, 7, 35   →   largest proper:  7",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "7 is prime and divides 35   ⇒   a subgroup of size 7 exists  (Cauchy)",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 502,
+       "w": 215,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 546,
+       "s": "Answer: 7",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "NAT",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2020, Q28 · 1 mark"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 8 · GATE 2018, Q29 · 1 mark",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "गेट 2018. 84 elements वाले group का सबसे बड़ा possible proper subgroup? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 210,
+       "y": 212,
+       "w": 1500,
+       "h": 102,
+       "src": "shots/CS-2018-Q29.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "Shortcut: सबसे बड़ा proper divisor, बराबर n by उसका सबसे छोटा prime factor. 84 का सबसे छोटा prime 2, तो 42. और cyclic group Z 84 में size 42 का subgroup है, even numbers वाला। Answer 42.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "largest proper divisor of n  =  n / (smallest prime factor)",
+       "size": 33,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "84 / 2 = 42;   in Z₈₄ the even numbers form a subgroup of size 42",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 502,
+       "w": 239,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 546,
+       "s": "Answer: 42",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "NAT",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2018, Q29 · 1 mark"
+  },
+  {
+   "kind": "chapter",
+   "title": "Powers mod n",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "Part two: powers mod n. छोटा part, दो पी वाई क्यूज़, और एक trick जो exam में बहुत time बचाती है।",
+     "els": []
+    }
+   ],
+   "num": 2,
+   "subs": [
+    "Remainders repeat in a cycle",
+    "Fermat's little theorem",
+    "The (-1) shortcut"
+   ],
+   "stars": 3
+  },
+  {
+   "kind": "page",
+   "title": "Powers mod n: Find the Cycle",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "किसी number की powers के remainders, एक cycle में repeat होते हैं। जैसे 2 की powers, mod 7: 2, 4, 1, फिर 2, 4, 1. Cycle की length 3.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Remainders of powers REPEAT:",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "2¹, 2², 2³, 2⁴, 2⁵, 2⁶  (mod 7)   →   2, 4, 1, 2, 4, 1   →  cycle length 3",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Method: सबसे छोटा k ढूंढो जिसके लिए a to the k, mod n में 1 आए। फिर बड़ी power को k से divide करो, बस remainder वाली power चाहिए। 2 to the 100, mod 7: 100 बराबर 3 into 33 plus 1, तो answer 2 to the 1, यानी 2.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "Method:  find the smallest k with  aᵏ ≡ 1 (mod n),   then   aᴺ ≡ a^(N mod k)",
+       "size": 32,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "e.g.  2¹⁰⁰ (mod 7):   100 = 3·33 + 1   →   2¹ = 2",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "फ़र्मा का little theorem: p prime हो, और a, p का multiple न हो, तो a to the p minus 1, mod p में 1 होता है। यह groups से ही आता है: 1 से p minus 1 तक के remainders, multiplication mod p के साथ, size p minus 1 का group बनाते हैं, और लग्रांज कहता है element का order, group size को divide करता है।",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 500,
+       "w": 1540,
+       "h": 140,
+       "label": null,
+       "color": "red",
+       "size": 32,
+       "fill": "pink",
+       "lc": "red"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 546,
+       "s": "Fermat:   p prime,  p ∤ a   ⇒   a^(p−1) ≡ 1 (mod p)",
+       "size": 36,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 600,
+       "s": "(why: {1, ..., p−1} under × mod p is a group of size p−1;  Lagrange)",
+       "size": 29,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "एक और shortcut: अगर कहीं minus 1 मिल जाए, तो उसका double तुरंत 1 देगा। और बड़े number को negative remainder से replace कर सकते हो, जैसे mod 17 में 13 को minus 4 लिखो।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "(−1) shortcut:   aᵏ ≡ −1   ⇒   a²ᵏ ≡ 1",
+       "size": 33,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "Use negative remainders:   13 ≡ −4 (mod 17)",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "CYCLE",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 9 · GATE 2019, Q31 · 1 mark",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "गेट 2019. 3 to the power 51, mod 5 कितना है? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 482,
+       "y": 212,
+       "w": 955,
+       "h": 90,
+       "src": "shots/CS-2019-Q31.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "3 की powers mod 5: 3, 9 यानी 4, 27 यानी 2, 81 यानी 1. Cycle length 4, जो फ़र्मा से भी आता है, 5 minus 1. 51 बराबर 4 into 12 plus 3. तो 3 cube, 27, mod 5 में 2.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "3¹ ≡ 3,   3² ≡ 4,   3³ ≡ 2,   3⁴ ≡ 1  (mod 5)      cycle length 4  (= 5 − 1, Fermat)",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "51 = 4·12 + 3   ⇒   3⁵¹ ≡ 3³ = 27 ≡ 2",
+       "size": 34,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 502,
+       "w": 219,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 546,
+       "s": "Answer: 2",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "NAT",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2019, Q31 · 1 mark"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 10 · GATE 2016 Set 2, Q39 · 2 marks",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "गेट 2016 set 2, दो marks. 13 to the power 99, mod 17, zero से 16 के बीच. Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 210,
+       "y": 212,
+       "w": 1500,
+       "h": 80,
+       "src": "shots/CS-2016-S2-Q39.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "13, mod 17 में minus 4 है। Square करो: 16, यानी minus 1. Minus 1 मिल गया! तो 13 to the 4, बराबर 1. Cycle length 4.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "13 ≡ −4   ⇒   13² ≡ 16 ≡ −1   ⇒   13⁴ ≡ 1   (mod 17)",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "99 बराबर 4 into 24 plus 3. तो 13 cube चाहिए: 13 square into 13, यानी minus 1 into 13, minus 13, जो mod 17 में 4 है। Answer 4.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "99 = 4·24 + 3   ⇒   13⁹⁹ ≡ 13³ = 13²·13 ≡ (−1)·13 = −13 ≡ 4",
+       "size": 34,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 502,
+       "w": 218,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 546,
+       "s": "Answer: 4",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "2 MARKS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2016 Set 2, Q39 · 2 marks"
+  },
+  {
+   "kind": "chapter",
+   "title": "Counting",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "Part three: counting. सात पी वाई क्यूज़, और हर एक में trick यही है कि सही तरीके से गिनो।",
+     "els": []
+    }
+   ],
+   "num": 3,
+   "subs": [
+    "Sum rule, product rule, permutations, combinations",
+    "Stars and bars, identical bins",
+    "Complement, inclusion-exclusion, derangements"
+   ],
+   "stars": 5
+  },
+  {
+   "kind": "page",
+   "title": "Counting Basics",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "दो basic rules. Sum rule: काम या तो इस तरीके से होगा, या उस तरीके से, overlap नहीं, तो add करो। Product rule: काम steps में होता है, तो हर step के choices multiply करो। तीन shirts और चार pants: बारह outfits.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Sum rule:  either this OR that (no overlap)   →   ADD",
+       "size": 33,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "Product rule:  step 1 AND step 2 AND ...   →   MULTIPLY      (3 shirts × 4 pants = 12)",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "n चीज़ों में से r चुनने के चार cases. Order matter करे और repetition allowed: n to the r. Order matter करे, repetition नहीं: n factorial by n minus r factorial. Order matter न करे, repetition नहीं: n choose r. और order matter न करे, repetition allowed: n plus r minus 1 choose r.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 354,
+       "cw": [
+        420,
+        520,
+        520
+       ],
+       "rh": 58,
+       "rows": [
+        [
+         "choose r of n",
+         "order matters",
+         "order does not matter"
+        ],
+        [
+         "repetition allowed",
+         "nʳ",
+         "C(n + r − 1, r)"
+        ],
+        [
+         "no repetition",
+         "n! / (n − r)!",
+         "C(n, r)"
+        ]
+       ],
+       "color": "blue",
+       "size": 31,
+       "hdr": true,
+       "order": "row",
+       "colors": {
+        "1,2": "red"
+       },
+       "fills": {
+        "0,0": "sky",
+        "0,1": "sky",
+        "0,2": "sky"
+       }
+      }
+     ]
+    },
+    {
+     "say": "Repeated letters वाले words: n factorial को, हर repeated letter के count के factorial से divide करो। एल आई एल ए सी में दो L हैं: 5 factorial by 2 factorial, साठ arrangements.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "Repeated items:   n! / (p! q! ...)        LILAC:  5! / 2! = 60",
+       "size": 33,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "BASICS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 11 · GATE 2026 Set 1, Q12 · 1 mark",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "गेट 2026 set 1. 4 by 4 matrices, entries zero या one. कितने matrices में हर row और हर column में even number of ones हैं? Options: 512, 1025, 1023, 255. Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 386,
+       "y": 212,
+       "w": 1147,
+       "h": 600,
+       "src": "shots/CS-2026-S1-Q12.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2026 Set 1, Q12 · 1 mark"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 11 · Solution",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "ऊपर-left का 3 by 3 block freely भरो: 9 cells, हर एक के दो choices, 2 to the 9. अब पहली तीन rows का last cell forced है, ताकि row में ones even हों। ऐसे ही bottom row के पहले तीन cells, columns के लिए forced.",
+     "els": [
+      {
+       "t": "table",
+       "x": 1180,
+       "y": 214,
+       "cw": [
+        110,
+        110,
+        110,
+        110
+       ],
+       "rh": 76,
+       "rows": [
+        [
+         "0/1",
+         "0/1",
+         "0/1",
+         "fix"
+        ],
+        [
+         "0/1",
+         "0/1",
+         "0/1",
+         "fix"
+        ],
+        [
+         "0/1",
+         "0/1",
+         "0/1",
+         "fix"
+        ],
+        [
+         "fix",
+         "fix",
+         "fix",
+         "fix"
+        ]
+       ],
+       "color": "black",
+       "size": 28,
+       "hdr": false,
+       "order": "row",
+       "colors": {},
+       "fills": {
+        "0,0": "green",
+        "0,1": "green",
+        "0,2": "green",
+        "0,3": "pink",
+        "1,0": "green",
+        "1,1": "green",
+        "1,2": "green",
+        "1,3": "pink",
+        "2,0": "green",
+        "2,1": "green",
+        "2,2": "green",
+        "2,3": "pink",
+        "3,0": "pink",
+        "3,1": "pink",
+        "3,2": "pink",
+        "3,3": "pink"
+       }
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Top-left 3 × 3 block: free   →   2⁹",
+       "size": 32,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "last cell of rows 1–3: forced by the row",
+       "size": 31,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "first 3 cells of row 4: forced by the column",
+       "size": 31,
+       "font": "body",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "Corner cell: row 4 के हिसाब से भी forced, column 4 के हिसाब से भी। दोनों same value माँगते हैं, क्योंकि दोनों पूरे 3 by 3 block के total ones की parity पर depend करते हैं। तो कोई clash नहीं। Answer 2 to the 9, 512, option A.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "corner: row 4 and column 4 both ask for the SAME bit",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "(both = parity of the 3 × 3 block)  →  no clash",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 610,
+       "w": 421,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 654,
+       "s": "Answer (A): 2⁹ = 512",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 860,
+       "y": 120,
+       "text": "FORCED CELLS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 12 · GATE 2023, Q48 · 2 marks",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "गेट 2023, दो marks. U में 1 से n तक numbers. A और B, दोनों k size के, disjoint. Permutation A को B से separate करता है, अगर A के सारे members, B के किसी भी member से पहले आएं, या उल्टा। ऐसे कितने permutations हैं? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 180,
+       "y": 212,
+       "w": 972,
+       "h": 760,
+       "src": "shots/CS-2023-Q48.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2023, Q48 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 12 · Solution",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "Step by step, product rule. पहले वो 2k positions चुनो जहाँ A और B के elements बैठेंगे: n choose 2k. बाकी n minus 2k elements, बाकी positions में किसी भी order में: n minus 2k factorial.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Step 1:  choose the 2k positions for A ∪ B:   C(n, 2k)",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "Step 2:  the other n − 2k elements in the other positions:   (n − 2k)!",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "उन 2k positions में: पहले k में A, बाद के k में B, या उल्टा: 2 तरीके। A के elements आपस में k factorial तरीकों से, और B के भी k factorial. Multiply: 2, into n choose 2k, into n minus 2k factorial, into k factorial का square. Answer D.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "Step 3:  A first or B first:   2",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "Step 4:  order inside A and inside B:   k! · k!",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "Total  =  2 · C(n, 2k) · (n − 2k)! · (k!)²",
+       "size": 38,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 556,
+       "w": 259,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 600,
+       "s": "Answer: (D)",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "STEPS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Balls into Bins",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "Balls into bins, चार cases. Balls और bins दोनों अलग-अलग: हर ball के k choices, k to the n. Identical balls, अलग bins: stars and bars, n plus k minus 1 choose k minus 1.",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 208,
+       "cw": [
+        420,
+        420,
+        700
+       ],
+       "rh": 56,
+       "rows": [
+        [
+         "n balls → k bins",
+         "bins different",
+         "bins identical"
+        ],
+        [
+         "balls different",
+         "kⁿ",
+         "(Stirling numbers, rare in GATE)"
+        ],
+        [
+         "balls identical",
+         "C(n + k − 1, k − 1)",
+         "partitions of n into ≤ k parts: LIST them"
+        ]
+       ],
+       "color": "blue",
+       "size": 30,
+       "hdr": true,
+       "order": "row",
+       "colors": {
+        "2,2": "red"
+       },
+       "fills": {
+        "0,0": "sky",
+        "0,1": "sky",
+        "0,2": "sky"
+       }
+      }
+     ]
+    },
+    {
+     "say": "Stars and bars: n stars और k minus 1 bars को line में लगाओ। Bars, balls को bins में बाँट देते हैं। जैसे 5 balls, 3 bins: 7 positions में से 2 bars की जगह, 7 choose 2, इक्कीस। हर bin में कम से कम एक चाहिए, तो n minus 1 choose k minus 1.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "Stars and bars:   ★★ | ★ | ★★   =  (2, 1, 2)       5 balls, 3 bins:  C(7, 2) = 21",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "at least one ball in every bin:   C(n − 1, k − 1)",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "और जब bins भी identical हों, तो सिर्फ pile sizes matter करते हैं। Formula मत ढूंढो, सारे partitions बड़े से छोटे order में list कर दो।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "Identical balls AND identical bins: only the pile sizes matter",
+       "size": 32,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "→  list the partitions, biggest part first",
+       "size": 32,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "BINS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 13 · GATE 2022, Q32 · 1 mark",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "गेट 2022. छह identical balls, तीन identical bins. कितने arrangements? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 301,
+       "y": 212,
+       "w": 1318,
+       "h": 120,
+       "src": "shots/CS-2022-Q32.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "दोनों identical, तो 6 को ज़्यादा से ज़्यादा तीन parts में लिखो। एक bin: 6. दो bins: 5 1, 4 2, 3 3. तीन bins: 4 1 1, 3 2 1, 2 2 2. Total सात।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "one bin used:      6                         (1)",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "two bins used:     5+1,  4+2,  3+3            (3)",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "three bins used:   4+1+1,  3+2+1,  2+2+2      (3)",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 610,
+       "w": 416,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 654,
+       "s": "Answer: 1 + 3 + 3 = 7",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "NAT",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2022, Q32 · 1 mark"
+  },
+  {
+   "kind": "page",
+   "title": "Count the Opposite, and Inclusion–Exclusion",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "जब question में at least one लिखा हो, तो अक्सर उल्टा गिनना आसान है: total में से none वाले घटा दो।",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 230,
+       "w": 1540,
+       "h": 76,
+       "label": null,
+       "color": "green",
+       "size": 32,
+       "fill": "green",
+       "lc": "green"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 276,
+       "s": "\"at least one\"   =   total  −  \"none\"",
+       "size": 36,
+       "font": "bold",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "Overlap हो तो inclusion-exclusion. दो sets: A plus B minus A intersection B. तीन sets: तीनों जोड़ो, तीनों pairs घटाओ, और तीनों का common फिर से जोड़ो।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "|A ∪ B| = |A| + |B| − |A ∩ B|",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "|A ∪ B ∪ C| = |A| + |B| + |C|  −  |A∩B| − |A∩C| − |B∩C|  +  |A∩B∩C|",
+       "size": 32,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "add singles,  subtract pairs,  add triples, ...",
+       "size": 31,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "Day 2 का promise: onto functions. m elements से n elements तक onto functions: summation, minus 1 to the k, n choose k, n minus k to the m. मतलब: सारे functions, minus जो एक element miss करें, plus जो दो miss करें, ऐसे। Example: 4 से 3 तक: 81 minus 3 into 16 plus 3 into 1, यानी 36.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "Onto functions (m → n):   Σₖ (−1)ᵏ · C(n, k) · (n − k)ᵐ",
+       "size": 33,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "m = 4, n = 3:   3⁴ − 3·2⁴ + 3·1⁴ − 0  =  81 − 48 + 3  =  36",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "OPPOSITE",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 14 · GATE 2025 Set 1, Q30 · 1 mark",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "गेट 2025 set 1. a, b, c से बने length 5 के strings, जिनमें कम से कम एक बार दो same consecutive symbols हों: aa, bb या cc. कितने? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 210,
+       "y": 212,
+       "w": 1500,
+       "h": 250,
+       "src": "shots/CS-2025-S1-Q30.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "At least one, तो उल्टा गिनो। Total: 3 to the 5, 243. ऐसे strings जिनमें कोई दो neighbours same नहीं: पहले letter के 3 choices, फिर हर अगले के 2, पिछले वाले को छोड़कर। 3 into 2 to the 4, 48. Answer: 243 minus 48, 195.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "total:  3⁵ = 243",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "no two equal neighbours:  3 · 2 · 2 · 2 · 2 = 48",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 664,
+       "w": 448,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 708,
+       "s": "Answer: 243 − 48 = 195",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "OPPOSITE",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2025 Set 1, Q30 · 1 mark"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 15 · GATE 2017 Set 1, Q57 · 2 marks",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "गेट 2017 set 1, दो marks. 1 से 500 तक कितने integers 3 या 5 या 7 से divisible हैं? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 210,
+       "y": 212,
+       "w": 1500,
+       "h": 112,
+       "src": "shots/CS-2017-S1-Q57.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "Singles: 500 by 3, floor 166. 500 by 5, 100. 500 by 7, 71. Total 337. Pairs: 15 से 33, 21 से 23, 35 से 14, total 70. और तीनों, 105 से: 4.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "singles:  ⌊500/3⌋ = 166,  ⌊500/5⌋ = 100,  ⌊500/7⌋ = 71      sum 337",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "pairs:  ⌊500/15⌋ = 33,  ⌊500/21⌋ = 23,  ⌊500/35⌋ = 14      sum 70",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "triple:  ⌊500/105⌋ = 4",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Inclusion-exclusion: 337 minus 70 plus 4, बराबर 271.",
+     "els": [
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 556,
+       "w": 509,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 600,
+       "s": "Answer: 337 − 70 + 4 = 271",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "2 MARKS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2017 Set 1, Q57 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 16 · GATE 2021 Set 1, Q29 · 1 mark",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "गेट 2021 set 1. छह jobs, अलग difficulty, और तीन computers, अलग speed. सबसे fast computer को सबसे tough job, और सबसे slow को सबसे easy job. और हर computer को कम से कम एक job. कितने तरीके? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 288,
+       "y": 212,
+       "w": 1345,
+       "h": 330,
+       "src": "shots/CS-2021-S1-Q29.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "दो jobs fixed हो गईं, बची चार jobs. हर job के तीन choices, 3 to the 4, 81. Fastest और slowest के पास पहले से एक job है। सिर्फ middle computer खाली रह सकता है।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "toughest → fastest,  easiest → slowest   (fixed)",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "other 4 jobs:  3 choices each   →   3⁴ = 81",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "तो उल्टा गिनो: middle को कोई job न मिले, यानी चारों jobs बाकी दो में: 2 to the 4, 16. Answer: 81 minus 16, 65.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "only the middle computer can end up empty:  2⁴ = 16 ways",
+       "size": 32,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 772,
+       "w": 400,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 816,
+       "s": "Answer: 81 − 16 = 65",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "NAT",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2021 Set 1, Q29 · 1 mark"
+  },
+  {
+   "kind": "page",
+   "title": "Derangements",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "Derangement: ऐसा arrangement जिसमें कोई भी चीज़ अपनी original जगह पर न हो। जैसे पाँच letters, पाँच envelopes, और कोई letter सही envelope में नहीं।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Derangement:  NOTHING stays in its original place",
+       "size": 36,
+       "font": "bold",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "Formula inclusion-exclusion से आता है: D n बराबर n factorial into, 1 minus 1 by 1 factorial plus 1 by 2 factorial minus, ऐसे। पहली values याद रखिए: 0, 1, 2, 9, 44.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "Dₙ = n! (1 − 1/1! + 1/2! − 1/3! + ... ± 1/n!)",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "table",
+       "x": 180,
+       "y": 394,
+       "cw": [
+        200,
+        130,
+        130,
+        130,
+        130,
+        130
+       ],
+       "rh": 56,
+       "rows": [
+        [
+         "n",
+         "1",
+         "2",
+         "3",
+         "4",
+         "5"
+        ],
+        [
+         "Dₙ",
+         "0",
+         "1",
+         "2",
+         "9",
+         "44"
+        ]
+       ],
+       "color": "blue",
+       "size": 31,
+       "hdr": true,
+       "order": "row",
+       "colors": {
+        "1,1": "red",
+        "1,2": "red",
+        "1,3": "red",
+        "1,4": "red",
+        "1,5": "red"
+       },
+       "fills": {
+        "0,0": "sky",
+        "0,1": "sky",
+        "0,2": "sky",
+        "0,3": "sky",
+        "0,4": "sky",
+        "0,5": "sky"
+       }
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "also:  Dₙ = (n − 1)(Dₙ₋₁ + Dₙ₋₂)",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "लेकिन जब letters repeat हों, तो formula काम नहीं करता। तब cases में तोड़ो: पहले repeated letters को उनकी allowed जगहों पर बिठाओ, फिर बाकी गिनो।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "Repeated letters?  The formula fails.",
+       "size": 33,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "Place the repeated letters first (allowed spots only), then count the rest.",
+       "size": 31,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "DERANGE",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 17 · GATE 2020, Q52 · 2 marks",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "गेट 2020, दो marks. एल आई एल ए सी के letters के permutations, जिनमें कोई letter अपनी original position पर न हो। दोनों L एक जैसे हैं। Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 304,
+       "y": 212,
+       "w": 1313,
+       "h": 120,
+       "src": "shots/CS-2020-Q52.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "Positions: 1 L, 2 I, 3 L, 4 A, 5 C. दोनों L, positions 1 और 3 पर नहीं जा सकते। तो L सिर्फ 2, 4, 5 में से दो जगह: 3 तरीके।",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 408,
+       "cw": [
+        120,
+        120,
+        120,
+        120,
+        120
+       ],
+       "rh": 54,
+       "rows": [
+        [
+         "1",
+         "2",
+         "3",
+         "4",
+         "5"
+        ],
+        [
+         "L",
+         "I",
+         "L",
+         "A",
+         "C"
+        ]
+       ],
+       "color": "blue",
+       "size": 31,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {
+        "0,0": "sky",
+        "0,1": "sky",
+        "0,2": "sky",
+        "0,3": "sky",
+        "0,4": "sky"
+       }
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "The two L's go to 2 of {2, 4, 5}:   3 ways",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "हर case में बाकी तीन positions पर I, A, C जाते हैं, और सिर्फ एक letter की original position बची होती है, वो वहाँ नहीं जा सकता। जैसे L 2 और 4 पर हों, तो 1, 3, 5 बचे, और C, 5 पर नहीं जा सकता: 3 factorial minus 2 factorial, 4. हर case में 4, तो 3 into 4, 12.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "e.g. L's at {2, 4}:  I, A, C go to {1, 3, 5};  only C is banned from 5",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "→  3! − 2! = 4 ways.   Same 4 in every case.",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 772,
+       "w": 365,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 816,
+       "s": "Answer: 3 × 4 = 12",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "2 MARKS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2020, Q52 · 2 marks"
+  },
+  {
+   "kind": "chapter",
+   "title": "Recurrences",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "Part four: recurrences, और साथ में induction. छह पी वाई क्यूज़.",
+     "els": []
+    }
+   ],
+   "num": 4,
+   "subs": [
+    "Build a recurrence from the last step",
+    "Solve: unrolling and the characteristic equation",
+    "Mathematical induction"
+   ],
+   "stars": 5
+  },
+  {
+   "kind": "page",
+   "title": "Building a Recurrence",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "Recurrence: sequence का हर term, पिछले terms से define होता है, और साथ में starting values. Recurrence बनाने की trick: हमेशा last step को देखो। Last bit, last element, या last move.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Recurrence = aₙ written using earlier terms  +  starting values",
+       "size": 33,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "Trick: split by the LAST step  (last bit, last element, last move)",
+       "size": 33,
+       "font": "body",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "Example: n सीढ़ियाँ, एक बार में 1 या 2 step. Last move 1 step था, तो पहले n minus 1 तक पहुँचे: s n minus 1 तरीके। Last move 2 step था, तो n minus 2 तक: s n minus 2 तरीके। तो s n बराबर s n minus 1 plus s n minus 2.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "e.g.  n stairs, 1 or 2 steps at a time:",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "last move 1 step  →  sₙ₋₁ ways        last move 2 steps  →  sₙ₋₂ ways",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "sₙ = sₙ₋₁ + sₙ₋₂      s₁ = 1,  s₂ = 2",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "यह फ़िबोनाची की shape है: हर term, पिछले दो का sum. Values: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55. गेट में यह बार बार आता है, तो इसे पहचानना सीखिए।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "Fibonacci shape:  1, 1, 2, 3, 5, 8, 13, 21, 34, 55, ...",
+       "size": 34,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "\"each term = sum of the previous two\" shows up again and again",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "LAST STEP",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 18 · GATE 2016 Set 1, Q12 · 1 mark",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "गेट 2016 set 1. a n: n-bit strings जिनमें दो consecutive ones नहीं हैं। Recurrence कौन सा है? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 243,
+       "y": 212,
+       "w": 1434,
+       "h": 330,
+       "src": "shots/CS-2016-S1-Q12.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "Last bit देखो। Last bit zero है: पहले n minus 1 bits कोई भी valid string, a n minus 1. Last bit one है: तो उससे पहले zero ही होगा, यानी string 0 1 पर खत्म, और पहले n minus 2 bits valid: a n minus 2. Answer B.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "ends in 0:   ...0   →   any valid (n−1)-bit string   →   aₙ₋₁",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "ends in 1:   ...01  →   any valid (n−2)-bit string   →   aₙ₋₂",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 718,
+       "w": 632,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 762,
+       "s": "Answer (B):  aₙ = aₙ₋₁ + aₙ₋₂",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "1 MARK",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2016 Set 1, Q12 · 1 mark"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 19 · GATE 2026 Set 1, Q57 · 2 marks",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "गेट 2026 set 1, दो marks. G, 8 vertices का एक path है। Matchings कितनी हैं? Matching मतलब edges का set जिसमें कोई दो edges common vertex share न करें। Empty set भी matching है। Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 304,
+       "y": 212,
+       "w": 1312,
+       "h": 150,
+       "src": "shots/CS-2026-S1-Q57.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "यह graph का question दिखता है, लेकिन असल में recurrence है। M n: n vertices वाले path में matchings. Last vertex देखो: matched नहीं है, तो बाकी n minus 1 का path: M n minus 1. Matched है, तो अपने neighbour के साथ, दोनों हट गए: M n minus 2.",
+     "els": [
+      {
+       "t": "line",
+       "pts": [
+        [
+         352,
+         458
+        ],
+        [
+         468,
+         458
+        ]
+       ],
+       "color": "blue",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         512,
+         458
+        ],
+        [
+         628,
+         458
+        ]
+       ],
+       "color": "blue",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         672,
+         458
+        ],
+        [
+         788,
+         458
+        ]
+       ],
+       "color": "blue",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         832,
+         458
+        ],
+        [
+         948,
+         458
+        ]
+       ],
+       "color": "blue",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         992,
+         458
+        ],
+        [
+         1108,
+         458
+        ]
+       ],
+       "color": "blue",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1152,
+         458
+        ],
+        [
+         1268,
+         458
+        ]
+       ],
+       "color": "blue",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1312,
+         458
+        ],
+        [
+         1428,
+         458
+        ]
+       ],
+       "color": "blue",
+       "w": 3
+      },
+      {
+       "t": "ellipse",
+       "x": 308,
+       "y": 436,
+       "w": 44,
+       "h": 44,
+       "label": "1",
+       "color": "blue",
+       "size": 24,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 468,
+       "y": 436,
+       "w": 44,
+       "h": 44,
+       "label": "2",
+       "color": "blue",
+       "size": 24,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 628,
+       "y": 436,
+       "w": 44,
+       "h": 44,
+       "label": "3",
+       "color": "blue",
+       "size": 24,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 788,
+       "y": 436,
+       "w": 44,
+       "h": 44,
+       "label": "4",
+       "color": "blue",
+       "size": 24,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 948,
+       "y": 436,
+       "w": 44,
+       "h": 44,
+       "label": "5",
+       "color": "blue",
+       "size": 24,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 1108,
+       "y": 436,
+       "w": 44,
+       "h": 44,
+       "label": "6",
+       "color": "blue",
+       "size": 24,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 1268,
+       "y": 436,
+       "w": 44,
+       "h": 44,
+       "label": "7",
+       "color": "blue",
+       "size": 24,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 1428,
+       "y": 436,
+       "w": 44,
+       "h": 44,
+       "label": "8",
+       "color": "blue",
+       "size": 24,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "last vertex unmatched  →  Mₙ₋₁        matched to its neighbour  →  Mₙ₋₂",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "Mₙ = Mₙ₋₁ + Mₙ₋₂      M₁ = 1 (empty),   M₂ = 2 (empty, or the one edge)",
+       "size": 31,
+       "font": "bold",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "फ़िबोनाची! 1, 2, 3, 5, 8, 13, 21, 34. आठवाँ term 34. Answer 34.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "M₁..M₈:   1, 2, 3, 5, 8, 13, 21, 34",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 772,
+       "w": 238,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 816,
+       "s": "Answer: 34",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "FIBONACCI",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2026 Set 1, Q57 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "Solving Recurrences",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "Solve करने के दो तरीके। पहला unrolling: अगर a n बराबर a n minus 1 plus कुछ g of n, तो बस सब जोड़ दो: a n बराबर a 1 plus g 2 से g n तक का sum. ये sum formulas याद रखिए।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Unrolling:   aₙ = aₙ₋₁ + g(n)   ⇒   aₙ = a₁ + g(2) + g(3) + ... + g(n)",
+       "size": 32,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "Σk = n(n+1)/2          Σk² = n(n+1)(2n+1)/6          1 + r + ... + rⁿ = (rⁿ⁺¹ − 1)/(r − 1)",
+       "size": 29,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "दूसरा, linear recurrence के लिए characteristic equation. a n बराबर c1 a n minus 1 plus c2 a n minus 2: r square बराबर c1 r plus c2 solve करो। Roots अलग हों, तो a n बराबर A r1 to the n plus B r2 to the n. Root repeat हो, तो A plus B n, into r to the n. A और B starting values से निकालो।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "aₙ = c₁aₙ₋₁ + c₂aₙ₋₂   →   r² = c₁r + c₂",
+       "size": 33,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "two roots r₁ ≠ r₂:   aₙ = A·r₁ⁿ + B·r₂ⁿ          repeated root r:   aₙ = (A + Bn)·rⁿ",
+       "size": 30,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "find A, B from the starting values",
+       "size": 30,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "फ़िबोनाची type के लिए: r square बराबर r plus 1, roots 1 plus root 5 by 2, और 1 minus root 5 by 2. इनका sum 1 है, और product minus 1. यह दो facts options check करने में बहुत काम आते हैं।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "Fibonacci type:   r² = r + 1   →   φ = (1 + √5)/2,   ψ = (1 − √5)/2",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "φ + ψ = 1        φ · ψ = −1",
+       "size": 36,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "और अगर recurrence f of 2n जैसी हो, तो small values निकालो, या number को binary में लिखकर pattern देखो।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "f(2n), f(2n+1) type?   compute small values, or think in BINARY",
+       "size": 32,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "SOLVE",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 20 · GATE 2016 Set 1, Q37 · 2 marks",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "गेट 2016 set 1, दो marks. a 1 बराबर 8, और a n बराबर 6 n square plus 2n plus a n minus 1. a 99 बराबर K into 10 to the 4. K कितना है? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 210,
+       "y": 212,
+       "w": 1500,
+       "h": 105,
+       "src": "shots/CS-2016-S1-Q37.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "Unroll करो। ध्यान दीजिए, n बराबर 1 पर 6 plus 2, 8 होता है, जो a 1 ही है। तो a n बराबर, 1 से n तक, 6 k square plus 2 k का sum.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "n = 1:  6·1² + 2·1 = 8 = a₁   ⇒   aₙ = Σₖ₌₁ⁿ (6k² + 2k)",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "6 into sum k square, n into n plus 1 into 2n plus 1. 2 into sum k, n into n plus 1. जोड़ो: n into n plus 1, into 2n plus 2, यानी 2n into n plus 1 का square. n बराबर 99: 2 into 99 into 100 square, 19 लाख 80 हज़ार, यानी 198 into 10 to the 4. K बराबर 198.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "= n(n+1)(2n+1) + n(n+1)  =  n(n+1)(2n+2)  =  2n(n+1)²",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "a₉₉ = 2 · 99 · 100² = 1,980,000 = 198 × 10⁴",
+       "size": 34,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 556,
+       "w": 322,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 600,
+       "s": "Answer: K = 198",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "UNROLL",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2016 Set 1, Q37 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 21 · GATE 2023, Q15 · 1 mark",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "गेट 2023. लूकस sequence: L n बराबर L n minus 1 plus L n minus 2, L 1 बराबर 1, L 2 बराबर 3. कौन सा closed form सही है? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 180,
+       "y": 212,
+       "w": 922,
+       "h": 760,
+       "src": "shots/CS-2023-Q15.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2023, Q15 · 1 mark"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 21 · Solution",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "Recurrence फ़िबोनाची type है, तो roots फ़ाई और साई, यानी 1 plus root 5 by 2, और 1 minus root 5 by 2. B और C में 1 minus root 5 by 3 है, जो root ही नहीं, तो बाहर।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Same recurrence as Fibonacci   →   Lₙ = A·φⁿ + B·ψⁿ",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "(B), (C) use (1 − √5)/3, which is not a root   ✗",
+       "size": 33,
+       "font": "body",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "A check करो, यानी A और B दोनों 1. L 1 बराबर फ़ाई plus साई, यानी 1. सही। L 2 बराबर फ़ाई square plus साई square, यानी sum का square minus 2 product: 1 plus 2, बराबर 3. सही। D में L 1 बराबर फ़ाई minus साई, यानी root 5, गलत। Answer A.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "(A):   L₁ = φ + ψ = 1   ✓        L₂ = φ² + ψ² = (φ + ψ)² − 2φψ = 1 + 2 = 3   ✓",
+       "size": 31,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "(D):   L₁ = φ − ψ = √5 ≠ 1   ✗",
+       "size": 31,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 502,
+       "w": 257,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 546,
+       "s": "Answer: (A)",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "1 MARK",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 22 · GATE 2022, Q51 · 2 marks",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "गेट 2022, दो marks. f of 1 बराबर 1. f of 2n बराबर 2 f of n minus 1, और f of 2n plus 1 बराबर 2 f of n plus 1. कौन से statements सही हैं? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 180,
+       "y": 212,
+       "w": 1104,
+       "h": 740,
+       "src": "shots/CS-2022-Q51.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2022, Q51 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 22 · Solution",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "Binary में सोचो। n को binary में लिखो। Leading 1 से start करो, value 1. हर अगले bit पर: bit 1 हो तो double plus 1, bit 0 हो तो double minus 1.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Write n in binary. Start with 1 for the leading bit; then for each next bit:",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "bit 1  →  2f + 1          bit 0  →  2f − 1",
+       "size": 36,
+       "font": "bold",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "A: 2 to the n minus 1, सारे ones: 1, 3, 7, ऐसे, 2 to the n minus 1. सही। B: 2 to the n, एक 1 फिर सारे zeros: 1, 1, 1, हमेशा 1. सही।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "(A)  2ⁿ − 1 = 111...1:   1 → 3 → 7 → ... → 2ⁿ − 1   ✓",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "(B)  2ⁿ = 100...0:   1 → 1 → 1 → ... → 1   ✓",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "C: 5 into 2 to the n, यानी 1 0 1 फिर n zeros. 1 0 1 से 1, 1, 3. फिर हर zero: 3, 5, 9, 17, यानी 2 to the k plus 1. n zeros के बाद 2 to the n plus 1, plus 1. सही। D: 2 to the n plus 1, यानी 1, zeros, फिर 1: 1, 1, फिर 3. Answer 3, जो 2 to the n plus 1 नहीं। गलत। Answer: A, B, C.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "(C)  5·2ⁿ = 101 then n zeros:   1 → 1 → 3,  then 3 → 5 → 9 → 17 ...  →  2ⁿ⁺¹ + 1   ✓",
+       "size": 30,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "(D)  2ⁿ + 1 = 100...01:   1 → 1 → ... → 1 → 3   ≠ 2ⁿ + 1   ✗",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 664,
+       "w": 421,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 708,
+       "s": "Answer: (A), (B), (C)",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "BINARY",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Mathematical Induction",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "Induction से prove करते हैं कि P of n, हर n के लिए सच है। दो steps. Base case: P of starting value सच है। Inductive step: अगर P of k सच है, तो P of k plus 1 भी सच है। Dominoes की तरह: पहला गिरा, और हर domino अगले को गिराता है, तो सारे गिरेंगे।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "To prove P(n) for all n ≥ n₀:",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 276,
+       "s": "•",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 276,
+       "s": "Base case:   P(n₀) is true",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 330,
+       "s": "•",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 330,
+       "s": "Step:   P(k)  ⇒  P(k + 1)   for every k ≥ n₀",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "Dominoes: the first falls, and each one knocks over the next",
+       "size": 31,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "Example: 1 plus 2 plus up to n, बराबर n into n plus 1 by 2. Base: n बराबर 1, दोनों तरफ 1. Step: k तक सच है, तो k plus 1 जोड़ो: k into k plus 1 by 2, plus k plus 1, बराबर k plus 1 into k plus 2 by 2. Done.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "e.g.  1 + 2 + ... + n = n(n+1)/2",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "base n = 1: 1 = 1   ✓      step:  k(k+1)/2 + (k+1) = (k+1)(k+2)/2   ✓",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Traps: step ऊपर की तरफ जाना चाहिए, k से k plus 1. नीचे की तरफ जाने वाला step, 0 से शुरू करके, आगे कुछ prove नहीं करता। और base 1000 हो, तो सिर्फ 1000 और उसके बाद के n cover होते हैं।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "Traps:  a step that goes DOWN (k → k − 1) from 0 proves nothing about bigger n",
+       "size": 31,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "base at 1000  →  covers only n ≥ 1000",
+       "size": 31,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "DOMINOES",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 23 · GATE 2025 Set 2, Q15 · 1 mark",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "गेट 2025 set 2. P of x, natural numbers पर कोई भी predicate. कौन सा statement हमेशा सच है? A: P of 0, और P of x से P of x plus 1. B: P of 0, और P of x से P of x minus 1. C: P of 1000, और नीचे की तरफ. D: P of 1000, और ऊपर की तरफ. Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 400,
+       "y": 212,
+       "w": 1119,
+       "h": 640,
+       "src": "shots/CS-2025-S2-Q15.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2025 Set 2, Q15 · 1 mark"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 23 · Solution",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "A बिल्कुल induction है: base 0, step ऊपर की तरफ। तो सारे natural numbers cover. सही।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "(A)  base P(0),  step x → x + 1   =  induction   ✓",
+       "size": 33,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "बाकी के counterexamples. D: P of x मतलब x कम से कम 1000. P of 1000 सच, step भी सच, लेकिन P of 5 गलत। C: P of x मतलब x ज़्यादा से ज़्यादा 1000: P of 1001 गलत। B: P of x मतलब x बराबर 0: P of 0 सच, step अपने आप सच, लेकिन P of 1 गलत। Answer A.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "(D)  P(x): \"x ≥ 1000\"   →  base and step true,  but P(5) false   ✗",
+       "size": 31,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "(C)  P(x): \"x ≤ 1000\"   →  base and step true,  but P(1001) false   ✗",
+       "size": 31,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "(B)  P(x): \"x = 0\"   →  P(0) true, step never breaks,  but P(1) false   ✗",
+       "size": 31,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 502,
+       "w": 257,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 546,
+       "s": "Answer: (A)",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "1 MARK",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "Generating Functions",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "Part five: generating functions. नाम डरावना है, लेकिन चार formulas से चारों पी वाई क्यूज़ solve हो जाते हैं।",
+     "els": []
+    }
+   ],
+   "num": 5,
+   "subs": [
+    "A sequence written as a power series",
+    "The 4 series to know",
+    "Pulling out one coefficient"
+   ],
+   "stars": 4
+  },
+  {
+   "kind": "page",
+   "title": "What Is a Generating Function?",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "Sequence a 0, a 1, a 2, ऐसे. उसका generating function: a 0 plus a 1 x plus a 2 x square, ऐसे। x to the n बस एक label है, जो बताता है कि यह number position n पर है। x में कोई value नहीं डालते।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Sequence  a₀, a₁, a₂, ...   ⟷   G(x) = a₀ + a₁x + a₂x² + a₃x³ + ...",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "xⁿ is just a LABEL for position n   (we never plug in a value)",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Example: सारे 1, यानी 1 plus x plus x square, ऐसे। यह geometric series है, जिसका closed form 1 by 1 minus x है। Closed form मतलब पूरी sequence का छोटा formula.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "1, 1, 1, ...   ⟷   1 + x + x² + ...  =  1 / (1 − x)",
+       "size": 34,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "closed form = a short formula for the whole sequence",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "LABELS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "The 4 Series to Know",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "बस चार series याद रखिए। 1 by 1 minus x: सारे 1. 1 by 1 minus a x: powers of a. x by 1 minus x का square: a n बराबर n. और 1 by 1 minus x to the k: a n बराबर n plus k minus 1 choose k minus 1. यह वही stars and bars है!",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 208,
+       "cw": [
+        520,
+        500,
+        520
+       ],
+       "rh": 56,
+       "rows": [
+        [
+         "Closed form",
+         "Sequence",
+         "aₙ"
+        ],
+        [
+         "1 / (1 − x)",
+         "1, 1, 1, 1, ...",
+         "1"
+        ],
+        [
+         "1 / (1 − ax)",
+         "1, a, a², a³, ...",
+         "aⁿ"
+        ],
+        [
+         "x / (1 − x)²",
+         "0, 1, 2, 3, ...",
+         "n"
+        ],
+        [
+         "1 / (1 − x)ᵏ",
+         "k = 3:  1, 3, 6, 10, 15, ...",
+         "C(n + k − 1, k − 1)"
+        ]
+       ],
+       "color": "blue",
+       "size": 30,
+       "hdr": true,
+       "order": "row",
+       "colors": {
+        "4,2": "red"
+       },
+       "fills": {
+        "0,0": "sky",
+        "0,1": "sky",
+        "0,2": "sky"
+       }
+      }
+     ]
+    },
+    {
+     "say": "Tricks. Sequences जोड़ो, तो functions जोड़ो। x to the m से multiply करो, तो sequence m जगह right shift होती है। 1 plus x से multiply करो, तो हर term में उसका पिछला term जुड़ जाता है। और x की जगह x square, तो सिर्फ even positions बचती हैं।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "add sequences  →  add the functions",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "× xᵐ  →  shift right by m:   [xⁿ] xᵐF(x) = [xⁿ⁻ᵐ] F(x)",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "× (1 + x)  →  bₙ = aₙ + aₙ₋₁          x → x²  →  only the even positions",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Options वाले questions में सबसे fast trick: हर option की पहली दो तीन coefficients निकालो, और sequence से मिलाओ। जो match न करे, बाहर।",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 770,
+       "w": 1540,
+       "h": 76,
+       "label": null,
+       "color": "green",
+       "size": 32,
+       "fill": "green",
+       "lc": "green"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 816,
+       "s": "Fastest MCQ trick: expand each option to a₀, a₁, a₃ and compare.",
+       "size": 33,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "MEMORISE",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 24 · GATE 2018, Q11 · 1 mark",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "गेट 2018. a n बराबर 2n plus 3. इसका generating function का closed form कौन सा है? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 210,
+       "y": 212,
+       "w": 1500,
+       "h": 275,
+       "src": "shots/CS-2018-Q11.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "a n को दो known series में तोड़ो: 2 into n, plus 3 into 1. n वाली series x by 1 minus x का square, और 1 वाली 1 by 1 minus x. तो 2x by 1 minus x का square, plus 3 by 1 minus x.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "aₙ = 2·n + 3·1   →   G(x) = 2x/(1 − x)² + 3/(1 − x)",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Common denominator: 2x plus 3 into 1 minus x, यानी 3 minus x, over 1 minus x का square. Check: x बराबर zero पर 3, और a 0 भी 3. Answer D.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "= [2x + 3(1 − x)] / (1 − x)²  =  (3 − x)/(1 − x)²        check a₀ = 3  ✓",
+       "size": 33,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 664,
+       "w": 544,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 708,
+       "s": "Answer (D):  (3 − x)/(1 − x)²",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "1 MARK",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2018, Q11 · 1 mark"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 25 · GATE 2017 Set 2, Q57 · 2 marks",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "गेट 2017 set 2, दो marks. Generating function 1 plus z, by 1 minus z का cube. a 3 minus a 0 कितना है? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 210,
+       "y": 212,
+       "w": 1500,
+       "h": 149,
+       "src": "shots/CS-2017-S2-Q57.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "1 by 1 minus z का cube: k बराबर 3, coefficients n plus 2 choose 2: 1, 3, 6, 10. 1 plus z से multiply, तो हर term में पिछला जुड़ता है। a 0 बराबर 1. a 3 बराबर 10 plus 6, 16. Answer: 16 minus 1, 15.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "1/(1 − z)³:   1, 3, 6, 10, ...   (C(n + 2, 2))",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "× (1 + z):   aₙ = cₙ + cₙ₋₁   →   a₀ = 1,   a₃ = 10 + 6 = 16",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 556,
+       "w": 370,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 600,
+       "s": "Answer: 16 − 1 = 15",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "2 MARKS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2017 Set 2, Q57 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 26 · GATE 2016 Set 1, Q36 · 2 marks",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "गेट 2016 set 1, दो marks. x cube plus x to the 4 plus x to the 5, ऐसे, पूरे का cube. इसमें x to the 12 का coefficient? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 210,
+       "y": 212,
+       "w": 1500,
+       "h": 87,
+       "src": "shots/CS-2016-S1-Q36.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "हर bracket से x cube बाहर निकालो: x to the 9, into 1 plus x plus x square, ऐसे, का cube, यानी x to the 9 by 1 minus x का cube. अब x to the 12 चाहिए, तो 1 by 1 minus x का cube में x cube का coefficient: 5 choose 2, यानी 10.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "(x³ + x⁴ + ...)³ = x⁹ (1 + x + x² + ...)³ = x⁹ / (1 − x)³",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "[x¹²]  →  [x³] of 1/(1 − x)³  =  C(3 + 2, 2) = C(5, 2) = 10",
+       "size": 34,
+       "font": "bold",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Stars and bars से भी check: तीन numbers, हर एक कम से कम 3, sum 12. हर एक को पहले 3 दो, बचे 3, तीन जगह बाँटो: 5 choose 2, 10. Answer 10.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "check: three parts ≥ 3 summing to 12  →  share the extra 3 among 3:  C(5, 2) = 10",
+       "size": 30,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 556,
+       "w": 228,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 600,
+       "s": "Answer: 10",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "2 MARKS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2016 Set 1, Q36 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 27 · GATE 2022, Q36 · 2 marks",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "Last पी वाई क्यू, गेट 2022, दो marks. a n बराबर n plus 1, जब n odd हो, और 1, otherwise. इसका closed form कौन सा है? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 180,
+       "y": 212,
+       "w": 935,
+       "h": 760,
+       "src": "shots/CS-2022-Q36.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2022, Q36 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 27 · Solution",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "Sequence लिखो: 1, 2, 1, 4, 1, 6. हर term में एक 1 है, plus odd positions पर extra n. Options सबमें 1 by 1 minus x है, तो बस odd part चाहिए: x plus 3 x cube plus 5 x to the 5, ऐसे।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "aₙ:   1, 2, 1, 4, 1, 6, ...   =   1   +   (n when n is odd)",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "every option has 1/(1 − x)   →   we only need   x + 3x³ + 5x⁵ + ...",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Fast trick: options के first odd coefficients मिलाओ। x और x cube के coefficients 1 और 3 होने चाहिए। A: x into 1 plus x square, into 1 plus 2 x square: x plus 3 x cube. सही। B: 3x से शुरू, गलत। C: 2x, गलत। D: x plus 2 x cube, गलत। Answer A.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "need:  coefficient of x = 1,  of x³ = 3",
+       "size": 32,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "(A)  x(1 + x²)(1 + 2x² + ...) = x + 3x³ + ...   ✓",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "(B)  starts 3x   ✗       (C)  starts 2x   ✗       (D)  x + 2x³   ✗",
+       "size": 32,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "(full form:  x + 3x³ + 5x⁵ + ... = x(1 + x²)/(1 − x²)²)",
+       "size": 28,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 610,
+       "w": 257,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 654,
+       "s": "Answer: (A)",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "TRICK",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "Revision & Practice",
+   "ch": 6,
+   "beats": [
+    {
+     "say": "Part six: आपकी one-page revision sheet, और practice कैसे करनी है।",
+     "els": []
+    }
+   ],
+   "num": 6,
+   "subs": [
+    "One-page revision sheet",
+    "Practise on CrackGATE CSE",
+    "Day 4 preview"
+   ],
+   "stars": 0
+  },
+  {
+   "kind": "page",
+   "title": "One-Page Revision Sheet",
+   "ch": 6,
+   "beats": [
+    {
+     "say": "Revision sheet, इसका screenshot ले लीजिए। Groups: सीढ़ी याद रखिए, semigroup, monoid, group, एबीलियन. Symmetric difference में identity empty set, और हर set अपना inverse. Abelian shortcuts, और लग्रांज: subgroup का size, group size को divide करता है।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "[r:1.]  closure → +assoc. semigroup → +identity monoid → +inverse group → +commutative abelian",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "[r:2.]  Δ: identity ∅, A⁻¹ = A.   Zₙ: inverse n − x;  self-inverse ⟺ 2x ≡ 0 (mod n)",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "[r:3.]  x² = e or (xy)² = x²y² ⇒ abelian;  order ≤ 5 ⇒ abelian;  prime order ⇒ cyclic",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "[r:4.]  Lagrange: |H| divides |G|.   Largest proper subgroup ≤ n / (smallest prime factor)",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "Powers mod n: वो k ढूंढो जिससे 1 आए, फ़र्मा, और minus 1 trick. Counting: चार choose formulas, stars and bars, identical bins में list करो, at least one के लिए उल्टा गिनो, inclusion-exclusion, और derangements 0, 1, 2, 9, 44.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "[r:5.]  find k with aᵏ ≡ 1, reduce the power mod k;  Fermat a^(p−1) ≡ 1;  aᵏ ≡ −1 ⇒ a²ᵏ ≡ 1",
+       "size": 28,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "[r:6.]  nʳ,  n!/(n−r)!,  C(n, r),  C(n+r−1, r);  stars & bars C(n+k−1, k−1);  identical bins: list",
+       "size": 28,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "[r:7.]  at least one = total − none;  incl.–excl.;  onto Σ(−1)ᵏC(n,k)(n−k)ᵐ;  Dₙ: 0, 1, 2, 9, 44",
+       "size": 28,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Recurrences: last step देखो, फ़िबोनाची पहचानो, characteristic equation, और unrolling. Generating functions: चार series, x to the m से shift, और options में पहले coefficients मिलाओ।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "[r:8.]  recurrence: split by the LAST step;  r² = c₁r + c₂;  unroll with Σk, Σk²;  φ + ψ = 1, φψ = −1",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "[r:9.]  1/(1−x), 1/(1−ax), x/(1−x)², 1/(1−x)ᵏ ↔ C(n+k−1, k−1);  ×xᵐ shifts;  check a₀, a₁ in options",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "SCREENSHOT!",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Practise on CrackGATE CSE",
+   "ch": 6,
+   "beats": [
+    {
+     "say": "अब practice. क्रैक गेट सी एस ई खोलिए, link description में है, और Discrete Mathematics में जाइए: 2016 से 2026 तक के सारे eighty-three पी वाई क्यूज़, official answers के साथ, और हर option का simple explanation.",
+     "els": [
+      {
+       "t": "img",
+       "x": 1340,
+       "y": 200,
+       "w": 351,
+       "h": 760,
+       "src": "shots/app_dm.png",
+       "frame": "phone"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "crackgate-cse.vercel.app",
+       "size": 40,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 330,
+       "s": "•",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 330,
+       "s": "Discrete Mathematics: all 83 PYQs (2016–2026)",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 384,
+       "s": "•",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 384,
+       "s": "official answers + a simple explanation for each option",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "हर subject में तीन questions free हैं। पूरा subject unlock करने के लिए, किसी भी यू पी आई app से दस रुपये, और वह चार दिन तक खुला रहता है। Latest 5 years papers वाले tab में गेट 2026 सी एस वन बिल्कुल free है।",
+     "els": [
+      {
+       "t": "text",
+       "x": 200,
+       "y": 492,
+       "s": "•",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 492,
+       "s": "3 free questions in every subject",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 546,
+       "s": "•",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 546,
+       "s": "₹10 unlocks a subject for 4 days (any UPI app)",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 600,
+       "s": "•",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 600,
+       "s": "Latest 5 Years Papers (2022–2026): 2026 CS1 free",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "आज का homework: आज के 27 पी वाई क्यूज़, solutions देखे बिना फिर से solve कीजिए। कोई गलत हो, तो video का वो part दोबारा देखिए। Chapters description में हैं।",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 716,
+       "w": 1060,
+       "h": 140,
+       "label": null,
+       "color": "red",
+       "size": 32,
+       "fill": "pink",
+       "lc": "red"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 762,
+       "s": "Homework: re-solve all 27 PYQs of today",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 816,
+       "s": "without the solutions. Wrong? Rewatch that part.",
+       "size": 31,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "stamp",
+       "x": 1100,
+       "y": 120,
+       "text": "PRACTICE",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Day 3 Done! See You on Day 4",
+   "ch": 6,
+   "beats": [
+    {
+     "say": "Day 3 complete! आज हमने groups, powers mod n, counting, recurrences और generating functions पढ़े, और 2016 से 2026 तक के सारे 27 पी वाई क्यूज़ solve किए। तीन दिन में discrete maths के 60 पी वाई क्यूज़ हो गए।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Day 3 done  ✓",
+       "size": 46,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "groups · powers mod n · counting · recurrences · generating functions · all 27 PYQs",
+       "size": 30,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "Days 1–3:  17 + 16 + 27 = 60 Discrete Maths PYQs solved",
+       "size": 31,
+       "font": "bold",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "कल, Day 4: graph theory, discrete maths का आखिरी part. Video helpful लगा तो like कीजिए, टेक वाइब ट्वेंटी फोर को subscribe कीजिए, bell icon दबाइए, और अपने गेट group में share कीजिए। Comment में बताइए: आज के 27 में से सबसे मुश्किल question कौन सा लगा? कल मिलते हैं।",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 392,
+       "w": 1540,
+       "h": 76,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 438,
+       "s": "Day 4 (31 Dec):  Graph Theory  (the last part of Discrete Maths)",
+       "size": 31,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "Like  ·  Subscribe to @TECHVIBE24  ·  Turn on the bell  ·  Share with your GATE group",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "Comment: which of the 27 PYQs was the hardest for you?",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "GATE 2027 starts 6 Feb: 37 more days of the series. Keep going!",
+       "size": 38,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 978,
+       "s": "Made by P Om Shiva, M.Tech CSE (2nd year), Pondicherry University  ·  Voiceover is AI-generated",
+       "size": 24,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "stamp",
+       "x": 1480,
+       "y": 110,
+       "text": "DAY 3 DONE",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "outro",
+   "title": "See you on Day 4",
+   "ch": 6,
+   "beats": [
+    {
+     "say": "Day 4 में मिलते हैं।",
+     "els": []
+    }
+   ]
+  }
+ ],
+ "chapters": [
+  [
+   1,
+   "Groups",
+   [
+    "Semigroup, monoid, group, abelian group",
+    "Order of an element, Z_n under + mod n",
+    "Lagrange's theorem and cyclic groups"
+   ],
+   4
+  ],
+  [
+   2,
+   "Powers mod n",
+   [
+    "Remainders repeat in a cycle",
+    "Fermat's little theorem",
+    "The (-1) shortcut"
+   ],
+   3
+  ],
+  [
+   3,
+   "Counting",
+   [
+    "Sum rule, product rule, permutations, combinations",
+    "Stars and bars, identical bins",
+    "Complement, inclusion-exclusion, derangements"
+   ],
+   5
+  ],
+  [
+   4,
+   "Recurrences",
+   [
+    "Build a recurrence from the last step",
+    "Solve: unrolling and the characteristic equation",
+    "Mathematical induction"
+   ],
+   5
+  ],
+  [
+   5,
+   "Generating Functions",
+   [
+    "A sequence written as a power series",
+    "The 4 series to know",
+    "Pulling out one coefficient"
+   ],
+   4
+  ],
+  [
+   6,
+   "Revision & Practice",
+   [
+    "One-page revision sheet",
+    "Practise on CrackGATE CSE",
+    "Day 4 preview"
+   ],
+   0
+  ]
+ ]
+}
