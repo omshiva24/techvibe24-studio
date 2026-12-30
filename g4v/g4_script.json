@@ -1,0 +1,6292 @@
+{
+ "pages": [
+  {
+   "kind": "cover",
+   "title": "GATE CSE in 40 Days: Day 4",
+   "ch": 0,
+   "beats": [
+    {
+     "say": "नमस्ते दोस्तों! गेट सी एस ई in 40 days के Day 4 में आपका स्वागत है। आज का topic है graph theory, और इसके साथ discrete maths पूरा हो जाएगा। आज भी video Hinglish में है।",
+     "els": []
+    },
+    {
+     "say": "हर concept simple words में, diagrams के साथ, और हर topic के बाद उसके सारे गेट पी वाई क्यूज़. 2016 से 2026 तक के पूरे 24 questions. चलिए शुरू करते हैं।",
+     "els": []
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Why This Topic Matters",
+   "ch": 0,
+   "beats": [
+    {
+     "say": "Numbers देखिए। 2016 से 2026 तक के 17 गेट CS papers में, graph theory से 24 questions आए, 17 में से 13 papers में, total 39 marks. और ज़्यादातर questions concepts से solve होते हैं, बड़ी calculation नहीं।",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 208,
+       "cw": [
+        520,
+        1030
+       ],
+       "rh": 60,
+       "rows": [
+        [
+         "What I checked",
+         "Result"
+        ],
+        [
+         "GATE CS papers",
+         "2016 to 2026: 17 papers"
+        ],
+        [
+         "Questions on graph theory",
+         "24, in 13 of the 17 papers"
+        ],
+        [
+         "Total marks",
+         "39   (9 one-mark + 15 two-mark)"
+        ],
+        [
+         "Split",
+         "Basics 5 · Trees 4 · Colouring 7 · Planar & covers 4 · Matrix 4"
+        ]
+       ],
+       "color": "blue",
+       "size": 29,
+       "hdr": true,
+       "order": "row",
+       "colors": {
+        "3,1": "red"
+       },
+       "fills": {
+        "0,0": "sky",
+        "0,1": "sky"
+       }
+      }
+     ]
+    },
+    {
+     "say": "Plan: पाँच parts. Basics और degrees, trees, colouring, planar graphs और covers, और adjacency matrix. हर part में पहले concept, फिर उसी के पी वाई क्यूज़. आखिर में revision sheet.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "Plan:",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 708,
+       "s": "1 Basics & degrees → 5 PYQs      2 Trees → 4      3 Colouring → 7",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 762,
+       "s": "4 Planar, Hamiltonian & covers → 4      5 Adjacency matrix → 4      6 Revision",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Question आते ही video pause कीजिए, और पहले खुद try कीजिए। फिर solution देखिए।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 870,
+       "s": "Pause → try it yourself → then watch the solution",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "DAY 4",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "Graph Basics & Degrees",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "Part one: graph basics और degrees. पाँच पी वाई क्यूज़, और लगभग सब एक ही formula से।",
+     "els": []
+    }
+   ],
+   "num": 1,
+   "subs": [
+    "Simple graph, degree, complete and bipartite graphs",
+    "Handshake lemma: sum of degrees = 2E",
+    "Connected components, most edges when disconnected"
+   ],
+   "stars": 4
+  },
+  {
+   "kind": "page",
+   "title": "Graph Basics",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "Graph G में vertices होते हैं, और edges, जो दो vertices को जोड़ती हैं। Simple graph में कोई loop नहीं, और एक pair के बीच दो edges नहीं। Vertex की degree, यानी उस पर कितनी edges हैं।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Graph G = (V, E):  vertices + edges",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "Simple graph:  no loops,  no double edges",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "degree of v = number of edges at v",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Complete graph K n: हर pair जुड़ा हुआ। Edges: n into n minus 1 by 2, और हर vertex की degree n minus 1. जैसे K 4 में छह edges.",
+     "els": [
+      {
+       "t": "line",
+       "pts": [
+        [
+         1324,
+         290
+        ],
+        [
+         1476,
+         290
+        ]
+       ],
+       "color": "blue",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1300,
+         314
+        ],
+        [
+         1300,
+         446
+        ]
+       ],
+       "color": "blue",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1318,
+         306
+        ],
+        [
+         1482,
+         454
+        ]
+       ],
+       "color": "blue",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1482,
+         306
+        ],
+        [
+         1318,
+         454
+        ]
+       ],
+       "color": "blue",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1500,
+         314
+        ],
+        [
+         1500,
+         446
+        ]
+       ],
+       "color": "blue",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1324,
+         470
+        ],
+        [
+         1476,
+         470
+        ]
+       ],
+       "color": "blue",
+       "w": 3
+      },
+      {
+       "t": "ellipse",
+       "x": 1276,
+       "y": 266,
+       "w": 48,
+       "h": 48,
+       "label": "1",
+       "color": "blue",
+       "size": 24,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 1476,
+       "y": 266,
+       "w": 48,
+       "h": 48,
+       "label": "2",
+       "color": "blue",
+       "size": 24,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 1276,
+       "y": 446,
+       "w": 48,
+       "h": 48,
+       "label": "3",
+       "color": "blue",
+       "size": 24,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 1476,
+       "y": 446,
+       "w": 48,
+       "h": 48,
+       "label": "4",
+       "color": "blue",
+       "size": 24,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1330,
+       "y": 546,
+       "s": "K₄: 6 edges",
+       "size": 29,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "Complete graph Kₙ:  every pair joined",
+       "size": 33,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "edges = n(n − 1)/2,   every degree = n − 1",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Bipartite graph: vertices दो groups में, और edges सिर्फ एक group से दूसरे group में जाती हैं। Group के अंदर कोई edge नहीं। Complete bipartite K m n में, cross वाली सारी m into n edges होती हैं।",
+     "els": [
+      {
+       "t": "line",
+       "pts": [
+        [
+         1337,
+         670
+        ],
+        [
+         1263,
+         790
+        ]
+       ],
+       "color": "green",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1363,
+         670
+        ],
+        [
+         1437,
+         790
+        ]
+       ],
+       "color": "green",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1371,
+         661
+        ],
+        [
+         1629,
+         799
+        ]
+       ],
+       "color": "green",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1529,
+         661
+        ],
+        [
+         1271,
+         799
+        ]
+       ],
+       "color": "green",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1537,
+         670
+        ],
+        [
+         1463,
+         790
+        ]
+       ],
+       "color": "green",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1563,
+         670
+        ],
+        [
+         1637,
+         790
+        ]
+       ],
+       "color": "green",
+       "w": 3
+      },
+      {
+       "t": "ellipse",
+       "x": 1326,
+       "y": 626,
+       "w": 48,
+       "h": 48,
+       "label": "a",
+       "color": "green",
+       "size": 24,
+       "fill": null,
+       "lc": "green"
+      },
+      {
+       "t": "ellipse",
+       "x": 1526,
+       "y": 626,
+       "w": 48,
+       "h": 48,
+       "label": "b",
+       "color": "green",
+       "size": 24,
+       "fill": null,
+       "lc": "green"
+      },
+      {
+       "t": "ellipse",
+       "x": 1226,
+       "y": 786,
+       "w": 48,
+       "h": 48,
+       "label": "x",
+       "color": "green",
+       "size": 24,
+       "fill": null,
+       "lc": "green"
+      },
+      {
+       "t": "ellipse",
+       "x": 1426,
+       "y": 786,
+       "w": 48,
+       "h": 48,
+       "label": "y",
+       "color": "green",
+       "size": 24,
+       "fill": null,
+       "lc": "green"
+      },
+      {
+       "t": "ellipse",
+       "x": 1626,
+       "y": 786,
+       "w": 48,
+       "h": 48,
+       "label": "z",
+       "color": "green",
+       "size": 24,
+       "fill": null,
+       "lc": "green"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 870,
+       "s": "K₂,₃: 2·3 = 6 edges",
+       "size": 29,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "Bipartite:  two groups,  edges only ACROSS",
+       "size": 33,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "Complete bipartite Kₘ,ₙ:  all m·n cross edges",
+       "size": 31,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "BASICS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "The Handshake Lemma",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "Graph theory का सबसे useful formula: handshake lemma. हर edge के दो सिरे हैं, तो हर edge total degree में 2 जोड़ती है। इसलिए सारी degrees का sum, बराबर 2 into edges. K 4 में: 4 into 3, बारह, यानी 2 into 6.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 230,
+       "w": 1540,
+       "h": 140,
+       "label": null,
+       "color": "red",
+       "size": 32,
+       "fill": "pink",
+       "lc": "red"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 276,
+       "s": "Σ deg(v)  =  2 · |E|",
+       "size": 42,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 330,
+       "s": "each edge has 2 ends        e.g. K₄:  4 · 3 = 12 = 2 · 6",
+       "size": 31,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "इसका मतलब, degrees का sum हमेशा even होता है। तो odd degree वाले vertices हमेशा even number में होते हैं।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "the sum is always EVEN   ⇒   the number of odd-degree vertices is EVEN",
+       "size": 32,
+       "font": "bold",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Bound वाली trick: अगर हर vertex की degree कम से कम delta है, तो delta into n, 2E से छोटा या बराबर। यानी n, 2E by delta से ज़्यादा नहीं हो सकता।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "every degree ≥ δ   ⇒   δ · n ≤ 2|E|   ⇒   n ≤ 2|E| / δ",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "every degree ≤ Δ   ⇒   2|E| ≤ Δ · n",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "और एक fact जो Part 2 में detail से आएगा: n vertices वाले tree में हमेशा n minus 1 edges होती हैं।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "Coming up:  a tree with n vertices has n − 1 edges",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "HANDSHAKE",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 1 · GATE 2017 Set 1, Q30 · 1 mark",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "पहला पी वाई क्यू, गेट 2017 set 1. T एक tree है, 10 vertices के साथ। सारी degrees का sum? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 210,
+       "y": 212,
+       "w": 1500,
+       "h": 61,
+       "src": "shots/CS-2017-S1-Q30.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "Tree में edges, n minus 1, यानी 9. Handshake: degrees का sum, 2 into 9, अठारह।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "tree:  10 − 1 = 9 edges",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "Σ deg = 2 · 9 = 18",
+       "size": 38,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 448,
+       "w": 230,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 492,
+       "s": "Answer: 18",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "NAT",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2017 Set 1, Q30 · 1 mark"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 2 · GATE 2017 Set 2, Q33 · 1 mark",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "गेट 2017 set 2. Graph में n vertices और 25 edges, और हर vertex की degree कम से कम 3. n की maximum value? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 210,
+       "y": 212,
+       "w": 1500,
+       "h": 108,
+       "src": "shots/CS-2017-S2-Q33.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "Degrees का sum, 2 into 25, पचास। हर degree कम से कम 3, तो 3n, पचास से कम या बराबर। n, 16 point 6 7 से ज़्यादा नहीं, तो n ज़्यादा से ज़्यादा 16.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "Σ deg = 2 · 25 = 50,   each ≥ 3   ⇒   3n ≤ 50   ⇒   n ≤ 16.67",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "क्या 16 possible है? 14 vertices को degree 3, और 2 को degree 4: 42 plus 8, पचास। हाँ। Answer 16.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "n = 16 works:  14 vertices of degree 3 + 2 of degree 4  →  42 + 8 = 50  ✓",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 502,
+       "w": 229,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 546,
+       "s": "Answer: 16",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "NAT",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2017 Set 2, Q33 · 1 mark"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 3 · GATE 2016 Set 2, Q38 · 2 marks",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "गेट 2016 set 2, दो marks. Lab में 23 compounds. उनमें से 9 का set S, और S का हर compound exactly 3 compounds से react करता है। कौन सा statement हमेशा सच है? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 224,
+       "y": 212,
+       "w": 1471,
+       "h": 640,
+       "src": "shots/CS-2016-S2-Q38.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2016 Set 2, Q38 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 3 · Solution",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "इसे graph बनाओ: compound एक vertex, और react करना एक edge, जो दोनों तरफ होता है। S के 9 vertices, हर एक degree 3: total 27, जो odd है।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "compound = vertex,   \"reacts with\" = edge",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "S:  9 vertices of degree 3   →   9 · 3 = 27   (odd)",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "पूरे graph का degree sum even होना चाहिए। तो बाकी 14 compounds का sum भी odd होगा। Odd sum, तभी जब कम से कम एक degree odd हो। तो II हमेशा सच। I और III ज़रूरी नहीं। Answer B.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "total must be even   ⇒   the other 14 must add up to an ODD number",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "⇒   at least one of them has odd degree:   II always true",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "I and III depend on the graph   →   not always",
+       "size": 32,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 556,
+       "w": 372,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 600,
+       "s": "Answer (B): only II",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "2 MARKS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Connected Graphs and Components",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "Connected graph: हर दो vertices के बीच कोई path हो। अगर नहीं, तो graph टुकड़ों में बँटा है, और हर टुकड़ा एक connected component है। n vertices को connected रखने के लिए कम से कम n minus 1 edges चाहिए।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Connected:  a path between every two vertices",
+       "size": 33,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "Component:  one connected piece        connected needs ≥ n − 1 edges",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "अब उल्टा: disconnected graph में ज़्यादा से ज़्यादा कितनी edges? Trick: एक group जितना बड़ा हो सके उतना बड़ा बनाओ, और उसे पूरा complete बना दो। n minus 1 vertices का complete graph, और एक vertex अकेला: n minus 1 into n minus 2 by 2.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 338,
+       "w": 1540,
+       "h": 140,
+       "label": null,
+       "color": "red",
+       "size": 32,
+       "fill": "pink",
+       "lc": "red"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 384,
+       "s": "Most edges while DISCONNECTED:   Kₙ₋₁ + one lonely vertex",
+       "size": 34,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 438,
+       "s": "=  (n − 1)(n − 2) / 2        (uneven groups give more edges)",
+       "size": 31,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "Generally, k components के साथ maximum edges: n minus k plus 1 choose 2. एक बड़ा complete group, और बाकी सब अकेले vertices.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "with k components:   C(n − k + 1, 2)   (one big complete piece, the rest single vertices)",
+       "size": 30,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "COMPONENTS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 4 · GATE 2022, Q30 · 1 mark",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "गेट 2022. 10 vertices का simple graph, जो disconnected है। Maximum कितनी edges हो सकती हैं? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 421,
+       "y": 212,
+       "w": 1078,
+       "h": 130,
+       "src": "shots/CS-2022-Q30.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "9 vertices का complete graph, और एक vertex अकेला। 9 into 8 by 2, छत्तीस। Answer 36.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "K₉ + 1 isolated vertex:   9 · 8 / 2 = 36",
+       "size": 36,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 502,
+       "w": 238,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 546,
+       "s": "Answer: 36",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "NAT",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2022, Q30 · 1 mark"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 5 · GATE 2018, Q53 · 2 marks",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "गेट 2018, दो marks. Graph के 100 factorial vertices, हर एक 1 से 100 की एक permutation. Edge तब, जब दो adjacent numbers swap करके एक से दूसरी permutation बने। y, एक vertex की degree, और z, components की संख्या। y plus 10 z? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 288,
+       "y": 212,
+       "w": 1344,
+       "h": 220,
+       "src": "shots/CS-2018-Q53.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "Degree: 100 positions में adjacent pairs हैं, position 1 2, 2 3, ऐसे 99 तक। हर swap एक अलग neighbour देता है, तो y बराबर 99.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "swap positions (1,2), (2,3), ..., (99,100)   →   99 different neighbours   →   y = 99",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Components: adjacent swaps से कोई भी permutation sorted order में ला सकते हैं, यही तो bubble sort है। तो हर vertex, sorted permutation से जुड़ा है, पूरा graph connected, z बराबर 1. Answer: 99 plus 10, 109.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "adjacent swaps can sort ANY permutation (bubble sort)   →   connected   →   z = 1",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 610,
+       "w": 460,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 654,
+       "s": "Answer: 99 + 10 · 1 = 109",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "2 MARKS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2018, Q53 · 2 marks"
+  },
+  {
+   "kind": "chapter",
+   "title": "Trees & Spanning Trees",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "Part two: trees और spanning trees. चार पी वाई क्यूज़.",
+     "els": []
+    }
+   ],
+   "num": 2,
+   "subs": [
+    "A tree has n - 1 edges",
+    "Cayley's formula and spanning trees",
+    "Swapping edges on a cycle"
+   ],
+   "stars": 4
+  },
+  {
+   "kind": "page",
+   "title": "Trees",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "Tree: connected graph, जिसमें कोई cycle नहीं। n vertices वाले tree में हमेशा n minus 1 edges. और किसी भी दो vertices के बीच exactly एक path.",
+     "els": [
+      {
+       "t": "line",
+       "pts": [
+        [
+         1434,
+         318
+        ],
+        [
+         1336,
+         422
+        ]
+       ],
+       "color": "green",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1466,
+         318
+        ],
+        [
+         1564,
+         422
+        ]
+       ],
+       "color": "green",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1308,
+         461
+        ],
+        [
+         1252,
+         559
+        ]
+       ],
+       "color": "green",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1332,
+         461
+        ],
+        [
+         1388,
+         559
+        ]
+       ],
+       "color": "green",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1580,
+         464
+        ],
+        [
+         1580,
+         556
+        ]
+       ],
+       "color": "green",
+       "w": 3
+      },
+      {
+       "t": "ellipse",
+       "x": 1426,
+       "y": 276,
+       "w": 48,
+       "h": 48,
+       "label": "1",
+       "color": "green",
+       "size": 24,
+       "fill": null,
+       "lc": "green"
+      },
+      {
+       "t": "ellipse",
+       "x": 1296,
+       "y": 416,
+       "w": 48,
+       "h": 48,
+       "label": "2",
+       "color": "green",
+       "size": 24,
+       "fill": null,
+       "lc": "green"
+      },
+      {
+       "t": "ellipse",
+       "x": 1556,
+       "y": 416,
+       "w": 48,
+       "h": 48,
+       "label": "3",
+       "color": "green",
+       "size": 24,
+       "fill": null,
+       "lc": "green"
+      },
+      {
+       "t": "ellipse",
+       "x": 1216,
+       "y": 556,
+       "w": 48,
+       "h": 48,
+       "label": "4",
+       "color": "green",
+       "size": 24,
+       "fill": null,
+       "lc": "green"
+      },
+      {
+       "t": "ellipse",
+       "x": 1376,
+       "y": 556,
+       "w": 48,
+       "h": 48,
+       "label": "5",
+       "color": "green",
+       "size": 24,
+       "fill": null,
+       "lc": "green"
+      },
+      {
+       "t": "ellipse",
+       "x": 1556,
+       "y": 556,
+       "w": 48,
+       "h": 48,
+       "label": "6",
+       "color": "green",
+       "size": 24,
+       "fill": null,
+       "lc": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Tree = connected + NO cycle",
+       "size": 36,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "n vertices   ⇒   exactly n − 1 edges",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "exactly ONE path between any two vertices",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Tree एकदम balance में होता है। कोई भी नई edge जोड़ो, तो exactly एक cycle बनता है। कोई भी edge हटाओ, तो tree दो टुकड़ों में टूट जाता है। और दो या ज़्यादा vertices हों, तो कम से कम दो leaves, यानी degree 1 वाले vertices.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "add any edge  →  exactly one cycle",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "remove any edge  →  it falls into 2 pieces",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "n ≥ 2  ⇒  at least 2 leaves (degree 1)",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "Σ deg = 2(n − 1)",
+       "size": 34,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "TREES",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Spanning Trees and Cayley's Formula",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "Spanning tree: graph के सारे vertices को जोड़ने वाला एक tree, जो graph की edges से बना हो। इसमें n minus 1 edges होती हैं। हर connected graph का कम से कम एक spanning tree होता है।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Spanning tree of G:  a tree on ALL the vertices, using edges of G",
+       "size": 33,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "always n − 1 edges;   every connected graph has one",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Complete graph K n के, labelled vertices के साथ, कितने spanning trees? केली का formula: n to the power n minus 2. K 3 के 3, K 4 के 16, K 5 के 125.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 338,
+       "w": 1540,
+       "h": 140,
+       "label": null,
+       "color": "red",
+       "size": 32,
+       "fill": "pink",
+       "lc": "red"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 384,
+       "s": "Cayley:   Kₙ has  nⁿ⁻²  spanning trees",
+       "size": 40,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 438,
+       "s": "K₃: 3      K₄: 16      K₅: 125",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "एक useful swap property: अगर दो edges e और f, एक ही cycle पर हैं, तो ऐसा spanning tree है जिसमें e है पर f नहीं। और e को निकालकर f डालो, तो फिर से spanning tree बनता है, क्योंकि cycle connection बनाए रखता है।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "Swap:  e, f on a common cycle   →   a spanning tree with e, without f exists,",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "and  T − e + f  is again a spanning tree",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "और n कम से कम 4 हो, तो K n में दो ऐसे spanning trees हैं जिनमें एक भी common edge नहीं।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "n ≥ 4:  Kₙ has two spanning trees with NO common edge",
+       "size": 33,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "CAYLEY",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 6 · GATE 2024 Set 1, Q34 · 1 mark",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "गेट 2024 set 1. Complete graph के 4 vertices, A, B, C, D. Spanning trees कितने? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 280,
+       "y": 212,
+       "w": 1360,
+       "h": 100,
+       "src": "shots/CS-2024-S1-Q34.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "केली: 4 to the power 2, सोलह। Check भी कर लो: 4 star shaped trees, हर vertex center बने, और 12 path shaped trees, 4 factorial by 2. 4 plus 12, सोलह।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "Cayley:  4⁴⁻² = 16",
+       "size": 38,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "check:  4 stars (one per centre)  +  12 paths (4!/2)  =  16",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 502,
+       "w": 229,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 546,
+       "s": "Answer: 16",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "NAT",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2024 Set 1, Q34 · 1 mark"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 7 · GATE 2026 Set 2, Q36 · 2 marks",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "गेट 2026 set 2, दो marks. K n, n चार से बड़ा। हर spanning tree को edges का set मानो। दो sets का जैकार्ड coefficient: intersection का size, by union का size. दो spanning trees के बीच सबसे कम possible value? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 180,
+       "y": 212,
+       "w": 987,
+       "h": 740,
+       "src": "shots/CS-2026-S2-Q36.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2026 Set 2, Q36 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 7 · Solution",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "जैकार्ड zero होगा, अगर दो trees में एक भी common edge न हो। तो सवाल: क्या K n में दो edge-disjoint spanning trees हैं? हाँ। पहला tree: path, 1 से 2 से 3, ऐसे n तक।",
+     "els": [
+      {
+       "t": "line",
+       "pts": [
+        [
+         1469,
+         384
+        ],
+        [
+         1611,
+         487
+        ]
+       ],
+       "color": "blue",
+       "w": 5
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1623,
+         524
+        ],
+        [
+         1569,
+         691
+        ]
+       ],
+       "color": "blue",
+       "w": 5
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1538,
+         714
+        ],
+        [
+         1362,
+         714
+        ]
+       ],
+       "color": "blue",
+       "w": 5
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1331,
+         691
+        ],
+        [
+         1277,
+         524
+        ]
+       ],
+       "color": "blue",
+       "w": 5
+      },
+      {
+       "t": "ellipse",
+       "x": 1426,
+       "y": 346,
+       "w": 48,
+       "h": 48,
+       "label": "1",
+       "color": "blue",
+       "size": 24,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 1607,
+       "y": 477,
+       "w": 48,
+       "h": 48,
+       "label": "2",
+       "color": "blue",
+       "size": 24,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 1538,
+       "y": 690,
+       "w": 48,
+       "h": 48,
+       "label": "3",
+       "color": "blue",
+       "size": 24,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 1314,
+       "y": 690,
+       "w": 48,
+       "h": 48,
+       "label": "4",
+       "color": "blue",
+       "size": 24,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 1245,
+       "y": 477,
+       "w": 48,
+       "h": 48,
+       "label": "5",
+       "color": "blue",
+       "size": 24,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Jaccard = 0   ⟺   the two trees share NO edge",
+       "size": 33,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "Tree 1 (blue):  path 1 – 2 – 3 – ... – n",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "दूसरा tree: 1 से 3, 1 से 4, 2 से 4, और बाकी हर vertex को 1 से जोड़ो। इसमें कोई भी consecutive pair नहीं, तो path से कोई common edge नहीं। दोनों में n minus 1 edges, दोनों connected. तो जैकार्ड zero. Answer C.",
+     "els": [
+      {
+       "t": "line",
+       "pts": [
+        [
+         1457,
+         393
+        ],
+        [
+         1554,
+         691
+        ]
+       ],
+       "color": "red",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1443,
+         393
+        ],
+        [
+         1346,
+         691
+        ]
+       ],
+       "color": "red",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1611,
+         515
+        ],
+        [
+         1358,
+         700
+        ]
+       ],
+       "color": "red",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1431,
+         384
+        ],
+        [
+         1289,
+         487
+        ]
+       ],
+       "color": "red",
+       "w": 3
+      },
+      {
+       "t": "ellipse",
+       "x": 1426,
+       "y": 346,
+       "w": 48,
+       "h": 48,
+       "label": "1",
+       "color": "red",
+       "size": 24,
+       "fill": null,
+       "lc": "red"
+      },
+      {
+       "t": "ellipse",
+       "x": 1607,
+       "y": 477,
+       "w": 48,
+       "h": 48,
+       "label": "2",
+       "color": "red",
+       "size": 24,
+       "fill": null,
+       "lc": "red"
+      },
+      {
+       "t": "ellipse",
+       "x": 1538,
+       "y": 690,
+       "w": 48,
+       "h": 48,
+       "label": "3",
+       "color": "red",
+       "size": 24,
+       "fill": null,
+       "lc": "red"
+      },
+      {
+       "t": "ellipse",
+       "x": 1314,
+       "y": 690,
+       "w": 48,
+       "h": 48,
+       "label": "4",
+       "color": "red",
+       "size": 24,
+       "fill": null,
+       "lc": "red"
+      },
+      {
+       "t": "ellipse",
+       "x": 1245,
+       "y": 477,
+       "w": 48,
+       "h": 48,
+       "label": "5",
+       "color": "red",
+       "size": 24,
+       "fill": null,
+       "lc": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "Tree 2 (red):  1–3,  1–4,  2–4,  and  1–j  for every j ≥ 5",
+       "size": 31,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "no consecutive pair  →  no common edge with the path",
+       "size": 31,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "(drawn here for n = 5)",
+       "size": 28,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 556,
+       "w": 289,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 600,
+       "s": "Answer (C): 0",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 860,
+       "y": 120,
+       "text": "2 MARKS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 8 · GATE 2024 Set 2, Q51 · 2 marks",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "गेट 2024 set 2, दो marks. Connected graph, हर edge का positive integer weight. हर spanning tree का weight even है। हर ऐसे graph के लिए कौन सा statement सच है? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 381,
+       "y": 212,
+       "w": 1158,
+       "h": 660,
+       "src": "shots/CS-2024-S2-Q51.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2024 Set 2, Q51 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 8 · Solution",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "Swap property लगाओ। किसी cycle पर दो edges e और f लो। एक spanning tree जिसमें e है, f नहीं। e और f swap करो, फिर से spanning tree. दोनों का weight even, तो e और f का difference even, यानी दोनों की parity same.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "e, f on one cycle:   T has e (not f),   T − e + f is also a spanning tree",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "both weights even   ⇒   w(e) − w(f) even   ⇒   same parity",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "⇒  in every cycle, all edges are even OR all are odd     (D) ✓",
+       "size": 32,
+       "font": "bold",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "A और C गलत: triangle लो, सारी edges odd. हर spanning tree की 2 edges, odd plus odd, even. B गलत: एक tree लो, जिसकी edges 1, 1 और 2 हों। Spanning tree सिर्फ वही, weight 4, even. लेकिन edges mixed. Answer सिर्फ D.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "(A), (C) ✗   triangle with all weights odd:  every spanning tree = odd + odd = even",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "(B) ✗   a tree with weights 1, 1, 2:  its only spanning tree weighs 4,  edges are mixed",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 556,
+       "w": 337,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 600,
+       "s": "Answer: (D) only",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "SWAP",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 9 · GATE 2022, Q58 · 2 marks",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "गेट 2022, दो marks. Directed graph, vertices 1 से 5. Edge i से j तक, जब j, i से छोटा या बराबर हो। Vertex 5 पर rooted directed spanning trees कितने? Root से हर vertex तक directed path होना चाहिए। Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 218,
+       "y": 212,
+       "w": 1484,
+       "h": 620,
+       "src": "shots/CS-2022-Q58.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2022, Q58 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 9 · Solution",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "Self loops ignore करो। Edges हमेशा बड़े vertex से छोटे की तरफ जाती हैं। Rooted tree में, root को छोड़कर हर vertex का exactly एक parent होता है, यानी एक incoming edge, और parent उससे बड़ा होना चाहिए।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "edges go from a BIGGER vertex to a SMALLER one   (ignore self-loops)",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "rooted tree:  every vertex except the root picks ONE parent, which must be bigger",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "4 का parent सिर्फ 5. 3 का, 4 या 5. 2 का, 3, 4 या 5. 1 का, चार choices. बड़े parent चुनने से कभी cycle नहीं बनता, और हर रास्ता 5 तक जाता है। Total: 1 into 2 into 3 into 4, चौबीस।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "parent of 4: {5}  (1)      of 3: {4, 5}  (2)      of 2: {3, 4, 5}  (3)      of 1: four  (4)",
+       "size": 29,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "parents are always bigger  →  no cycle, every chain ends at 5",
+       "size": 31,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 502,
+       "w": 492,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 546,
+       "s": "Answer: 1 × 2 × 3 × 4 = 24",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "2 MARKS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "Graph Colouring",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "Part three: graph colouring. सात पी वाई क्यूज़, graph theory का सबसे बड़ा part.",
+     "els": []
+    }
+   ],
+   "num": 3,
+   "subs": [
+    "Chromatic number, bipartite = no odd cycle",
+    "Greedy colouring, four colour theorem",
+    "Independent sets and edge colouring"
+   ],
+   "stars": 5
+  },
+  {
+   "kind": "page",
+   "title": "Graph Colouring and the Chromatic Number",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "Proper colouring: हर vertex को colour दो, ऐसे कि कोई भी दो neighbours same colour न हों। कम से कम जितने colours लगें, उसे chromatic number कहते हैं, chi of G.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Proper colouring:  neighbours never share a colour",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "Chromatic number χ(G) = the fewest colours that work",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Chi निकालने के दो steps. Lower bound: अगर graph में k vertices का clique है, यानी k vertices जो सब आपस में जुड़े हैं, तो कम से कम k colours. Triangle है, तो कम से कम 3. Upper bound: कोई actual colouring बनाकर दिखाओ। दोनों मिल जाएं, तो answer पक्का।",
+     "els": [
+      {
+       "t": "line",
+       "pts": [
+        [
+         1338,
+         321
+        ],
+        [
+         1262,
+         449
+        ]
+       ],
+       "color": "red",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1274,
+         470
+        ],
+        [
+         1426,
+         470
+        ]
+       ],
+       "color": "red",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1362,
+         321
+        ],
+        [
+         1438,
+         449
+        ]
+       ],
+       "color": "red",
+       "w": 3
+      },
+      {
+       "t": "ellipse",
+       "x": 1326,
+       "y": 276,
+       "w": 48,
+       "h": 48,
+       "label": "a",
+       "color": "red",
+       "size": 24,
+       "fill": "pink",
+       "lc": "red"
+      },
+      {
+       "t": "ellipse",
+       "x": 1226,
+       "y": 446,
+       "w": 48,
+       "h": 48,
+       "label": "b",
+       "color": "red",
+       "size": 24,
+       "fill": "sky",
+       "lc": "red"
+      },
+      {
+       "t": "ellipse",
+       "x": 1426,
+       "y": 446,
+       "w": 48,
+       "h": 48,
+       "label": "c",
+       "color": "red",
+       "size": 24,
+       "fill": "green",
+       "lc": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "Lower bound:  a clique of k vertices  ⇒  χ ≥ k   (triangle ⇒ ≥ 3)",
+       "size": 31,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "Upper bound:  actually colour it with that many",
+       "size": 31,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "both meet  ⇒  done",
+       "size": 31,
+       "font": "bold",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "याद रखने वाली values: K n के n. Even cycle के 2, odd cycle के 3. दो या ज़्यादा vertices वाले tree के 2. और कोई भी planar graph, 4 colours में हो जाता है: यह four colour theorem है।",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 570,
+       "cw": [
+        420,
+        240,
+        420,
+        240
+       ],
+       "rh": 54,
+       "rows": [
+        [
+         "Kₙ",
+         "n",
+         "even cycle",
+         "2"
+        ],
+        [
+         "odd cycle",
+         "3",
+         "tree (n ≥ 2)",
+         "2"
+        ],
+        [
+         "any planar graph",
+         "≤ 4",
+         "bipartite (with an edge)",
+         "2"
+        ]
+       ],
+       "color": "blue",
+       "size": 30,
+       "hdr": false,
+       "order": "row",
+       "colors": {
+        "0,1": "red",
+        "0,3": "red",
+        "1,1": "red",
+        "1,3": "red",
+        "2,1": "red",
+        "2,3": "red"
+       },
+       "fills": {}
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 816,
+       "s": "Four colour theorem:  every planar graph needs at most 4 colours  (K₄ needs all 4)",
+       "size": 30,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "COLOURS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 10 · GATE 2016 Set 2, Q13 · 1 mark",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "गेट 2016 set 2. किसी भी planar graph को vertex colour करने के लिए minimum कितने colours हमेशा काफी हैं? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 210,
+       "y": 212,
+       "w": 1500,
+       "h": 106,
+       "src": "shots/CS-2016-S2-Q13.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "Four colour theorem: हर planar graph 4 colours में. और 4 सच में चाहिए भी, क्योंकि K 4 planar है और उसे 4 colours लगते हैं। Answer 4.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "Four colour theorem:  4 always suffice",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "K₄ is planar and needs 4   →   3 is not enough",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 502,
+       "w": 218,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 546,
+       "s": "Answer: 4",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "NAT",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2016 Set 2, Q13 · 1 mark"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 11 · GATE 2018, Q28 · 1 mark",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "गेट 2018. इस graph का chromatic number? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 454,
+       "y": 212,
+       "w": 1012,
+       "h": 420,
+       "src": "shots/CS-2018-Q28.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "Lower bound: a, b, c एक triangle है, तो कम से कम 3. Upper bound: a को 1, b को 2, c को 3. d, b और c के पास है, तो 1. e, a और c के पास, तो 2. f, b, d और e के पास, यानी 2, 1, 2, तो 3. कोई clash नहीं। Answer 3.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "triangle a, b, c   ⇒   χ ≥ 3",
+       "size": 33,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "a = 1,  b = 2,  c = 3,  d = 1,  e = 2,  f = 3   (no clash)   ⇒   χ ≤ 3",
+       "size": 31,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 826,
+       "w": 218,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 870,
+       "s": "Answer: 3",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "NAT",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2018, Q28 · 1 mark"
+  },
+  {
+   "kind": "page",
+   "title": "Bipartite = 2-Colourable = No Odd Cycle",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "तीन बातें एक ही हैं: graph bipartite है, graph 2 colours में हो जाता है, और graph में कोई odd length cycle नहीं। क्यों? Cycle पर चलते हुए colours alternate होते हैं: 0, 1, 0, 1. Odd cycle में वापस आते समय clash होगा।",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 230,
+       "w": 1540,
+       "h": 76,
+       "label": null,
+       "color": "red",
+       "size": 32,
+       "fill": "pink",
+       "lc": "red"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 276,
+       "s": "Bipartite   ⟺   2-colourable   ⟺   NO odd cycle",
+       "size": 38,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "walk round a cycle: colours alternate 0, 1, 0, 1, ...  an ODD cycle comes back with a clash",
+       "size": 30,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "even cycles are fine:  e.g. a square (C₄) is bipartite",
+       "size": 30,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Test कैसे करें? बी एफ एस चलाओ, और levels को alternately colour करो। अगर कोई edge same colour वाले दो vertices को जोड़े, तो bipartite नहीं। Adjacency list पर यह order V plus E time लेता है, जो optimal है।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "Test:  BFS, colour the levels alternately;  an edge inside one colour  →  not bipartite",
+       "size": 30,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "time  Θ(|V| + |E|)  with an adjacency list   (optimal: you must read the graph once)",
+       "size": 30,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "BIPARTITE",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 12 · GATE 2024 Set 2, Q60 · 2 marks",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "गेट 2024 set 2, दो marks. इस 8 vertices वाले graph का chromatic number? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 305,
+       "y": 212,
+       "w": 1310,
+       "h": 640,
+       "src": "shots/CS-2024-S2-Q60.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2024 Set 2, Q60 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 12 · Solution",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "Edges हैं, तो कम से कम 2 colours. अब 2 try करो: ऊपर-left vertex को pink, उसके सारे neighbours को blue, उनके neighbours को pink, ऐसे। कोई clash नहीं आता। दोनों groups में चार-चार vertices हैं।",
+     "els": [
+      {
+       "t": "line",
+       "pts": [
+        [
+         1350,
+         290
+        ],
+        [
+         1510,
+         290
+        ]
+       ],
+       "color": "black",
+       "w": 2
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1316,
+         304
+        ],
+        [
+         1234,
+         386
+        ]
+       ],
+       "color": "black",
+       "w": 2
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1544,
+         304
+        ],
+        [
+         1626,
+         386
+        ]
+       ],
+       "color": "black",
+       "w": 2
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1240,
+         400
+        ],
+        [
+         1620,
+         400
+        ]
+       ],
+       "color": "black",
+       "w": 2
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1240,
+         560
+        ],
+        [
+         1620,
+         560
+        ]
+       ],
+       "color": "black",
+       "w": 2
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1350,
+         670
+        ],
+        [
+         1510,
+         670
+        ]
+       ],
+       "color": "black",
+       "w": 2
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1220,
+         420
+        ],
+        [
+         1220,
+         540
+        ]
+       ],
+       "color": "black",
+       "w": 2
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1640,
+         420
+        ],
+        [
+         1640,
+         540
+        ]
+       ],
+       "color": "black",
+       "w": 2
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1234,
+         574
+        ],
+        [
+         1316,
+         656
+        ]
+       ],
+       "color": "black",
+       "w": 2
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1626,
+         574
+        ],
+        [
+         1544,
+         656
+        ]
+       ],
+       "color": "black",
+       "w": 2
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1330,
+         310
+        ],
+        [
+         1330,
+         650
+        ]
+       ],
+       "color": "black",
+       "w": 2
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1530,
+         310
+        ],
+        [
+         1530,
+         650
+        ]
+       ],
+       "color": "black",
+       "w": 2
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1345,
+         303
+        ],
+        [
+         1625,
+         547
+        ]
+       ],
+       "color": "black",
+       "w": 2
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1515,
+         303
+        ],
+        [
+         1235,
+         547
+        ]
+       ],
+       "color": "black",
+       "w": 2
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1235,
+         413
+        ],
+        [
+         1515,
+         657
+        ]
+       ],
+       "color": "black",
+       "w": 2
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1625,
+         413
+        ],
+        [
+         1345,
+         657
+        ]
+       ],
+       "color": "black",
+       "w": 2
+      },
+      {
+       "t": "ellipse",
+       "x": 1310,
+       "y": 270,
+       "w": 40,
+       "h": 40,
+       "label": "",
+       "color": "black",
+       "size": 24,
+       "fill": "pink",
+       "lc": "black"
+      },
+      {
+       "t": "ellipse",
+       "x": 1510,
+       "y": 270,
+       "w": 40,
+       "h": 40,
+       "label": "",
+       "color": "black",
+       "size": 24,
+       "fill": "sky",
+       "lc": "black"
+      },
+      {
+       "t": "ellipse",
+       "x": 1620,
+       "y": 380,
+       "w": 40,
+       "h": 40,
+       "label": "",
+       "color": "black",
+       "size": 24,
+       "fill": "pink",
+       "lc": "black"
+      },
+      {
+       "t": "ellipse",
+       "x": 1620,
+       "y": 540,
+       "w": 40,
+       "h": 40,
+       "label": "",
+       "color": "black",
+       "size": 24,
+       "fill": "sky",
+       "lc": "black"
+      },
+      {
+       "t": "ellipse",
+       "x": 1510,
+       "y": 650,
+       "w": 40,
+       "h": 40,
+       "label": "",
+       "color": "black",
+       "size": 24,
+       "fill": "pink",
+       "lc": "black"
+      },
+      {
+       "t": "ellipse",
+       "x": 1310,
+       "y": 650,
+       "w": 40,
+       "h": 40,
+       "label": "",
+       "color": "black",
+       "size": 24,
+       "fill": "sky",
+       "lc": "black"
+      },
+      {
+       "t": "ellipse",
+       "x": 1200,
+       "y": 540,
+       "w": 40,
+       "h": 40,
+       "label": "",
+       "color": "black",
+       "size": 24,
+       "fill": "pink",
+       "lc": "black"
+      },
+      {
+       "t": "ellipse",
+       "x": 1200,
+       "y": 380,
+       "w": 40,
+       "h": 40,
+       "label": "",
+       "color": "black",
+       "size": 24,
+       "fill": "sky",
+       "lc": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "has edges  ⇒  χ ≥ 2",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "colour like BFS:  pink, then all neighbours blue, ...",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "no edge inside a colour  ✓",
+       "size": 31,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "असल में हर pink vertex, हर blue vertex से जुड़ा है: 4 into 4, सोलह edges. यह K 4 4 है, एक complete bipartite graph. Answer 2.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "16 edges, every pink joined to every blue",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "→  it is K₄,₄   (complete bipartite)",
+       "size": 33,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 556,
+       "w": 219,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 600,
+       "s": "Answer: 2",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 860,
+       "y": 120,
+       "text": "2 MARKS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 13 · GATE 2026 Set 1, Q55 · 2 marks",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "गेट 2026 set 1, दो marks. 2-colorable graphs के बारे में कौन से statements सही हैं? Odd cycles हो सकते हैं? Even cycles हो सकते हैं? Testing का optimal time, V plus E, या E log V? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 180,
+       "y": 212,
+       "w": 1088,
+       "h": 720,
+       "src": "shots/CS-2026-S1-Q55.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2026 Set 1, Q55 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 13 · Solution",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "2-colorable मतलब bipartite, मतलब कोई odd cycle नहीं। तो A गलत। Even cycle हो सकता है, जैसे square. B सही। बी एफ एस से test, order V plus E: C सही, और D गलत, क्योंकि E log V optimal नहीं। Answer: B और C.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "(A) ✗   2-colourable  ⇒  NO odd cycle",
+       "size": 33,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "(B) ✓   even cycles are fine  (a square)",
+       "size": 33,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "(C) ✓   BFS test:  Θ(|V| + |E|)",
+       "size": 33,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "(D) ✗   Θ(|E| log |V|) is slower than optimal",
+       "size": 33,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 448,
+       "w": 339,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 492,
+       "s": "Answer: (B), (C)",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "MSQ",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "More Colouring Facts",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "Colouring में एक colour वाले vertices आपस में जुड़े नहीं होते, यानी हर colour class एक independent set है। k colours में n vertices बँटे हैं, तो सबसे बड़ी class में कम से कम n by k vertices.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "each colour class is an INDEPENDENT set (no edge inside)",
+       "size": 32,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "n vertices in k classes   ⇒   the biggest class has ≥ n/k",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "अगर chi बराबर k, तो हर दो colour classes के बीच कम से कम एक edge होगी। नहीं तो उन दोनों को merge करके k minus 1 colours में हो जाता। तो edges कम से कम k into k minus 1 by 2.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "χ = k   ⇒   an edge between EVERY two classes (else merge them)",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "⇒   at least  k(k − 1)/2  edges",
+       "size": 32,
+       "font": "bold",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Trap: chi बराबर k का मतलब यह नहीं कि K k अंदर है। 5 का cycle: chi 3, लेकिन कोई triangle नहीं।",
+     "els": [
+      {
+       "t": "line",
+       "pts": [
+        [
+         1469,
+         504
+        ],
+        [
+         1573,
+         580
+        ]
+       ],
+       "color": "red",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1585,
+         616
+        ],
+        [
+         1546,
+         739
+        ]
+       ],
+       "color": "red",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1514,
+         761
+        ],
+        [
+         1386,
+         761
+        ]
+       ],
+       "color": "red",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1354,
+         739
+        ],
+        [
+         1315,
+         616
+        ]
+       ],
+       "color": "red",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1327,
+         580
+        ],
+        [
+         1431,
+         504
+        ]
+       ],
+       "color": "red",
+       "w": 3
+      },
+      {
+       "t": "ellipse",
+       "x": 1426,
+       "y": 466,
+       "w": 48,
+       "h": 48,
+       "label": "1",
+       "color": "red",
+       "size": 24,
+       "fill": "pink",
+       "lc": "red"
+      },
+      {
+       "t": "ellipse",
+       "x": 1569,
+       "y": 570,
+       "w": 48,
+       "h": 48,
+       "label": "2",
+       "color": "red",
+       "size": 24,
+       "fill": "sky",
+       "lc": "red"
+      },
+      {
+       "t": "ellipse",
+       "x": 1514,
+       "y": 737,
+       "w": 48,
+       "h": 48,
+       "label": "3",
+       "color": "red",
+       "size": 24,
+       "fill": "pink",
+       "lc": "red"
+      },
+      {
+       "t": "ellipse",
+       "x": 1338,
+       "y": 737,
+       "w": 48,
+       "h": 48,
+       "label": "4",
+       "color": "red",
+       "size": 24,
+       "fill": "sky",
+       "lc": "red"
+      },
+      {
+       "t": "ellipse",
+       "x": 1283,
+       "y": 570,
+       "w": 48,
+       "h": 48,
+       "label": "5",
+       "color": "red",
+       "size": 24,
+       "fill": "green",
+       "lc": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "Trap:  χ = k does NOT mean Kₖ is inside",
+       "size": 32,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "C₅:  χ = 3,  but no triangle",
+       "size": 32,
+       "font": "body",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "Greedy colouring: vertices एक order में लो, और हर एक को सबसे छोटा colour दो जो उसके neighbours ने नहीं लिया। यह हमेशा proper है, और Delta plus 1 से ज़्यादा colours नहीं लेता, क्योंकि neighbours ज़्यादा से ज़्यादा Delta हैं। लेकिन order खराब हो, तो chi से ज़्यादा colours ले सकता है।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "Greedy: each vertex takes the smallest colour its neighbours have not used",
+       "size": 30,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "always proper;   uses ≤ Δ + 1 colours   (≤ Δ neighbours block colours)",
+       "size": 30,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 816,
+       "s": "but a bad order can use MORE than χ",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "stamp",
+       "x": 860,
+       "y": 120,
+       "text": "FACTS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 14 · GATE 2024 Set 1, Q51 · 2 marks",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "गेट 2024 set 1, दो marks. G में n vertices, और chromatic number k. कौन से statements हमेशा सच हैं? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 322,
+       "y": 212,
+       "w": 1277,
+       "h": 680,
+       "src": "shots/CS-2024-S1-Q51.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2024 Set 1, Q51 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 14 · Solution",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "A गलत: 5 का cycle, chi 3, लेकिन triangle नहीं। B सही: सबसे बड़ी colour class, कम से कम n by k. C सही: हर दो classes के बीच edge, तो k into k minus 1 by 2 edges. D गलत: K k में chi k है, लेकिन हर degree सिर्फ k minus 1. Answer: B और C.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "(A) ✗   C₅: χ = 3, no triangle",
+       "size": 32,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "(B) ✓   biggest colour class ≥ n/k is an independent set",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "(C) ✓   an edge between every two classes  ⇒  ≥ k(k − 1)/2",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "(D) ✗   Kₖ:  χ = k,  but every degree is k − 1",
+       "size": 32,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 448,
+       "w": 339,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 492,
+       "s": "Answer: (B), (C)",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "MSQ",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 15 · GATE 2023, Q55 · 2 marks",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "गेट 2023, दो marks. Greedy colouring: हर vertex को सबसे छोटा colour जो उसके किसी neighbour का नहीं है। कौन से statements सही हैं? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 180,
+       "y": 212,
+       "w": 1103,
+       "h": 720,
+       "src": "shots/CS-2023-Q55.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2023, Q55 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 15 · Solution",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "A सही, greedy हमेशा proper. B सही, Delta plus 1 से ज़्यादा नहीं. C गलत: K n में Delta बराबर n minus 1, लेकिन n colours लगते हैं। D गलत: order खराब हो तो greedy, chi से ज़्यादा colours ले सकता है। Answer: A और B.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "(A) ✓   no neighbour ever shares a colour  →  proper",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "(B) ✓   at most Δ neighbours block colours  →  ≤ Δ + 1",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "(C) ✗   Kₙ:  Δ = n − 1,  but n colours are needed",
+       "size": 32,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "(D) ✗   a bad vertex order can use more than χ(G)",
+       "size": 32,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 448,
+       "w": 339,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 492,
+       "s": "Answer: (A), (B)",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "MSQ",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Edge Colouring",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "Edge colouring: अब edges को colour करो, ऐसे कि एक vertex पर मिलने वाली कोई दो edges same colour न हों। सबसे ज़्यादा degree वाले vertex की सारी edges अलग colours माँगती हैं, तो कम से कम Delta colours.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Edge colouring:  edges that meet at a vertex get different colours",
+       "size": 33,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "the busiest vertex needs Δ different colours   ⇒   at least Δ",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "विज़िंग का theorem: हमेशा Delta या Delta plus 1 colours काफी हैं। और bipartite graph में exactly Delta. तो answer निकालने का तरीका: Delta लिखो, और Delta colours की एक actual colouring बनाकर दिखाओ।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "Vizing:  Δ or Δ + 1 colours always enough",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "bipartite graphs:  exactly Δ",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "Method:  write Δ, then show a colouring with Δ colours",
+       "size": 32,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "EDGES",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 16 · GATE 2020, Q62 · 2 marks",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "गेट 2020, दो marks. K 3 4 में एक नया vertex s जोड़ो, जो सारे 7 vertices से जुड़ा है। Edge colouring के लिए minimum colours? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 356,
+       "y": 212,
+       "w": 1209,
+       "h": 190,
+       "src": "shots/CS-2020-Q62.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "s की degree 7 है, तो कम से कम 7 colours. बाकी degrees: 3 वाले side के vertices की 5, और 4 वाले side की 4.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "deg(s) = 3 + 4 = 7   ⇒   at least 7 colours",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "7 काफी हैं? K 3 4 bipartite है, उसे 4 colours में ऐसे colour कर सकते हैं कि 4 वाले side का हर vertex एक अलग colour miss करे। s से उन चार vertices की edges को वही missing colours दो, और 3 वाले side की edges को 5, 6, 7. Total 7. Answer 7.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "K₃,₄ (bipartite): 4 colours, and the 4 vertices of size-4 side each MISS a different colour",
+       "size": 29,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "s → those 4 vertices: their missing colours;    s → the 3 others: colours 5, 6, 7",
+       "size": 29,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 664,
+       "w": 215,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 708,
+       "s": "Answer: 7",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "2 MARKS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2020, Q62 · 2 marks"
+  },
+  {
+   "kind": "chapter",
+   "title": "Planar, Hamiltonian & Covers",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "Part four: planar graphs, हैमिल्टोनियन cycles, vertex covers, और famous पीटरसन graph. चार पी वाई क्यूज़.",
+     "els": []
+    }
+   ],
+   "num": 4,
+   "subs": [
+    "Euler's formula V - E + F = 2",
+    "Hamiltonian cycles, vertex cover",
+    "The Petersen graph"
+   ],
+   "stars": 4
+  },
+  {
+   "kind": "page",
+   "title": "Planar Graphs and Euler's Formula",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "Planar graph: ऐसा graph जिसे paper पर बिना किसी edge crossing के draw कर सकें। ऐसी drawing paper को regions में बाँटती है, जिन्हें faces कहते हैं। बाहर वाला बड़ा region भी एक face गिना जाता है।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Planar:  can be drawn with NO crossing edges",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "Faces = the regions it cuts the paper into  (the outside counts too)",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Connected planar graph के लिए ऑयलर का formula: V minus E plus F बराबर 2. जैसे triangle: 3 vertices, 3 edges, 2 faces, अंदर और बाहर. 3 minus 3 plus 2, बराबर 2.",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 338,
+       "w": 1540,
+       "h": 140,
+       "label": null,
+       "color": "red",
+       "size": 32,
+       "fill": "pink",
+       "lc": "red"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 384,
+       "s": "Euler:   V − E + F = 2      (connected planar graph)",
+       "size": 40,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 438,
+       "s": "triangle:  3 − 3 + 2 = 2   (inside face + outside face)",
+       "size": 31,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "इससे bounds निकलते हैं: V कम से कम 3 हो, तो E ज़्यादा से ज़्यादा 3V minus 6. Triangle न हो, तो 2V minus 4. इसीलिए K 5 और K 3 3 planar नहीं हैं।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "V ≥ 3:   E ≤ 3V − 6          no triangles:   E ≤ 2V − 4",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "K₅ (10 > 9)  and  K₃,₃ (9 > 8)  are NOT planar",
+       "size": 32,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "EULER",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 17 · GATE 2021 Set 1, Q26 · 1 mark",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "गेट 2021 set 1. Connected planar graph में 8 vertices और 5 faces. Edges कितनी? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 390,
+       "y": 212,
+       "w": 1140,
+       "h": 150,
+       "src": "shots/CS-2021-S1-Q26.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "ऑयलर: 8 minus E plus 5, बराबर 2. तो E बराबर 8 plus 5 minus 2, ग्यारह।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "8 − E + 5 = 2   ⇒   E = 8 + 5 − 2 = 11",
+       "size": 38,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 502,
+       "w": 220,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 546,
+       "s": "Answer: 11",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "NAT",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2021 Set 1, Q26 · 1 mark"
+  },
+  {
+   "kind": "page",
+   "title": "Euler Circuits and Hamiltonian Cycles",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "दो नाम, जो अक्सर confuse होते हैं। ऑयलर circuit: हर EDGE को exactly एक बार use करके वापस आना। यह तभी possible है जब graph connected हो और हर degree even हो। ऑयलर path के लिए 0 या 2 odd degree vertices.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Euler circuit:  every EDGE exactly once, back to the start",
+       "size": 33,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "⟺  connected and every degree even      (Euler path: 0 or 2 odd vertices)",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "हैमिल्टोनियन cycle: हर VERTEX को exactly एक बार visit करके वापस आना। इसका कोई आसान test नहीं है। हैमिल्टोनियन path में वापस नहीं आना होता।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "Hamiltonian cycle:  every VERTEX exactly once, back to the start",
+       "size": 33,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "no easy test        (Hamiltonian path: no need to come back)",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "K n में, labelled vertices के साथ, कितनी हैमिल्टोनियन cycles? n vertices को circle में लगाओ: rotation same है, तो एक vertex fix, n minus 1 factorial. Clockwise और anticlockwise same cycle, तो 2 से divide: n minus 1 factorial by 2.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "Hamiltonian cycles in Kₙ (labelled):",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "fix one vertex: (n − 1)!     same cycle both directions: ÷ 2     →   (n − 1)! / 2",
+       "size": 32,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "EDGE vs VERTEX",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 18 · GATE 2019, Q22 · 1 mark",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "गेट 2019. Complete graph, n vertices, n दो से बड़ा। अलग-अलग हैमिल्टोनियन cycles कितनी? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 286,
+       "y": 212,
+       "w": 1347,
+       "h": 190,
+       "src": "shots/CS-2019-Q22.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "Labelled vertices: n minus 1 factorial by 2, option D. लेकिन अगर vertices पर labels न हों, तो सारी हैमिल्टोनियन cycles एक जैसी दिखती हैं, यानी सिर्फ 1. इसलिए official key ने C और D, दोनों accept किए।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "labelled vertices:   (n − 1)! / 2    →   (D)",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "unlabelled (only the shape counts):   1    →   (C)",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 610,
+       "w": 727,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 654,
+       "s": "Answer: official key accepts (C) and (D)",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "1 MARK",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2019, Q22 · 1 mark"
+  },
+  {
+   "kind": "page",
+   "title": "Vertex Cover, Independent Set, Clique",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "Vertex cover: vertices का ऐसा set, जो हर edge को छूता हो, यानी हर edge का कम से कम एक सिरा set में. Independent set: ऐसे vertices जिनमें कोई दो आपस में जुड़े न हों। Clique: ऐसे vertices जिनमें हर दो जुड़े हों।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Vertex cover:  touches every edge  (each edge has an end inside)",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "Independent set:  no two of them joined",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "Clique:  every two of them joined",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Connection: vertex cover के बाहर बचे vertices, हमेशा independent set होते हैं। क्योंकि अगर दो बाहर वाले जुड़े होते, तो वो edge cover नहीं होती। इसलिए minimum cover plus maximum independent set, बराबर n.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "outside a vertex cover  =  an independent set",
+       "size": 33,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "min vertex cover  +  max independent set  =  n",
+       "size": 33,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "एक key trick: अगर कोई vertex v cover में नहीं है, तो उसकी हर edge का दूसरा सिरा cover में होना चाहिए, यानी v के सारे neighbours cover में।",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 554,
+       "w": 1540,
+       "h": 76,
+       "label": null,
+       "color": "red",
+       "size": 32,
+       "fill": "pink",
+       "lc": "red"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 600,
+       "s": "Key trick:  v NOT in the cover   ⇒   ALL neighbours of v are in the cover",
+       "size": 32,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "COVERS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 19 · GATE 2026 Set 1, Q47 · 2 marks",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "गेट 2026 set 1, दो marks. Smallest vertex cover का size k है, और S, size k का कोई vertex cover. Vertex v पर कौन सी condition, हमेशा पक्का करती है कि v, S में है? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 180,
+       "y": 212,
+       "w": 1086,
+       "h": 700,
+       "src": "shots/CS-2026-S1-Q47.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2026 Set 1, Q47 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 19 · Solution",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "A: v की degree कम से कम k plus 1. मान लो v, S में नहीं। Key trick से, v के सारे neighbours S में, यानी कम से कम k plus 1 vertices. लेकिन S में सिर्फ k हैं। Contradiction! तो v, S में होगा। A सही।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "(A)  suppose v ∉ S   ⇒   all ≥ k + 1 neighbours of v are in S",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "but |S| = k   →   contradiction   ⇒   v ∈ S   ✓",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "बाकी के counterexamples. C: triangle में k बराबर 2, हर vertex length 3 के cycle पर है, फिर भी एक vertex S से बाहर. B: लंबे path में, end वाले vertices भी लंबे paths पर हैं, पर cover में ज़रूरी नहीं। D: single edge में k बराबर 1, दोनों vertices size 1 के clique में, पर सिर्फ एक S में। Answer सिर्फ A.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "(C) ✗   triangle: k = 2, every vertex is on a 3-cycle, one vertex stays out",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "(B) ✗   long path: an end vertex lies on long paths but need not be in S",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "(D) ✗   one edge: k = 1, both ends form a clique of size 1, only one is in S",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 556,
+       "w": 336,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 600,
+       "s": "Answer: (A) only",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "MSQ",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "The Petersen Graph",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "गेट का favourite graph: पीटरसन graph. 10 vertices, 15 edges, और हर vertex की degree 3. बाहर एक pentagon, अंदर एक star, और दोनों को जोड़ने वाली 5 spokes.",
+     "els": [
+      {
+       "t": "line",
+       "pts": [
+        [
+         1463,
+         349
+        ],
+        [
+         1656,
+         490
+        ]
+       ],
+       "color": "blue",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1664,
+         514
+        ],
+        [
+         1590,
+         741
+        ]
+       ],
+       "color": "blue",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1569,
+         756
+        ],
+        [
+         1331,
+         756
+        ]
+       ],
+       "color": "blue",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1310,
+         741
+        ],
+        [
+         1236,
+         514
+        ]
+       ],
+       "color": "blue",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1244,
+         490
+        ],
+        [
+         1437,
+         349
+        ]
+       ],
+       "color": "blue",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1450,
+         356
+        ],
+        [
+         1450,
+         444
+        ]
+       ],
+       "color": "blue",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1654,
+         504
+        ],
+        [
+         1570,
+         531
+        ]
+       ],
+       "color": "blue",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1576,
+         743
+        ],
+        [
+         1524,
+         672
+        ]
+       ],
+       "color": "blue",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1324,
+         743
+        ],
+        [
+         1376,
+         672
+        ]
+       ],
+       "color": "blue",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1246,
+         504
+        ],
+        [
+         1330,
+         531
+        ]
+       ],
+       "color": "blue",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1455,
+         475
+        ],
+        [
+         1510,
+         644
+        ]
+       ],
+       "color": "blue",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1542,
+         545
+        ],
+        [
+         1398,
+         650
+        ]
+       ],
+       "color": "blue",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1502,
+         650
+        ],
+        [
+         1358,
+         545
+        ]
+       ],
+       "color": "blue",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1390,
+         644
+        ],
+        [
+         1445,
+         475
+        ]
+       ],
+       "color": "blue",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1361,
+         536
+        ],
+        [
+         1539,
+         536
+        ]
+       ],
+       "color": "blue",
+       "w": 3
+      },
+      {
+       "t": "ellipse",
+       "x": 1434,
+       "y": 324,
+       "w": 32,
+       "h": 32,
+       "label": "",
+       "color": "blue",
+       "size": 24,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 1653,
+       "y": 483,
+       "w": 32,
+       "h": 32,
+       "label": "",
+       "color": "blue",
+       "size": 24,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 1569,
+       "y": 740,
+       "w": 32,
+       "h": 32,
+       "label": "",
+       "color": "blue",
+       "size": 24,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 1299,
+       "y": 740,
+       "w": 32,
+       "h": 32,
+       "label": "",
+       "color": "blue",
+       "size": 24,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 1215,
+       "y": 483,
+       "w": 32,
+       "h": 32,
+       "label": "",
+       "color": "blue",
+       "size": 24,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 1434,
+       "y": 444,
+       "w": 32,
+       "h": 32,
+       "label": "",
+       "color": "blue",
+       "size": 24,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 1539,
+       "y": 520,
+       "w": 32,
+       "h": 32,
+       "label": "",
+       "color": "blue",
+       "size": 24,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 1499,
+       "y": 643,
+       "w": 32,
+       "h": 32,
+       "label": "",
+       "color": "blue",
+       "size": 24,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 1369,
+       "y": 643,
+       "w": 32,
+       "h": 32,
+       "label": "",
+       "color": "blue",
+       "size": 24,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 1329,
+       "y": 520,
+       "w": 32,
+       "h": 32,
+       "label": "",
+       "color": "blue",
+       "size": 24,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "10 vertices,  15 edges,  every degree 3",
+       "size": 33,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "outer pentagon + inner star + 5 spokes",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Facts याद रखिए। कोई triangle नहीं, कोई 4-cycle नहीं, सबसे छोटा cycle 5 का। इसमें 5-cycle है, यानी odd cycle, तो chi कम से कम 3, और 3 काफी है। Chromatic number 3.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "no triangle, no 4-cycle:  shortest cycle = 5",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "has odd cycles  ⇒  χ ≥ 3;  3 colours work  ⇒  χ = 3",
+       "size": 31,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "हैमिल्टोनियन path है, लेकिन हैमिल्टोनियन cycle नहीं। Largest independent set 4. और यह planar नहीं है।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "Hamiltonian PATH: yes      Hamiltonian CYCLE: no",
+       "size": 31,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "largest independent set = 4",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "not planar",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "stamp",
+       "x": 860,
+       "y": 120,
+       "text": "PETERSEN",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 20 · GATE 2022, Q50 · 2 marks",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "गेट 2022, दो marks. पीटरसन graph के बारे में कौन से statements सही हैं? A: chromatic number 3. B: हैमिल्टोनियन path है।",
+     "els": [
+      {
+       "t": "img",
+       "x": 380,
+       "y": 212,
+       "w": 1161,
+       "h": 700,
+       "src": "shots/CS-2022-Q50a.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2022, Q50 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 20 · options (C) and (D)",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "C: यह दूसरी drawing, पीटरसन graph के isomorphic है। D: largest independent set का size 3 है। Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 308,
+       "y": 212,
+       "w": 1305,
+       "h": 640,
+       "src": "shots/CS-2022-Q50b.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 20 · Solution",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "A सही, chi 3. B सही, हैमिल्टोनियन path है। C सही: दूसरी drawing में भी 10 vertices, हर degree 3, और सबसे छोटा cycle 5 का। ऐसा graph सिर्फ एक है, पीटरसन graph. D गलत: largest independent set 4 है, 3 नहीं। Answer: A, B, C.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "(A) ✓   χ = 3",
+       "size": 33,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "(B) ✓   it has a Hamiltonian path (but no Hamiltonian cycle)",
+       "size": 33,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "(C) ✓   10 vertices, all degree 3, shortest cycle 5  →  only Petersen is like that",
+       "size": 31,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "(D) ✗   the largest independent set has 4 vertices, not 3",
+       "size": 33,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 448,
+       "w": 421,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 492,
+       "s": "Answer: (A), (B), (C)",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "MSQ",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "Adjacency Matrix",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "Part five: adjacency matrix. चार पी वाई क्यूज़, और सबका idea एक ही: matrix की power, walks गिनती है।",
+     "els": []
+    }
+   ],
+   "num": 5,
+   "subs": [
+    "A squared: degrees and 2-step walks",
+    "Trace of A cubed and triangles",
+    "Distances from matrix powers"
+   ],
+   "stars": 4
+  },
+  {
+   "kind": "page",
+   "title": "The Adjacency Matrix",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "Adjacency matrix A: अगर i और j के बीच edge है, तो A i j बराबर 1, नहीं तो 0. Simple undirected graph में A symmetric होता है, और diagonal पूरा zero, क्योंकि loops नहीं।",
+     "els": [
+      {
+       "t": "table",
+       "x": 1180,
+       "y": 214,
+       "cw": [
+        64,
+        64,
+        64,
+        64,
+        64
+       ],
+       "rh": 54,
+       "rows": [
+        [
+         "",
+         "1",
+         "2",
+         "3",
+         "4"
+        ],
+        [
+         "1",
+         "0",
+         "1",
+         "1",
+         "0"
+        ],
+        [
+         "2",
+         "1",
+         "0",
+         "1",
+         "0"
+        ],
+        [
+         "3",
+         "1",
+         "1",
+         "0",
+         "1"
+        ],
+        [
+         "4",
+         "0",
+         "0",
+         "1",
+         "0"
+        ]
+       ],
+       "color": "blue",
+       "size": 28,
+       "hdr": false,
+       "order": "row",
+       "colors": {},
+       "fills": {
+        "0,0": "sky",
+        "0,1": "sky",
+        "0,2": "sky",
+        "0,3": "sky",
+        "0,4": "sky",
+        "1,0": "sky",
+        "2,0": "sky",
+        "3,0": "sky",
+        "4,0": "sky"
+       }
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1304,
+         600
+        ],
+        [
+         1456,
+         600
+        ]
+       ],
+       "color": "blue",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1293,
+         620
+        ],
+        [
+         1367,
+         740
+        ]
+       ],
+       "color": "blue",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1467,
+         620
+        ],
+        [
+         1393,
+         740
+        ]
+       ],
+       "color": "blue",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1403,
+         768
+        ],
+        [
+         1577,
+         832
+        ]
+       ],
+       "color": "blue",
+       "w": 3
+      },
+      {
+       "t": "ellipse",
+       "x": 1256,
+       "y": 576,
+       "w": 48,
+       "h": 48,
+       "label": "1",
+       "color": "blue",
+       "size": 24,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 1456,
+       "y": 576,
+       "w": 48,
+       "h": 48,
+       "label": "2",
+       "color": "blue",
+       "size": 24,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 1356,
+       "y": 736,
+       "w": 48,
+       "h": 48,
+       "label": "3",
+       "color": "blue",
+       "size": 24,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 1576,
+       "y": 816,
+       "w": 48,
+       "h": 48,
+       "label": "4",
+       "color": "blue",
+       "size": 24,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "A[i][j] = 1  if  i — j is an edge,  else 0",
+       "size": 32,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "simple undirected:  symmetric,  diagonal all 0",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Row का sum, उस vertex की degree. यहाँ 2, 2, 3, 1. और पूरी matrix का sum, 2 into edges, handshake lemma फिर से।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "row sum = degree:   2, 2, 3, 1",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "sum of ALL entries = 2|E| = 8",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "अब सबसे important fact: A to the power k का i j entry, बताता है i से j तक length k के कितने walks हैं। Walk में vertices repeat हो सकते हैं।",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 554,
+       "w": 900,
+       "h": 140,
+       "label": null,
+       "color": "red",
+       "size": 32,
+       "fill": "pink",
+       "lc": "red"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 600,
+       "s": "(Aᵏ)[i][j] = number of walks",
+       "size": 36,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 654,
+       "s": "of length k from i to j",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "stamp",
+       "x": 860,
+       "y": 120,
+       "text": "MATRIX",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Powers of A: Degrees, Triangles, Walks",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "A square का diagonal: i से i तक length 2 के walks. यानी किसी neighbour पर जाओ और वापस आओ। हर neighbour के लिए एक walk, तो diagonal entry बराबर degree. और i, j अलग हों, तो A square i j, common neighbours की संख्या.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "(A²)[i][i] = degree of i       (go to a neighbour and come back)",
+       "size": 32,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "(A²)[i][j] = number of common neighbours of i and j   (i ≠ j)",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "A cube का diagonal: length 3 के closed walks. Simple graph में ऐसा walk सिर्फ triangle पर घूमकर बनता है। हर triangle 6 बार गिना जाता है: 3 starting vertices, और 2 directions. तो triangles बराबर trace of A cube, by 6.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "(A³)[i][i]:  closed 3-walks  =  going round a triangle",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "each triangle counted 3 (start) × 2 (direction) = 6 times",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "triangles  =  trace(A³) / 6",
+       "size": 38,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "Trap: A to the k, exactly k steps के walks गिनता है, up to k नहीं। Bipartite graph में, एक ही side के दो vertices के बीच odd length का walk होता ही नहीं। Connected check के लिए सही चीज़: I plus A, to the power n minus 1, में कोई zero नहीं।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "Trap:  Aᵏ counts walks of EXACTLY k steps, not \"up to k\"",
+       "size": 31,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "(bipartite: no odd walk between two vertices on the same side)",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "connected  ⟺  (I + A)ⁿ⁻¹ has no zero entry",
+       "size": 31,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "WALKS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 21 · GATE 2022, Q52 · 2 marks",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "गेट 2022, दो marks. Simple undirected graph की adjacency matrix A के लिए कौन सी properties सही हैं? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 314,
+       "y": 212,
+       "w": 1292,
+       "h": 700,
+       "src": "shots/CS-2022-Q52.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2022, Q52 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 21 · Solution",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "A सही, A square का diagonal, degrees. B गलत: path 1, 2, 3 लो। n बराबर 3. A square plus I में, 1 से 2 वाली entry: length 2 का walk 1 से 2 तक नहीं, और I सिर्फ diagonal में 1 जोड़ता है। तो zero.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "(A) ✓   diagonal of A² = degrees",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "(B) ✗   path 1 – 2 – 3,  n = 3:  (A² + I)[1][2] = 0   (no 2-step walk 1 → 2)",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "C गलत: triangle और एक अकेला vertex, n बराबर 4. Matrix का sum 6, जो 2 into 3 से ज़्यादा नहीं, फिर भी cycle है। D गलत: दो अलग edges. हर row में एक 1, लेकिन graph disconnected. Answer सिर्फ A.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "(C) ✗   triangle + 1 lonely vertex:  sum = 6 ≤ 2(4 − 1),  yet it has a cycle",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "(D) ✗   two separate edges:  a 1 in every row,  yet disconnected",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 448,
+       "w": 336,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 492,
+       "s": "Answer: (A) only",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "MSQ",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 22 · GATE 2024 Set 2, Q17 · 1 mark",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "गेट 2024 set 2. A, simple undirected graph की adjacency matrix है, और A अपना खुद का inverse है। कौन सा statement हमेशा सच है? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 290,
+       "y": 212,
+       "w": 1341,
+       "h": 680,
+       "src": "shots/CS-2024-S2-Q17.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2024 Set 2, Q17 · 1 mark"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 22 · Solution",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "A अपना inverse है, तो A square बराबर identity. A square का diagonal, degree, तो हर vertex की degree 1. हर vertex का exactly एक partner, यानी edges vertices को pairs में बाँट देती हैं। यही perfect matching है।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "A = A⁻¹   ⇒   A² = I",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "diagonal of A² = degree   ⇒   every degree = 1",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "every vertex has exactly one partner   ⇒   a perfect matching   (B) ✓",
+       "size": 32,
+       "font": "bold",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "Cycle में degree 2, complete graph में भी 1 नहीं, तो A और C गलत। और ऐसा graph exist करता है, जैसे एक single edge, तो D भी गलत। Answer B.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "(A), (C) ✗   degrees would not be 1        (D) ✗   one single edge works",
+       "size": 31,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 502,
+       "w": 257,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 546,
+       "s": "Answer: (B)",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "1 MARK",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 23 · GATE 2022, Q37 · 2 marks",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "गेट 2022, दो marks. कम से कम तीन vertices वाला simple graph. 3-cycles की संख्या, किसके trace के बराबर है? A cube, या A cube by 2, by 3, या by 6? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 316,
+       "y": 212,
+       "w": 1289,
+       "h": 650,
+       "src": "shots/CS-2022-Q37.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2022, Q37 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 23 · Solution",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "Trace of A cube, सारे closed walks of length 3. हर triangle a, b, c: start a, b या c से, तीन तरीके, और घूमो clockwise या anticlockwise, दो तरीके। 6 walks per triangle. तो triangles बराबर trace of A cube by 6. Answer D.",
+     "els": [
+      {
+       "t": "line",
+       "pts": [
+        [
+         1438,
+         351
+        ],
+        [
+         1352,
+         499
+        ]
+       ],
+       "color": "red",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1364,
+         520
+        ],
+        [
+         1536,
+         520
+        ]
+       ],
+       "color": "red",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1462,
+         351
+        ],
+        [
+         1548,
+         499
+        ]
+       ],
+       "color": "red",
+       "w": 3
+      },
+      {
+       "t": "ellipse",
+       "x": 1426,
+       "y": 306,
+       "w": 48,
+       "h": 48,
+       "label": "a",
+       "color": "red",
+       "size": 24,
+       "fill": null,
+       "lc": "red"
+      },
+      {
+       "t": "ellipse",
+       "x": 1316,
+       "y": 496,
+       "w": 48,
+       "h": 48,
+       "label": "b",
+       "color": "red",
+       "size": 24,
+       "fill": null,
+       "lc": "red"
+      },
+      {
+       "t": "ellipse",
+       "x": 1536,
+       "y": 496,
+       "w": 48,
+       "h": 48,
+       "label": "c",
+       "color": "red",
+       "size": 24,
+       "fill": null,
+       "lc": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "trace(A³) = all closed walks of length 3",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "one triangle:  3 starts × 2 directions = 6 walks",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "a→b→c→a,  a→c→b→a,  b→..., c→...",
+       "size": 30,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 394,
+       "w": 496,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 438,
+       "s": "Answer (D):  trace(A³) / 6",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 860,
+       "y": 120,
+       "text": "2 MARKS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 24 · GATE 2021 Set 1, Q46 · 2 marks",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "Last पी वाई क्यू, गेट 2021 set 1, दो marks. G connected है, M उसकी adjacency matrix. नया graph G2: i, j जुड़े, अगर M i j या M square i j positive हो। G2 का diameter, G के diameter से कैसे related है? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 180,
+       "y": 212,
+       "w": 955,
+       "h": 740,
+       "src": "shots/CS-2021-S1-Q46.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2021 Set 1, Q46 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 24 · Solution",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "M square i j positive, मतलब length 2 का walk. तो G2 में i और j जुड़े हैं, अगर G में उनकी distance 1 या 2 हो। मतलब G2 का एक step, G के दो steps के बराबर।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "N[i][j] = 1   ⟺   distance in G is 1 or 2",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "one step in G₂  =  up to two steps in G",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "तो G2 में distance, G की distance का आधा, ऊपर round करके: d को 2 से divide, ceiling. Diameter भी वैसे ही: ceiling of diameter by 2. यह option A की condition पूरी करता है। Answer A.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "d₂(u, v) = ⌈ d(u, v) / 2 ⌉     ⇒     diam(G₂) = ⌈ diam(G) / 2 ⌉",
+       "size": 33,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 448,
+       "w": 712,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 492,
+       "s": "Answer (A):  diam(G₂) ≤ ⌈diam(G)/2⌉",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "2 MARKS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "Revision & Practice",
+   "ch": 6,
+   "beats": [
+    {
+     "say": "Part six: आपकी one-page revision sheet, और practice कैसे करनी है।",
+     "els": []
+    }
+   ],
+   "num": 6,
+   "subs": [
+    "One-page revision sheet",
+    "Practise on CrackGATE CSE",
+    "Day 5 preview"
+   ],
+   "stars": 0
+  },
+  {
+   "kind": "page",
+   "title": "One-Page Revision Sheet",
+   "ch": 6,
+   "beats": [
+    {
+     "say": "Revision sheet, इसका screenshot ले लीजिए। Basics: K n की edges, handshake lemma, odd degree vertices even, और disconnected graph में maximum edges. Trees: n minus 1 edges, केली, और cycle पर swap.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "[r:1.]  Kₙ: n(n−1)/2 edges;  Kₘ,ₙ: mn;  Σdeg = 2|E|;  #odd-degree vertices is even;  δn ≤ 2|E|",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "[r:2.]  disconnected: at most (n−1)(n−2)/2 edges;  k components: C(n−k+1, 2);  connected: ≥ n−1",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "[r:3.]  tree: n−1 edges, one path;  Cayley nⁿ⁻²;  e, f on a cycle can be swapped;  Kₙ (n≥4): 2 disjoint trees",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "Colouring: clique से lower bound, colouring बनाकर upper bound. Bipartite मतलब 2 colours मतलब कोई odd cycle नहीं, बी एफ एस से V plus E. Greedy, Delta plus 1. Edge colouring, Delta या Delta plus 1.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "[r:4.]  χ: clique gives ≥,  a real colouring gives ≤;  even cycle 2, odd 3, tree 2, planar ≤ 4",
+       "size": 28,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "[r:5.]  bipartite ⟺ 2-colourable ⟺ no odd cycle;  BFS Θ(V+E);  greedy: proper, ≤ Δ+1, not always χ",
+       "size": 28,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "[r:6.]  χ = k ⇒ independent set ≥ n/k and ≥ k(k−1)/2 edges;  edge colouring Δ or Δ+1 (bipartite: Δ)",
+       "size": 28,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Planar: V minus E plus F बराबर 2. हैमिल्टोनियन cycles, n minus 1 factorial by 2. Cover से बाहर वाले vertex के सारे neighbours अंदर. पीटरसन के facts. और matrix: A to the k, walks गिनता है, और triangles, trace of A cube by 6.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "[r:7.]  V − E + F = 2;  E ≤ 3V − 6;  K₅, K₃,₃ not planar;  Hamiltonian cycles in Kₙ: (n−1)!/2",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "[r:8.]  v ∉ cover ⇒ all its neighbours in;  Petersen: 10 v, 15 e, degree 3, girth 5, χ 3, max IS 4",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "[r:9.]  (Aᵏ)ᵢⱼ = walks of length k;  diag(A²) = degrees;  triangles = trace(A³)/6;  A² = I ⇒ perfect matching",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "SCREENSHOT!",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Practise on CrackGATE CSE",
+   "ch": 6,
+   "beats": [
+    {
+     "say": "अब practice. क्रैक गेट सी एस ई खोलिए, link description में है, और Discrete Mathematics में जाइए: 2016 से 2026 तक के सारे eighty-three पी वाई क्यूज़, official answers के साथ, और हर option का simple explanation.",
+     "els": [
+      {
+       "t": "img",
+       "x": 1340,
+       "y": 200,
+       "w": 351,
+       "h": 760,
+       "src": "shots/app_dm.png",
+       "frame": "phone"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "crackgate-cse.vercel.app",
+       "size": 40,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 330,
+       "s": "•",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 330,
+       "s": "Discrete Mathematics: all 83 PYQs (2016–2026)",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 384,
+       "s": "•",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 384,
+       "s": "official answers + a simple explanation for each option",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "हर subject में तीन questions free हैं। पूरा subject unlock करने के लिए, किसी भी यू पी आई app से दस रुपये, और वह चार दिन तक खुला रहता है। Latest 5 years papers वाले tab में गेट 2026 सी एस वन बिल्कुल free है।",
+     "els": [
+      {
+       "t": "text",
+       "x": 200,
+       "y": 492,
+       "s": "•",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 492,
+       "s": "3 free questions in every subject",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 546,
+       "s": "•",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 546,
+       "s": "₹10 unlocks a subject for 4 days (any UPI app)",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 600,
+       "s": "•",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 600,
+       "s": "Latest 5 Years Papers (2022–2026): 2026 CS1 free",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "आज का homework: आज के 24 पी वाई क्यूज़, solutions देखे बिना फिर से solve कीजिए। कोई गलत हो, तो video का वो part दोबारा देखिए। Chapters description में हैं।",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 716,
+       "w": 1060,
+       "h": 140,
+       "label": null,
+       "color": "red",
+       "size": 32,
+       "fill": "pink",
+       "lc": "red"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 762,
+       "s": "Homework: re-solve all 24 PYQs of today",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 816,
+       "s": "without the solutions. Wrong? Rewatch that part.",
+       "size": 31,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "stamp",
+       "x": 1100,
+       "y": 120,
+       "text": "PRACTICE",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Discrete Maths Done! See You on Day 5",
+   "ch": 6,
+   "beats": [
+    {
+     "say": "Day 4 complete, और इसके साथ discrete maths पूरा! चार दिनों में हमने 2016 से 2026 तक का discrete maths का हर एक पी वाई क्यू solve कर लिया, total 83 questions.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Day 4 done  ✓   Discrete Maths done  ✓",
+       "size": 46,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "basics · trees · colouring · planar & covers · adjacency matrix · all 24 PYQs",
+       "size": 30,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "Days 1–4:  every Discrete Maths PYQ of 2016–2026 solved  (83 questions)",
+       "size": 31,
+       "font": "bold",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "कल नए साल का पहला दिन, और Day 5: linear algebra. Video helpful लगा तो like कीजिए, टेक वाइब ट्वेंटी फोर को subscribe कीजिए, bell icon दबाइए, और अपने गेट group में share कीजिए। Comment में बताइए: आज के 24 में से सबसे मुश्किल question कौन सा लगा? Happy New Year, कल मिलते हैं।",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 392,
+       "w": 1540,
+       "h": 76,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 438,
+       "s": "Day 5 (1 Jan 2027):  Linear Algebra        Happy New Year!",
+       "size": 31,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "Like  ·  Subscribe to @TECHVIBE24  ·  Turn on the bell  ·  Share with your GATE group",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "Comment: which of the 24 PYQs was the hardest for you?",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "GATE 2027 starts 6 Feb: 36 more days of the series. Keep going!",
+       "size": 38,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 978,
+       "s": "Made by P Om Shiva, M.Tech CSE (2nd year), Pondicherry University  ·  Voiceover is AI-generated",
+       "size": 24,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "stamp",
+       "x": 1480,
+       "y": 110,
+       "text": "DAY 4 DONE",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "outro",
+   "title": "See you on Day 5",
+   "ch": 6,
+   "beats": [
+    {
+     "say": "Day 5 में मिलते हैं।",
+     "els": []
+    }
+   ]
+  }
+ ],
+ "chapters": [
+  [
+   1,
+   "Graph Basics & Degrees",
+   [
+    "Simple graph, degree, complete and bipartite graphs",
+    "Handshake lemma: sum of degrees = 2E",
+    "Connected components, most edges when disconnected"
+   ],
+   4
+  ],
+  [
+   2,
+   "Trees & Spanning Trees",
+   [
+    "A tree has n - 1 edges",
+    "Cayley's formula and spanning trees",
+    "Swapping edges on a cycle"
+   ],
+   4
+  ],
+  [
+   3,
+   "Graph Colouring",
+   [
+    "Chromatic number, bipartite = no odd cycle",
+    "Greedy colouring, four colour theorem",
+    "Independent sets and edge colouring"
+   ],
+   5
+  ],
+  [
+   4,
+   "Planar, Hamiltonian & Covers",
+   [
+    "Euler's formula V - E + F = 2",
+    "Hamiltonian cycles, vertex cover",
+    "The Petersen graph"
+   ],
+   4
+  ],
+  [
+   5,
+   "Adjacency Matrix",
+   [
+    "A squared: degrees and 2-step walks",
+    "Trace of A cubed and triangles",
+    "Distances from matrix powers"
+   ],
+   4
+  ],
+  [
+   6,
+   "Revision & Practice",
+   [
+    "One-page revision sheet",
+    "Practise on CrackGATE CSE",
+    "Day 5 preview"
+   ],
+   0
+  ]
+ ]
+}
