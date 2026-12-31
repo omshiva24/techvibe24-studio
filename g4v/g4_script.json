@@ -137,9 +137,9 @@
    ],
    "num": 1,
    "subs": [
-    "Simple graph, degree, complete and bipartite graphs",
+    "Simple, complete and bipartite graphs",
     "Handshake lemma: sum of degrees = 2E",
-    "Connected components, most edges when disconnected"
+    "Components, most edges if disconnected"
    ],
    "stars": 4
   },
@@ -6232,9 +6232,9 @@
    1,
    "Graph Basics & Degrees",
    [
-    "Simple graph, degree, complete and bipartite graphs",
+    "Simple, complete and bipartite graphs",
     "Handshake lemma: sum of degrees = 2E",
-    "Connected components, most edges when disconnected"
+    "Components, most edges if disconnected"
    ],
    4
   ],

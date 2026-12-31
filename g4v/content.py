@@ -161,7 +161,7 @@ def Steps(n, items, x=200, size=32, color='blue', gap=1):
         e, n = P(n, s, x=x + 44, size=size, color=color); els += e; n += gap - 1
     return els, n
 CHAPTERS = [
- (1, 'Graph Basics & Degrees', ['Simple graph, degree, complete and bipartite graphs', 'Handshake lemma: sum of degrees = 2E', 'Connected components, most edges when disconnected'], 4),
+ (1, 'Graph Basics & Degrees', ['Simple, complete and bipartite graphs', 'Handshake lemma: sum of degrees = 2E', 'Components, most edges if disconnected'], 4),
  (2, 'Trees & Spanning Trees', ['A tree has n - 1 edges', "Cayley's formula and spanning trees", 'Swapping edges on a cycle'], 4),
  (3, 'Graph Colouring', ['Chromatic number, bipartite = no odd cycle', 'Greedy colouring, four colour theorem', 'Independent sets and edge colouring'], 5),
  (4, 'Planar, Hamiltonian & Covers', ["Euler's formula V - E + F = 2", 'Hamiltonian cycles, vertex cover', 'The Petersen graph'], 4),
