@@ -1236,6 +1236,23 @@ jobs:
           n=$(ls g6tts/hi-IN-MadhurNeural/*.mp3 2>/dev/null | wc -l); echo "mp3 files: $n"; if [ "$n" -lt 10 ]; then echo 'too few files, not publishing'; exit 1; fi
           tar czf g6_voice.tgz g6tts
           gh release create "g6tts-${{ github.run_number }}" g6_voice.tgz --title "GATE 40 Days Day 6 voiceover ${{ github.run_number }}" --notes "Beat voiceovers" -R "${{ github.repository }}"
+  tamtts:
+    if: contains(github.event.head_commit.message, '[tamtts]')
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install edge-tts
+      - run: python tamsh/tts_lines.py tamsh/lines.json tamtts ta-IN-ValluvarNeural en-IN-PrabhatNeural ta-IN-PallaviNeural
+      - name: publish
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          n=$(ls tamtts/*/*.mp3 | wc -l); echo "mp3 files: $n"; if [ "$n" -lt 20 ]; then exit 1; fi
+          tar czf tam_voice.tgz tamtts
+          gh release create "tamtts-${{ github.run_number }}" tam_voice.tgz --title "Tamil Short voice ${{ github.run_number }}" --notes "Line voiceovers" -R "${{ github.repository }}"
+
   fptts:
     if: contains(github.event.head_commit.message, '[fptts]')
     runs-on: ubuntu-latest

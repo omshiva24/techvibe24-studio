@@ -1,0 +1,19 @@
+{"lines": [
+ {"id": "q0", "text": "Tamil is easy, right?"},
+ {"id": "q1", "text": "How do you say, crane, in Tamil?"},
+ {"id": "a1", "text": "கொக்கு."},
+ {"id": "q2", "text": "Tall."},
+ {"id": "a2", "text": "நெட்ட."},
+ {"id": "q3", "text": "Laid."},
+ {"id": "a3", "text": "இட்ட."},
+ {"id": "q4", "text": "Egg."},
+ {"id": "a4", "text": "முட்ட."},
+ {"id": "q5", "text": "Short."},
+ {"id": "a5", "text": "கட்ட."},
+ {"id": "s1", "text": "Crane. Tall crane. The tall crane laid an egg... a short egg."},
+ {"id": "r1", "text": "கொக்கு, நெட்ட கொக்கு.", "rate": "+15%"},
+ {"id": "r2", "text": "நெட்ட கொக்கு இட்ட முட்ட.", "rate": "+15%"},
+ {"id": "r3", "text": "கட்ட முட்ட!", "rate": "+15%"},
+ {"id": "r4", "text": "கொக்கு நெட்ட கொக்கு, நெட்ட கொக்கு இட்ட முட்ட, கட்ட முட்ட!", "rate": "+30%"},
+ {"id": "e1", "text": "Say it three times fast. I dare you."}
+]}
