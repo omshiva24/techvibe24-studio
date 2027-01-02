@@ -49,9 +49,9 @@ PH = ['Crane.', 'Tall crane.', 'The tall crane laid an egg.', 'A short egg.']
 starts = [0.0] + [c for c in cuts if 0.3 < c < SENT['d'] - 0.3][:3]
 while len(starts) < 4: starts.append(starts[-1] + (SENT['d'] - starts[-1]) / 2)
 SENT['ph'] = starts
-RAP0 = t + 0.35                                              # the finale starts
+RAP0 = t + 0.25                                              # the finale starts
 T = RAP0 + SONGL + 0.6
-BPM = 96; BEAT = 60 / BPM
+BPM = 95.703125; BEAT = 60 / BPM
 
 # ----------------------------------------------------------------------------- audio
 def lofi(n):
@@ -87,9 +87,25 @@ def build_audio():
     song = load(SONG)[int(SONG0 * SR): int((SONG0 + SONGL) * SR)]
     env = np.ones(len(song), np.float32); fo = int(0.5 * SR); env[-fo:] = np.linspace(1, 0, fo); env[:int(0.02 * SR)] = np.linspace(0, 1, int(0.02 * SR))
     mus = np.zeros(n, np.float32); i = int(RAP0 * SR); mus[i:i + len(song)] = (song * env)[:max(0, n - i)]
-    bg = lofi(n)
-    vpk = np.abs(vo).max() + 1e-6; spk = np.abs(mus).max() + 1e-6
-    mix = vo / vpk * 0.9 + 0.16 * bg / (np.abs(bg).max() + 1e-6) + mus / spk * 0.85
+    full = load(SONG); BARL = 4 * 60 / 95.703125
+    loop = full[int(0.12 * SR): int((0.12 + 3 * BARL) * SR)]                       # the song's own 3-bar instrumental intro
+    bed = np.tile(loop, int(n / len(loop)) + 2)[:n]
+    g = np.zeros(n, np.float32)
+    def seg_gain(t0, t1, v, ramp=0.15):
+        i0, i1 = int(t0 * SR), int(t1 * SR); g[i0:i1] = v
+        r = int(ramp * SR); g[i0:i0 + r] = np.linspace(g[max(0, i0 - 1)], v, len(g[i0:i0 + r]))
+    seg_gain(0, EV[2]['t'], 0.22)                                                  # quiet under the opening and the stare
+    seg_gain(EV[2]['t'], SENT['t'], 0.5)                                           # full bed from the first Tamil answer
+    seg_gain(SENT['t'], RAP0 - 0.05, 0.2)                                          # ducked under the English sentence
+    bed = bed * g
+    tk = np.arange(int(0.7 * SR)) / SR
+    boom = (np.sin(2 * np.pi * np.cumsum(42 + 70 * np.exp(-tk * 18)) / SR) * np.exp(-tk * 4.5)).astype(np.float32)
+    bm = np.zeros(n, np.float32)
+    for e in EV:
+        if e['who'] == 'B' and '|' in e['txt']:
+            i = int((e['t'] + 0.02) * SR); bm[i:i + len(boom)] += boom[:max(0, n - i)]
+    vpk = np.abs(vo).max() + 1e-6; spk = np.abs(mus).max() + 1e-6; bpk = np.abs(full).max() + 1e-6
+    mix = vo / vpk * 0.9 + bed / bpk * 0.85 + 0.55 * bm + mus / spk * 0.85
     with wave.open('/tmp/t2_mix.wav', 'wb') as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(mix, -1, 1) * 32767).astype(np.int16).tobytes())
     envv = np.array([np.sqrt(np.mean(vo[int(f / FPS * SR): int((f + 1) / FPS * SR)] ** 2) + 1e-12) for f in range(int(T * FPS) + 2)])
@@ -206,8 +222,29 @@ def ctext(d, y, txt, f, fill, cx=W / 2):
 def fitfont(d, name, size, txt, maxw=W - 100):
     while size > 28 and d.textlength(txt, font=font(name, size)) > maxw * S: size -= 3
     return font(name, size)
-EMO_T = emoji('😏😂', 60)
+EMO_T = emoji('😏😂', 60); EMO_L = emoji('😂', 80)
+VOC = np.load('' + os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vocratio.npy') + '')
 RAPL = [('கொக்கு நெட்ட கொக்கு', 'Kokku netta kokku'), ('நெட்ட கொக்கு இட்ட முட்ட', 'Netta kokku itta mutta'), ('கட்ட முட்ட', 'Katta mutta!')]
+
+
+def crane_draw(d, x, y, neck):
+    line(d, [(x - 20, y + 50), (x - 30, y + 170), (x - 10, SC1 - 20)], 8, (70, 70, 76))
+    line(d, [(x + 30, y + 50), (x + 40, y + 180), (x + 30, SC1 - 20)], 8, (70, 70, 76))
+    d.polygon([(P(x - 150), P(y - 10)), (P(x - 200), P(y + 30)), (P(x - 110), P(y + 40))], fill=INK)
+    oval(d, x, y, 130, 66, (250, 250, 252))
+    top = (x + 90, y - 40 - neck)
+    line(d, [(x + 80, y - 30), (x + 104, y - 30 - neck * 0.5), top], 26, INK)
+    line(d, [(x + 80, y - 30), (x + 104, y - 30 - neck * 0.5), top], 15, (250, 250, 252))
+    hx, hy = top
+    oval(d, hx, hy - 8, 32, 28, (250, 250, 252)); oval(d, hx - 2, hy - 32, 12, 8, (220, 40, 40), 1)
+    d.polygon([(P(hx + 26), P(hy - 18)), (P(hx + 120), P(hy - 2)), (P(hx + 26), P(hy + 4))], fill=(240, 190, 40), outline=INK, width=P(4))
+    oval(d, hx + 6, hy - 12, 5, 5, INK, 1)
+    d.text((P(x - 250), P(y + 60)), 'Kokku', font=font(LAT, 44), fill=(225, 90, 20))
+
+def egg_draw(d, x, y, sx, sy):
+    oval(d, x, y - 80 * sy, 62 * sx, 80 * sy, (255, 246, 222), 7)
+    oval(d, x - 20 * sx, y - 112 * sy, 12 * sx, 18 * sy, 'white', 1, 'white')
+    d.text((P(x - 60), P(y - 80 * sy * 2 - 70)), 'Mutta', font=font(LAT, 44), fill=(225, 90, 20))
 
 # ----------------------------------------------------------------------------- frame
 def frame(tm, ENVV, ENVS):
@@ -224,21 +261,49 @@ def frame(tm, ENVV, ENVS):
     lay = Image.new('RGBA', (W * S, H * S), (0, 0, 0, 0)); L = ImageDraw.Draw(lay)
     cap = None; zoom = 1.0
     blink = 0.0
-    if tm >= RAP0:                                                                       # ---- finale
-        k = (tm - RAP0) / BEAT; ph = k % 1; bob = 14 * (1 - abs(2 * ph - 1))
-        # mic stand in front of the English guy
-        HY = 870
-        line(L, [(490, SC1 - 20), (490, HY + 150)], 10, (70, 70, 76)); line(L, [(440, SC1 - 20), (540, SC1 - 20)], 12, (70, 70, 76))
-        line(L, [(490, HY + 150), (440, HY + 100)], 10, (70, 70, 76)); oval(L, 428, HY + 86, 18, 24, (90, 90, 98), 5)
-        legs_standing(L, 330, HY + 390, (50, 78, 140), 0)
-        english_guy(L, 330, HY, ms * 0.9, 0, 6, 0, bob, eyes_closed=True)
-        legs_standing(L, 770, HY + 390, (235, 235, 228), 0)
-        g = 0.6 + 0.4 * math.sin(k * math.pi)
-        tamil_guy(L, 770, HY, 0, g, -8, 0, bob * 1.3)
-        # lyrics
-        ft = fitfont(d, TAM, 64, RAPL[1][0])
-        for i, (ta, tr) in enumerate(RAPL):
-            ctext(d, SC0 + 14 + 78 * i, ta, ft, INK if i != 2 else (225, 90, 20))
+    if tm >= RAP0:                                                                       # ---- finale: the full song
+        st = SONG0 + (tm - RAP0)                                                         # time inside the song
+        kb = (st - 0.12) / BEAT; ph = kb % 1; bob = 14 * (1 - abs(2 * ph - 1)); beat_i = int(kb)
+        bar = int((tm - RAP0 + 0.05) / (4 * BEAT)); shot = ['wide', 'rapper', 'tamil', 'crane'][(bar // 2) % 4]
+        vi = np.searchsorted(VOC[0], st); voc = VOC[1][min(vi, len(VOC[1]) - 1)] > 0.055
+        brk = 31.0 <= st < 39.6                                                          # the song's instrumental break
+        end = st >= SONG0 + SONGL - 3.2
+        if brk or end: shot = 'dance'
+        HY = 870; zc = None
+        if shot in ('wide', 'rapper', 'tamil', 'dance'):
+            if shot != 'dance':
+                line(L, [(490, SC1 - 20), (490, HY + 150)], 10, (70, 70, 76)); line(L, [(440, SC1 - 20), (540, SC1 - 20)], 12, (70, 70, 76))
+                line(L, [(490, HY + 150), (440, HY + 100)], 10, (70, 70, 76)); oval(L, 428, HY + 86, 18, 24, (90, 90, 98), 5)
+            legs_standing(L, 330, HY + 390, (50, 78, 140), 0)
+            gA = (1.0 if beat_i % 2 == 0 else 0.2) if shot == 'dance' else 0
+            english_guy(L, 330, HY, (ms * 0.9 if voc else 0) if shot != 'dance' else 0.3 * (beat_i % 2), gA, 6, 0, bob, eyes_closed=(shot != 'dance'))
+            legs_standing(L, 770, HY + 390, (235, 235, 228), 0)
+            gB = (1.0 if beat_i % 2 else 0.2) if shot in ('dance', 'tamil') else 0.6 + 0.4 * math.sin(kb * math.pi)
+            tamil_guy(L, 770, HY, 0.25 * (beat_i % 2) if shot == 'dance' else 0, gB, -8, 0, bob * 1.3)
+            if shot == 'rapper': zc = (330, HY + 60, 1.45)
+            if shot == 'tamil': zc = (770, HY + 60, 1.45)
+        else:                                                                            # crane + egg bouncing on the beat
+            cy = 1090 - 18 * (1 - abs(2 * ph - 1))
+            crane_draw(L, 420, cy, 190)
+            sq = 1 - 0.18 * max(0, 1 - ph * 4)
+            egg_draw(L, 760, SC1 - 40, 1.25 / sq ** 0.5, 1.25 * sq)
+        if zc:
+            zx, zy, zf = zc; ox, oy = zx * S, zy * S
+            Lz = lay.resize((int(W * S * zf), int(H * S * zf)), Image.BICUBIC)
+            lay = Lz.crop((int(ox * zf - W * S / 2), int(oy * zf - 1000 * S), int(ox * zf - W * S / 2) + W * S, int(oy * zf - 1000 * S) + H * S))
+            L = ImageDraw.Draw(lay)
+        # words on screen
+        if brk:
+            ctext(d, SC0 + 30, 'Say it 3 times fast', font(LAT, 70), INK); im.paste(EMO_L, (int((W / 2 - 40) * S), P(SC0 + 130)), EMO_L)
+        elif end:
+            ctext(d, SC0 + 30, 'Comment if you can! 👇'.replace(' 👇', ''), font(LAT, 70), INK); ctext(d, SC0 + 124, 'Tag a friend who can\'t say it', font(LAT8, 48), (225, 90, 20))
+        else:
+            pulse = 1 + 0.06 * max(0, 1 - ph * 5)
+            ft = fitfont(d, TAM, 64 * pulse, RAPL[1][0])
+            for i, (ta, tr) in enumerate(RAPL):
+                ctext(d, SC0 + 14 + 78 * i, ta, ft, INK if i != 2 else (225, 90, 20))
+        ctext(d, SC1 + 26, 'Kokku netta kokku, netta kokku itta mutta, katta mutta!', fitfont(d, LAT, 40, 'Kokku netta kokku, netta kokku itta mutta, katta mutta!', W - 60), (245, 140, 60))
+        ctext(d, SC1 + 86, '= The tall crane laid a short egg', font(LAT8, 38), (200, 200, 206))
     else:
         who = cur['who'] if cur else 'A'; e = cur
         in_pause = PAUSE_T[0] <= tm < PAUSE_T[1]
