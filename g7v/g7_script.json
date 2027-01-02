@@ -1,0 +1,6817 @@
+{
+ "pages": [
+  {
+   "kind": "cover",
+   "title": "GATE CSE in 40 Days: Day 7",
+   "ch": 0,
+   "beats": [
+    {
+     "say": "नमस्ते दोस्तों! गेट सी एस ई in 40 days के Day 7 में आपका स्वागत है। Linear algebra और calculus हो गए, आज engineering maths का आखिरी और सबसे scoring topic: probability और statistics. आज भी video Hinglish में है।",
+     "els": []
+    },
+    {
+     "say": "Basics और counting, conditional probability और बेज़ theorem, random variables और expectation, और continuous distributions. हर concept simple words में, और उसके बाद 2016 से 2026 तक के सारे 33 पी वाई क्यूज़. चलिए शुरू करते हैं।",
+     "els": []
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Why This Topic Matters",
+   "ch": 0,
+   "beats": [
+    {
+     "say": "Probability क्यों important है? 2016 से 2026 तक के 17 गेट CS papers में से 16 में probability आई है। Total 33 questions, और 53 marks. इनमें 20 questions दो marks के हैं। Engineering maths के तीनों topics में सबसे ज़्यादा marks यहीं से आते हैं।",
+     "els": [
+      {
+       "t": "table",
+       "x": 180,
+       "y": 208,
+       "cw": [
+        520,
+        1030
+       ],
+       "rh": 60,
+       "rows": [
+        [
+         "What I checked",
+         "Result"
+        ],
+        [
+         "GATE CS papers",
+         "2016 to 2026: 17 papers"
+        ],
+        [
+         "Questions on probability",
+         "33, in 16 of the 17 papers  (only 2022 had none)"
+        ],
+        [
+         "Total marks",
+         "53   (13 one-mark + 20 two-mark)"
+        ],
+        [
+         "Split",
+         "Basics 8 · Conditional & Bayes 11 · Expectation 7 · Continuous 7"
+        ]
+       ],
+       "color": "blue",
+       "size": 29,
+       "hdr": true,
+       "order": "row",
+       "colors": {
+        "3,1": "red"
+       },
+       "fills": {
+        "0,0": "sky",
+        "0,1": "sky"
+       }
+      }
+     ]
+    },
+    {
+     "say": "Plan: चार parts. Basics और counting, conditional probability और बेज़, random variables और expectation, और continuous distributions. हर part में पहले concept, फिर उसके पी वाई क्यूज़. आखिर में one-page revision sheet.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "Plan:",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 708,
+       "s": "1 Basics & counting → 8 PYQs      2 Conditional probability & Bayes → 11",
+       "size": 30,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 762,
+       "s": "3 Random variables & expectation → 7      4 Continuous distributions → 7      5 Revision sheet",
+       "size": 30,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "हमेशा की तरह: question आते ही video pause कीजिए, खुद try कीजिए, फिर solution देखिए। और probability में एक golden rule: हमेशा पहले लिखो कि total outcomes क्या हैं।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 870,
+       "s": "Pause → try it yourself → then watch the solution",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 924,
+       "s": "golden rule: first write down ALL the outcomes (the sample space)",
+       "size": 31,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "DAY 7",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "Probability Basics & Counting",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "Part one: probability के basics और counting. आठ पी वाई क्यूज़.",
+     "els": []
+    }
+   ],
+   "num": 1,
+   "subs": [
+    "Favourable / total outcomes",
+    "Complement, union, independence",
+    "Counting with permutations"
+   ],
+   "stars": 4
+  },
+  {
+   "kind": "page",
+   "title": "What is Probability?",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "Probability का मतलब: कोई event होने का chance. जब सारे outcomes equally likely हों, तो probability बराबर favourable outcomes divided by total outcomes. जैसे एक dice फेंका: total 6 outcomes. Even number आने के favourable outcomes तीन: 2, 4, 6. तो probability 3 by 6, यानी half.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "P(E) = favourable outcomes / total outcomes      (all outcomes equally likely)",
+       "size": 33,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "one die:  total = {1, 2, 3, 4, 5, 6}  →  P(even) = 3/6 = 1/2",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "सारे possible outcomes की list को sample space कहते हैं। दो coins के लिए: HH, HT, TH, TT, चार outcomes. Probability हमेशा zero और 1 के बीच होती है। Zero मतलब कभी नहीं, 1 मतलब पक्का।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "sample space = list of ALL outcomes;   two coins:  HH, HT, TH, TT",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "0 ≤ P(E) ≤ 1:     0 = impossible,   1 = certain",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "सबसे काम का rule: complement. Event नहीं होने की probability बराबर 1 minus event होने की probability. \"At least one\" वाले questions में सीधा गिनने से आसान है: 1 minus \"एक भी नहीं\".",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "complement:   P(not A) = P(Aᶜ) = 1 − P(A)",
+       "size": 34,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "trick:  P(at least one) = 1 − P(none)",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "BASICS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Union, Intersection & Independence",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "अब दो events, A और B. A union B मतलब A या B, कम से कम एक. A intersection B मतलब दोनों एक साथ. Addition rule: P of A union B बराबर P of A plus P of B minus P of A intersection B. Minus इसलिए, क्योंकि बीच वाला हिस्सा दो बार गिना गया।",
+     "els": [
+      {
+       "t": "ellipse",
+       "x": 1300,
+       "y": 250,
+       "w": 300,
+       "h": 230,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": null,
+       "lc": "blue"
+      },
+      {
+       "t": "ellipse",
+       "x": 1470,
+       "y": 250,
+       "w": 300,
+       "h": 230,
+       "label": null,
+       "color": "red",
+       "size": 32,
+       "fill": null,
+       "lc": "red"
+      },
+      {
+       "t": "text",
+       "x": 1350,
+       "y": 330,
+       "s": "A",
+       "size": 40,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1700,
+       "y": 330,
+       "s": "B",
+       "size": 40,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 1488,
+       "y": 338,
+       "s": "A ∩ B",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "A ∪ B = A or B (at least one);   A ∩ B = both",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "P(A ∪ B) = P(A) + P(B) − P(A ∩ B)",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "(the middle part was counted twice)",
+       "size": 28,
+       "font": "body",
+       "color": "grey"
+      }
+     ]
+    },
+    {
+     "say": "दो words जिन्हें लोग mix कर देते हैं। Mutually exclusive: दोनों एक साथ हो ही नहीं सकते, P of A intersection B zero. Independent: एक के होने से दूसरे का chance नहीं बदलता, और तब P of A intersection B बराबर P of A into P of B.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "mutually exclusive:   P(A ∩ B) = 0   (cannot happen together)",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "[h:independent:]   P(A ∩ B) = P(A) · P(B)   (one does not change the other)",
+       "size": 31,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "these are DIFFERENT:  exclusive events (with P > 0) are never independent",
+       "size": 29,
+       "font": "body",
+       "color": "grey"
+      }
+     ]
+    },
+    {
+     "say": "दो और pieces. सिर्फ A, B नहीं: P of A minus P of A intersection B. और न A, न B: 1 minus P of A union B.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "only A (not B):   P(A ∩ Bᶜ) = P(A) − P(A ∩ B)",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "neither:   P(Aᶜ ∩ Bᶜ) = 1 − P(A ∪ B)",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "VENN",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 1 · GATE 2024 Set 1, Q27 · 1 mark",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "पहला पी वाई क्यू, गेट 2024 set 1, एम एस क्यू. P of A zero point three, P of B zero point five, और P of A intersection B zero point one. कौन से statements सही हैं? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 210,
+       "y": 212,
+       "w": 1500,
+       "h": 572,
+       "src": "shots/CS-2024-S1-Q27c.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2024 Set 1, Q27 · 1 mark"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 1 · Solution",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "Option A: independent के लिए P of A into P of B चाहिए: zero point three into zero point five, zero point one five. लेकिन intersection zero point one है। बराबर नहीं, तो independent नहीं। A गलत।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "(A)  P(A)·P(B) = 0.3 × 0.5 = 0.15 ≠ 0.1   →  not independent   ✗",
+       "size": 32,
+       "font": "body",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "Option B: union बराबर zero point three plus zero point five minus zero point one, यानी zero point seven. सही। Option C: सिर्फ A, zero point three minus zero point one, zero point two. सही।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "(B)  P(A ∪ B) = 0.3 + 0.5 − 0.1 = 0.7   ✓",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "(C)  P(A ∩ Bᶜ) = P(A) − P(A ∩ B) = 0.3 − 0.1 = 0.2   ✓",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "Option D: न A न B, 1 minus union, 1 minus zero point seven, zero point three. Option में zero point four लिखा है, गलत। Answer: B और C.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "(D)  P(Aᶜ ∩ Bᶜ) = 1 − P(A ∪ B) = 1 − 0.7 = 0.3,  not 0.4   ✗",
+       "size": 32,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 556,
+       "w": 339,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 600,
+       "s": "Answer: (B), (C)",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "MSQ",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 2 · GATE 2023, Q53 · 2 marks",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "गेट 2023, दो marks, एम एस क्यू. दो fair coins. A: दोनों heads. B: पहला head. C: दूसरा head. कौन से statements सही हैं? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 317,
+       "y": 212,
+       "w": 1286,
+       "h": 700,
+       "src": "shots/CS-2023-Q53.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2023, Q53 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 2 · Solution",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "Golden rule: पहले sample space. HH, HT, TH, TT, चार outcomes. A सिर्फ HH, तो one fourth. B में HH और HT, half. C में HH और TH, half.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "sample space:  HH, HT, TH, TT   (4 equally likely)",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "A = {HH} → 1/4        B = {HH, HT} → 1/2        C = {HH, TH} → 1/2",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "A intersection B: दोनों heads और पहला head, यानी HH, one fourth. लेकिन P of A into P of B, one eighth. बराबर नहीं, तो A और B independent नहीं। यही बात A और C के साथ।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "A ∩ B = {HH} = 1/4,   but  P(A)·P(B) = 1/4 × 1/2 = 1/8   →  not independent   ✗ (A)",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "same for A and C   ✗ (B)",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "B intersection C भी HH, one fourth, और P of B into P of C भी half into half, one fourth. बराबर! B और C independent. Option D: P of B given C. Given का detail part two में, लेकिन idea simple है: independent हो, तो C पता चलने से B का chance नहीं बदलता, half ही रहता है। Answer: C और D.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "B ∩ C = {HH} = 1/4 = 1/2 × 1/2   →  independent   ✓ (C)",
+       "size": 30,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "P(B | C) = P(B ∩ C) / P(C) = (1/4)/(1/2) = 1/2 = P(B)   ✓ (D)",
+       "size": 30,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 664,
+       "w": 340,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 708,
+       "s": "Answer: (C), (D)",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "2 MARKS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 3 · GATE 2024 Set 1, Q14 · 1 mark",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "गेट 2024 set 1. 1 से n तक की एक random permutation. X: 1, 2 से पहले आता है। Y: 3, 4 से पहले आता है। कौन सा statement सही है? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 210,
+       "y": 212,
+       "w": 1500,
+       "h": 606,
+       "src": "shots/CS-2024-S1-Q14c.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2024 Set 1, Q14 · 1 mark"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 3 · Solution",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "Symmetry: हर permutation में या तो 1 पहले है या 2, और दोनों बराबर possible हैं। तो P of X half. इसी तरह P of Y half.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "1 before 2  or  2 before 1:  equally likely   →   P(X) = 1/2,   P(Y) = 1/2",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "दोनों एक साथ? सिर्फ 1, 2, 3, 4 का आपस का order देखो: 4 factorial, 24 orders, सब equally likely. इनमें से आधे में 1 पहले, और उनमें से आधे में 3 पहले। तो 24 का one fourth, 6 orders. Probability one fourth, जो P of X into P of Y के बराबर है। Independent!",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "order of 1, 2, 3, 4 only:  4! = 24 orders;   1 before 2 AND 3 before 4:  24/4 = 6",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "P(X ∩ Y) = 6/24 = 1/4 = P(X) · P(Y)   →   independent",
+       "size": 32,
+       "font": "bold",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "बाकी options: दोनों साथ हो सकते हैं, तो mutually exclusive नहीं। दोनों न हों, यह भी one fourth chance से होता है, तो \"either must occur\" गलत। और दोनों बराबर likely हैं। Answer B.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "(A) ✗ both can happen     (C) ✗ neither happens with P = 1/4     (D) ✗ equally likely",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 556,
+       "w": 671,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 600,
+       "s": "Answer (B): X and Y are independent",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "SYMMETRY",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Counting the Outcomes",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "Probability के ज़्यादातर questions असल में counting के questions हैं। Multiplication rule: पहला काम m तरीकों से, दूसरा n तरीकों से, तो दोनों m into n तरीकों से। k dice फेंके, तो 6 to the k outcomes. n bits, तो 2 to the n.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "multiplication rule:  m ways, then n ways  →  m × n ways",
+       "size": 33,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "k dice → 6ᵏ outcomes;     n bits → 2ⁿ;     13 choices twice → 13 × 13",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "n अलग चीज़ों को line में लगाने के तरीके: n factorial. और independent repeats: हर बार success का chance p है, तो k बार लगातार success का chance p to the k.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "n different things in a row:  n!  ways        (6 dice all different: 6! = 720)",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "independent repeats:   P(all k succeed) = pᵏ",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "और हमेशा याद रखो: दो independent events दोनों हों, तो multiply. एक या दूसरा हो, और दोनों एक साथ न हो सकें, तो add.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "AND (independent) → multiply          OR (cannot happen together) → add",
+       "size": 33,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "COUNT!",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 4 · GATE 2024 Set 2, Q18 · 1 mark",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "गेट 2024 set 2. छह unbiased dice एक साथ फेंके। सारे numbers अलग आएँ, यानी 1 से 6 सब, इसकी probability क्या है? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 303,
+       "y": 212,
+       "w": 1314,
+       "h": 640,
+       "src": "shots/CS-2024-S2-Q18c.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2024 Set 2, Q18 · 1 mark"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 4 · Solution",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "Total outcomes: हर dice के 6, तो 6 to the 6, यानी 46656.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "total:  6⁶ = 46656",
+       "size": 34,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Favourable: छह dice पर 1 से 6 तक के numbers, हर एक एक बार। यह बस 6 numbers को 6 dice पर arrange करना है: 6 factorial, 720.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "favourable:  1 to 6 each once  =  arrange 6 numbers on 6 dice  =  6! = 720",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Probability 720 by 46656. ऊपर नीचे 144 से divide करो: 5 by 324. Answer B.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "P = 720 / 46656 = 5/324     (divide both by 144)",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 502,
+       "w": 360,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 546,
+       "s": "Answer (B): 5/324",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "1 MARK",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 5 · GATE 2025 Set 1, Q56 · 2 marks",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "गेट 2025 set 1, दो marks. 5 bit का message noisy channel से भेजा। हर bit के flip होने का chance zero point zero one, independently. Message बिना error के पहुँचे, इसकी probability? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 210,
+       "y": 212,
+       "w": 1500,
+       "h": 287,
+       "src": "shots/CS-2025-S1-Q56.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "Error free मतलब एक भी bit flip नहीं हुई। एक bit सही पहुँचे: 1 minus zero point zero one, zero point nine nine. पाँचों independent, तो multiply: zero point nine nine to the power 5.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "error-free = no bit flips;   one bit correct:  1 − 0.01 = 0.99",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "all 5 correct (independent):  0.99⁵",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Calculate: zero point nine nine square, zero point nine eight zero one. Cube, zero point nine seven zero three. Fourth power, zero point nine six zero six. Fifth, zero point nine five zero nine nine. Three decimal places तक: zero point nine five one.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "0.99² = 0.9801 → 0.99³ = 0.9703 → 0.99⁴ = 0.9606 → 0.99⁵ = 0.95099",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 826,
+       "w": 273,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 870,
+       "s": "Answer: 0.951",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "NAT",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2025 Set 1, Q56 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 6 · GATE 2019, Q32 · 1 mark",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "गेट 2019. 1 से 13 में से दो numbers independently चुने। दोनों के 4 bit binary में most significant bit same हो, इसकी probability? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 210,
+       "y": 212,
+       "w": 1500,
+       "h": 155,
+       "src": "shots/CS-2019-Q32.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "4 bits में एम एस बी 1 होता है जब number 8 या ज़्यादा हो। 8 से 13: छह numbers. एम एस बी zero: 1 से 7, सात numbers.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "MSB = 1:  8 to 13  (1000 … 1101)  →  6 numbers",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "MSB = 0:  1 to 7  (0001 … 0111)  →  7 numbers",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Same एम एस बी: या दोनों zero, या दोनों 1. दोनों choices independent हैं, तो 7 by 13 का square plus 6 by 13 का square. 49 plus 36, 85, by 169. यानी zero point five zero three.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "P = (7/13)² + (6/13)² = (49 + 36)/169 = 85/169 = 0.50296…",
+       "size": 32,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 664,
+       "w": 282,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 708,
+       "s": "Answer: 0.503",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "NAT",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2019, Q32 · 1 mark"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 7 · GATE 2020, Q55 · 2 marks",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "गेट 2020, दो marks. a एक non-zero vector है, zeros और ones का. x को random चुना। Sum of a i into x i odd हो, इसकी probability? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 210,
+       "y": 212,
+       "w": 1500,
+       "h": 190,
+       "src": "shots/CS-2020-Q55.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "a non-zero है, तो कोई एक position j है जहाँ a j बराबर 1. Sum बराबर x j, plus बाकी terms. बाकी terms कुछ भी हों, x j zero या 1 होकर sum को even या odd बना देता है, दोनों half chance से।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "a ≠ 0  →  some position j has aⱼ = 1:    sum = xⱼ + (all the other terms)",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "whatever the others give, xⱼ = 0 or 1 (each 1/2) decides even or odd",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "छोटा check: n बराबर 3, a बराबर 1 1 0. आठ x vectors में से odd sum वाले: जहाँ x1 plus x2 odd, यानी चार. चार by आठ, half. Answer zero point five.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "check:  a = (1, 1, 0):   odd when x₁ + x₂ is odd  →  4 of the 8 vectors",
+       "size": 31,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 718,
+       "w": 244,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 762,
+       "s": "Answer: 0.5",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "PARITY",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2020, Q55 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 8 · GATE 2025 Set 2, Q64 · 2 marks",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "गेट 2025 set 2, दो marks. Quadratic x minus alpha into x minus beta को square invariant कहते हैं अगर वह x minus alpha square into x minus beta square के बराबर हो। ऐसे सारे polynomials में से एक random चुना। उसके roots equal हों, इसकी probability? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 210,
+       "y": 212,
+       "w": 1500,
+       "h": 329,
+       "src": "shots/CS-2025-S2-Q64.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2025 Set 2, Q64 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 8 · Solution",
+   "ch": 1,
+   "beats": [
+    {
+     "say": "दोनों polynomials बराबर, मतलब roots का set same: alpha, beta का set बराबर alpha square, beta square का set. दो cases.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "equal polynomials  ⇔  same roots:   {α, β} = {α², β²}",
+       "size": 33,
+       "font": "bold",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "Case 1: alpha बराबर alpha square, और beta बराबर beta square. तो हर root zero या 1. Polynomials: x square, x into x minus 1, और x minus 1 का square.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "case 1:  α = α²,  β = β²   →   α, β ∈ {0, 1}",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "→   x²,    x(x − 1),    (x − 1)²",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Case 2: alpha बराबर beta square, और beta बराबर alpha square. तो alpha बराबर alpha to the 4. Alpha zero, 1, या 1 के complex cube roots, omega और omega square. नया polynomial सिर्फ एक: roots omega और omega square, यानी x square plus x plus 1. Check: omega का square omega square, और omega square का square omega to the 4, यानी omega.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "case 2:  α = β²,  β = α²   →   α = α⁴   →   α = 0, 1, ω, ω²   (ω³ = 1)",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "new one:  roots ω, ω²   →   x² + x + 1      (ω² squared = ω⁴ = ω  ✓)",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "तो कुल चार polynomials. Equal roots वाले: x square और x minus 1 का square, दो. Probability 2 by 4, zero point five.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "all of them:  x²,  (x − 1)²,  x(x − 1),  x² + x + 1   →   4 polynomials",
+       "size": 31,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "equal roots:  x²  and  (x − 1)²   →   2 of 4",
+       "size": 31,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 772,
+       "w": 346,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 816,
+       "s": "Answer: 2/4 = 0.5",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "TRICKY",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "Conditional Probability & Bayes",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "Part two: conditional probability, total probability, और बेज़ theorem. गेट का सबसे favourite हिस्सा. ग्यारह पी वाई क्यूज़.",
+     "els": []
+    }
+   ],
+   "num": 2,
+   "subs": [
+    "P(A | B) = P(A ∩ B) / P(B)",
+    "Total probability",
+    "Bayes' theorem and urns"
+   ],
+   "stars": 5
+  },
+  {
+   "kind": "page",
+   "title": "Conditional Probability",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "P of A given B: पता है कि B हो चुका है, अब A का chance क्या है? Formula: P of A intersection B, divided by P of B. Idea: B पता चलते ही sample space छोटा होकर सिर्फ B रह जाता है।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "P(A | B) = P(A ∩ B) / P(B)        (\"A given B\")",
+       "size": 36,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "B has happened  →  the sample space shrinks to B",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Example: dice फेंका, पता है कि even आया। अब 6 होने का chance? Even में तीन outcomes: 2, 4, 6. उनमें 6 एक. तो one third, पहले से ज़्यादा।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "die, given \"even\":  outcomes shrink to {2, 4, 6}   →   P(6 | even) = 1/3   (was 1/6)",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Formula को उल्टा लिखो, तो multiplication rule: P of A intersection B बराबर P of B into P of A given B. और independent events के लिए, P of A given B बस P of A.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "multiplication rule:   P(A ∩ B) = P(B) · P(A | B) = P(A) · P(B | A)",
+       "size": 32,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "independent:   P(A | B) = P(A)",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "GIVEN",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 9 · GATE 2024 Set 1, Q63 · 2 marks",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "गेट 2024 set 1, दो marks. Bag में 10 red और 15 blue balls. दो balls बिना replacement निकाले। पता है कि पहली ball red है। दोनों red हों, इसकी probability? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 210,
+       "y": 212,
+       "w": 1500,
+       "h": 180,
+       "src": "shots/CS-2024-S1-Q63.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "Shortcut: पहली red निकल चुकी है। अब bag में 9 red और 15 blue, कुल 24. दोनों red होने के लिए अब दूसरी red चाहिए: 9 by 24.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "first ball red is GIVEN  →  bag now: 9 red + 15 blue = 24 balls",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "need the second to be red:  9/24",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Formula से भी: P of दोनों red, 10 by 25 into 9 by 24, divided by P of पहली red, 10 by 25. वही 9 by 24, यानी zero point three seven five.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "formula:  P(both red) / P(first red) = (10/25 · 9/24) / (10/25) = 9/24 = 0.375",
+       "size": 31,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 718,
+       "w": 280,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 762,
+       "s": "Answer: 0.375",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "NAT",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2024 Set 1, Q63 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 10 · GATE 2017 Set 2, Q36 · 2 marks",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "गेट 2017 set 2, दो marks. P के apply करने की probability one fourth. Q ने apply किया हो, तो P की one half. P ने apply किया हो, तो Q की one third. Q apply न करे, तो P के apply न करने की probability? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 210,
+       "y": 212,
+       "w": 1500,
+       "h": 397,
+       "src": "shots/CS-2017-S2-Q36s.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2017 Set 2, Q36 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 10 · Solution",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "Multiplication rule से दोनों का apply करना: P of P into P of Q given P, one fourth into one third, one twelfth.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "P(P ∩ Q) = P(P) · P(Q | P) = 1/4 × 1/3 = 1/12",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "अब P of P given Q half है। तो P of Q बराबर P of P intersection Q divided by half: one twelfth into 2, one sixth.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "P(P | Q) = P(P ∩ Q) / P(Q)   →   1/2 = (1/12) / P(Q)   →   P(Q) = 1/6",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Union: one fourth plus one sixth minus one twelfth. Twelfths में: 3 plus 2 minus 1, चार twelfths, यानी one third. तो दोनों में से कोई नहीं: 1 minus one third, two thirds.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "P(P ∪ Q) = 1/4 + 1/6 − 1/12 = (3 + 2 − 1)/12 = 1/3",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "P(neither) = P(Pᶜ ∩ Qᶜ) = 1 − 1/3 = 2/3",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "आखिरी step: P नहीं, given Q नहीं. Two thirds divided by P of Q नहीं, यानी five sixths. Two thirds into six fifths, four fifths. Answer A.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "P(Pᶜ | Qᶜ) = P(Pᶜ ∩ Qᶜ) / P(Qᶜ) = (2/3) / (5/6) = 4/5",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 610,
+       "w": 319,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 654,
+       "s": "Answer (A): 4/5",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "2 MARKS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 11 · GATE 2026 Set 2, Q63 · 2 marks",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "गेट 2026 set 2, दो marks. Coin छह बार. E1: दूसरे, चौथे और छठे toss में कम से कम दो heads. E2: पहले, दूसरे, तीसरे और पाँचवें toss में heads और tails बराबर। P of E1 given E2? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 210,
+       "y": 212,
+       "w": 1500,
+       "h": 396,
+       "src": "shots/CS-2026-S2-Q63.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2026 Set 2, Q63 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 11 · Solution",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "पहले देखो कौन से tosses share हैं। E2 में 1, 2, 3, 5. E1 में 2, 4, 6. Common सिर्फ toss number 2. Tosses 4 और 6 पर E2 का कोई असर नहीं।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "E₂ uses tosses 1, 2, 3, 5;   E₁ uses tosses 2, 4, 6   →   only toss 2 is shared",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "E2 given है: उन चार tosses में exactly दो heads. ऐसे 4 choose 2, छह patterns, सब equally likely. इनमें toss 2 head है 3 में। तो toss 2 head का chance अब भी half.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "given E₂:  2 heads in 4 tosses → C(4, 2) = 6 patterns;  toss 2 = H in 3 of them  →  1/2",
+       "size": 30,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Toss 2 head हो, तो E1 के लिए 4 और 6 में कम से कम एक head चाहिए: three fourths. Toss 2 tail हो, तो दोनों heads चाहिए: one fourth.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "toss 2 = H:  need ≥ 1 head in tosses 4, 6  →  3/4",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "toss 2 = T:  need both 4 and 6 heads  →  1/4",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "जोड़ो: half into three fourths plus half into one fourth, three eighths plus one eighth, half. Answer zero point five.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "P(E₁ | E₂) = 1/2 · 3/4 + 1/2 · 1/4 = 3/8 + 1/8 = 1/2",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 664,
+       "w": 244,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 708,
+       "s": "Answer: 0.5",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "NAT",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Total Probability & Bayes' Theorem",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "अब सबसे important tool. कोई result B, कई अलग causes से आ सकता है: A1, A2. Tree बनाओ। पहले cause की probability, फिर उस cause से B की probability. एक branch की probability बराबर दोनों numbers का product.",
+     "els": [
+      {
+       "t": "arrow",
+       "p1": [
+        1250,
+        590
+       ],
+       "p2": [
+        1450,
+        450
+       ],
+       "color": "blue",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1250,
+        590
+       ],
+       "p2": [
+        1450,
+        730
+       ],
+       "color": "blue",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1490,
+        440
+       ],
+       "p2": [
+        1690,
+        390
+       ],
+       "color": "green",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "green"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1490,
+        740
+       ],
+       "p2": [
+        1690,
+        690
+       ],
+       "color": "green",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 28,
+       "both": false,
+       "lc": "green"
+      },
+      {
+       "t": "text",
+       "x": 1250,
+       "y": 490,
+       "s": "P(A₁)",
+       "size": 26,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1250,
+       "y": 712,
+       "s": "P(A₂)",
+       "size": 26,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 1452,
+       "y": 458,
+       "s": "A₁",
+       "size": 30,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1452,
+       "y": 758,
+       "s": "A₂",
+       "size": 30,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1700,
+       "y": 400,
+       "s": "B",
+       "size": 30,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 1700,
+       "y": 700,
+       "s": "B",
+       "size": 30,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 1540,
+       "y": 390,
+       "s": "P(B | A₁)",
+       "size": 24,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 1540,
+       "y": 690,
+       "s": "P(B | A₂)",
+       "size": 24,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "a cause A, then the result B:",
+       "size": 32,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "branch = P(A) × P(B | A)",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Total probability: B की कुल probability बराबर B तक पहुँचने वाली सारी branches का sum.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "total probability:",
+       "size": 32,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "P(B) = P(A₁)P(B|A₁) + P(A₂)P(B|A₂)",
+       "size": 32,
+       "font": "body",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "बेज़ theorem उल्टा सवाल पूछता है: B हो गया, अब बताओ कि cause A1 था, इसकी probability? Answer: A1 वाली branch, divided by B की सारी branches का sum. बस, यही पूरा बेज़ theorem है।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "Bayes (B happened, which cause?):",
+       "size": 32,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "P(A₁ | B) = P(A₁)P(B|A₁) / P(B)",
+       "size": 32,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "= (that branch) / (sum of all branches to B)",
+       "size": 32,
+       "font": "body",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "BAYES",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 12 · GATE 2016 Set 2, Q15 · 1 mark",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "गेट 2016 set 2. Shop में दो types के एल ई डी bulbs बराबर संख्या में। Type 1 का 100 hours से ज़्यादा चलने का chance zero point seven, type 2 का zero point four. Random bulb 100 hours से ज़्यादा चले, इसकी probability? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 210,
+       "y": 212,
+       "w": 1500,
+       "h": 252,
+       "src": "shots/CS-2016-S2-Q15.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "Total probability. दोनों types बराबर, तो हर type half. Half into zero point seven, zero point three five. Half into zero point four, zero point two. जोड़ो: zero point five five.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "P(> 100 h) = P(T1)·P(> 100 h | T1) + P(T2)·P(> 100 h | T2)",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "= 0.5 × 0.7 + 0.5 × 0.4 = 0.35 + 0.20 = 0.55",
+       "size": 32,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 664,
+       "w": 262,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 708,
+       "s": "Answer: 0.55",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "TOTAL P",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2016 Set 2, Q15 · 1 mark"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 13 · GATE 2025 Set 1, Q32 · 1 mark",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "गेट 2025 set 1. Box में 5 coins: 4 regular, 1 fake. Fake coin पर हमेशा head. एक coin उठाया, दो बार उछाला, दोनों बार head. यह fake coin हो, इसकी probability? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 210,
+       "y": 212,
+       "w": 1500,
+       "h": 271,
+       "src": "shots/CS-2025-S1-Q32.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "Classic बेज़. Fake branch: one fifth into 1, one fifth. Regular branch: four fifths into half into half, यानी four fifths into one fourth, one fifth.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "fake:  1/5 × 1 = 1/5          regular:  4/5 × (1/2 × 1/2) = 4/5 × 1/4 = 1/5",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "बेज़: fake branch divided by दोनों branches का sum. One fifth divided by two fifths, half. Answer zero point five.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "P(fake | HH) = (1/5) / (1/5 + 1/5) = 1/2",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 718,
+       "w": 244,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 762,
+       "s": "Answer: 0.5",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "BAYES",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2025 Set 1, Q32 · 1 mark"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 14 · GATE 2021 Set 1, Q64 · 2 marks",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "गेट 2021 set 1, दो marks. Sender H या L भेजता है, probabilities zero point one और zero point nine. Graph में हर edge पर, भेजे गए signal से received signal की probability है। Received signal H है। भेजा गया भी H था, इसकी probability? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 210,
+       "y": 212,
+       "w": 1500,
+       "h": 646,
+       "src": "shots/CS-2021-S1-Q64s.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2021 Set 1, Q64 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 14 · Solution",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "पहले graph पढ़ो। H भेजा: H मिलने का chance zero point three, L मिलने का zero point seven, जैसा question में लिखा है। L भेजा: H मिलने का zero point eight, L मिलने का zero point two.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "sent H:  receive H 0.3,  receive L 0.7          sent L:  receive H 0.8,  receive L 0.2",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "H मिलने की दो branches. H भेजा और H मिला: zero point one into zero point three, zero point zero three. L भेजा और H मिला: zero point nine into zero point eight, zero point seven two. Total zero point seven five.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "sent H, got H:  0.1 × 0.3 = 0.03          sent L, got H:  0.9 × 0.8 = 0.72",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "P(receive H) = 0.03 + 0.72 = 0.75",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "बेज़: zero point zero three divided by zero point seven five, zero point zero four. यानी H मिला हो, फिर भी सिर्फ 4 percent chance कि H भेजा गया था। Answer zero point zero four.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "P(sent H | got H) = 0.03 / 0.75 = 0.04",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 556,
+       "w": 263,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 600,
+       "s": "Answer: 0.04",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "BAYES",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 15 · GATE 2018, Q54 · 2 marks",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "गेट 2018, दो marks. गुवाहाटी और Delhi का temperature: high, medium, low. Table में गुवाहाटी के temperature given, Delhi के temperature की probabilities हैं। Delhi high हो, तो गुवाहाटी high होने की probability? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 360,
+       "y": 212,
+       "w": 1200,
+       "h": 730,
+       "src": "shots/CS-2018-Q54s.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2018, Q54 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 15 · Solution",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "Causes: गुवाहाटी का H, M, या L, probabilities zero point two, zero point five, zero point three. Result: Delhi high. Table का पहला column चाहिए: zero point four, zero point one, zero point zero one.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "causes:  H(G) 0.2,  M(G) 0.5,  L(G) 0.3;      result H(D) (first column):  0.40, 0.10, 0.01",
+       "size": 30,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "तीन branches: zero point two into zero point four, zero point zero eight. Zero point five into zero point one, zero point zero five. Zero point three into zero point zero one, zero point zero zero three. Total zero point one three three.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "P(H(D)) = 0.2 × 0.40 + 0.5 × 0.10 + 0.3 × 0.01 = 0.08 + 0.05 + 0.003 = 0.133",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "बेज़: गुवाहाटी high वाली branch, zero point zero eight, divided by zero point one three three. यानी zero point six zero. Answer zero point six zero.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "P(H(G) | H(D)) = 0.08 / 0.133 = 0.6015…",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 502,
+       "w": 263,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 546,
+       "s": "Answer: 0.60",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "BAYES",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Urns & Repeated Trials",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "दो pattern जो गेट बार-बार पूछता है। पहला: पोल्या urn. Ball निकालो, उसका colour देखो, और उसे उसी colour की एक extra ball के साथ वापस डालो। हर step के बाद balls एक बढ़ जाती है।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "urn rule: draw a ball, put it back WITH one extra ball of the same colour",
+       "size": 32,
+       "font": "bold",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "Surprise: पहले के draws पता न हों, तो किसी भी draw पर red का chance वही रहता है: r by r plus b. दूसरे draw के लिए check: red फिर red, plus black फिर red. Simplify करो तो r by r plus b ही आता है।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "[h:any draw, earlier draws unknown:  P(red) = r/(r + b)]",
+       "size": 32,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "draw 2:   r/(r+b) · (r+1)/(r+b+1) + b/(r+b) · r/(r+b+1) = r(r+b+1) / ((r+b)(r+b+1)) = r/(r+b)",
+       "size": 27,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "दूसरा pattern: repeat until decided. हर round में Y का chance p, N का q, और बाकी में फिर से. तो आखिर में Y का chance p by p plus q. और first success ठीक k-th try पर: k minus 1 बार fail, फिर success.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "repeat until decided:   P(Y) = p / (p + q)",
+       "size": 32,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "first success exactly on try k:   (fail)ᵏ⁻¹ × (success)",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "PATTERNS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 16 · GATE 2026 Set 1, Q11 · 1 mark",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "गेट 2026 set 1. Urn में एक red और एक blue ball. हर step में एक ball निकालो, और उसे उसी colour की एक और ball के साथ वापस डालो। दो steps के बाद red और blue बराबर हों, इसकी probability? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 282,
+       "y": 212,
+       "w": 1355,
+       "h": 700,
+       "src": "shots/CS-2026-S1-Q11c.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2026 Set 1, Q11 · 1 mark"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 16 · Solution",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "Tree बनाओ। Start: 1 red, 1 blue. Step 1: red निकली, half chance, तो 2 red 1 blue. Blue निकली, half, तो 1 red 2 blue.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "start 1R 1B;   step 1:  R (1/2) → 2R 1B        B (1/2) → 1R 2B",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Step 2 के बाद 4 balls, बराबर मतलब 2 red 2 blue. 2 red 1 blue से blue निकले: one third. 1 red 2 blue से red निकले: one third.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "step 2 → 2R 2B:   from 2R 1B draw B  (1/3);      from 1R 2B draw R  (1/3)",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "जोड़ो: half into one third plus half into one third, one third. Answer B.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "P = 1/2 · 1/3 + 1/2 · 1/3 = 1/3",
+       "size": 36,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 502,
+       "w": 312,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 546,
+       "s": "Answer (B): 1/3",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "URN",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 17 · GATE 2021 Set 2, Q43 · 2 marks",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "गेट 2021 set 2, दो marks. Bag में r red और b black balls. वही urn rule: ball निकालो, उसी colour की एक और के साथ वापस डालो। चार trials. चौथे trial में red निकलने की probability? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 221,
+       "y": 212,
+       "w": 1478,
+       "h": 710,
+       "src": "shots/CS-2021-S2-Q43s.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2021 Set 2, Q43 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 17 · Solution",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "यही पोल्या urn है। हमने अभी देखा: पहले के draws पता न हों, तो किसी भी draw पर red का chance r by r plus b.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "this is the urn rule:  any draw, earlier draws unknown  →  P(red) = r/(r + b)",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Intuition: पहली red निकली तो reds बढ़ीं, black निकली तो blacks बढ़ीं, और ये दोनों effects बिल्कुल balance हो जाते हैं। दूसरे draw पर हमने check किया, तीसरे और चौथे पर भी same. Answer A.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "a red draw adds reds, a black draw adds blacks: the two effects balance exactly",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "draw 2 = r/(r+b)  (checked),   draw 3 = r/(r+b),   draw 4 = r/(r+b)",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 448,
+       "w": 413,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 492,
+       "s": "Answer (A): r/(r + b)",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "Option D trap है: वह चारों बार red निकलने की probability है, सिर्फ चौथी बार की नहीं।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "trap:  (D) = P(ALL four draws red), not P(4th draw red)",
+       "size": 31,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "SURPRISE",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 18 · GATE 2018, Q25 · 1 mark",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "गेट 2018. P और Q एक-एक dice फेंकते हैं, छोटा number जीतता है। Tie हो तो फिर से फेंकते हैं। ठीक तीसरे trial पर कोई जीते, इसकी probability? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 301,
+       "y": 212,
+       "w": 1318,
+       "h": 300,
+       "src": "shots/CS-2018-Q25.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "एक trial में tie: दोनों के same number, 36 में से 6 pairs, one sixth. कोई जीते: five sixths.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "one trial:  tie = 6/36 = 1/6;      someone wins = 5/6",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "तीसरे trial पर जीत: पहले दो tie, फिर तीसरे में tie नहीं। One sixth square into five sixths, 5 by 216, zero point zero two three.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "win on trial 3:  tie, tie, no tie  =  (1/6)² × 5/6 = 5/216 = 0.0231…",
+       "size": 32,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 772,
+       "w": 284,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 816,
+       "s": "Answer: 0.023",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "NAT",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2018, Q25 · 1 mark"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 19 · GATE 2016 Set 1, Q39 · 2 marks",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "गेट 2016 set 1, दो marks. Coin दो बार उछालो। Tails heads आए तो Y output करो। Heads heads या heads tails आए तो N. Tails tails आए तो फिर से शुरू। Output Y होने की probability? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 210,
+       "y": 212,
+       "w": 1500,
+       "h": 382,
+       "src": "shots/CS-2016-S1-Q39s.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2016 Set 1, Q39 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 19 · Solution",
+   "ch": 2,
+   "beats": [
+    {
+     "say": "हर round: TH, यानी Y, one fourth. HH या HT, यानी N, half. TT, फिर से, one fourth.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "each round:   Y (TH) = 1/4,     N (HH, HT) = 1/2,     repeat (TT) = 1/4",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Repeat until decided: Y का chance p by p plus q. One fourth divided by one fourth plus half, यानी one fourth divided by three fourths, one third.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "P(Y) = p / (p + q) = (1/4) / (1/4 + 1/2) = 1/3",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "Series से भी: पहले round में Y, one fourth. एक repeat के बाद, one fourth into one fourth. दो repeat के बाद, one fourth cube. Geometric series: one fourth divided by 1 minus one fourth, one third. Answer zero point three three.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "check:  1/4 + (1/4)(1/4) + (1/4)²(1/4) + …  =  (1/4) / (1 − 1/4) = 1/3",
+       "size": 31,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 502,
+       "w": 265,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 546,
+       "s": "Answer: 0.33",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "REPEAT",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "Random Variables & Expectation",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "Part three: random variables, expectation, variance, और binomial, पॉयसन distributions. सात पी वाई क्यूज़.",
+     "els": []
+    }
+   ],
+   "num": 3,
+   "subs": [
+    "Expected value and variance",
+    "Binomial and Poisson",
+    "Covariance"
+   ],
+   "stars": 5
+  },
+  {
+   "kind": "page",
+   "title": "Random Variable & Expected Value",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "Random variable: हर outcome के साथ जुड़ा एक number. जैसे दो coins में X बराबर heads की संख्या. X zero, 1 या 2 हो सकता है, probabilities one fourth, half, one fourth. इस list को probability mass function, पी एम एफ कहते हैं।",
+     "els": [
+      {
+       "t": "table",
+       "x": 1200,
+       "y": 200,
+       "cw": [
+        170,
+        170,
+        170,
+        170
+       ],
+       "rh": 56,
+       "rows": [
+        [
+         "x",
+         "0",
+         "1",
+         "2"
+        ],
+        [
+         "P(X = x)",
+         "1/4",
+         "1/2",
+         "1/4"
+        ]
+       ],
+       "color": "blue",
+       "size": 28,
+       "hdr": true,
+       "order": "row",
+       "colors": {},
+       "fills": {
+        "0,0": "sky",
+        "1,0": "sky"
+       }
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "random variable X = a number for each outcome",
+       "size": 32,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "X = heads in 2 tosses:  0, 1, 2",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "PMF = the list of P(X = x)   (adds up to 1)",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Expected value, यानी लंबे समय का average: हर value into उसकी probability, और सबका sum. यहाँ zero into one fourth plus 1 into half plus 2 into one fourth, यानी 1.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "E[X] = Σ x · P(X = x)      (weighted average)",
+       "size": 34,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "E[X] = 0 · 1/4 + 1 · 1/2 + 2 · 1/4 = 1",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Expectation linear है: a X plus b का expectation, a into E of X plus b. और E of X plus Y बराबर E of X plus E of Y, हमेशा, चाहे dependent हों. लेकिन E of X Y बराबर E of X into E of Y, सिर्फ independent होने पर।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "linearity:   E[aX + b] = a E[X] + b;      E[X + Y] = E[X] + E[Y]   (ALWAYS)",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "E[XY] = E[X] · E[Y]   only if X, Y are independent",
+       "size": 31,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "AVERAGE",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 20 · GATE 2026 Set 1, Q58 · 2 marks",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "गेट 2026 set 1, दो marks. X की values 1 से 8. 1, 2, 5, 7 की probability one sixth, और 3, 4, 6, 8 की one twelfth. E of X? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 386,
+       "y": 212,
+       "w": 1147,
+       "h": 300,
+       "src": "shots/CS-2026-S1-Q58.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "पहले check: चार values one sixth की, चार one twelfth की। Four sixths plus four twelfths, two thirds plus one third, 1. ठीक है।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "check:  4 × 1/6 + 4 × 1/12 = 2/3 + 1/3 = 1  ✓",
+       "size": 32,
+       "font": "body",
+       "color": "grey"
+      }
+     ]
+    },
+    {
+     "say": "Same probability वाली values को group करो। 1 plus 2 plus 5 plus 7, पंद्रह, into one sixth, 2 point 5. 3 plus 4 plus 6 plus 8, इक्कीस, into one twelfth, 1 point 7 5. जोड़ो: 4 point 2 5.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "E[X] = (1 + 2 + 5 + 7) · 1/6 + (3 + 4 + 6 + 8) · 1/12 = 15/6 + 21/12 = 2.5 + 1.75",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 772,
+       "w": 375,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 816,
+       "s": "Answer: E[X] = 4.25",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "NAT",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2026 Set 1, Q58 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 21 · GATE 2021 Set 2, Q39 · 2 marks",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "गेट 2021 set 2, दो marks. Student दो questions का order चुन सकता है। पहला गलत, तो zero. पहला सही, दूसरा गलत, तो सिर्फ पहले के marks. दोनों सही, तो दोनों के. Question A: zero point eight chance, 10 marks. Question B: zero point five chance, 20 marks. कौन सा order, और expected marks कितने? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 438,
+       "y": 212,
+       "w": 1044,
+       "h": 730,
+       "src": "shots/CS-2021-S2-Q39s.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2021 Set 2, Q39 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 21 · Solution",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "पहले A: zero point eight chance से A सही, 10 marks, और फिर zero point five chance से B के 20 भी. Expected: zero point eight into, 10 plus zero point five into 20. यानी zero point eight into 20, 16.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "A first:   0.8 × (10 + 0.5 × 20) = 0.8 × 20 = 16",
+       "size": 34,
+       "font": "body",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "पहले B: zero point five into, 20 plus zero point eight into 10. यानी zero point five into 28, 14.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "B first:   0.5 × (20 + 0.8 × 10) = 0.5 × 28 = 14",
+       "size": 34,
+       "font": "body",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "16 बड़ा है। तो पहले आसान question A, expected 16 marks. Answer D. Option A में order सही है, लेकिन 14 marks गलत।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "better:  easy question first  →  QuesA, then QuesB,  16 marks",
+       "size": 32,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 502,
+       "w": 612,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 546,
+       "s": "Answer (D): QuesA first, 16 marks",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "2 MARKS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 22 · GATE 2024 Set 2, Q44 · 2 marks",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "गेट 2024 set 2, दो marks. x और y zero से 1 के बीच की random variables, independent ज़रूरी नहीं। z बराबर x y. Means x bar, y bar, z bar. कौन सा statement हमेशा सही है? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 210,
+       "y": 212,
+       "w": 1500,
+       "h": 604,
+       "src": "shots/CS-2024-S2-Q44c.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2024 Set 2, Q44 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 22 · Solution",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "Key: y हमेशा 1 से कम या बराबर, और x zero या ज़्यादा. तो हर outcome में x y, x से छोटा या बराबर. जो हर बार छोटा है, उसका average भी छोटा। तो z bar, x bar से कम या बराबर। Option D.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "0 ≤ y ≤ 1  and  x ≥ 0   →   z = xy ≤ x   in EVERY outcome",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "so the averages too:   E[z] ≤ E[x]",
+       "size": 34,
+       "font": "bold",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "बाकी options? A, E of x y बराबर x bar into y bar, सिर्फ independent होने पर। B और C, दोनों counterexamples से गिरते हैं। x zero या 1, half half. y बराबर x लो: z बराबर x, z bar half, x bar y bar one fourth. तो B गलत। y बराबर 1 minus x लो: z हमेशा zero, z bar zero, तो C गलत।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "(A) needs independence",
+       "size": 31,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "x = 0 or 1 (1/2 each):   y = x  →  E[z] = 1/2 > E[x]E[y] = 1/4   →  (B) ✗",
+       "size": 31,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "y = 1 − x  →  z = 0 always,  E[z] = 0 < 1/4   →  (C) ✗",
+       "size": 31,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 556,
+       "w": 425,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 600,
+       "s": "Answer (D): E[z] ≤ E[x]",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "2 MARKS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Variance & Covariance",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "Variance बताता है कि values average से कितना फैली हुई हैं। Formula: E of X square minus E of X का square. Standard deviation, variance का square root.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Var(X) = E[(X − μ)²] = E[X²] − (E[X])²        SD  σ = √Var(X)",
+       "size": 33,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "Var(aX + b) = a² Var(X)      (adding b does not change the spread)",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Covariance: दो variables साथ-साथ कैसे चलते हैं। E of X Y minus E of X into E of Y. Positive मतलब साथ बढ़ते हैं, negative मतलब एक बढ़े तो दूसरा घटे. ध्यान रहे, covariance negative भी हो सकता है।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "Cov(X, Y) = E[(X − E[X])(Y − E[Y])] = E[XY] − E[X]E[Y]",
+       "size": 32,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "> 0: move together;    < 0: opposite;    it CAN be negative",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "एक inequality जो हमेशा सच है: covariance का square, वेरियंस X into वेरियंस Y से ज़्यादा कभी नहीं। यह कोशी Schwarz inequality है। इसीलिए correlation हमेशा minus 1 और 1 के बीच होता है।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "[h:(Cov(X, Y))² ≤ Var(X) · Var(Y)]      (Cauchy–Schwarz;  correlation in [−1, 1])",
+       "size": 31,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "SPREAD",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 23 · GATE 2021 Set 1, Q45 · 2 marks",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "गेट 2021 set 1, दो marks. S1: ऐसे X, Y हैं जिनके लिए covariance का square, वेरियंस X into वेरियंस Y से ज़्यादा है। S2: हर X, Y के लिए covariance बराबर mod वाला expression. कौन सा सही? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 210,
+       "y": 212,
+       "w": 1500,
+       "h": 691,
+       "src": "shots/CS-2021-S1-Q45s.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2021 Set 1, Q45 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 23 · Solution",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "S1 का left side बस covariance का square है। कोशी Schwarz कहता है कि यह हमेशा वेरियंस X into वेरियंस Y से कम या बराबर। तो ज़्यादा कभी नहीं हो सकता. S1 गलत।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "S1:  left side = (Cov(X, Y))²  ≤  Var(X)·Var(Y)  always (Cauchy–Schwarz)   →   S1 false",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "S2 का right side, mod का product, कभी negative नहीं। लेकिन covariance negative हो सकता है। Y बराबर minus X लो: covariance बराबर minus वेरियंस X, negative. Right side बराबर वेरियंस X, positive. बराबर नहीं. S2 भी गलत। Answer D.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "S2:  right side ≥ 0 always,  but Cov can be negative",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "Y = −X:   Cov = −Var(X) < 0,   right side = E[(X − μ)²] = Var(X) > 0   →   S2 false",
+       "size": 30,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 448,
+       "w": 671,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 492,
+       "s": "Answer (D): both S1 and S2 are false",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "COV",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Binomial & Poisson",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "Binomial: n independent trials, हर trial में success का chance p. X बराबर successes की संख्या. P of X बराबर k: n choose k, into p to the k, into 1 minus p to the n minus k. Mean n p, और variance n p into 1 minus p.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Binomial(n, p):  n independent trials, success p each",
+       "size": 32,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "P(X = k) = C(n, k) pᵏ (1 − p)ⁿ⁻ᵏ        mean = np,    Var = np(1 − p)",
+       "size": 32,
+       "font": "body",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "say": "पॉयसन: rare events की counting, जैसे एक घंटे में आने वाले calls. P of X बराबर k: e to the minus lambda, into lambda to the k, by k factorial. पॉयसन की खास बात: mean और variance दोनों lambda.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "Poisson(λ):   P(X = k) = e⁻λ λᵏ / k!        mean = Var = λ",
+       "size": 32,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "useful:   E[X²] = Var(X) + (E[X])²",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "एक और tool: probability generating function, पी जी एफ. g of z बराबर sum of p j into z to the j. इसका derivative, z बराबर 1 पर, expectation देता है। और binomial का पी जी एफ होता है: 1 minus p plus p z, to the power n.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "PGF:  g(z) = Σ pⱼ zʲ;     g(1) = 1,     g'(1) = E[X]",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "Binomial(n, p):   g(z) = (1 − p + pz)ⁿ",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "FORMULAS",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 24 · GATE 2021 Set 2, Q32 · 1 mark",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "गेट 2021 set 2. Biased coin, head का chance zero point four. 1000 बार उछाला। X बराबर heads की संख्या. X का standard deviation? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 210,
+       "y": 212,
+       "w": 1500,
+       "h": 283,
+       "src": "shots/CS-2021-S2-Q32.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "यह binomial है: n बराबर 1000, p बराबर zero point four. Variance: n p into 1 minus p, 1000 into zero point four into zero point six, 240.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "X ~ Binomial(n = 1000, p = 0.4)",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "Var = np(1 − p) = 1000 × 0.4 × 0.6 = 240",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Standard deviation: root 240. 15 का square 225, 16 का 256, तो बीच में: 15 point 4 9. Answer 15 point 4 9.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "SD = √240 = 15.49…      (15² = 225,  16² = 256)",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 826,
+       "w": 274,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 870,
+       "s": "Answer: 15.49",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "NAT",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2021 Set 2, Q32 · 1 mark"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 25 · GATE 2017 Set 2, Q58 · 2 marks",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "गेट 2017 set 2, दो marks. X पॉयसन है, mean 5. E of X plus 2 का square? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 210,
+       "y": 212,
+       "w": 1500,
+       "h": 122,
+       "src": "shots/CS-2017-S2-Q58.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "Square खोलो: X square plus 4 X plus 4. Linearity से: E of X square, plus 4 E of X, plus 4.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "E[(X + 2)²] = E[X² + 4X + 4] = E[X²] + 4E[X] + 4",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "पॉयसन में mean भी 5, variance भी 5. E of X square बराबर variance plus mean का square: 5 plus 25, 30. तो 30 plus 20 plus 4, 54.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "Poisson:  E[X] = Var(X) = 5   →   E[X²] = 5 + 5² = 30",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "E[(X + 2)²] = 30 + 4 × 5 + 4 = 54",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 664,
+       "w": 236,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 708,
+       "s": "Answer: 54",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "POISSON",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2017 Set 2, Q58 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 26 · GATE 2017 Set 2, Q41 · 2 marks",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "गेट 2017 set 2, दो marks. g X of z बराबर sum of p j into z to the j. Random variable Y के लिए g Y of z बराबर 1 minus beta plus beta z, to the power N. E of Y क्या है? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 210,
+       "y": 212,
+       "w": 1500,
+       "h": 670,
+       "src": "shots/CS-2017-S2-Q41c.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2017 Set 2, Q41 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 26 · Solution",
+   "ch": 3,
+   "beats": [
+    {
+     "say": "यह बिल्कुल binomial का पी जी एफ है, p की जगह beta. तो Y binomial N beta है, और उसका mean N beta.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "(1 − β + βz)ᴺ  =  PGF of Binomial(N, β)   →   E[Y] = Nβ",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Formula नहीं याद? Differentiate करो: g dash of z बराबर N into 1 minus beta plus beta z to the N minus 1, into beta. z बराबर 1 रखो: bracket 1 हो जाता है, बचता है N beta. Answer B. Option A, N beta into 1 minus beta, variance है, mean नहीं।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "g'(z) = N(1 − β + βz)ᴺ⁻¹ · β;     z = 1:   g'(1) = N · 1 · β = Nβ",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "(A) Nβ(1 − β) is the variance, not the mean",
+       "size": 31,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 448,
+       "w": 321,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 492,
+       "s": "Answer (B): Nβ",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "PGF",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "chapter",
+   "title": "Continuous Distributions",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "Part four: continuous random variables. पी डी एफ, uniform, exponential, और normal distribution. सात पी वाई क्यूज़.",
+     "els": []
+    }
+   ],
+   "num": 4,
+   "subs": [
+    "PDF: area = probability",
+    "Uniform and exponential",
+    "Normal distribution"
+   ],
+   "stars": 4
+  },
+  {
+   "kind": "page",
+   "title": "Continuous Random Variable: the PDF",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "अब X कोई भी real value ले सकता है, जैसे किसी bulb की lifetime. यहाँ हर exact value की probability zero होती है। इसलिए probability density function, पी डी एफ, use करते हैं। Rule: f of x कभी negative नहीं, और curve के नीचे का total area 1.",
+     "els": [
+      {
+       "t": "arrow",
+       "p1": [
+        1250,
+        522
+       ],
+       "p2": [
+        1770,
+        522
+       ],
+       "color": "grey",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 22,
+       "both": false,
+       "lc": "grey"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1250,
+        522
+       ],
+       "p2": [
+        1250,
+        192
+       ],
+       "color": "grey",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 22,
+       "both": false,
+       "lc": "grey"
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1250,
+         522
+        ],
+        [
+         1256,
+         489
+        ],
+        [
+         1263,
+         458
+        ],
+        [
+         1269,
+         431
+        ],
+        [
+         1275,
+         406
+        ],
+        [
+         1282,
+         384
+        ],
+        [
+         1288,
+         363
+        ],
+        [
+         1294,
+         345
+        ],
+        [
+         1301,
+         329
+        ],
+        [
+         1307,
+         315
+        ],
+        [
+         1313,
+         302
+        ],
+        [
+         1320,
+         291
+        ],
+        [
+         1326,
+         281
+        ],
+        [
+         1332,
+         273
+        ],
+        [
+         1339,
+         266
+        ],
+        [
+         1345,
+         260
+        ],
+        [
+         1352,
+         255
+        ],
+        [
+         1358,
+         251
+        ],
+        [
+         1364,
+         248
+        ],
+        [
+         1371,
+         246
+        ],
+        [
+         1377,
+         245
+        ],
+        [
+         1383,
+         244
+        ],
+        [
+         1390,
+         244
+        ],
+        [
+         1396,
+         244
+        ],
+        [
+         1402,
+         245
+        ],
+        [
+         1409,
+         247
+        ],
+        [
+         1415,
+         249
+        ],
+        [
+         1421,
+         251
+        ],
+        [
+         1428,
+         254
+        ],
+        [
+         1434,
+         256
+        ],
+        [
+         1440,
+         260
+        ],
+        [
+         1447,
+         263
+        ],
+        [
+         1453,
+         267
+        ],
+        [
+         1459,
+         271
+        ],
+        [
+         1466,
+         275
+        ],
+        [
+         1472,
+         279
+        ],
+        [
+         1478,
+         283
+        ],
+        [
+         1485,
+         288
+        ],
+        [
+         1491,
+         292
+        ],
+        [
+         1497,
+         297
+        ],
+        [
+         1504,
+         302
+        ],
+        [
+         1510,
+         306
+        ],
+        [
+         1516,
+         311
+        ],
+        [
+         1523,
+         316
+        ],
+        [
+         1529,
+         320
+        ],
+        [
+         1536,
+         325
+        ],
+        [
+         1542,
+         330
+        ],
+        [
+         1548,
+         334
+        ],
+        [
+         1555,
+         339
+        ],
+        [
+         1561,
+         344
+        ],
+        [
+         1567,
+         348
+        ],
+        [
+         1574,
+         353
+        ],
+        [
+         1580,
+         357
+        ],
+        [
+         1586,
+         362
+        ],
+        [
+         1593,
+         366
+        ],
+        [
+         1599,
+         370
+        ],
+        [
+         1605,
+         374
+        ],
+        [
+         1612,
+         379
+        ],
+        [
+         1618,
+         383
+        ],
+        [
+         1624,
+         387
+        ],
+        [
+         1631,
+         391
+        ],
+        [
+         1637,
+         394
+        ],
+        [
+         1643,
+         398
+        ],
+        [
+         1650,
+         402
+        ],
+        [
+         1656,
+         405
+        ],
+        [
+         1662,
+         409
+        ],
+        [
+         1669,
+         412
+        ],
+        [
+         1675,
+         416
+        ],
+        [
+         1681,
+         419
+        ],
+        [
+         1688,
+         422
+        ],
+        [
+         1694,
+         425
+        ],
+        [
+         1701,
+         428
+        ],
+        [
+         1707,
+         431
+        ],
+        [
+         1713,
+         434
+        ],
+        [
+         1720,
+         437
+        ],
+        [
+         1726,
+         440
+        ],
+        [
+         1732,
+         442
+        ],
+        [
+         1739,
+         445
+        ],
+        [
+         1745,
+         447
+        ],
+        [
+         1751,
+         450
+        ],
+        [
+         1758,
+         452
+        ]
+       ],
+       "color": "blue",
+       "w": 5
+      },
+      {
+       "t": "text",
+       "x": 1399,
+       "y": 489,
+       "s": "area = P(a ≤ X ≤ b)",
+       "size": 26,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1349,
+         516
+        ],
+        [
+         1349,
+         282
+        ]
+       ],
+       "color": "red",
+       "w": 3
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1473,
+         516
+        ],
+        [
+         1473,
+         282
+        ]
+       ],
+       "color": "red",
+       "w": 3
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "continuous X: any real value;   P(X = exact c) = 0",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "PDF f(x):   f(x) ≥ 0   and   total area = ∫ f(x) dx = 1",
+       "size": 32,
+       "font": "bold",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "Probability बराबर area. X, a और b के बीच हो, इसकी probability बराबर a से b तक f का integral.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "[h:P(a ≤ X ≤ b) = ∫ₐᵇ f(x) dx]   (area)",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "सी डी एफ, यानी capital F of x, बराबर P of X less than or equal to x. Median वह point है जहाँ सी डी एफ half हो जाए: आधा area बाईं तरफ, आधा दाईं तरफ। और mean बराबर x into f of x का integral.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "CDF:  F(x) = P(X ≤ x)",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "median m:  F(m) = 1/2   (half the area on each side)",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "mean:  E[X] = ∫ x f(x) dx",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "AREA = P",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 27 · GATE 2016 Set 1, Q14 · 1 mark",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "गेट 2016 set 1. Interval a से 1 पर पी डी एफ 1 by x square, बाहर zero. a की value? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 210,
+       "y": 212,
+       "w": 1500,
+       "h": 193,
+       "src": "shots/CS-2016-S1-Q14.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "Total area 1 होना चाहिए। 1 by x square का integral minus 1 by x है। a से 1 तक: minus 1 plus 1 by a.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "total area = 1:    ∫ₐ¹ 1/x² dx = [−1/x]ₐ¹ = −1 + 1/a",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "यह 1 के बराबर: 1 by a बराबर 2, तो a बराबर half. Answer zero point five.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "−1 + 1/a = 1   →   1/a = 2   →   a = 0.5",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 664,
+       "w": 314,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 708,
+       "s": "Answer: a = 0.5",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "NAT",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2016 Set 1, Q14 · 1 mark"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 28 · GATE 2025 Set 1, Q58 · 2 marks",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "गेट 2025 set 1, दो marks. पी डी एफ C x square, 1 से 4 के बीच. x, 2 और 3 के बीच हो, इसकी probability? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 390,
+       "y": 212,
+       "w": 1139,
+       "h": 300,
+       "src": "shots/CS-2025-S1-Q58.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "पहले C निकालो: total area 1. x square का integral x cube by 3. 1 से 4 तक: 64 minus 1, 63, by 3, यानी 21. तो 21 C बराबर 1, C बराबर 1 by 21.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "C ∫₁⁴ x² dx = C (64 − 1)/3 = 21C = 1   →   C = 1/21",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "अब 2 से 3 तक area: 27 minus 8, 19, by 3, into 1 by 21. यानी 19 by 63, zero point three zero two.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "P(2 ≤ x ≤ 3) = (1/21) · (27 − 8)/3 = 19/63 = 0.3016…",
+       "size": 33,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 772,
+       "w": 284,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 816,
+       "s": "Answer: 0.302",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "NAT",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2025 Set 1, Q58 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "Uniform Distribution",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "Uniform distribution a से b: हर जगह same height, 1 by b minus a. Graph एक flat rectangle, जिसका area 1.",
+     "els": [
+      {
+       "t": "arrow",
+       "p1": [
+        1240,
+        502
+       ],
+       "p2": [
+        1760,
+        502
+       ],
+       "color": "grey",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 22,
+       "both": false,
+       "lc": "grey"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1240,
+        502
+       ],
+       "p2": [
+        1240,
+        202
+       ],
+       "color": "grey",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 22,
+       "both": false,
+       "lc": "grey"
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1351,
+         314
+        ],
+        [
+         1355,
+         314
+        ],
+        [
+         1359,
+         314
+        ],
+        [
+         1363,
+         314
+        ],
+        [
+         1366,
+         314
+        ],
+        [
+         1370,
+         314
+        ],
+        [
+         1374,
+         314
+        ],
+        [
+         1377,
+         314
+        ],
+        [
+         1381,
+         314
+        ],
+        [
+         1385,
+         314
+        ],
+        [
+         1389,
+         314
+        ],
+        [
+         1392,
+         314
+        ],
+        [
+         1396,
+         314
+        ],
+        [
+         1400,
+         314
+        ],
+        [
+         1403,
+         314
+        ],
+        [
+         1407,
+         314
+        ],
+        [
+         1411,
+         314
+        ],
+        [
+         1415,
+         314
+        ],
+        [
+         1418,
+         314
+        ],
+        [
+         1422,
+         314
+        ],
+        [
+         1426,
+         314
+        ],
+        [
+         1429,
+         314
+        ],
+        [
+         1433,
+         314
+        ],
+        [
+         1437,
+         314
+        ],
+        [
+         1441,
+         314
+        ],
+        [
+         1444,
+         314
+        ],
+        [
+         1448,
+         314
+        ],
+        [
+         1452,
+         314
+        ],
+        [
+         1455,
+         314
+        ],
+        [
+         1459,
+         314
+        ],
+        [
+         1463,
+         314
+        ],
+        [
+         1467,
+         314
+        ],
+        [
+         1470,
+         314
+        ],
+        [
+         1474,
+         314
+        ],
+        [
+         1478,
+         314
+        ],
+        [
+         1481,
+         314
+        ],
+        [
+         1485,
+         314
+        ],
+        [
+         1489,
+         314
+        ],
+        [
+         1493,
+         314
+        ],
+        [
+         1496,
+         314
+        ],
+        [
+         1500,
+         314
+        ],
+        [
+         1504,
+         314
+        ],
+        [
+         1507,
+         314
+        ],
+        [
+         1511,
+         314
+        ],
+        [
+         1515,
+         314
+        ],
+        [
+         1519,
+         314
+        ],
+        [
+         1522,
+         314
+        ],
+        [
+         1526,
+         314
+        ],
+        [
+         1530,
+         314
+        ],
+        [
+         1533,
+         314
+        ],
+        [
+         1537,
+         314
+        ],
+        [
+         1541,
+         314
+        ],
+        [
+         1545,
+         314
+        ],
+        [
+         1548,
+         314
+        ],
+        [
+         1552,
+         314
+        ],
+        [
+         1556,
+         314
+        ],
+        [
+         1559,
+         314
+        ],
+        [
+         1563,
+         314
+        ],
+        [
+         1567,
+         314
+        ],
+        [
+         1571,
+         314
+        ],
+        [
+         1574,
+         314
+        ],
+        [
+         1578,
+         314
+        ],
+        [
+         1582,
+         314
+        ],
+        [
+         1585,
+         314
+        ],
+        [
+         1589,
+         314
+        ],
+        [
+         1593,
+         314
+        ],
+        [
+         1597,
+         314
+        ],
+        [
+         1600,
+         314
+        ],
+        [
+         1604,
+         314
+        ],
+        [
+         1608,
+         314
+        ],
+        [
+         1611,
+         314
+        ],
+        [
+         1615,
+         314
+        ],
+        [
+         1619,
+         314
+        ],
+        [
+         1623,
+         314
+        ],
+        [
+         1626,
+         314
+        ],
+        [
+         1630,
+         314
+        ],
+        [
+         1634,
+         314
+        ],
+        [
+         1637,
+         314
+        ],
+        [
+         1641,
+         314
+        ],
+        [
+         1645,
+         314
+        ],
+        [
+         1649,
+         314
+        ]
+       ],
+       "color": "blue",
+       "w": 5
+      },
+      {
+       "t": "text",
+       "x": 1337,
+       "y": 547,
+       "s": "a",
+       "size": 26,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1637,
+       "y": 547,
+       "s": "b",
+       "size": 26,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 1396,
+       "y": 284,
+       "s": "height 1/(b − a)",
+       "size": 26,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1351,
+         502
+        ],
+        [
+         1351,
+         314
+        ]
+       ],
+       "color": "blue",
+       "w": 5
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1649,
+         502
+        ],
+        [
+         1649,
+         314
+        ]
+       ],
+       "color": "blue",
+       "w": 5
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Uniform(a, b):   f(x) = 1/(b − a)   on (a, b)",
+       "size": 33,
+       "font": "bold",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "इसलिए probability बस length का ratio है: interval की length, divided by b minus a. Mean बीच का point, a plus b by 2, और variance b minus a का square by 12.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "[h:P(X in an interval) = its length / (b − a)]",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "mean = (a + b)/2,    Var = (b − a)²/12",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Uniform questions में trick यही है: condition को x की एक range में बदलो, फिर length नापो।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "method:  turn the condition into a range of x, then measure its length",
+       "size": 31,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "stamp",
+       "x": 900,
+       "y": 120,
+       "text": "FLAT",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 29 · GATE 2019, Q57 · 2 marks",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "गेट 2019, दो marks. Y uniform है 1 से 6 के open interval में। Polynomial 3 x square plus 6 x Y plus 3 Y plus 6 के सिर्फ real roots हों, इसकी probability? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 210,
+       "y": 212,
+       "w": 1500,
+       "h": 152,
+       "src": "shots/CS-2019-Q57.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "Real roots के लिए discriminant, b square minus 4 a c, zero या ज़्यादा. यहाँ a 3, b 6 Y, c 3 Y plus 6. तो 36 Y square minus 12 into 3 Y plus 6. 36 से divide करो: Y square minus Y minus 2, zero या ज़्यादा।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "real roots:  b² − 4ac ≥ 0:    (6Y)² − 4·3·(3Y + 6) = 36Y² − 36Y − 72 ≥ 0",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "÷ 36:   Y² − Y − 2 = (Y − 2)(Y + 1) ≥ 0   →   Y ≥ 2  or  Y ≤ −1",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Y तो 1 से 6 में है, तो condition: Y कम से कम 2. Length 2 से 6, चार. Total length पाँच. Probability 4 by 5, zero point eight.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "Y in (1, 6):  need Y ≥ 2   →   P = length(2, 6) / length(1, 6) = 4/5",
+       "size": 32,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 664,
+       "w": 247,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 708,
+       "s": "Answer: 0.8",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "UNIFORM",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2019, Q57 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 30 · GATE 2025 Set 2, Q65 · 2 marks",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "गेट 2025 set 2, दो marks. Zero से 1 के interval को एक uniform random point पर दो हिस्सों में काटा। जिस हिस्से में zero point four है, उसकी expected length? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 210,
+       "y": 212,
+       "w": 1500,
+       "h": 284,
+       "src": "shots/CS-2025-S2-Q65.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "Cut point U. U zero point four से पहले हो, तो zero point four दाईं piece में, length 1 minus U. U zero point four के बाद हो, तो बाईं piece में, length U.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "cut at U:    U < 0.4  →  piece (U, 1) has 0.4, length 1 − U;      U > 0.4  →  piece (0, U), length U",
+       "size": 28,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Expected length: zero से zero point four तक 1 minus u का integral, plus zero point four से 1 तक u का integral. पहला zero point four minus zero point zero eight, zero point three two. दूसरा 1 minus zero point one six, by 2, zero point four two. Total zero point seven four.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "E = ∫ (1 − u) du  [0 to 0.4]  +  ∫ u du  [0.4 to 1]  =  (0.4 − 0.08) + (1 − 0.16)/2 = 0.32 + 0.42",
+       "size": 30,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 772,
+       "w": 262,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 816,
+       "s": "Answer: 0.74",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "say": "Half से ज़्यादा क्यों? क्योंकि लंबी piece में किसी fixed point के होने का chance ज़्यादा होता है।",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 924,
+       "s": "more than 1/2: a longer piece is more likely to contain the point",
+       "size": 29,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "NAT",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2025 Set 2, Q65 · 2 marks"
+  },
+  {
+   "kind": "page",
+   "title": "Exponential & Normal Distributions",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "Exponential: lifetimes और waiting times के लिए. पी डी एफ lambda e to the minus lambda x, x zero या ज़्यादा. Mean 1 by lambda. और सबसे useful: X, t से ज़्यादा हो, इसकी probability e to the minus lambda t.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Exponential(λ):  f(x) = λe⁻λˣ,  x ≥ 0;     mean = 1/λ,   Var = 1/λ²",
+       "size": 32,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "[h:P(X > t) = e⁻λᵗ]      (lifetimes, waiting times;  memoryless)",
+       "size": 31,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "Normal, यानी गॉसियन: bell curve. Formula: 1 by sigma root 2 pi, into e to the minus, x minus mu का square, by 2 sigma square. Mean mu, variance sigma square.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "Normal N(μ, σ²):   f(x) = 1/(σ√(2π)) · e^(−(x − μ)²/(2σ²))",
+       "size": 32,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "mean μ,   variance σ²;    μ = 0, σ = 1: standard normal",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Bell curve mu के चारों तरफ symmetric है। तो mean, median और mode तीनों mu. आधा area mu के बाईं तरफ: P of X less than or equal to mu, half.",
+     "els": [
+      {
+       "t": "arrow",
+       "p1": [
+        1180,
+        800
+       ],
+       "p2": [
+        1510,
+        800
+       ],
+       "color": "grey",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 22,
+       "both": false,
+       "lc": "grey"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1180,
+        800
+       ],
+       "p2": [
+        1180,
+        580
+       ],
+       "color": "grey",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 22,
+       "both": false,
+       "lc": "grey"
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1180,
+         600
+        ],
+        [
+         1184,
+         619
+        ],
+        [
+         1188,
+         635
+        ],
+        [
+         1192,
+         651
+        ],
+        [
+         1196,
+         665
+        ],
+        [
+         1200,
+         677
+        ],
+        [
+         1204,
+         689
+        ],
+        [
+         1208,
+         699
+        ],
+        [
+         1212,
+         708
+        ],
+        [
+         1216,
+         717
+        ],
+        [
+         1220,
+         725
+        ],
+        [
+         1224,
+         732
+        ],
+        [
+         1228,
+         738
+        ],
+        [
+         1232,
+         744
+        ],
+        [
+         1236,
+         749
+        ],
+        [
+         1240,
+         754
+        ],
+        [
+         1244,
+         758
+        ],
+        [
+         1248,
+         762
+        ],
+        [
+         1252,
+         765
+        ],
+        [
+         1256,
+         769
+        ],
+        [
+         1260,
+         772
+        ],
+        [
+         1264,
+         774
+        ],
+        [
+         1268,
+         777
+        ],
+        [
+         1273,
+         779
+        ],
+        [
+         1277,
+         781
+        ],
+        [
+         1281,
+         783
+        ],
+        [
+         1285,
+         784
+        ],
+        [
+         1289,
+         786
+        ],
+        [
+         1293,
+         787
+        ],
+        [
+         1297,
+         788
+        ],
+        [
+         1301,
+         789
+        ],
+        [
+         1305,
+         790
+        ],
+        [
+         1309,
+         791
+        ],
+        [
+         1313,
+         792
+        ],
+        [
+         1317,
+         793
+        ],
+        [
+         1321,
+         793
+        ],
+        [
+         1325,
+         794
+        ],
+        [
+         1329,
+         795
+        ],
+        [
+         1333,
+         795
+        ],
+        [
+         1337,
+         796
+        ],
+        [
+         1341,
+         796
+        ],
+        [
+         1345,
+         796
+        ],
+        [
+         1349,
+         797
+        ],
+        [
+         1353,
+         797
+        ],
+        [
+         1357,
+         797
+        ],
+        [
+         1361,
+         798
+        ],
+        [
+         1365,
+         798
+        ],
+        [
+         1369,
+         798
+        ],
+        [
+         1373,
+         798
+        ],
+        [
+         1377,
+         798
+        ],
+        [
+         1381,
+         798
+        ],
+        [
+         1385,
+         799
+        ],
+        [
+         1389,
+         799
+        ],
+        [
+         1393,
+         799
+        ],
+        [
+         1397,
+         799
+        ],
+        [
+         1401,
+         799
+        ],
+        [
+         1405,
+         799
+        ],
+        [
+         1409,
+         799
+        ],
+        [
+         1413,
+         799
+        ],
+        [
+         1417,
+         799
+        ],
+        [
+         1421,
+         799
+        ],
+        [
+         1425,
+         799
+        ],
+        [
+         1429,
+         800
+        ],
+        [
+         1433,
+         800
+        ],
+        [
+         1437,
+         800
+        ],
+        [
+         1441,
+         800
+        ],
+        [
+         1445,
+         800
+        ],
+        [
+         1449,
+         800
+        ],
+        [
+         1453,
+         800
+        ],
+        [
+         1458,
+         800
+        ],
+        [
+         1462,
+         800
+        ],
+        [
+         1466,
+         800
+        ],
+        [
+         1470,
+         800
+        ],
+        [
+         1474,
+         800
+        ],
+        [
+         1478,
+         800
+        ],
+        [
+         1482,
+         800
+        ],
+        [
+         1486,
+         800
+        ],
+        [
+         1490,
+         800
+        ],
+        [
+         1494,
+         800
+        ],
+        [
+         1498,
+         800
+        ],
+        [
+         1502,
+         800
+        ]
+       ],
+       "color": "blue",
+       "w": 5
+      },
+      {
+       "t": "text",
+       "x": 1279,
+       "y": 660,
+       "s": "exponential",
+       "size": 26,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1540,
+        800
+       ],
+       "p2": [
+        1870,
+        800
+       ],
+       "color": "grey",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 22,
+       "both": false,
+       "lc": "grey"
+      },
+      {
+       "t": "arrow",
+       "p1": [
+        1705,
+        800
+       ],
+       "p2": [
+        1705,
+        580
+       ],
+       "color": "grey",
+       "label": null,
+       "lx": 0,
+       "ly": -14,
+       "curve": 0,
+       "head": true,
+       "size": 22,
+       "both": false,
+       "lc": "grey"
+      },
+      {
+       "t": "line",
+       "pts": [
+        [
+         1545,
+         799
+        ],
+        [
+         1549,
+         798
+        ],
+        [
+         1553,
+         798
+        ],
+        [
+         1557,
+         797
+        ],
+        [
+         1561,
+         796
+        ],
+        [
+         1565,
+         796
+        ],
+        [
+         1569,
+         795
+        ],
+        [
+         1573,
+         793
+        ],
+        [
+         1577,
+         792
+        ],
+        [
+         1581,
+         790
+        ],
+        [
+         1585,
+         788
+        ],
+        [
+         1589,
+         786
+        ],
+        [
+         1593,
+         783
+        ],
+        [
+         1597,
+         780
+        ],
+        [
+         1601,
+         777
+        ],
+        [
+         1605,
+         773
+        ],
+        [
+         1609,
+         769
+        ],
+        [
+         1613,
+         764
+        ],
+        [
+         1617,
+         759
+        ],
+        [
+         1621,
+         753
+        ],
+        [
+         1625,
+         747
+        ],
+        [
+         1629,
+         740
+        ],
+        [
+         1633,
+         733
+        ],
+        [
+         1637,
+         726
+        ],
+        [
+         1641,
+         718
+        ],
+        [
+         1645,
+         710
+        ],
+        [
+         1649,
+         702
+        ],
+        [
+         1653,
+         694
+        ],
+        [
+         1657,
+         686
+        ],
+        [
+         1661,
+         678
+        ],
+        [
+         1665,
+         670
+        ],
+        [
+         1669,
+         662
+        ],
+        [
+         1673,
+         655
+        ],
+        [
+         1677,
+         648
+        ],
+        [
+         1681,
+         642
+        ],
+        [
+         1685,
+         637
+        ],
+        [
+         1689,
+         632
+        ],
+        [
+         1693,
+         629
+        ],
+        [
+         1697,
+         626
+        ],
+        [
+         1701,
+         625
+        ],
+        [
+         1705,
+         624
+        ],
+        [
+         1709,
+         625
+        ],
+        [
+         1713,
+         626
+        ],
+        [
+         1717,
+         629
+        ],
+        [
+         1721,
+         632
+        ],
+        [
+         1725,
+         637
+        ],
+        [
+         1729,
+         642
+        ],
+        [
+         1733,
+         648
+        ],
+        [
+         1737,
+         655
+        ],
+        [
+         1741,
+         662
+        ],
+        [
+         1745,
+         670
+        ],
+        [
+         1749,
+         678
+        ],
+        [
+         1753,
+         686
+        ],
+        [
+         1757,
+         694
+        ],
+        [
+         1761,
+         702
+        ],
+        [
+         1765,
+         710
+        ],
+        [
+         1769,
+         718
+        ],
+        [
+         1773,
+         726
+        ],
+        [
+         1777,
+         733
+        ],
+        [
+         1781,
+         740
+        ],
+        [
+         1785,
+         747
+        ],
+        [
+         1789,
+         753
+        ],
+        [
+         1793,
+         759
+        ],
+        [
+         1797,
+         764
+        ],
+        [
+         1801,
+         769
+        ],
+        [
+         1805,
+         773
+        ],
+        [
+         1809,
+         777
+        ],
+        [
+         1813,
+         780
+        ],
+        [
+         1817,
+         783
+        ],
+        [
+         1821,
+         786
+        ],
+        [
+         1825,
+         788
+        ],
+        [
+         1829,
+         790
+        ],
+        [
+         1833,
+         792
+        ],
+        [
+         1837,
+         793
+        ],
+        [
+         1841,
+         795
+        ],
+        [
+         1845,
+         796
+        ],
+        [
+         1849,
+         796
+        ],
+        [
+         1853,
+         797
+        ],
+        [
+         1857,
+         798
+        ],
+        [
+         1861,
+         798
+        ],
+        [
+         1865,
+         799
+        ]
+       ],
+       "color": "red",
+       "w": 5
+      },
+      {
+       "t": "text",
+       "x": 1736,
+       "y": 615,
+       "s": "normal",
+       "size": 26,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "symmetric about μ:",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "mean = median = mode = μ",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "P(X ≤ μ) = 1/2",
+       "size": 34,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "BELL",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 31 · GATE 2021 Set 1, Q28 · 1 mark",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "गेट 2021 set 1. Component की lifetime exponential है, parameter 2. Lifetime expected lifetime से ज़्यादा हो, इसकी probability? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 210,
+       "y": 212,
+       "w": 1500,
+       "h": 282,
+       "src": "shots/CS-2021-S1-Q28.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "Lambda 2, तो mean 1 by 2. P of X greater than half: e to the minus 2 into half, यानी e to the minus 1.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "λ = 2:   mean = 1/2;      P(X > 1/2) = e^(−2 · 1/2) = e⁻¹",
+       "size": 33,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "e to the minus 1, 1 by 2 point 7 1 8, यानी zero point three seven. Bonus: lambda कुछ भी हो, mean से ज़्यादा होने का chance हमेशा e to the minus 1.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "e⁻¹ = 1/2.718 = 0.3679…",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "bonus: for ANY λ,  P(X > mean) = e^(−λ · 1/λ) = e⁻¹",
+       "size": 30,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 826,
+       "w": 262,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 870,
+       "s": "Answer: 0.37",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "NAT",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2021 Set 1, Q28 · 1 mark"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 32 · GATE 2026 Set 2, Q14 · 1 mark",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "गेट 2026 set 2. पी डी एफ: 1 by 3 root 2 pi, into e to the minus x square by 18, पूरी real line पर. X के बारे में कौन सा statement सही है? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 351,
+       "y": 212,
+       "w": 1218,
+       "h": 720,
+       "src": "shots/CS-2026-S2-Q14c.png",
+       "frame": "card"
+      },
+      {
+       "t": "text",
+       "x": 1300,
+       "y": 978,
+       "s": "Pause the video and try it first!",
+       "size": 30,
+       "font": "bold",
+       "color": "red"
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2026 Set 2, Q14 · 1 mark"
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 32 · Solution",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "Normal के formula से मिलाओ। आगे 1 by sigma root 2 pi, यहाँ 1 by 3 root 2 pi, तो sigma 3. Power में x minus mu square by 2 sigma square: x square by 18, यानी mu zero और 2 sigma square 18, sigma square 9. Match!",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "compare with  1/(σ√(2π)) · e^(−(x − μ)²/(2σ²)):",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "1/(3√(2π))  →  σ = 3;        x²/18 = (x − 0)²/(2 · 9)  →  μ = 0,  σ² = 9",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "तो X normal है, mean zero, variance 9. बाकी: exponential सिर्फ positive x पर होता है, पॉयसन discrete है, और uniform flat होता है। Answer B.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 384,
+       "s": "X ~ N(0, 9)",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "exponential: only x ≥ 0;    Poisson: whole numbers only;    uniform: flat",
+       "size": 31,
+       "font": "body",
+       "color": "red"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 502,
+       "w": 751,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 546,
+       "s": "Answer (B): X is a normal random variable",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "1 MARK",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "PYQ 33 · GATE 2017 Set 1, Q29 · 1 mark",
+   "ch": 4,
+   "beats": [
+    {
+     "say": "आखिरी पी वाई क्यू, गेट 2017 set 1. X गॉसियन, mean zero, variance sigma square. Y बराबर max of X और zero. Y का median? Pause कीजिए।",
+     "els": [
+      {
+       "t": "img",
+       "x": 210,
+       "y": 212,
+       "w": 1500,
+       "h": 129,
+       "src": "shots/CS-2017-S1-Q29.png",
+       "frame": "card"
+      }
+     ]
+    },
+    {
+     "say": "Normal symmetric है, mean zero: तो X के zero या कम होने का chance half. जब भी X zero या कम, Y बराबर zero. तो P of Y बराबर zero, half.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "symmetric about 0:   P(X ≤ 0) = 1/2",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "X ≤ 0  →  Y = max(X, 0) = 0      so   P(Y = 0) = P(Y ≤ 0) = 1/2",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Median वह सबसे छोटा m जहाँ P of Y less than or equal to m, कम से कम half हो। m बराबर zero पर ही half हो जाता है। तो median zero. Answer zero.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "median = smallest m with P(Y ≤ m) ≥ 1/2   →   m = 0",
+       "size": 33,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "hl",
+       "x": 170,
+       "y": 664,
+       "w": 217,
+       "h": 60,
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 196,
+       "y": 708,
+       "s": "Answer: 0",
+       "size": 36,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "LAST ONE",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ],
+   "pyq": "GATE 2017 Set 1, Q29 · 1 mark"
+  },
+  {
+   "kind": "chapter",
+   "title": "Revision & Practice",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "Part five: आपकी one-page revision sheet, और practice कैसे करनी है।",
+     "els": []
+    }
+   ],
+   "num": 5,
+   "subs": [
+    "One-page revision sheet",
+    "Practise on CrackGATE CSE",
+    "Day 8 preview"
+   ],
+   "stars": 0
+  },
+  {
+   "kind": "page",
+   "title": "One-Page Revision Sheet",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "Revision sheet, इसका screenshot ले लीजिए। Basics: favourable by total, complement, addition rule. Independent में multiply, mutually exclusive में intersection zero.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "[r:1.]  P = favourable / total;   P(Aᶜ) = 1 − P(A);   at least one = 1 − P(none)",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "[r:2.]  P(A ∪ B) = P(A) + P(B) − P(A ∩ B);   only A = P(A) − P(A ∩ B);   neither = 1 − P(A ∪ B)",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "[r:3.]  independent: P(A ∩ B) = P(A)P(B)   ≠   mutually exclusive: P(A ∩ B) = 0",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "Conditional: intersection by given. Total probability: सारी branches का sum. बेज़: अपनी branch by सारी branches. Urn में हर draw पर r by r plus b, और repeat until decided में p by p plus q.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 438,
+       "s": "[r:4.]  P(A | B) = P(A ∩ B) / P(B);    P(A ∩ B) = P(B) · P(A | B)",
+       "size": 28,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 492,
+       "s": "[r:5.]  total: P(B) = Σ P(Aᵢ)P(B | Aᵢ);    Bayes: P(Aᵢ | B) = (that branch) / (sum of branches)",
+       "size": 28,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "[r:6.]  urn (+1 same colour): any draw P(red) = r/(r + b);    repeat until decided: p/(p + q)",
+       "size": 28,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "Expectation: value into probability का sum, हमेशा linear. Variance: E of X square minus mean square. Binomial: n p और n p q. पॉयसन: mean बराबर variance बराबर lambda.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 654,
+       "s": "[r:7.]  E[X] = Σ x p(x);  E[X + Y] = E[X] + E[Y] always;  E[XY] = E[X]E[Y] only if independent",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 708,
+       "s": "[r:8.]  Var = E[X²] − (E[X])²;   Cov = E[XY] − E[X]E[Y];   Cov² ≤ Var(X)Var(Y)",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "[r:9.]  Binomial: np, np(1 − p), PGF (1 − p + pz)ⁿ;   Poisson: mean = Var = λ;   g'(1) = E[X]",
+       "size": 28,
+       "font": "body",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "Continuous: area बराबर probability. Uniform में length का ratio. Exponential में e to the minus lambda t. Normal symmetric, mu से कम का chance half.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 870,
+       "s": "[r:10.]  PDF: total area 1, P(a ≤ X ≤ b) = ∫ₐᵇ f;   Uniform(a, b): length/(b − a), mean (a + b)/2",
+       "size": 28,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 924,
+       "s": "[r:11.]  Exponential: mean 1/λ, P(X > t) = e⁻λᵗ;   Normal: 1/(σ√(2π)) e^(−(x−μ)²/2σ²),  P(X ≤ μ) = 1/2",
+       "size": 28,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "stamp",
+       "x": 1500,
+       "y": 120,
+       "text": "SCREENSHOT!",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Practise on CrackGATE CSE",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "अब practice. क्रैक गेट सी एस ई खोलिए, link description में है, और Engineering Mathematics में जाइए: 2016 से 2026 तक के सारे eighty-six पी वाई क्यूज़, linear algebra, calculus और probability, official answers और हर option के simple explanation के साथ।",
+     "els": [
+      {
+       "t": "img",
+       "x": 1340,
+       "y": 200,
+       "w": 351,
+       "h": 760,
+       "src": "shots/app_em.png",
+       "frame": "phone"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "crackgate-cse.vercel.app",
+       "size": 40,
+       "font": "bold",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 330,
+       "s": "•",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 330,
+       "s": "Engineering Mathematics: all 86 PYQs (2016–2026)",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 384,
+       "s": "•",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 384,
+       "s": "official answers + a simple explanation for each option",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "हर subject में तीन questions free हैं। पूरा subject unlock करने के लिए, किसी भी यू पी आई app से दस रुपये, और वह चार दिन तक खुला रहता है। Latest 5 years papers वाले tab में गेट 2026 सी एस वन बिल्कुल free है।",
+     "els": [
+      {
+       "t": "text",
+       "x": 200,
+       "y": 492,
+       "s": "•",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 492,
+       "s": "3 free questions in every subject",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 546,
+       "s": "•",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 546,
+       "s": "₹10 unlocks a subject for 4 days (any UPI app)",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 200,
+       "y": 600,
+       "s": "•",
+       "size": 32,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 234,
+       "y": 600,
+       "s": "Latest 5 Years Papers (2022–2026): 2026 CS1 free",
+       "size": 32,
+       "font": "body",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "say": "आज का homework: आज के 33 पी वाई क्यूज़, solutions देखे बिना फिर से solve कीजिए। कोई गलत हो, तो video का वो part दोबारा देखिए। Chapters description में हैं।",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 716,
+       "w": 1060,
+       "h": 140,
+       "label": null,
+       "color": "red",
+       "size": 32,
+       "fill": "pink",
+       "lc": "red"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 762,
+       "s": "Homework: re-solve all 33 PYQs of today",
+       "size": 34,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 816,
+       "s": "without the solutions. Wrong? Rewatch that part.",
+       "size": 31,
+       "font": "body",
+       "color": "black"
+      },
+      {
+       "t": "stamp",
+       "x": 1100,
+       "y": 120,
+       "text": "PRACTICE",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "page",
+   "title": "Engineering Maths Done! See You on Day 8",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "Day 7 complete! Probability का 2016 से 2026 तक का हर एक पी वाई क्यू हमने solve कर लिया, total 33 questions, 53 marks. और इसी के साथ पूरा engineering maths complete: linear algebra के 33, calculus के 20, और probability के 33. सारे 86 पी वाई क्यूज़.",
+     "els": [
+      {
+       "t": "text",
+       "x": 180,
+       "y": 222,
+       "s": "Day 7 done  ✓   Probability & Statistics done  ✓",
+       "size": 46,
+       "font": "bold",
+       "color": "green"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 276,
+       "s": "counting · Bayes · expectation · binomial & Poisson · uniform, exponential, normal",
+       "size": 30,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 330,
+       "s": "Engineering Maths complete:  33 + 20 + 33 = all 86 PYQs of 2016–2026",
+       "size": 31,
+       "font": "bold",
+       "color": "black"
+      }
+     ]
+    },
+    {
+     "say": "कल Day 8: digital logic. Boolean algebra, K-map से minimization, और combinational circuits. Video helpful लगा तो like कीजिए, टेक वाइब ट्वेंटी फोर को subscribe कीजिए, bell icon दबाइए, और अपने गेट group में share कीजिए। Comment में बताइए: आज के 33 में से सबसे मुश्किल question कौन सा लगा? कल मिलते हैं।",
+     "els": [
+      {
+       "t": "rect",
+       "x": 180,
+       "y": 392,
+       "w": 1540,
+       "h": 76,
+       "label": null,
+       "color": "blue",
+       "size": 32,
+       "fill": "sky",
+       "lc": "blue"
+      },
+      {
+       "t": "text",
+       "x": 210,
+       "y": 438,
+       "s": "Day 8 (4 Jan 2027):  Digital Logic — Boolean algebra, K-maps, combinational circuits",
+       "size": 30,
+       "font": "bold",
+       "color": "black"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 546,
+       "s": "Like  ·  Subscribe to @TECHVIBE24  ·  Turn on the bell  ·  Share with your GATE group",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 600,
+       "s": "Comment: which of the 33 PYQs was the hardest for you?",
+       "size": 31,
+       "font": "body",
+       "color": "blue"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 762,
+       "s": "GATE 2027 starts 6 Feb: 33 more days of the series. Keep going!",
+       "size": 38,
+       "font": "bold",
+       "color": "red"
+      },
+      {
+       "t": "text",
+       "x": 180,
+       "y": 978,
+       "s": "Made by P Om Shiva, M.Tech CSE (2nd year), Pondicherry University  ·  Voiceover is AI-generated",
+       "size": 24,
+       "font": "body",
+       "color": "grey"
+      },
+      {
+       "t": "stamp",
+       "x": 1480,
+       "y": 110,
+       "text": "DAY 7 DONE",
+       "color": "red",
+       "rot": -6,
+       "size": 34
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "outro",
+   "title": "See you on Day 8",
+   "ch": 5,
+   "beats": [
+    {
+     "say": "Day 8 में मिलते हैं।",
+     "els": []
+    }
+   ]
+  }
+ ],
+ "chapters": [
+  [
+   1,
+   "Probability Basics & Counting",
+   [
+    "Favourable / total outcomes",
+    "Complement, union, independence",
+    "Counting with permutations"
+   ],
+   4
+  ],
+  [
+   2,
+   "Conditional Probability & Bayes",
+   [
+    "P(A | B) = P(A ∩ B) / P(B)",
+    "Total probability",
+    "Bayes' theorem and urns"
+   ],
+   5
+  ],
+  [
+   3,
+   "Random Variables & Expectation",
+   [
+    "Expected value and variance",
+    "Binomial and Poisson",
+    "Covariance"
+   ],
+   5
+  ],
+  [
+   4,
+   "Continuous Distributions",
+   [
+    "PDF: area = probability",
+    "Uniform and exponential",
+    "Normal distribution"
+   ],
+   4
+  ],
+  [
+   5,
+   "Revision & Practice",
+   [
+    "One-page revision sheet",
+    "Practise on CrackGATE CSE",
+    "Day 8 preview"
+   ],
+   0
+  ]
+ ]
+}
