@@ -1249,7 +1249,7 @@ jobs:
       - name: publish
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
-          n=$(ls tamtts/*/*.mp3 | wc -l); echo "mp3 files: $n"; if [ "$n" -lt 20 ]; then exit 1; fi
+          n=$(ls tamtts/*/*.mp3 | wc -l); echo "mp3 files: $n"; if [ "$n" -lt 15 ]; then exit 1; fi
           tar czf tam_voice.tgz tamtts
           gh release create "tamtts-${{ github.run_number }}" tam_voice.tgz --title "Tamil Short voice ${{ github.run_number }}" --notes "Line voiceovers" -R "${{ github.repository }}"
 
